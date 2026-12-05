@@ -58,7 +58,7 @@ Quando o antivírus travou a instalação do Claude Code direto no Windows, o ca
 ## Parte 5 · Proteger a main
 1. **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
 2. Nome `main protegida`, Enforcement **Active**, Target branches **Include default branch**.
-3. Marque **Require a pull request before merging** e **Require status checks to pass** (adicione a verificação `validar`). Marque também **Block force pushes**. Salve.
+3. Marque **Require a pull request before merging** e, em **Required approvals**, deixe **0** por enquanto. Marque **Require status checks to pass** e, em **Add checks**, escolha `validar`. Confira se **Restrict deletions** e **Block force pushes** estão marcados. Salve.
 4. Quando o colega aceitar o convite, volte nessa regra e ponha **1 aprovação obrigatória**. Antes disso você ficaria sem ninguém para aprovar os seus próprios pull requests.
 
 ## Parte 6 · Chamar o colega
