@@ -156,7 +156,7 @@ Objetivo geral: formar uma engenheira mecânica com ênfase em aeronáutica, com
 ### B7. Adições aprovadas (fora do texto original, decisão D10)
 - **AD01** Mapa de competências: o progresso em cada competência-chave num só gráfico, calculado a partir do que foi estudado e acertado.
 - **AD02** Certificação aeronáutica autodidata, com critérios de conclusão por disciplina e um certificado ao final.
-- **AD03** Prompts para o Copilot da Embraer na trilha CATIA, para estudar os DSM 2, 4, 11 e 12 e o MPA sem tirar nada da Embraer (C04).
+- **AD03** Prompts para o Copilot da Embraer na trilha CATIA, para estudar os documentos internos de padronização sem tirar nada da Embraer (C04). Os prompts são genéricos; a Letícia completa o nome do documento no Copilot.
 
 ## C. Restrições e contexto
 - **C01** Plano Claude Pro: limite por sessão de 5 horas e limites semanais. Uma conversa nova por bloco ou pacote. Evitar dias úteis entre 5h e 11h do horário do Pacífico, quando a sessão acaba mais rápido (10h às 16h em Brasília até março de 2027; conferir quando os EUA mudarem o horário).

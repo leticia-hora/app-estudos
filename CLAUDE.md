@@ -5,8 +5,9 @@
 ## What this is
 A personal study app for Letícia (Mechanical Engineering at EESC-USP, aiming at aeronautics): EESC disciplines,
 a self-taught aeronautics track, software tracks (CATIA V5, FEA, CFD, Python, MATLAB/Simulink) and languages
-(English, Mandarin). Two people build it in parallel, each with their own Claude Code and Claude Pro account:
-**Letícia** and **Colega** (her collaborator). This repository is the single source of truth.
+(English, Mandarin). Two people work on it, each with their own Claude Code and Claude Pro account:
+**Colega** (her collaborator) builds it and **Letícia** reviews and decides (D26). This repository is the single
+source of truth.
 
 Scope (D18): personal now, configurable later. Tracks live in data files (`conteudo/trilhas.json`, one folder
 per content pack). There is no track-picker screen yet; keep code data-driven so it can be added later.
@@ -41,14 +42,19 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
   PR descriptions and commit descriptions.
 - Code identifiers, code comments and this file may be in English.
 
-## Ownership
-- Letícia: `app/ui/`, features hoje, cronometro, constancia, disciplinas, leitor, areas (aeronautics and
-  software areas); packs EESC, aeronautica, CATIA, FEA, CFD.
-- Colega: shell (`index.html`, manifest, `sw.js`), `app/core/`, features questoes, revisoes, notas, desempenho,
-  idiomas, competencias; `ferramentas/`, `.github/`; packs Python, MATLAB/Simulink, idiomas.
-- Shared files (`index.html`, `app/core/`, `app/ui/tokens.css`, `CLAUDE.md`, `conteudo/trilhas.json`): only the
-  owner edits them; the other person opens a small, separate PR.
-- If your owner hits the weekly Pro limit, the other person may take the next task from ANDAMENTO.md.
+## Roles (D26, since 05/12/2026)
+- **Colega** builds everything, in the order of his queue in ANDAMENTO.md: shell, `app/core/`, `app/ui/`, every
+  feature, `ferramentas/`, `.github/` and every content pack (EESC, aeronautica, CATIA, FEA, CFD, Python,
+  MATLAB/Simulink, idiomas).
+- **Letícia** reviews and approves every PR (`main` requires 1 approval and nobody approves their own PR) and owns
+  product decisions: plan divergences, E03 to E06, which disciplines she is taking and their exam dates. Only she
+  imports her real v0.5 backup and tests on her iPhone.
+- Keep moving: while a PR waits for review, start the next independent task from `main`; if the next task
+  depends on the open PR, branch from that PR's branch and say so in the new PR.
+- A divergence from the plan blocks only the task it affects: stop that task, offer the user 2 to 4 options,
+  record them under "Divergências do plano" in the PR for Letícia to decide, and go on with independent tasks.
+- If the Colega hits the weekly Pro limit, Letícia may take the next task from ANDAMENTO.md.
+- The original split (Letícia and Colega queues) is kept in docs/PLANO.md for reference only.
 
 ## Session ritual
 - Start: `git pull`, read ANDAMENTO.md (imported above), find your next step and any blocker.

@@ -62,6 +62,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** funciona direto no navegador e no Node, sem ferramenta de build.
 - **Consequência:** `testes/calc.test.mjs` precisa continuar passando depois da conversão.
 
+## D26 · 05/12/2026 · O colega assume as tarefas da Letícia
+- **Decisão:** a pedido da Letícia, o colega passa a executar todas as tarefas de desenvolvimento e de conteúdo, inclusive as que eram dela na divisão do `docs/PLANO.md`, e avança na ordem da fila do `ANDAMENTO.md`. A Letícia revisa e aprova os pull requests e toma as decisões de produto.
+- **Por quê:** a Letícia quer que o app avance o máximo possível com o colega à frente do desenvolvimento.
+- **Consequência:** substitui as duas filas da D24 por uma só; o fluxo Git da D24 continua igual. O ritmo passa a ser o do limite semanal do Pro do colega. Continuam com a Letícia: aprovar os pull requests (a `main` exige 1 aprovação e ninguém aprova o próprio), decidir as divergências do plano e as pendências E03 a E06, informar as disciplinas em curso e as datas de prova, importar o backup real da v0.5 e testar no iPhone. Uma divergência trava só a tarefa afetada; o colega segue com as tarefas independentes enquanto a Letícia decide. Se o colega bater o limite semanal, a Letícia pode puxar a próxima tarefa.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
