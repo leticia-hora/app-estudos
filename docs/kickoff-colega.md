@@ -24,6 +24,7 @@ Meu papel é o "Colega" na divisão de trabalho. Sou dono de: casca do app (inde
 Regras que valem sempre:
 - Fale comigo em português do Brasil. Tudo no produto é em português do Brasil; nomes no código podem ser em inglês.
 - Uma tarefa, uma branch, um pull request para a Letícia revisar. Nunca dê push direto na main.
+- A main exige 1 aprovação e ninguém aprova o próprio pull request: a Letícia aprova os meus e eu aprovo os dela.
 - Toda fórmula e resposta numérica passa pelo SymPy antes de entrar no conteúdo.
 - Nada de material da Embraer, PDFs, slides, provas antigas, vídeos de terceiros, senhas ou chaves no repositório.
 - Use só os tokens de app/ui/tokens.css (docs/DESIGN.md).
