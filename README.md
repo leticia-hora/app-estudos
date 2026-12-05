@@ -1,0 +1,31 @@
+# App de Estudos
+
+App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em aeronáutica): disciplinas da EESC com teoria e questões por nível, uma certificação aeronáutica autodidata, trilhas de software com projetos práticos e idiomas (inglês e mandarim). Feito com base em ciência da aprendizagem: prática de recuperação, revisões espaçadas, intercalação, figuras ao lado dos conceitos e unidades curtas.
+
+**Situação:** kit inicial. A primeira versão do app chega no Bloco 2 (veja `ANDAMENTO.md`).
+**Endereço:** https://leticia-hora.github.io/app-estudos/
+
+## Como abrir no computador
+O app é um site estático, sem instalação:
+```
+python3 -m http.server 8000
+```
+Depois abra http://localhost:8000 no navegador.
+
+## Como contribuir
+1. Leia o `CLAUDE.md` (regras e ritual de sessão), o `ANDAMENTO.md` (o que está acontecendo) e o `docs/PLANO.md`.
+2. Uma tarefa, uma branch, um pull request para a `main`; a outra pessoa revisa.
+3. Antes do pull request: `python3 ferramentas/validar.py` e `python3 ferramentas/contraste.py`.
+
+## Onde está cada coisa
+- `app/`: código do app, design (`app/ui/tokens.css`), KaTeX e fontes.
+- `conteudo/`: catálogo da EESC, trilhas e pacotes de conteúdo.
+- `ferramentas/`: validação, contraste, índice dos pacotes e scripts do catálogo.
+- `docs/`: plano, decisões, design e referências.
+- `legado/bloco1/`: o app antigo, só para consulta.
+
+## Regras do conteúdo
+Seus dados de estudo ficam só no seu aparelho. No repositório nunca entram: material da Embraer, PDFs, slides, provas antigas, vídeos de terceiros, senhas ou chaves. Todo resumo é escrito por nós, com fontes citadas, e toda conta é conferida no SymPy.
+
+## Licenças de terceiros
+KaTeX (MIT) em `app/vendor/katex/`; fontes Figtree e Fraunces (SIL Open Font License) em `app/vendor/fonts/`.

@@ -1,0 +1,89 @@
+/* tokens.css · Direção visual B, "Pastel sereno" (decisão D19).
+   Fonte da verdade: docs/DESIGN.md. Use só estas variáveis; nenhuma cor fixa no código.
+   Cada cor é light-dark(claro, escuro): o tema segue o aparelho ou o data-tema do <html>.
+   Depois de mudar uma cor, rode: python3 ferramentas/contraste.py */
+
+:root {
+  color-scheme: light dark;
+
+  /* Superfícies e texto */
+  --cor-fundo: light-dark(#FCFBFE, #16131D);
+  --cor-superficie: light-dark(#FFFFFF, #201C29);
+  --cor-superficie-2: light-dark(#F4F2F8, #2A2535);
+  --cor-linha: light-dark(#ECE8F4, #2E2839);
+  --cor-texto: light-dark(#2B2536, #EEEAF5);
+  --cor-texto-2: light-dark(#6A6478, #ABA4BA);
+
+  /* Ação principal: só onde está a próxima ação */
+  --cor-primaria: light-dark(#5B4FCF, #B9ADFF);
+  --cor-primaria-texto: light-dark(#FFFFFF, #16131D);
+  --cor-primaria-suave: light-dark(#EFEBFD, #2C2645);
+  --cor-foco: light-dark(#5B4FCF, #B9ADFF);
+
+  /* Retorno das respostas: verde calmo para acerto, âmbar para "ainda não"; nunca vermelho */
+  --cor-sucesso: light-dark(#1F6F4E, #8FE0BC);
+  --cor-sucesso-suave: light-dark(#E2F5EC, #173329);
+  --cor-atencao: light-dark(#8A5A1F, #F2C08A);
+  --cor-atencao-suave: light-dark(#FFF1E0, #3A2A1A);
+
+  /* Cores por área (pistas de memória): ponto ou barra, fundo suave e texto sobre o fundo suave */
+  --area-eesc: light-dark(#8B7BE8, #A99BF5);
+  --area-eesc-suave: light-dark(#EFEBFD, #2C2645);
+  --area-eesc-texto: light-dark(#4B3FB0, #CFC6FA);
+  --area-aeronautica: light-dark(#3F86D1, #8DBFF0);
+  --area-aeronautica-suave: light-dark(#E3F0FC, #1F3247);
+  --area-aeronautica-texto: light-dark(#245A92, #BFDDF8);
+  --area-softwares: light-dark(#2F9470, #7FD3AE);
+  --area-softwares-suave: light-dark(#E2F5EC, #1E3B30);
+  --area-softwares-texto: light-dark(#1F6F4E, #A9E5CA);
+  --area-idiomas: light-dark(#C9703A, #F2B08A);
+  --area-idiomas-suave: light-dark(#FFEBDD, #43301F);
+  --area-idiomas-texto: light-dark(#8A4A1F, #F8D2BA);
+
+  /* Sombra suave só no claro */
+  --sombra-cor: light-dark(rgba(43, 37, 54, .06), transparent);
+  --sombra-card: 0 1px 2px var(--sombra-cor), 0 6px 18px var(--sombra-cor);
+
+  /* Tipografia: duas famílias (as fórmulas usam a fonte do KaTeX) */
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --fonte-texto: "Figtree", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --texto-xs: 0.8125rem;     /* 13 px, o mínimo */
+  --texto-sm: 0.875rem;      /* 14 px */
+  --texto-base: 1rem;        /* 16 px */
+  --texto-leitura: 1.125rem; /* 18 px, unidades de teoria */
+  --titulo-sm: 1.25rem;      /* 20 px */
+  --titulo-md: 1.625rem;     /* 26 px */
+  --titulo-lg: 2.5rem;       /* 40 px */
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-forte: 700;
+  --altura-linha: 1.6;
+  --altura-linha-titulo: 1.15;
+  --largura-leitura: 68ch;   /* 60 a 75 caracteres por linha */
+
+  /* Espaço (base 4 px) */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 20px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-10: 40px;
+
+  /* Cantos */
+  --raio-sm: 12px;
+  --raio-md: 16px;
+  --raio-lg: 20px;
+  --raio-xl: 24px;
+  --raio-pilula: 999px;
+
+  /* Toque e movimento */
+  --alvo-min: 44px;
+  --mov-rapido: 150ms;
+  --mov-padrao: 200ms;
+  --curva: cubic-bezier(.2, 0, 0, 1);
+}
+
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }

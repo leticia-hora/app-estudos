@@ -1,0 +1,29 @@
+name: Validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar as ferramentas
+        run: pip install -r ferramentas/requirements.txt
+      - name: Regras, conteúdo e SymPy
+        run: python ferramentas/validar.py
+      - name: Contraste do design (WCAG AA)
+        run: python ferramentas/contraste.py
+      - name: Testes do app
+        run: |
+          for t in testes/*.test.mjs; do
+            TZ=America/Sao_Paulo node "$t" || exit 1
+          done

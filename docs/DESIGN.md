@@ -1,0 +1,84 @@
+# Design · Direção B, "Pastel sereno"
+
+Um app que dá vontade de abrir todo dia: calmo, claro e sem bagunça. Fundo quase branco com um toque de lavanda, uma cor pastel por área, cantos arredondados e uma única ação forte por tela. À noite, o mesmo desenho num fundo berinjela escuro.
+
+Os valores ficam em `app/ui/tokens.css`. Use só esses tokens; nada de cor, fonte ou medida fixa no código. Quem muda o design é a dona de `app/ui/` (Letícia), por pull request, rodando `python3 ferramentas/contraste.py`.
+
+A prévia que originou esta direção está no canvas "App de Estudos · Direções visuais" da Letícia no claude.ai (coluna B).
+
+## 1. Princípios (ciência da aprendizagem, sem neuromitos)
+
+| Princípio | Como aparece na tela |
+|---|---|
+| Pouca carga cognitiva | Uma ação principal por tela; detalhes só quando pedidos (revelação progressiva); muito espaço em branco; duas famílias de fonte; paleta curta |
+| Atenção pela hierarquia | Cor forte, tamanho e contraste só onde está a próxima ação |
+| Prática de recuperação | "Teste-se" antes de mostrar a resposta; retorno imediato; nota de confiança depois de cada resposta |
+| Repetição espaçada | Fila "Revisões de hoje" (1, 3, 7, 14 e 30 dias) |
+| Intercalação | Conjuntos de questões que misturam conteúdos e áreas |
+| Codificação dupla | Uma figura ou diagrama ao lado de cada conceito-chave |
+| Blocos curtos | Unidades de 5 a 10 min, com o tempo estimado visível |
+| Motivação sem ansiedade | Card "Continue de onde parou"; progresso que enche até uma meta; constância que não pune dias sem estudo; resumo curto e positivo no fim da sessão; nada de confete, excesso de medalhas ou vermelho alarmante |
+
+Não usar: "estilos de aprendizagem", cores "que ativam o cérebro" ou qualquer promessa sem evidência.
+
+## 2. Cores
+
+Cada token é `light-dark(claro, escuro)`. O tema segue o aparelho, ou o `data-tema="claro|escuro"` no `<html>`.
+
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `--cor-fundo` | #FCFBFE | #16131D | fundo da página |
+| `--cor-superficie` | #FFFFFF | #201C29 | cards |
+| `--cor-superficie-2` | #F4F2F8 | #2A2535 | campos, áreas neutras |
+| `--cor-linha` | #ECE8F4 | #2E2839 | divisórias |
+| `--cor-texto` | #2B2536 | #EEEAF5 | texto principal |
+| `--cor-texto-2` | #6A6478 | #ABA4BA | texto secundário |
+| `--cor-primaria` | #5B4FCF | #B9ADFF | a ação principal da tela |
+| `--cor-primaria-texto` | #FFFFFF | #16131D | texto sobre a primária |
+| `--cor-primaria-suave` | #EFEBFD | #2C2645 | fundo de destaque leve |
+| `--cor-sucesso` / `-suave` | #1F6F4E / #E2F5EC | #8FE0BC / #173329 | resposta certa |
+| `--cor-atencao` / `-suave` | #8A5A1F / #FFF1E0 | #F2C08A / #3A2A1A | "ainda não" e avisos; nunca vermelho |
+
+**Cores por área** (pistas de memória, sempre com o nome da área escrito ao lado; a cor nunca é o único sinal). O nome do token é o mesmo código de área dos dados (`conteudo/trilhas.json`), então o código pode usar `var(--area-${area})`.
+
+| Área | Ponto ou barra | Fundo suave | Texto sobre o fundo |
+|---|---|---|---|
+| `eesc` (disciplinas) | #8B7BE8 · #A99BF5 | #EFEBFD · #2C2645 | #4B3FB0 · #CFC6FA |
+| `aeronautica` | #3F86D1 · #8DBFF0 | #E3F0FC · #1F3247 | #245A92 · #BFDDF8 |
+| `softwares` | #2F9470 · #7FD3AE | #E2F5EC · #1E3B30 | #1F6F4E · #A9E5CA |
+| `idiomas` | #C9703A · #F2B08A | #FFEBDD · #43301F | #8A4A1F · #F8D2BA |
+
+Formato: claro · escuro. Tokens: `--area-<área>`, `--area-<área>-suave`, `--area-<área>-texto`.
+
+## 3. Tipografia
+- Títulos: **Fraunces** 600 (`--fonte-titulo`). Texto: **Figtree** 400, 600 e 700 (`--fonte-texto`). As duas são servidas pelo app (`app/vendor/fonts/`, licença OFL).
+- Chinês: a pilha do texto cai em PingFang SC (iPhone), Hiragino Sans GB, Noto Sans SC ou Microsoft YaHei (Windows). O pinyin com tons (nǐ hǎo) é coberto pelo latin-ext da Figtree.
+- Fórmulas: KaTeX, com a fonte matemática própria dele.
+- Escala: 13 px (mínimo absoluto), 14, 16 (corpo), 18 (leitura de teoria), 20, 26 e 40 px. Altura de linha 1,6 no texto e 1,15 nos títulos. Linhas de leitura com 60 a 75 caracteres (`--largura-leitura: 68ch`).
+
+## 4. Espaço, cantos, sombra, toque e movimento
+- Espaço em múltiplos de 4 px: `--esp-1` (4) a `--esp-10` (40). Margem lateral da tela: 24 px.
+- Cantos: 12 (campos e botões pequenos), 16, 20 (cards), 24 (card principal) e pílula (999).
+- Sombra só no claro (`--sombra-card`); no escuro, os cards se separam pela cor da superfície.
+- Toque: alvo mínimo de 44 × 44 px.
+- Movimento: 150 a 200 ms, curva suave (`--curva`). Uma animação com propósito por tela, no máximo. Tudo desliga com `prefers-reduced-motion`.
+
+## 5. Componentes
+- **Botão principal:** pílula com `--cor-primaria`, texto `--cor-primaria-texto`, 48 px de altura, largura total no celular. Um por tela.
+- **Botão secundário:** contorno de 1,5 px ou linha tocável (ícone, título, subtítulo e tempo à direita), como o de "Revisões de hoje".
+- **Card "Continue de onde parou":** fundo suave da área, pílula branca com o ponto da área, título em Fraunces, cinco segmentos de progresso (feito em cor da área, atual em tom médio, restante em branco), "Unidade 3 de 5 · cerca de 6 min" e o botão principal.
+- **Semana:** anel de progresso até a meta (por exemplo 3 h 10 de 5 h), sete quadradinhos com seg a dom (estudado em cor, sem estudo com contorno neutro, hoje com contorno da primária, futuro em cinza claro) e uma frase gentil, como "3 dias de estudo. Pausas fazem parte."
+- **Para hoje:** blocos 2 × 2 com fundo suave da área, nome da área, título em duas linhas e o tempo.
+- **Unidade de estudo:** cabeçalho com voltar, área e segmentos; título; texto curto; figura ao lado do conceito; fórmula; e o bloco Teste-se.
+- **Teste-se:** pergunta, campo da resposta da Letícia, retorno (acerto em `--cor-sucesso` com o porquê; "ainda não" em `--cor-atencao` com a dica da próxima ação) e "Quão seguro você estava?" com Chutei, Em dúvida e Sabia, todos com o mesmo peso visual (nenhum pré-selecionado).
+- **Navegação:** quatro abas (Hoje, Estudar, Revisões, Progresso), ícone em traço e rótulo; a ativa com pílula suave atrás do ícone.
+- **Resumo de fim de sessão:** duas ou três linhas positivas e concretas (tempo, unidades, próxima revisão). Sem confete.
+
+## 6. Escrita
+Português do Brasil, frases curtas, tom calmo e sem culpa. Rótulos em caixa normal (não em maiúsculas). Erro e aviso dizem o que fazer a seguir.
+
+## 7. Acessibilidade (conferir em todo pull request)
+- Contraste WCAG AA: texto 4,5:1; foco e marcas gráficas 3:1 (`ferramentas/contraste.py`).
+- Botões, links e campos de verdade (`<button>`, `<a href>`, `<input>` com `<label>`); `aria-label` em botão só com ícone; figura com descrição.
+- Nada estoura a largura de 360 px; testar claro e escuro.
+- Foco visível (`--cor-foco`).

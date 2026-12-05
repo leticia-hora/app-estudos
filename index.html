@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FCFBFE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131D" media="(prefers-color-scheme: dark)">
+<title>App de Estudos</title>
+<link rel="stylesheet" href="app/ui/fontes.css">
+<link rel="stylesheet" href="app/ui/tokens.css">
+<link rel="stylesheet" href="app/ui/base.css">
+<style>
+  main { max-width: 34rem; margin: 0 auto; padding: var(--esp-8) var(--esp-6); display: flex; flex-direction: column; gap: var(--esp-5); }
+  .data { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+  h1 { font-size: var(--titulo-lg); }
+  .card { padding: var(--esp-5); background: var(--area-eesc-suave); border-radius: var(--raio-xl); display: flex; flex-direction: column; gap: var(--esp-3); }
+  .card h2 { font-size: var(--titulo-md); }
+  .card p { color: var(--cor-texto); }
+  .pilula { align-self: flex-start; padding: 2px var(--esp-3); font-size: var(--texto-sm); background: var(--cor-superficie); border-radius: var(--raio-pilula); display: inline-flex; align-items: center; gap: var(--esp-2); }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--area-eesc); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
+  li { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-lg); line-height: 1.4; }
+  li span { display: block; font-size: var(--texto-xs); color: var(--cor-texto-2); }
+  .eesc { background: var(--area-eesc-suave); } .aero { background: var(--area-aeronautica-suave); }
+  .software { background: var(--area-softwares-suave); } .idiomas { background: var(--area-idiomas-suave); }
+  .nota { font-size: var(--texto-sm); color: var(--cor-texto-2); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="data">Em construção</p>
+    <h1>App de Estudos</h1>
+  </header>
+  <section class="card" aria-labelledby="titulo-status">
+    <p class="pilula"><span class="ponto" aria-hidden="true"></span>Kit inicial no ar</p>
+    <h2 id="titulo-status">A primeira versão chega no Bloco 2</h2>
+    <p>Este endereço já está publicado pelo GitHub Pages. O plano, o design e o conteúdo do Bloco 1 estão no repositório; as telas de estudo vêm a seguir.</p>
+  </section>
+  <section aria-labelledby="titulo-areas">
+    <h2 id="titulo-areas" style="font-size: var(--titulo-sm); margin-bottom: var(--esp-3);">As quatro áreas</h2>
+    <ul>
+      <li class="eesc"><span>Disciplinas</span>Mecânica EESC</li>
+      <li class="aero"><span>Trilha própria</span>Aeronáutica</li>
+      <li class="software"><span>Projetos</span>Softwares</li>
+      <li class="idiomas"><span>Inglês e 中文</span>Idiomas</li>
+    </ul>
+  </section>
+  <p class="nota">Seus dados de estudo vão ficar só no seu aparelho, nunca no repositório.</p>
+</main>
+</body>
+</html>

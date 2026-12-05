@@ -1,0 +1,73 @@
+# Decisões
+
+Registro das decisões do projeto, em ordem. Começa no pivô para este repositório (D14); as decisões D01 a D13 ficaram no Projeto do claude.ai e as que continuam valendo estão resumidas no fim. Nova decisão: próximo número, data, o que foi decidido, por quê e a consequência.
+
+## D14 · 04/12/2026 · O projeto passa a viver num repositório no GitHub
+- **Decisão:** o app sai do artifact do Claude e passa a ser desenvolvido neste repositório, em paralelo pela Letícia e pelo colega, cada um com o próprio Claude Code e a própria conta Pro.
+- **Por quê:** o artifact pertence a uma conta só; o repositório dá fonte única da verdade, histórico e revisão por pull request.
+- **Consequência:** o Bloco 1 foi inventariado e migrado (`legado/bloco1/` guarda o que será refeito).
+
+## D15 · 04/12/2026 · Stack: site estático, PWA, GitHub Pages e IndexedDB
+- **Decisão:** HTML, CSS e JavaScript em módulos, sem build; instalável no iPhone (PWA); publicado no GitHub Pages; dados de estudo no navegador, com exportar e importar JSON.
+- **Por quê:** é a opção mais simples que funciona para duas pessoas em paralelo, sem serviço pago.
+- **Consequência:** perdemos a sincronização automática, a IA dentro do app e a leitura direta dos dados pelo Claude que o artifact oferecia (ver D17 e D20).
+
+## D16 · 04/12/2026 · Repositório público
+- **Decisão:** repositório público.
+- **Por quê:** no GitHub Free, o Pages só publica a partir de repositório público; o site publicado seria público de qualquer forma; as Actions são grátis em repositório público; o código vira portfólio.
+- **Consequência:** nada sensível entra no repositório (dados de estudo, Embraer, provas, segredos). Se um dia mudar para privado, a dona precisa do GitHub Pro de estudante para manter o Pages.
+
+## D17 · 04/12/2026 · Sincronização entre aparelhos
+- **Decisão:** "Levar meus dados" e "Trazer dados" (arquivo JSON com mesclagem registro a registro). Sincronização automática fica opcional para depois, com um repositório privado só de dados e um token guardado só no aparelho.
+- **Por quê:** o navegador não sincroniza iPhone e notebook, e o app instalado no iPhone tem armazenamento separado do Safari.
+- **Consequência:** lembrete semanal de backup no app; o app no iPhone deve ser usado sempre pelo ícone.
+
+## D18 · 04/12/2026 · Escopo C: pessoal agora, configurável depois
+- **Decisão:** o app nasce com as trilhas da Letícia, descritas em arquivos de dados, sem a tela de escolha de trilhas.
+- **Por quê:** começa mais rápido sem fechar a porta para o colega usar com as próprias trilhas.
+- **Consequência:** o código lê trilhas e pacotes de `conteudo/`; a tela "Minhas trilhas" fica fora do núcleo.
+
+## D19 · 04/12/2026 · Visual B, "Pastel sereno"
+- **Decisão:** direção B da prévia: fundo claro levemente lavanda, cor por área em tons pastel (lavanda, céu, menta e pêssego), cantos arredondados, Fraunces nos títulos e Figtree no texto, com tema escuro.
+- **Por quê:** escolha da Letícia entre as três direções da prévia.
+- **Consequência:** `docs/DESIGN.md` e `app/ui/tokens.css` são a referência visual dos dois Claudes; substitui a D09 ("Instrumento de precisão"). Ajuste em relação à prévia: os pontos de cor de céu, menta e pêssego ficaram um pouco mais escuros para passar no contraste mínimo de 3:1.
+
+## D20 · 04/12/2026 · Sem IA dentro do app: botão "Copiar prompt"
+- **Decisão:** em vez de chamar uma IA, o app monta a questão, a resposta da Letícia e o contexto num texto para colar no Claude.
+- **Por quê:** um site estático não chama IA sem chave paga, e o repositório não pode ter segredos.
+- **Consequência:** substitui a antiga sub-etapa 3.5 e a D04. Para análises dos dados, a Letícia exporta o JSON e anexa no chat.
+
+## D21 · 04/12/2026 · Revisões de hoje com a escada 1, 3, 7, 14 e 30 dias
+- **Decisão:** cada cartão sobe na escada a cada acerto; um erro volta para 1 dia.
+- **Por quê:** é simples de conferir e é o exemplo dado pela Letícia.
+- **Consequência:** o histórico de revisões é guardado completo, para trocar pelo FSRS no futuro sem perder nada.
+
+## D22 · 04/12/2026 · Constância sem punição
+- **Decisão:** o critério da D12 continua (um dia com 30 min ou mais de estudo conta). A tela mostra a semana e o mês, com dias sem estudo em cinza neutro, sem "elo quebrado" em destaque, sem vermelho e sem excesso de medalhas.
+- **Por quê:** motivação sem ansiedade.
+- **Consequência:** a corrente do Bloco 1 é refeita na 2.5.
+
+## D23 · 04/12/2026 · Provas antigas, PDFs, slides e vídeos fora do repositório
+- **Decisão:** provas e listas dos professores continuam calibrando o nível USP, mas só nas conversas. No repositório entram apenas resumos e questões escritos por nós, com as fontes citadas.
+- **Por quê:** direitos autorais e repositório público.
+- **Consequência:** a validação recusa PDF, slides e vídeo.
+
+## D24 · 04/12/2026 · Duas filas de trabalho e fluxo Git
+- **Decisão:** a divisão de módulos do `docs/PLANO.md`, uma branch por tarefa, pull request para a `main`, revisão rápida da outra pessoa e `main` protegida.
+- **Por quê:** trabalhar ao mesmo tempo sem editar os mesmos arquivos e sem esgotar o limite do Pro de uma pessoa só.
+- **Consequência:** o ritual de sessão (começa com `git pull`, termina com a passagem de bastão no ANDAMENTO.md) está no CLAUDE.md.
+
+## D25 · 04/12/2026 · Código em ES modules, sem build
+- **Decisão:** todo código novo é módulo ES; as funções puras do Bloco 1 (`app/core/calc.js` e `util.js`) são convertidas na 2.1.
+- **Por quê:** funciona direto no navegador e no Node, sem ferramenta de build.
+- **Consequência:** `testes/calc.test.mjs` precisa continuar passando depois da conversão.
+
+## Herdadas do Projeto (continuam valendo)
+- **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
+- **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
+- **D10** Adições aprovadas: mapa de competências (AD01), certificação aeronáutica com critérios e certificado (AD02) e prompts para o Copilot na trilha CATIA (AD03).
+- **D11** Catálogo: currículo 18063 do Júpiter Web, 63 obrigatórias; disciplinas de outra grade entram pelo código.
+- **D12** Um dia de estudo é um dia com 30 min ou mais registrados; a meta é editável e vale a partir do dia da mudança.
+- **D13** Fórmulas com KaTeX 0.16.11, agora copiado dentro do repositório.
+
+Substituídas pelo pivô: D01 (artifact), D03 (ritmo de uma pessoa só), D04 (IA dentro do app) e D09 (visual "Instrumento de precisão").

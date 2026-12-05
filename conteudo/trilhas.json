@@ -1,0 +1,95 @@
+{
+"origem": "02-roadmap.md, Fase 2 (lista proposta; aeronáutica pendente E05)",
+"trilhas": [
+{
+"area": "aeronautica",
+"codigo": "AER-1",
+"nome": "Aerodinâmica",
+"base": "Anderson, Fundamentals of Aerodynamics"
+},
+{
+"area": "aeronautica",
+"codigo": "AER-2",
+"nome": "Introdução ao voo e desempenho",
+"base": "Anderson, Introduction to Flight"
+},
+{
+"area": "aeronautica",
+"codigo": "AER-3",
+"nome": "Estruturas aeronáuticas",
+"base": "Megson, Aircraft Structures"
+},
+{
+"area": "aeronautica",
+"codigo": "AER-4",
+"nome": "Propulsão e termodinâmica de turbinas a gás",
+"base": ""
+},
+{
+"area": "aeronautica",
+"codigo": "AER-5",
+"nome": "Estabilidade e controle de voo",
+"base": ""
+},
+{
+"area": "aeronautica",
+"codigo": "AER-6",
+"nome": "Projeto conceitual de aeronaves",
+"base": "Raymer, Aircraft Design"
+},
+{
+"area": "aeronautica",
+"codigo": "AER-7",
+"nome": "Materiais compósitos aeronáuticos (opcional)",
+"base": ""
+},
+{
+"area": "softwares",
+"codigo": "SW-1",
+"nome": "CATIA V5",
+"base": "Desafios progressivos; prompts para o Copilot (DSM 2, 4, 11, 12 e MPA)"
+},
+{
+"area": "softwares",
+"codigo": "SW-2",
+"nome": "FEA no Ansys Mechanical",
+"base": "Depende de licença (pendência E03)"
+},
+{
+"area": "softwares",
+"codigo": "SW-3",
+"nome": "CFD",
+"base": "XFLR5, depois SimScale ou OpenFOAM, depois Fluent"
+},
+{
+"area": "softwares",
+"codigo": "SW-4",
+"nome": "Python para engenharia",
+"base": "Projetos documentados no GitHub"
+},
+{
+"area": "softwares",
+"codigo": "SW-5",
+"nome": "MATLAB e Simulink",
+"base": "Depende de licença (pendência E03)"
+},
+{
+"area": "idiomas",
+"codigo": "ID-1",
+"nome": "Inglês geral (A2 a C1)",
+"base": "Com preparação para a prova de proficiência (E04)"
+},
+{
+"area": "idiomas",
+"codigo": "ID-2",
+"nome": "Inglês técnico de aviação e engenharia",
+"base": ""
+},
+{
+"area": "idiomas",
+"codigo": "ID-3",
+"nome": "Mandarim do zero",
+"base": "Meta de HSK a definir (E06)"
+}
+]
+}

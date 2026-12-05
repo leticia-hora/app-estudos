@@ -1,0 +1,761 @@
+{
+"fonte": {
+"nome": "Júpiter Web - Grade curricular",
+"curso": "Engenharia Mecânica - Escola de Engenharia de São Carlos",
+"curriculo": "18063 (reformulação do currículo 18062)",
+"inicio": "01/01/2027",
+"url": "https://uspdigital.usp.br/jupiterweb/listarGradeCurricular?codcg=18&codcur=18063&codhab=0&tipo=N",
+"consultadoEm": "2026-11-29",
+"totais": {
+"disciplinas": 63,
+"creditosAula": 201,
+"creditosTrab": 28,
+"ch": 3855
+},
+"decisao": "D11 (E01): grade 2027; disciplinas só da grade atual entram pelo código"
+},
+"disciplinas": [
+{
+"codigo": "7600005",
+"nome": "Física I",
+"periodo": 1,
+"creditosAula": 5,
+"creditosTrab": 0,
+"ch": 75
+},
+{
+"codigo": "7600109",
+"nome": "Laboratório de Física Geral I",
+"periodo": 1,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "IAU0126",
+"nome": "Humanidades e Ciências Sociais",
+"periodo": 1,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "SEM0394",
+"nome": "Introdução à Engenharia Mecânica",
+"periodo": 1,
+"creditosAula": 1,
+"creditosTrab": 0,
+"ch": 15
+},
+{
+"codigo": "SEM0564",
+"nome": "Desenho Técnico Mecânico I",
+"periodo": 1,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SMA0300",
+"nome": "Geometria Analítica",
+"periodo": 1,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SMA0353",
+"nome": "Cálculo I",
+"periodo": 1,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SSC0304",
+"nome": "Introdução à Programação para Engenharias",
+"periodo": 1,
+"creditosAula": 4,
+"creditosTrab": 2,
+"ch": 120
+},
+{
+"codigo": "7500012",
+"nome": "Química Geral",
+"periodo": 2,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "7500017",
+"nome": "Química Geral Experimental",
+"periodo": 2,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "7600006",
+"nome": "Física II",
+"periodo": 2,
+"creditosAula": 5,
+"creditosTrab": 0,
+"ch": 75
+},
+{
+"codigo": "7600110",
+"nome": "Laboratório de Física Geral II",
+"periodo": 2,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "SEM0500",
+"nome": "Estática",
+"periodo": 2,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SEM0565",
+"nome": "Desenho Técnico Mecânico II",
+"periodo": 2,
+"creditosAula": 2,
+"creditosTrab": 1,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0564",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SMA0304",
+"nome": "Álgebra Linear",
+"periodo": 2,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SMA0354",
+"nome": "Cálculo II",
+"periodo": 2,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SEM0501",
+"nome": "Dinâmica",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0500",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEP0272",
+"nome": "Usinagem dos Metais",
+"periodo": 3,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "SET0183",
+"nome": "Mecânica dos Sólidos I",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SMA0353",
+"tipo": "fraco"
+},
+{
+"codigo": "7600005",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SMA0355",
+"nome": "Cálculo III",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SME0300",
+"nome": "Cálculo Numérico",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 1,
+"ch": 90,
+"requisitos": [
+{
+"codigo": "SMA0304",
+"tipo": "fraco"
+},
+{
+"codigo": "SSC0304",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SME0320",
+"nome": "Estatística I",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SMA0354",
+"tipo": "fraco"
+},
+{
+"codigo": "SMA0353",
+"tipo": "fraco"
+},
+{
+"codigo": "SSC0304",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SME0340",
+"nome": "Equações Diferenciais Ordinárias",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SMM0193",
+"nome": "Engenharia e Ciência dos Materiais I",
+"periodo": 3,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "7500012",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEL0410",
+"nome": "Eletricidade e Magnetismo",
+"periodo": 4,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SEM0104",
+"nome": "Mecanismos",
+"periodo": 4,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45,
+"requisitos": [
+{
+"codigo": "SEM0501",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0343",
+"nome": "Processos de Usinagem",
+"periodo": 4,
+"creditosAula": 3,
+"creditosTrab": 1,
+"ch": 75,
+"requisitos": [
+{
+"codigo": "SEP0272",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0388",
+"nome": "Princípios de Metrologia Industrial",
+"periodo": 4,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45
+},
+{
+"codigo": "SET0184",
+"nome": "Mecânica dos Sólidos II",
+"periodo": 4,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SET0183",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SMA0356",
+"nome": "Cálculo IV",
+"periodo": 4,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SMM0194",
+"nome": "Engenharia e Ciência dos Materiais II",
+"periodo": 4,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SMM0193",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEL0404",
+"nome": "Eletricidade II",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEL0410",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0232",
+"nome": "Modelos Dinâmicos",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SME0340",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0233",
+"nome": "Termodinâmica I",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "7600006",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0241",
+"nome": "Elementos de Máquinas I",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 1,
+"ch": 90,
+"requisitos": [
+{
+"codigo": "SEM0564",
+"tipo": "fraco"
+},
+{
+"codigo": "SET0184",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0403",
+"nome": "Fundamentos da Mecânica dos Fluidos",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "7600006",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SET0185",
+"nome": "Mecânica dos Sólidos III",
+"periodo": 5,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SET0184",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SMM0328",
+"nome": "Comportamento Mecânico dos Materiais",
+"periodo": 5,
+"creditosAula": 2,
+"creditosTrab": 1,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SMM0193",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0142",
+"nome": "Sensores e Sistemas de Medidas",
+"periodo": 6,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45,
+"requisitos": [
+{
+"codigo": "SEM0232",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0169",
+"nome": "Sistemas de Controle",
+"periodo": 6,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0232",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0326",
+"nome": "Elementos de Máquinas II",
+"periodo": 6,
+"creditosAula": 2,
+"creditosTrab": 1,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0241",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0345",
+"nome": "Termodinâmica II",
+"periodo": 6,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45,
+"requisitos": [
+{
+"codigo": "SEM0233",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0550",
+"nome": "Transferência de Calor e Massa",
+"periodo": 6,
+"creditosAula": 4,
+"creditosTrab": 1,
+"ch": 90,
+"requisitos": [
+{
+"codigo": "SEM0233",
+"tipo": "fraco"
+},
+{
+"codigo": "SEM0403",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEP0271",
+"nome": "Fundamentos de Fabricação Mecânica",
+"periodo": 6,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30,
+"requisitos": [
+{
+"codigo": "SEP0272",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0172",
+"nome": "Vibrações Mecânicas",
+"periodo": 7,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0501",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0251",
+"nome": "Sistemas de refrigeração e condicionamento de ar",
+"periodo": 7,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0233",
+"tipo": "forte"
+}
+]
+},
+{
+"codigo": "SEM0327",
+"nome": "Elementos de Máquinas III",
+"periodo": 7,
+"creditosAula": 3,
+"creditosTrab": 1,
+"ch": 75,
+"requisitos": [
+{
+"codigo": "SEM0241",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0350",
+"nome": "Manufatura Assistida por Computador",
+"periodo": 7,
+"creditosAula": 2,
+"creditosTrab": 1,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0343",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0540",
+"nome": "Hidráulica e Pneumática para Automação",
+"periodo": 7,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60
+},
+{
+"codigo": "SEM0588",
+"nome": "Fenômenos de Transporte Computacional",
+"periodo": 7,
+"creditosAula": 3,
+"creditosTrab": 1,
+"ch": 75,
+"requisitos": [
+{
+"codigo": "SEM0550",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEP0277",
+"nome": "Processos de Conformação e Não Convencionais",
+"periodo": 7,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30,
+"requisitos": [
+{
+"codigo": "SEP0272",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0250",
+"nome": "Sistemas Térmicos de Potência",
+"periodo": 8,
+"creditosAula": 4,
+"creditosTrab": 0,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0233",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0347",
+"nome": "Projeto Mecânico",
+"periodo": 8,
+"creditosAula": 4,
+"creditosTrab": 1,
+"ch": 90,
+"ext": 13,
+"requisitos": [
+{
+"codigo": "SEM0343",
+"tipo": "fraco"
+},
+{
+"codigo": "SEM0241",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0397",
+"nome": "Modelagem e Simulação de Sistemas Térmicos e Fluídicos",
+"periodo": 8,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45,
+"requisitos": [
+{
+"codigo": "SEM0550",
+"tipo": "fraco"
+},
+{
+"codigo": "SEM0233",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEM0399",
+"nome": "Projeto Final de Curso I",
+"periodo": 8,
+"creditosAula": 2,
+"creditosTrab": 4,
+"ch": 150
+},
+{
+"codigo": "SEP0275",
+"nome": "Práticas em Processos de Fabricação Mecânica",
+"periodo": 8,
+"creditosAula": 2,
+"creditosTrab": 1,
+"ch": 60,
+"requisitos": [
+{
+"codigo": "SEM0343",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEP0527",
+"nome": "Gestão e Organização",
+"periodo": 8,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "SEP0587",
+"nome": "Princípios de Economia",
+"periodo": 8,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "SHS0623",
+"nome": "Gestão Ambiental para Engenheiros",
+"periodo": 8,
+"creditosAula": 2,
+"creditosTrab": 0,
+"ch": 30
+},
+{
+"codigo": "1800122",
+"nome": "Estágio Supervisionado",
+"periodo": 9,
+"creditosAula": 0,
+"creditosTrab": 6,
+"ch": 180,
+"ext": 120
+},
+{
+"codigo": "SEM0404",
+"nome": "Projeto Final de Curso II",
+"periodo": 9,
+"creditosAula": 2,
+"creditosTrab": 4,
+"ch": 150
+},
+{
+"codigo": "SEM0303",
+"nome": "Projeto Assistido por Computador",
+"periodo": 10,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45,
+"requisitos": [
+{
+"codigo": "SEM0565",
+"tipo": "fraco"
+}
+]
+},
+{
+"codigo": "SEP0171",
+"nome": "Gerenciamento de Projetos",
+"periodo": 10,
+"creditosAula": 3,
+"creditosTrab": 0,
+"ch": 45
+}
+]
+}

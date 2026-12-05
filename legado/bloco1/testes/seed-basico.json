@@ -1,0 +1,6 @@
+{"disciplinas/SET0184":{"codigo":"SET0184","matriculada":true,"desde":"2026-08-03","em":1},
+ "disciplinas/SEM0169":{"codigo":"SEM0169","matriculada":true,"desde":"2026-08-03","em":1},
+ "disciplinas/SEL0410":{"codigo":"SEL0410","matriculada":true,"desde":"2026-08-03","em":1},
+ "disciplinas/SMA0304":{"codigo":"SMA0304","matriculada":true,"desde":"2026-08-03","em":1},
+ "disciplinas/SEM0533":{"codigo":"SEM0533","nome":"Métodos dos Elementos Finitos","periodo":6,"creditosAula":4,"creditosTrab":1,"ch":90,"manual":true,"matriculada":true,"desde":"2026-08-03","em":1},
+ "app/teste":{"claude":{"texto":"Registro de teste gravado pelo Claude","em":"2026-11-29T18:23:00-03:00"}}}

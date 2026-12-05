@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="App de Estudos, início">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3.6v3M24.4 14h-3M3.6 14h3M21.4 6.6l-2.1 2.1M6.6 6.6l2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 14l6-5.6" stroke="#ff4f00" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="14" r="2.3" fill="currentColor"/></svg>
+      <span>App de Estudos</span>
+    </a>
+    <div class="sinc" id="sinc" data-s="carregando" role="status"><i></i><span>conectando</span></div>
+    <nav class="nav" id="nav" aria-label="Áreas">
+      <a href="#inicio" data-r="inicio">Início</a>
+      <a href="#disciplinas" data-r="disciplinas">Disciplinas</a>
+      <a href="#aeronautica" data-r="aeronautica">Aeronáutica</a>
+      <a href="#softwares" data-r="softwares">Softwares</a>
+      <a href="#idiomas" data-r="idiomas">Idiomas</a>
+      <a href="#desempenho" data-r="desempenho">Desempenho</a>
+    </nav>
+  </div>
+</header>
+<div class="aviso" id="aviso" hidden><div class="wrap"></div></div>
+<main id="view" tabindex="-1"></main>
+<footer class="pe">
+  <div class="wrap">
+    <a href="#dados">Dados e backup</a>
+    <a href="#cronometro">Cronômetro</a>
+    <span>Mecânica EESC-USP · <span id="versao" class="num">v0</span></span>
+  </div>
+</footer>
+<div class="mini" id="mini" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/util.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/store.js"></script>
+<script src="js/math.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/views/inicio.js"></script>
+<script src="js/views/disciplinas.js"></script>
+<script src="js/views/disciplina.js"></script>
+<script src="js/views/areas.js"></script>
+<script src="js/views/desempenho.js"></script>
+<script src="js/views/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

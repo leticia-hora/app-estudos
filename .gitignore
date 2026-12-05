@@ -1,0 +1,30 @@
+# Gerados na publicação
+_site/
+conteudo/indice.json
+
+# Dependências e caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Segredos e dados pessoais (nunca no repositório)
+.env
+.env.*
+*.pem
+*.key
+*backup*.json
+dados-pessoais/
+
+# Material que não pode entrar (direitos autorais ou Embraer)
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.mp4
+*.mov
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

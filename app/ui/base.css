@@ -1,0 +1,35 @@
+/* base.css · padrões dos elementos, a partir dos tokens. Os componentes ficam em arquivos próprios (Bloco 2.3). */
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-base);
+  line-height: var(--altura-linha);
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-medio);
+  line-height: var(--altura-linha-titulo);
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button { min-height: var(--alvo-min); cursor: pointer; transition: background-color var(--mov-padrao) var(--curva), border-color var(--mov-padrao) var(--curva); }
+
+:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
