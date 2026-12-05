@@ -35,6 +35,8 @@ Site estático em HTML, CSS e JavaScript (módulos ES, sem build), instalável n
 ## 5. Divisão de trabalho
 Pesos: P (pequeno), M (médio), G (grande, uma ou mais sessões). Se alguém bater o limite semanal do Pro, a outra pessoa puxa a próxima tarefa da fila do ANDAMENTO.md.
 
+Desde 05/12/2026 (D26), o Colega executa todas as linhas da tabela, inclusive as da Letícia, que revisa, aprova e decide. A coluna "Dono" mostra a divisão original.
+
 | Módulo | Dono | Peso |
 |---|---|---|
 | Kit inicial e migração do Bloco 1 | Letícia, com o Claude do Projeto | M (feito) |
@@ -58,7 +60,9 @@ Pesos: P (pequeno), M (médio), G (grande, uma ou mais sessões). Se alguém bat
 | Pacotes EESC, Aeronáutica, CATIA, FEA e CFD | Letícia | G |
 | Pacotes Python, MATLAB/Simulink e Idiomas | Colega | G |
 
-## 6. Sequência (duas filas: L = Letícia, C = Colega)
+## 6. Sequência (L = Letícia, C = Colega, na divisão original)
+
+Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6 vem logo depois da 3.1, porque depende do formato do pacote.
 
 **Bloco 2 · Fundação.** 2.1 casca PWA e rotas (C) · 2.2 armazenamento, backup com mesclagem e importador da v0.5 (C) · 2.3 componentes de interface (L) · 2.4 catálogo, matrícula e página da disciplina (L) · 2.5 cronômetro e constância sem punição (L) · 2.6 validação dos pacotes (C) · 2.7 tela Hoje, versão 1 (L). Ponto de controle: app no ar, instalado no iPhone, com os dados da v0.5 importados.
 
@@ -88,7 +92,7 @@ Uma pasta por pacote, por exemplo `conteudo/eesc/SEL0410/`: `pacote.json` (id, t
 5. Ritual de sessão: começar com `git pull` e o ANDAMENTO.md; terminar com a passagem de bastão, commit, push e pull request.
 
 ## 10. Ritmo no plano Pro
-Uma sessão por sub-etapa ou pacote, em janelas de 5 horas diferentes. Dias úteis entre 5h e 11h do horário do Pacífico gastam a janela mais rápido (10h às 16h em Brasília até março de 2027). Com duas filas em paralelo, o limite de cada pessoa rende o dobro de trabalho no total.
+Uma sessão por sub-etapa ou pacote, em janelas de 5 horas diferentes. Dias úteis entre 5h e 11h do horário do Pacífico gastam a janela mais rápido (10h às 16h em Brasília até março de 2027). Com duas filas em paralelo, o limite de cada pessoa rende o dobro de trabalho no total. Desde a D26, a fila é uma só e o ritmo é o do limite semanal do colega.
 
 ## 11. Pendências
 E03 licenças de Ansys e MATLAB/Simulink (antes de SW-2 e SW-5) · E04 prova de inglês principal (antes de ID-1) · E05 lista final de Aeronáutica (antes do primeiro AER) · E06 meta de mandarim (antes de ID-3).

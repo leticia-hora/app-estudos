@@ -68,7 +68,7 @@ trilhas = [
     ("aeronautica", "AER-5", "Estabilidade e controle de voo", ""),
     ("aeronautica", "AER-6", "Projeto conceitual de aeronaves", "Raymer, Aircraft Design"),
     ("aeronautica", "AER-7", "Materiais compósitos aeronáuticos (opcional)", ""),
-    ("softwares", "SW-1", "CATIA V5", "Desafios progressivos; prompts para o Copilot (DSM 2, 4, 11, 12 e MPA)"),
+    ("softwares", "SW-1", "CATIA V5", "Desafios progressivos; prompts genéricos para o Copilot da empresa (documentos internos ficam fora do app)"),
     ("softwares", "SW-2", "FEA no Ansys Mechanical", "Depende de licença (pendência E03)"),
     ("softwares", "SW-3", "CFD", "XFLR5, depois SimScale ou OpenFOAM, depois Fluent"),
     ("softwares", "SW-4", "Python para engenharia", "Projetos documentados no GitHub"),
