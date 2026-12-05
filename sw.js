@@ -1,0 +1,41 @@
+/* sw.js — service worker: o app abre sem internet.
+   Responde do cache e atualiza o cache em segundo plano (stale-while-revalidate),
+   então uma publicação nova aparece na abertura seguinte do app. */
+// ponytail: só a casca entra no cache na instalação; o resto entra no primeiro uso. Pacotes de estudo offline: 3.2.
+const CACHE = "app-estudos-1";  // troque o número só se a forma de guardar mudar
+// o que o app precisa para abrir offline já na primeira vez; testes/casca.test.mjs confere se cada arquivo existe
+const CASCA = [
+  "./",
+  "manifest.webmanifest",
+  "app/ui/fontes.css",
+  "app/ui/tokens.css",
+  "app/ui/base.css",
+  "app/core/rotas.js",
+  "app/core/util.js",
+  "app/ui/icones/icone.svg",
+  "app/ui/icones/icone-180.png",
+  "app/vendor/fonts/figtree-latin-400-normal.woff2",
+  "app/vendor/fonts/figtree-latin-600-normal.woff2",
+  "app/vendor/fonts/figtree-latin-700-normal.woff2",
+  "app/vendor/fonts/fraunces-latin-600-normal.woff2"
+];
+
+self.addEventListener("install", e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA.map(u => new Request(u, { cache: "no-cache" })))));
+});
+
+self.addEventListener("activate", e => e.waitUntil(
+  caches.keys()
+    .then(nomes => Promise.all(nomes.filter(n => n !== CACHE).map(n => caches.delete(n))))
+    .then(() => self.clients.claim())
+));
+
+self.addEventListener("fetch", e => {
+  const pedido = e.request;
+  if (pedido.method !== "GET" || new URL(pedido.url).origin !== location.origin) return;
+  const rede = fetch(pedido, { cache: "no-cache" });  // confere no servidor (304 se nada mudou), sem esperar o cache HTTP vencer
+  const copia = rede.then(r => r.clone());  // clona antes de a página ler a resposta
+  e.respondWith(caches.match(pedido, { ignoreSearch: true }).then(salvo => salvo || rede));
+  e.waitUntil(copia.then(r => r.ok && caches.open(CACHE).then(c => c.put(pedido, r))).catch(() => {}));
+});

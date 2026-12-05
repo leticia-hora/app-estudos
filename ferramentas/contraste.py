@@ -29,7 +29,7 @@ PARES = [
     ("cor-texto", "cor-fundo", 4.5), ("cor-texto", "cor-superficie", 4.5), ("cor-texto", "cor-superficie-2", 4.5),
     ("cor-texto-2", "cor-fundo", 4.5), ("cor-texto-2", "cor-superficie", 4.5), ("cor-texto-2", "cor-superficie-2", 4.5),
     ("cor-primaria-texto", "cor-primaria", 4.5), ("cor-primaria", "cor-fundo", 4.5), ("cor-primaria", "cor-superficie", 4.5),
-    ("cor-texto", "cor-primaria-suave", 4.5), ("cor-texto-2", "cor-primaria-suave", 4.5),
+    ("cor-texto", "cor-primaria-suave", 4.5), ("cor-texto-2", "cor-primaria-suave", 4.5), ("cor-primaria", "cor-primaria-suave", 4.5),
     ("cor-sucesso", "cor-sucesso-suave", 4.5), ("cor-atencao", "cor-atencao-suave", 4.5),
     ("cor-foco", "cor-fundo", 3.0),
 ]
