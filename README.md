@@ -10,7 +10,7 @@ O app é um site estático, sem instalação:
 ```
 python3 -m http.server 8000
 ```
-Depois abra http://localhost:8000 no navegador.
+Depois abra http://localhost:8000 no navegador. O service worker guarda os arquivos para o app abrir offline, então uma mudança só aparece numa abertura seguinte. Enquanto estiver desenvolvendo, marque no DevTools do navegador **Application → Service workers → Bypass for network** para ver cada mudança na hora.
 
 ## Como contribuir
 1. Leia o `CLAUDE.md` (regras e ritual de sessão), o `ANDAMENTO.md` (o que está acontecendo) e o `docs/PLANO.md`.

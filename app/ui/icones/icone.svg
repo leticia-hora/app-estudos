@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="background: #5B4FCF">
+  <!-- Ícone do app: as quatro áreas (2 × 2, como os blocos "Para hoje") sobre a cor primária.
+       Cores de app/ui/tokens.css (tema claro). Os quadradinhos ficam dentro da zona segura do ícone maskable.
+       PNGs de N = 180, 192 e 512 px: Chrome ou Edge com as opções headless, hide-scrollbars, window-size=512,512,
+       force-device-scale-factor=N/512 e screenshot=icone-N.png, cada uma com dois hífens na frente (comentário de
+       XML não aceita hífens duplos). A janela fica em 512 porque o Chrome não a reduz abaixo de uns 500 px. -->
+  <rect width="512" height="512" fill="#5B4FCF"/>
+  <rect x="128" y="128" width="120" height="120" rx="30" fill="#EFEBFD"/>
+  <rect x="264" y="128" width="120" height="120" rx="30" fill="#E3F0FC"/>
+  <rect x="128" y="264" width="120" height="120" rx="30" fill="#E2F5EC"/>
+  <rect x="264" y="264" width="120" height="120" rx="30" fill="#FFEBDD"/>
+</svg>

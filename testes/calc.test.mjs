@@ -1,11 +1,7 @@
 // confere as funções puras (app/core/calc.js) com as contas feitas à mão. Migrado do Bloco 1 (t16calc.mjs).
-import fs from 'node:fs'; import vm from 'node:vm';
+import * as Calc from '../app/core/calc.js';
 import { seed, mao } from './dados16.mjs';
 process.env.TZ = 'America/Sao_Paulo';
-const ctx = { Intl, Date, Math, JSON, Map, Set, Number, String, Array, Object, document: {} };
-ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['util.js', 'calc.js']) vm.runInContext(fs.readFileSync(new URL('../app/core/' + f, import.meta.url), 'utf8'), ctx);
-const Calc = ctx.Calc;
 const d = seed(), ses = Object.values(d['sessoes/2026-11'].sessoes), metas = d['app/config'].metas;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) process.exitCode = 1; };
 const c = Calc.corrente(ses, metas, '2026-11-29');
