@@ -2,7 +2,7 @@
 
 App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em aeronáutica): disciplinas da EESC com teoria e questões por nível, uma certificação aeronáutica autodidata, trilhas de software com projetos práticos e idiomas (inglês e mandarim). Feito com base em ciência da aprendizagem: prática de recuperação, revisões espaçadas, intercalação, figuras ao lado dos conceitos e unidades curtas.
 
-**Situação:** kit inicial. A primeira versão do app chega no Bloco 2 (veja `ANDAMENTO.md`).
+**Situação:** configuração concluída; Bloco 2 (Fundação) em andamento, conduzido pelo colega (D26). A primeira versão do app chega no fim do Bloco 2 (veja `ANDAMENTO.md`).
 **Endereço:** https://leticia-hora.github.io/app-estudos/
 
 ## Como abrir no computador
