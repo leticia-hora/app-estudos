@@ -3,7 +3,7 @@
 Atualizado em 04/12/2026 · Fase: configuração do repositório
 
 ## Estado atual
-- Repositório criado e colega convidado pela Letícia. Kit inicial enviado pelo Claude do Projeto no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
+- Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial enviado pelo Claude do Projeto no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
 - A verificação `validar` passou no primeiro commit.
 - A `main` ainda não está protegida: a Letícia cria a regra "main protegida" (item 2 abaixo), porque essa configuração não está acessível ao Claude do Projeto. Até lá vale o combinado do `CLAUDE.md`: nada vai direto para a `main`, só por pull request.
 - GitHub Pages: falta escolher a fonte "GitHub Actions" (Letícia, item 1 abaixo). A primeira execução de "Publicar no Pages" falhou por isso ("Get Pages site failed"), o que é esperado.
@@ -14,15 +14,14 @@ Atualizado em 04/12/2026 · Fase: configuração do repositório
 ## Próximos passos
 ### Letícia
 1. Ligar o Pages: **Settings → Pages → Source: GitHub Actions**; depois **Actions → Publicar no Pages → Run workflow**. O site abre em https://leticia-hora.github.io/app-estudos/
-2. Proteger a `main`: seguir a Parte 5 do `COMECE-AQUI.md` (regra "main protegida": pull request obrigatório, verificação `validar`, bloqueio de force push e de exclusão; 0 aprovações por enquanto).
+2. Proteger a `main`: seguir a Parte 5 do `COMECE-AQUI.md` (regra "main protegida": pull request com 1 aprovação, merge só com squash, verificação `validar`, bloqueio de force push e de exclusão).
 3. Mandar ao colega o link de `docs/kickoff-colega.md`.
-4. Quando o colega aceitar o convite: subir para 1 aprovação obrigatória em **Settings → Rules → Rulesets → main protegida**.
-5. No app antigo (v0.5), exportar o backup JSON em "Dados e backup" e guardar fora do repositório. Ele será importado na 2.2.
-6. Bloco 2.3: componentes de interface a partir do `docs/DESIGN.md`.
-7. Bloco 2.4 e 2.5: catálogo, matrícula e página da disciplina; cronômetro e constância sem punição.
+4. No app antigo (v0.5), exportar o backup JSON em "Dados e backup" e guardar fora do repositório. Ele será importado na 2.2.
+5. Bloco 2.3: componentes de interface a partir do `docs/DESIGN.md`.
+6. Bloco 2.4 e 2.5: catálogo, matrícula e página da disciplina; cronômetro e constância sem punição.
 
 ### Colega
-1. Aceitar o convite e ler `CLAUDE.md`, este arquivo, `docs/PLANO.md` e `docs/DESIGN.md`.
+1. Ler `CLAUDE.md`, este arquivo, `docs/PLANO.md` e `docs/DESIGN.md`.
 2. Bloco 2.1: casca PWA (`index.html`, `manifest.webmanifest`, `sw.js`, rotas). Converter `app/core/calc.js` e `util.js` para ES modules, mantendo o teste passando.
 3. Bloco 2.2: armazenamento em IndexedDB, backup com mesclagem e importador do backup da v0.5.
 4. Bloco 2.6: endurecer a validação dos pacotes quando o formato da 3.1 sair.
@@ -36,8 +35,8 @@ Atualizado em 04/12/2026 · Fase: configuração do repositório
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
 
 ### 04/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
-- Feito: a Letícia criou o repositório e convidou o colega. O Claude enviou o kit no primeiro commit, direto na `main` (a única exceção prevista); a verificação `validar` passou. A criação da regra de proteção da `main` foi recusada pelo acesso do Claude do Projeto ao GitHub, assim como a configuração do Pages.
-- Decisões: o Pages e a proteção da `main` ficam com a Letícia (Partes 4 e 5 do `COMECE-AQUI.md`). Aprovação obrigatória em 0 até o colega entrar, para não travar os pull requests da Letícia.
+- Feito: a Letícia criou o repositório, e o colega aceitou o convite. O Claude enviou o kit no primeiro commit, direto na `main` (a única exceção prevista); a verificação `validar` passou. A criação da regra de proteção da `main` foi recusada pelo acesso do Claude do Projeto ao GitHub, assim como a configuração do Pages. As correções deste arquivo e do `COMECE-AQUI.md` entraram por pull request.
+- Decisões: o Pages e a proteção da `main` ficam com a Letícia (Partes 4 e 5 do `COMECE-AQUI.md`). Como o colega já entrou, a regra nasce com 1 aprovação obrigatória e merge só com squash, como pede o `docs/PLANO.md`.
 - Próximo passo: Letícia liga o Pages, protege a `main` e manda o prompt de início ao colega; depois as duas filas do Bloco 2 começam.
 
 ### 04/12/2026 · Letícia, com o Claude do Projeto no claude.ai

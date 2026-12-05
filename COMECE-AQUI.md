@@ -58,8 +58,9 @@ Quando o antivírus travou a instalação do Claude Code direto no Windows, o ca
 ## Parte 5 · Proteger a main
 1. **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
 2. Nome `main protegida`, Enforcement **Active**, Target branches **Include default branch**.
-3. Marque **Require a pull request before merging** e, em **Required approvals**, deixe **0** por enquanto. Marque **Require status checks to pass** e, em **Add checks**, escolha `validar`. Confira se **Restrict deletions** e **Block force pushes** estão marcados. Salve.
-4. Quando o colega aceitar o convite, volte nessa regra e ponha **1 aprovação obrigatória**. Antes disso você ficaria sem ninguém para aprovar os seus próprios pull requests.
+3. Marque **Require a pull request before merging**. Em **Required approvals**, ponha **1**: você aprova os pull requests do colega e ele aprova os seus. Na opção de tipo de merge (**Allowed merge methods**), deixe só **Squash**.
+4. Marque **Require status checks to pass** e, em **Add checks**, escolha `validar`. Confira se **Restrict deletions** e **Block force pushes** estão marcados. Salve.
+5. Se o colega ainda não tiver aceitado o convite, use **0** aprovações no passo 3 e volte para pôr **1** quando ele aceitar. Ninguém aprova o próprio pull request; com 1 antes de ele entrar, os seus ficariam travados.
 
 ## Parte 6 · Chamar o colega
 Mande para ele o arquivo `docs/kickoff-colega.md`. Ele clona o repositório, abre o Claude Code na pasta e cola o texto. O Claude dele já começa sabendo de tudo.
