@@ -18,9 +18,13 @@ const existe = p => fs.existsSync(new URL(p, raiz));
 const casca = JSON.parse(ler('sw.js').match(/const CASCA = (\[[^\]]*\])/)[1]);
 const faltam = casca.filter(p => !existe(p));
 ok(!faltam.length, `sw.js: os ${casca.length} arquivos da casca existem` + (faltam.length ? ` (faltam: ${faltam.join(', ')})` : ''));
-// tudo o que o index.html carrega precisa abrir offline: existe e está na casca
-const refs = [...ler('index.html').matchAll(/(?:href|src)="([^"#:]+)"|from "\.\/([^"]+)"/g)].map(m => m[1] ?? m[2]);
-const fora = refs.filter(p => !existe(p) || !casca.includes(p));
-ok(!fora.length, `index.html: os ${refs.length} arquivos que ele carrega existem e estão na casca` + (fora.length ? ` (fora: ${fora.join(', ')})` : ''));
+// tudo o que o index.html carrega, direto ou por import de outro módulo, precisa abrir offline: existe e está na casca
+const refs = new Set([...ler('index.html').matchAll(/(?:href|src)="([^"#:]+)"|from "\.\/([^"]+)"/g)].map(m => m[1] ?? m[2]));
+for (const p of refs) {  // o Set também percorre o que entra durante o laço
+  if (!p.endsWith('.js') || !existe(p)) continue;
+  for (const m of ler(p).matchAll(/from "(\.{1,2}\/[^"]+)"/g)) refs.add(new URL(m[1], 'http://r/' + p).pathname.slice(1));
+}
+const fora = [...refs].filter(p => !existe(p) || !casca.includes(p));
+ok(!fora.length, `index.html: os ${refs.size} arquivos que ele carrega existem e estão na casca` + (fora.length ? ` (fora: ${fora.join(', ')})` : ''));
 const icones = JSON.parse(ler('manifest.webmanifest')).icons.map(i => i.src).filter(p => !existe(p));
 ok(!icones.length, 'manifest: os ícones existem' + (icones.length ? ` (faltam: ${icones.join(', ')})` : ''));

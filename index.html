@@ -18,6 +18,17 @@
   #tela { flex: 1; width: 100%; max-width: var(--largura-leitura); margin: 0 auto; padding: var(--esp-8) var(--esp-6); display: flex; flex-direction: column; gap: var(--esp-3); }
   #tela:focus { outline: none; }
   #tela h1 { font-size: var(--titulo-lg); }
+  #tela h2 { font-size: var(--titulo-sm); margin-top: var(--esp-6); }
+  #tela a { color: var(--cor-primaria); }
+  /* botões provisórios, até os componentes da 2.3 (docs/DESIGN.md, Botão principal e secundário) */
+  .botao, .botao-2 { display: flex; align-items: center; justify-content: center; min-height: var(--alvo-min); padding: 0 var(--esp-6); border-radius: var(--raio-pilula); font-weight: var(--peso-medio); cursor: pointer; }
+  .botao { min-height: calc(var(--esp-10) + var(--esp-2)); border: 0; background: var(--cor-primaria); color: var(--cor-primaria-texto); }
+  .botao-2 { border: 1.5px solid var(--cor-primaria); background: none; color: var(--cor-primaria); }
+  @media (min-width: 600px) { .botao, .botao-2 { align-self: flex-start; } }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .oculto:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+  .nota { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+  .previa:not([hidden]) { display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-4); border-radius: var(--raio-md); background: var(--cor-superficie-2); }
   .em-construcao { color: var(--cor-texto-2); font-size: var(--texto-sm); }
   #abas { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--esp-2) max(var(--esp-2), (100% - var(--largura-leitura)) / 2) calc(var(--esp-2) + env(safe-area-inset-bottom)); background: var(--cor-superficie); border-top: 1px solid var(--cor-linha); }
   #abas a { min-height: var(--alvo-min); display: flex; flex-direction: column; align-items: center; gap: var(--esp-1); color: var(--cor-texto-2); font-size: var(--texto-xs); text-decoration: none; border-radius: var(--raio-sm); }
