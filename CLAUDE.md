@@ -26,7 +26,7 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
 - `app/core/`: router, storage, backup, sync, pure logic.
 - `app/ui/`: `tokens.css` (design tokens), `fontes.css`, `base.css`, components.
 - `app/features/<feature>/`: one folder per feature (hoje, cronometro, constancia, disciplinas, leitor, areas,
-  questoes, revisoes, notas, desempenho, idiomas, competencias).
+  questoes, revisoes, notas, desempenho, idiomas, competencias, dados).
 - `conteudo/`: `catalogos/`, `trilhas.json`, and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.
 - `ferramentas/`: `validar.py`, `contraste.py`, `gerar_indice.py`, `catalogo/` (catalog scripts from Block 1).
