@@ -20,38 +20,42 @@ Atualizado em 05/12/2026 · Fase: Bloco 2 (Fundação)
 
 ### Colega (executa tudo, nesta ordem)
 **Bloco 2 · Fundação**
-1. PR pequeno no `CLAUDE.md`: tirar a "Legacy note" sobre `calc.js` e `util.js`, que já são módulos ES desde a 2.1.
-2. 2.2 Armazenamento em IndexedDB, "Levar meus dados" e "Trazer dados" com mesclagem registro a registro (D17) e importador do backup da v0.5. O formato antigo está em `legado/bloco1/LEIAME.md`; testar só com dados sintéticos, nunca com o backup real.
-3. 2.3 Componentes de interface a partir do `docs/DESIGN.md`.
-4. 2.4 Catálogo, matrícula e página da disciplina (catálogo em `conteudo/catalogos/eesc-18063.json`, D11).
-5. 2.5 Cronômetro e constância sem punição (D12: dia de estudo com 30 min ou mais; D22).
-6. 2.7 Tela Hoje, versão 1.
-7. Ponto de controle do Bloco 2: verificação do bloco inteiro e teste de regressão; avisar a Letícia para importar o backup e instalar no iPhone. Depois, apagar `legado/bloco1/` (antes, levar o formato dos dados antigos para a documentação do importador).
+1. 2.2 Armazenamento em IndexedDB, "Levar meus dados" e "Trazer dados" com mesclagem registro a registro (D17) e importador do backup da v0.5. O formato antigo está em `legado/bloco1/LEIAME.md`; testar só com dados sintéticos, nunca com o backup real.
+2. 2.3 Componentes de interface a partir do `docs/DESIGN.md`.
+3. 2.4 Catálogo, matrícula e página da disciplina (catálogo em `conteudo/catalogos/eesc-18063.json`, D11).
+4. 2.5 Cronômetro e constância sem punição (D12: dia de estudo com 30 min ou mais; D22).
+5. 2.7 Tela Hoje, versão 1.
+6. Ponto de controle do Bloco 2: verificação do bloco inteiro e teste de regressão; avisar a Letícia para importar o backup e instalar no iPhone. Depois, apagar `legado/bloco1/` (antes, levar o formato dos dados antigos para a documentação do importador).
 
 **Bloco 3 · Estudo ativo**
-8. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
-9. 2.6 Validação dos pacotes no formato da 3.1.
-10. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
-11. 3.3 Teste-se com retorno imediato e nota de confiança.
-12. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
-13. 3.5 Prática intercalada e caderno de erros.
-14. 3.6 Resumo de fim de sessão.
-15. 3.7 "Copiar prompt" (D20).
+7. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
+8. 2.6 Validação dos pacotes no formato da 3.1.
+9. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
+10. 3.3 Teste-se com retorno imediato e nota de confiança.
+11. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
+12. 3.5 Prática intercalada e caderno de erros.
+13. 3.6 Resumo de fim de sessão.
+14. 3.7 "Copiar prompt" (D20).
 
 **Bloco 4 · Desempenho e notas**
-16. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
+15. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
 
 **Bloco 5 · Trilhas e extras**
-17. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
+16. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
 
 **Pacotes de conteúdo**, a partir da 3.1, intercalados com os blocos
-18. Disciplinas em curso, pela prova mais próxima (perguntar à Letícia); depois Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
+17. Disciplinas em curso, pela prova mais próxima (perguntar à Letícia); depois Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
 
 ## Bloqueios
 - Continuam abertas, e são decisões da Letícia: E03 (licenças de Ansys e MATLAB), E04 (prova de inglês principal), E05 (lista final de Aeronáutica) e E06 (meta de mandarim). Cada uma trava só os itens que dependem dela.
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 07/12/2026 · Colega, com o Claude Code
+- Feito: saiu do `CLAUDE.md` a "Legacy note" sobre `calc.js` e `util.js`, que já são módulos ES desde a 2.1. Conferido depois do merge do PR #5: o "Publicar no Pages" e o `validar` passaram sem o aviso do Node 20.
+- Decisões: nenhuma nova.
+- Próximo passo: a Letícia revisa e aprova. O colega segue com a 2.2, começando por um plano curto.
 
 ### 05/12/2026 · Colega, com o Claude Code
 - Feito: Actions nas versões feitas para o Node 24. Desde que o Pages passou a publicar, o aviso do Node 20 cita cinco Actions, e não três: além de `checkout@v4`, `setup-python@v5` e `configure-pages@v5`, também `upload-pages-artifact@v4` (que usa o `upload-artifact` por dentro) e `deploy-pages@v4`. Agora são `checkout@v7`, `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5` e `deploy-pages@v5`; as notas de versão não trazem mudança que afete os nossos workflows. Conferi a casca no ar: o service worker fica no escopo `/app-estudos/`, guarda os 13 arquivos da `CASCA`, e o app abre e troca de aba sem internet. A entrada da 2.1, logo abaixo, voltou para o registro: ela se perdeu na resolução do conflito do `ANDAMENTO.md` no PR #4, junto com a linha da casca em "Estado atual" e o item da "Legacy note" na fila.

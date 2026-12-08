@@ -20,8 +20,6 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
   Personal study data never goes into the repo.
 - Math: KaTeX 0.16.11 vendored in `app/vendor/katex/` (offline). Fonts self-hosted in `app/vendor/fonts/`.
 - Content tools: Python 3 + SymPy in `ferramentas/`.
-- Legacy note: `app/core/calc.js` and `util.js` come from Block 1 as classic scripts with globals; convert them
-  to ES modules in Block 2.1 and keep `testes/calc.test.mjs` passing.
 
 ## Folder map
 - `index.html`, `manifest.webmanifest`, `sw.js`: app shell (Block 2.1).
