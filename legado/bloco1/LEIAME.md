@@ -16,4 +16,4 @@ Cópia do app antigo (artifact "App de Estudos", v0.5) no que precisa ser refeit
 | `js/math.js` | carregamento do KaTeX | 3.2 (com o KaTeX de `app/vendor/katex/`) |
 | `testes/` | testes de tela com o banco simulado do artifact | referência para os testes novos |
 
-Formato dos dados antigos (para o importador da 2.2): `app/config` (metas da corrente), `disciplinas/<código>` (matrícula), `sessoes/<AAAA-MM>` com `{mes, sessoes: {id: {...}}}`; sessão apagada tem `apagada: true`. O backup JSON exportado pela tela "Dados e backup" da v0.5 traz esses mesmos documentos.
+Formato dos dados antigos (para o importador da 2.2): `app/config` (metas da corrente), `disciplinas/<código>` (matrícula), `sessoes/<AAAA-MM>` com `{mes, sessoes: {id: {...}}}`; sessão apagada tem `apagada: true`. O backup JSON exportado pela tela "Dados e backup" da v0.5 traz esses mesmos documentos. O importador está em `app/core/backup.js` (`deV05`), com os casos conferidos em `testes/backup.test.mjs`.

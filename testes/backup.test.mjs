@@ -1,0 +1,60 @@
+// confere o backup (app/core/backup.js): formato, mesclagem, importador da v0.5 e arquivos inválidos. Só dados sintéticos.
+import { lerBackup, mesclar, montarBackup, deV05 } from '../app/core/backup.js';
+const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) process.exitCode = 1; };
+const ids = lista => lista.map(r => r.id).sort().join(',');
+
+// ida e volta: o que sai em "Levar meus dados" volta igual em "Trazer dados"
+const dados = {
+  sessoes: [{ id: 's1', disciplina: 'SEM0169', inicio: 1, fim: 2, duracaoSeg: 1800, updatedAt: 10 }, { id: 's2', apagado: true, updatedAt: 11 }],
+  disciplinas: [{ id: 'SEM0169', codigo: 'SEM0169', matriculada: true, updatedAt: 5 }],
+  config: [{ id: 'config', metas: [{ desde: '0000-00-00', min: 30 }], updatedAt: 3 }],
+};
+const volta = lerBackup(JSON.stringify(montarBackup(dados, 0)));
+ok(JSON.stringify(volta.dados) === JSON.stringify(dados), 'ida e volta: o arquivo traz de volta os mesmos registros, com a lápide');
+ok(volta.resumo.sessoes === 1 && volta.resumo.disciplinas === 1 && volta.resumo.config, 'resumo conta só o que não está apagado');
+
+// mesclagem registro a registro (D17)
+const aqui = [{ id: 'a', updatedAt: 5 }, { id: 'b', updatedAt: 5 }, { id: 'c', updatedAt: 9 }];
+const vem = [{ id: 'a', updatedAt: 6 }, { id: 'b', updatedAt: 5 }, { id: 'c', apagado: true, updatedAt: 1 }, { id: 'd', updatedAt: 1 }, { id: 'd', updatedAt: 2 }];
+const novos = mesclar(aqui, vem);
+ok(ids(novos) === 'a,d', 'mesclar: entra o mais novo e o que falta; o empate e o antigo ficam com o do aparelho');
+ok(novos.find(r => r.id === 'd').updatedAt === 2, 'mesclar: registro repetido no arquivo, vale o mais novo');
+ok(ids(mesclar([{ id: 'x', updatedAt: 1 }], [{ id: 'x', apagado: true, updatedAt: 2 }])) === 'x', 'mesclar: lápide mais nova apaga o registro');
+ok(mesclar([], []).length === 0, 'mesclar: arquivo vazio não grava nada');
+
+// importador da v0.5, no formato de legado/bloco1/LEIAME.md (montado aqui, sintético)
+const v05 = {
+  app: 'app-estudos', formato: 1, exportadoEm: '2026-11-30T12:00:00.000Z',
+  config: { metas: [{ desde: '0000-00-00', min: 30 }], em: 100 },
+  disciplinas: {
+    SEM0169: { codigo: 'SEM0169', matriculada: true, desde: '2026-08-03', em: 1 },
+    SEM0533: { codigo: 'SEM0533', nome: 'Métodos dos Elementos Finitos', manual: true, matriculada: true, em: 2 },
+  },
+  sessoes: {
+    '2026-10': { mes: '2026-10', sessoes: {
+      m1: { id: 'm1', disciplina: 'SEM0169', inicio: 10, fim: 20, duracaoSeg: 600, criadoEm: 20, doc: '2026-10', apagada: true, movidaPara: '2026-11' },
+      x1: { id: 'x1', disciplina: 'SEM0169', inicio: 30, fim: 40, duracaoSeg: 600, criadoEm: 40, editadoEm: 50, doc: '2026-10', apagada: true },
+    } },
+    '2026-11': { mes: '2026-11', sessoes: {
+      m1: { id: 'm1', disciplina: 'SEM0169', inicio: 15, fim: 25, duracaoSeg: 600, criadoEm: 20, editadoEm: 30, doc: '2026-11', apagada: false },
+      k1: { id: 'k1', disciplina: 'SEM0533', inicio: 60, fim: 70, duracaoSeg: 3000, criadoEm: 70, doc: '2026-11' },
+    } },
+  },
+};
+const antigo = lerBackup(JSON.stringify(v05));
+const ses = Object.fromEntries(antigo.dados.sessoes.map(s => [s.id, s]));
+ok(antigo.resumo.formato === 1 && antigo.resumo.disciplinas === 2 && antigo.resumo.sessoes === 2 && antigo.resumo.config, 'v0.5: 2 disciplinas, 2 sessões vivas e as metas');
+ok(ses.m1 && !ses.m1.apagado && ses.m1.inicio === 15 && ses.m1.updatedAt === 30, 'v0.5: sessão movida de mês fica a viva, com o horário novo');
+ok(ses.x1?.apagado === true && ses.x1.updatedAt === 50, 'v0.5: sessão apagada vira lápide');
+ok(ses.k1.updatedAt === 70 && !('doc' in ses.k1) && !('apagada' in ses.k1), 'v0.5: updatedAt sai de criadoEm; os campos doc e apagada saem');
+ok(antigo.dados.config[0].id === 'config' && antigo.dados.config[0].updatedAt === 100, 'v0.5: as metas viram o registro config');
+ok(ids(deV05({ app: 'app-estudos', formato: 1 }).sessoes) === '', 'v0.5: backup sem nada não quebra');
+
+// arquivos inválidos: a mensagem vai para a tela, nada é gravado
+const falha = (texto, m) => { try { lerBackup(texto); ok(false, m); } catch (e) { ok(e instanceof Error && e.message.length > 0, `${m}: "${e.message}"`); } };
+falha('{quebrado', 'JSON quebrado');
+falha(JSON.stringify({ app: 'outro', formato: 2, dados: {} }), 'arquivo de outro app');
+falha(JSON.stringify({ app: 'app-estudos', formato: 3, dados: {} }), 'formato desconhecido');
+falha(JSON.stringify(montarBackup({ sessoes: [{ id: '../x', updatedAt: 1 }] })), 'id com barra');
+falha(JSON.stringify(montarBackup({ sessoes: ['texto'] })), 'registro que não é objeto');
+falha(JSON.stringify({ ...v05, disciplinas: { 'a/b': { em: 1 } } }), 'v0.5 com nome de documento inválido');
