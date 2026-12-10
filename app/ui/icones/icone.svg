@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="background: #5B4FCF">
-  <!-- Ícone do app: as quatro áreas (2 × 2, como os blocos "Para hoje") sobre a cor primária.
-       Cores de app/ui/tokens.css (tema claro). Os quadradinhos ficam dentro da zona segura do ícone maskable.
-       PNGs de N = 180, 192 e 512 px: Chrome ou Edge com as opções headless, hide-scrollbars, window-size=512,512,
-       force-device-scale-factor=N/512 e screenshot=icone-N.png, cada uma com dois hífens na frente (comentário de
-       XML não aceita hífens duplos). A janela fica em 512 porque o Chrome não a reduz abaixo de uns 500 px. -->
+  <!-- Ícone do app: capelo de formatura sobre a cor primária (D34, proposta B, escolhida pela Letícia no PR #82).
+       Cores de app/ui/tokens.css (tema claro). O símbolo vai ampliado em 1,15 a partir do centro; no PNG maskable,
+       a escala é 1 (o grupo com scale(1)), para ele caber com folga na zona segura do Android (círculo de 80 %).
+       PNGs de 180, 192 e 512 px e o maskable de 512: abrir este SVG numa página de N × N px, no Chromium do
+       Playwright, e tirar um print. -->
   <rect width="512" height="512" fill="#5B4FCF"/>
-  <rect x="128" y="128" width="120" height="120" rx="30" fill="#EFEBFD"/>
-  <rect x="264" y="128" width="120" height="120" rx="30" fill="#E3F0FC"/>
-  <rect x="128" y="264" width="120" height="120" rx="30" fill="#E2F5EC"/>
-  <rect x="264" y="264" width="120" height="120" rx="30" fill="#FFEBDD"/>
+  <g transform="translate(256 256) scale(1.15) translate(-256 -256)">
+    <path d="M168 248v64c0 40 176 40 176 0v-64l-88 36z" fill="#EFEBFD"/>
+    <path d="M256 140 420 210 256 280 92 210z" fill="#FFFFFF"/>
+    <path d="M256 210 376 238v88" fill="none" stroke="#FFEBDD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="376" cy="336" r="16" fill="#FFEBDD"/>
+  </g>
 </svg>

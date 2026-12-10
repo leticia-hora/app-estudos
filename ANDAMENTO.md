@@ -29,7 +29,7 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #80 Ícone novo (D34; pequeno, pode entrar a qualquer momento) · #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -49,6 +49,20 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 10/12/2026 · Colega, com o Claude Code (ícone novo)
+- Feito: o ícone novo (issue #80, D34). No PR #82 saíram três propostas, com prévia numa tela de início com papel de parede claro e escuro; a Letícia escolheu a **B · Capelo**:
+  - um capelo de formatura em branco, com a borla em pêssego, sobre a cor primária;
+  - contraste do símbolo com o fundo de 5,2:1 a 6,1:1.
+  
+  O `app/ui/icones/icone.svg` mudou, e os PNG de 180, 192 e 512 px foram gerados de novo, no Chromium do Playwright. Entrou o `icone-maskable-512.png`, com o símbolo menor para caber na zona segura do Android; o `manifest` e a `CASCA` do `sw.js` apontam para ele. A pasta das propostas saiu.
+- Decisões: o PNG maskable fica num arquivo próprio, e não é mais o mesmo de 512 px.
+- Próximo passo: a Letícia confere no iPhone, nesta ordem:
+  1. toca em **Levar meus dados**;
+  2. remove o app da tela de início e adiciona de novo pelo Safari, porque o iPhone pode apagar os dados do app que sai da tela de início;
+  3. traz a cópia de volta em **Progresso → Seus dados**.
+  
+  O colega segue com a 3.3 (#37), começando pelo plano curto.
 
 ### 10/12/2026 · Colega, com o Claude Code (3.2)
 - Feito: Bloco 3.2, o leitor de unidades (issue #36).
@@ -141,8 +155,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: Bloco 2.3. `app/ui/componentes.css`, só com tokens: botões principal, secundário e de ícone; linha tocável; card; pílula de área; segmentos; card "Continue de onde parou"; Semana (anel até a meta, sete dias e a frase); "Para hoje" 2 × 2; campos; caixa. `app/ui/componentes.js`: a marcação dos que não são só CSS (`segmentos`, `anel` e `semana`) e a página `#componentes`, com dados de exemplo e fora das abas. Os estilos provisórios saíram do `index.html`; o tamanho dos títulos e a cor dos links foram para o `base.css`, junto de um `[hidden]` que vale mesmo em componente com `display` próprio (o tropeço da caixa da 2.2). Teste novo: `testes/componentes.test.mjs` (9 casos). Par novo no contraste: a cor de cada área sobre `cor-superficie` (72 combinações). Conferido no Chrome em 360 px e 1280 px, claro e escuro: sem rolagem lateral, alvos de 44 px ou mais (o principal com 48), foco visível, "Seus dados" igual a antes, tudo abre offline. À parte, no PR #8: a cópia de "Levar meus dados" volta a se chamar `app-estudos-backup-AAAA-MM-DD.json`, que o `.gitignore` barra (`*backup*.json`); com o nome da 2.2, uma cópia salva na pasta do repositório podia subir. A Letícia ajustou a regra da `main` em 09/12: até então ela não exigia aprovação nem o `validar`; agora são 1 aprovação, `validar` e merge só com squash, e as branches se apagam depois do merge.
 - Decisões: Unidade de estudo, Teste-se e Resumo de fim de sessão (§5) ficam para a 3.2, a 3.3 e a 3.6, onde ganham dados; é divergência do plano, registrada no PR para a Letícia decidir. A cor da área entra por `data-area` no componente. O segmento atual é a cor da área com transparência. A cor da EESC sobre o fundo suave da EESC dá 2,95:1 no claro, abaixo dos 3:1 de marca gráfica; os segmentos ficam só como reforço (`aria-hidden`), porque o texto "Unidade 3 de 5" diz o mesmo.
 - Próximo passo: a Letícia revisa o PR #8 e o da 2.3; depois do merge, confere `#componentes` no iPhone. O colega segue com a 2.4, começando pelo plano curto.
-
-### 07/12/2026 · Colega, com o Claude Code (2.2)
-- Feito: Bloco 2.2. `app/core/dados.js` guarda os dados no IndexedDB do aparelho (banco `app-estudos`, versão 1, com as lojas `sessoes`, `disciplinas` e `config`); todo registro tem `id` e `updatedAt`, e apagar grava uma lápide, para a exclusão também viajar no arquivo. `app/core/backup.js`, só lógica pura: formato do arquivo (formato 2), leitura com validação, mesclagem registro a registro (vale o `updatedAt` maior; no empate, fica o do aparelho) e importador da v0.5 (sessão movida de mês: vale a viva). Tela "Seus dados" (`#dados`, dentro de Progresso): "Levar meus dados" baixa `app-estudos-AAAA-MM-DD.json`; "Trazer dados" mostra o resumo do arquivo, grava tudo numa transação só e diz quantos registros entraram. Testes: `testes/backup.test.mjs` (18 casos, só dados sintéticos), e o `casca.test.mjs` agora segue os `import` dos módulos. Conferido no Chrome: v0.5 sintético importado (5 registros), a mesma importação de novo (nenhum entra), cópia baixada, banco apagado e cópia trazida de volta (5 registros), tudo offline também; 360 px e 1280 px, claro e escuro, alvos de 44 e 48 px, foco visível. Conferido com o `docs/PLANO.md` e a D17: sem divergências.
-- Decisões: a data do último backup fica no `localStorage` do aparelho, e não no registro `config`; no `config`, um "Levar meus dados" feito antes de importar a v0.5 deixaria o `config` novo mais recente que as metas antigas, e elas não entrariam. A tela fica em Progresso, sem aba nova (o `docs/DESIGN.md` prevê quatro abas). Os botões `.botao` e `.botao-2` do `index.html` são provisórios, até os componentes da 2.3. O app pede ao navegador para não apagar os dados sozinho (`navigator.storage.persist()`). Par novo no contraste: `cor-primaria` sobre `cor-superficie-2` (64 combinações).
-- Próximo passo: a Letícia revisa; se quiser, testa a importação no computador. O lembrete semanal de backup (D17) entra na tela Hoje, na 2.7, a partir da data do último backup. O colega segue com a 2.3.
