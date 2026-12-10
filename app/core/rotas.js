@@ -2,6 +2,7 @@
    Nada de DOM no topo do módulo, para os testes importarem no Node. */
 import { H } from "./util.js";
 import { montar as montarDados } from "../features/dados/tela.js";
+import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
 export const rotas = {
@@ -10,6 +11,7 @@ export const rotas = {
   revisoes: { titulo: "Revisões", texto: "As revisões do dia, em 1, 3, 7, 14 e 30 dias." },
   progresso: { titulo: "Progresso", texto: "Tempo de estudo, constância, notas e desempenho.", link: ["#dados", "Seus dados: levar e trazer backup"] },
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
+  componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
 };
 
 // "#nome/a/b" → { nome, params: ["a", "b"] }; vazio, desconhecido ou malformado → Hoje
@@ -26,7 +28,7 @@ export function iniciarRotas(tela, abas) {
   const mostrar = () => {
     const { nome, params } = lerRota(location.hash), { titulo, texto, link, aba = nome, montar } = rotas[nome];
     if (montar) montar(tela, params);
-    else tela.innerHTML = H`<p class="em-construcao">Em construção</p><h1>${titulo}</h1><p>${texto}</p>${link && H`<p><a href="${link[0]}">${link[1]}</a></p>`}`.s;
+    else tela.innerHTML = H`<p class="nota">Em construção</p><h1>${titulo}</h1><p>${texto}</p>${link && H`<p><a href="${link[0]}">${link[1]}</a></p>`}`.s;
     for (const a of abas.querySelectorAll("a")) {
       if (a.hash === "#" + aba) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
