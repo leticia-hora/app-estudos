@@ -33,6 +33,8 @@ a { color: var(--cor-primaria); }
 
 button, input, select, textarea { font: inherit; color: inherit; }
 
+form { display: flex; flex-direction: column; gap: var(--esp-3); }
+
 button { min-height: var(--alvo-min); cursor: pointer; transition: background-color var(--mov-padrao) var(--curva), border-color var(--mov-padrao) var(--curva); }
 
 :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }

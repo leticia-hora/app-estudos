@@ -16,9 +16,14 @@ export function anel(fracao, valor, meta) {
   }</svg><p class="anel-valor">${valor}<small>${meta}</small></p></div>`;
 }
 
-// os sete dias, de segunda a domingo: [{ nome: "segunda", estudou, hoje, futuro }]; o estado vai escrito para o leitor de tela
+// os dias da semana (seg a dom) ou do mês: [{ nome: "segunda", rotulo?, estudou, hoje, futuro }]; no mês, `vazios`
+// casas antes do dia 1. O rótulo visível é a inicial ou o número; o estado vai escrito para o leitor de tela
 const estado = d => d.futuro ? "ainda não chegou" : d.estudou ? "estudou" : d.hoje ? "em aberto" : "sem estudo";
-export const semana = dias => H`<ol class="dias">${dias.map(d => H`<li class="${[d.estudou && "estudou", d.hoje && "hoje", d.futuro && "futuro"].filter(Boolean).join(" ")}"><span class="oculto">${d.nome}${d.hoje ? " (hoje)" : ""}: ${estado(d)}</span><span aria-hidden="true">${d.nome[0].toUpperCase()}</span></li>`)}</ol>`;
+export const semana = (dias, vazios = 0) => H`<ol class="dias">${Array.from({ length: vazios }, () => H`<li class="vazio" aria-hidden="true"></li>`)}${dias.map(d => H`<li class="${[d.estudou && "estudou", d.hoje && "hoje", d.futuro && "futuro"].filter(Boolean).join(" ")}"><span class="oculto">${d.nome}${d.hoje ? " (hoje)" : ""}: ${estado(d)}</span><span aria-hidden="true">${d.rotulo ?? d.nome[0].toUpperCase()}</span></li>`)}</ol>`;
+
+// escolha de 1 a 5, todas com o mesmo peso e nenhuma marcada de início (o foco no fim da sessão)
+const FOCO = ["muito disperso", "disperso", "ok", "bom", "foco total"];
+export const escolhaFoco = (valor = 0) => H`<fieldset class="escolha"><legend>Como foi o foco?</legend><div class="escolha-opcoes">${FOCO.map((r, i) => H`<label><input type="radio" name="foco" value="${i + 1}" aria-label="${i + 1}, ${r}"${i + 1 === valor ? raw(" checked") : ""}><span aria-hidden="true">${i + 1}</span></label>`)}</div><p class="escolha-legenda" aria-hidden="true"><span>1 muito disperso</span><span>5 foco total</span></p></fieldset>`;
 
 // página de conferência do design: cada componente com dados de exemplo, fora das abas
 const DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
@@ -63,6 +68,10 @@ export function vitrine(tela) {
     <ul class="lista">${PARA_HOJE.map(([area, nome]) => H`<li class="pilula-area" data-area="${area}">${nome}</li>`)}</ul>
     <h2>Card</h2>
     <div class="card"><p>Um card comum: superfície, cantos de 20 px e sombra só no tema claro.</p></div>
+    <h2>Escolha e relógio</h2>
+    ${escolhaFoco()}
+    <p class="relogio">25:07</p>
+    <div class="acoes"><button type="button" class="botao-2">+1 interrupção (2)</button><button type="button" class="botao-2" aria-label="Desfazer uma interrupção">−1</button></div>
     <h2>Campos</h2>
     <label class="campo">Buscar disciplina<input type="search" placeholder="Nome ou código"></label>
     <label class="campo">Período<select><option>Todos</option><option>1º período</option><option>2º período</option></select></label>
