@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="t">
+ <title id="t">Placas paralelas: perfil de velocidade linear entre a placa parada e a placa que anda com U</title>
+ <rect x="20" y="40" width="240" height="100" fill="var(--area-eesc-suave)"/>
+ <rect x="20" y="30" width="240" height="10" fill="var(--area-eesc)"/>
+ <rect x="20" y="140" width="240" height="10" fill="currentColor" opacity="0.35"/>
+ <g stroke="currentColor" stroke-width="1.5" fill="none">
+  <line x1="80" y1="140" x2="80" y2="40"/>
+  <line x1="80" y1="140" x2="200" y2="40" stroke="var(--area-eesc)" stroke-width="2"/>
+  <line x1="80" y1="115" x2="110" y2="115"/><line x1="80" y1="90" x2="140" y2="90"/><line x1="80" y1="65" x2="170" y2="65"/>
+  <line x1="220" y1="20" x2="290" y2="20"/><polyline points="282,15 290,20 282,25"/>
+  <line x1="275" y1="40" x2="275" y2="140"/><polyline points="270,48 275,40 280,48"/><polyline points="270,132 275,140 280,132"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="225" y="14">U</text>
+  <text x="282" y="95">h</text>
+  <text x="150" y="168">placa parada</text>
+  <text x="26" y="24">placa móvel</text>
+  <text x="150" y="110">u(y)</text>
+ </g>
+</svg>

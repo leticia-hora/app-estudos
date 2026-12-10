@@ -1,0 +1,18 @@
+[
+ {
+  "id": "q11",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Se um barômetro usasse água no lugar de mercúrio, qual seria a altura da coluna para $p_{\\text{atm}} = 101{,}325\\ \\text{kPa}$? Use $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$ e despreze o vapor de água.",
+  "resposta": { "valor": 10.33, "unidade": "m", "tolerancia": 0.02 },
+  "resolucao": "$h = p_{\\text{atm}}/\\gamma = 101\\,325/9810 \\approx 10{,}33\\ \\text{m}$: mais de três andares, por isso o barômetro usa mercúrio, 13,6 vezes mais denso."
+ },
+ {
+  "id": "q12",
+  "nivel": "N4",
+  "tipo": "numero",
+  "enunciado": "Um manômetro diferencial liga o tubo A, com água, ao tubo B, com óleo de $SG = 0{,}9$. Saindo de A, desce-se $0{,}30\\ \\text{m}$ em água até o mercúrio ($SG = 13{,}6$). Do outro lado, o mercúrio sobe $0{,}20\\ \\text{m}$, e depois o óleo sobe mais $0{,}40\\ \\text{m}$ até B. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, quanto vale $p_A - p_B$, em kPa?",
+  "resposta": { "valor": 27.27, "unidade": "kPa", "tolerancia": 0.02 },
+  "resolucao": "Pela regra de caminhada, de A até B: $p_A + \\gamma_{\\text{água}}(0{,}30) - \\gamma_{\\text{Hg}}(0{,}20) - \\gamma_{\\text{óleo}}(0{,}40) = p_B$. Então $p_A - p_B = 9810\\,(13{,}6 \\cdot 0{,}20 + 0{,}9 \\cdot 0{,}40 - 0{,}30) = 9810 \\cdot 2{,}78 \\approx 27\\,272\\ \\text{Pa} \\approx 27{,}3\\ \\text{kPa}$. O sinal positivo diz que A está a uma pressão maior que B."
+ }
+]

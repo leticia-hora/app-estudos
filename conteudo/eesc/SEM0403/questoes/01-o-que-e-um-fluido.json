@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q01",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que distingue um fluido de um sólido?",
+  "alternativas": [
+   "O fluido não resiste a nenhuma força.",
+   "Sob qualquer tensão de cisalhamento, o fluido se deforma continuamente.",
+   "O fluido sempre tem massa específica menor que a de um sólido.",
+   "O fluido não pode ser tratado como meio contínuo."
+  ],
+  "resposta": 1,
+  "resolucao": "Um sólido deforma até um ponto e para; um fluido continua se deformando enquanto houver tensão de cisalhamento, por menor que ela seja. O fluido resiste, sim, à compressão e, pela viscosidade, à velocidade da deformação. Há líquidos mais densos que muitos sólidos, como o mercúrio, e a hipótese do contínuo vale para quase todos os fluidos de engenharia."
+ },
+ {
+  "id": "q02",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Um fluido com $\\mu = 0{,}10\\ \\text{Pa}\\cdot\\text{s}$ preenche uma folga de $1\\ \\text{mm}$ entre duas placas. A de cima anda a $0{,}5\\ \\text{m/s}$, e a de baixo está parada. Qual é a tensão de cisalhamento no fluido?",
+  "resposta": { "valor": 50, "unidade": "Pa", "tolerancia": 0.02 },
+  "resolucao": "O perfil de velocidade é linear, então $du/dy = U/h$ e $\\tau = \\mu U/h = 0{,}10 \\cdot 0{,}5 / 0{,}001 = 50\\ \\text{Pa}$. Cuidado com a folga em metros: $1\\ \\text{mm} = 0{,}001\\ \\text{m}$."
+ },
+ {
+  "id": "q03",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Uma placa fina de $0{,}3\\ \\text{m}^2$ é puxada a $1\\ \\text{m/s}$ bem no meio de uma folga de $2\\ \\text{mm}$ entre duas paredes paradas. De um lado há um óleo com $\\mu_1 = 0{,}2\\ \\text{Pa}\\cdot\\text{s}$; do outro, um com $\\mu_2 = 0{,}4\\ \\text{Pa}\\cdot\\text{s}$. Qual é a força necessária para puxar a placa?",
+  "resposta": { "valor": 180, "unidade": "N", "tolerancia": 0.02 },
+  "resolucao": "Cada lado tem uma folga de $h = 1\\ \\text{mm}$ e um perfil linear próprio, e os dois óleos freiam a placa. Então $F = (\\mu_1 + \\mu_2)\\,\\dfrac{U}{h}\\,A = 0{,}6 \\cdot \\dfrac{1}{0{,}001} \\cdot 0{,}3 = 180\\ \\text{N}$."
+ },
+ {
+  "id": "q04",
+  "nivel": "N4",
+  "tipo": "numero",
+  "enunciado": "Um eixo de $50\\ \\text{mm}$ de diâmetro gira a $1200\\ \\text{rpm}$ dentro de um mancal de $0{,}10\\ \\text{m}$ de comprimento. A folga radial é de $0{,}1\\ \\text{mm}$ e está cheia de um óleo com $\\mu = 0{,}05\\ \\text{Pa}\\cdot\\text{s}$. Supondo um perfil de velocidade linear na folga, qual é a potência dissipada pelo atrito viscoso?",
+  "resposta": { "valor": 77.5, "unidade": "W", "tolerancia": 0.02 },
+  "resolucao": "A velocidade na superfície do eixo é $U = \\omega R$, com $\\omega = 1200 \\cdot 2\\pi/60 \\approx 125{,}7\\ \\text{rad/s}$ e $R = 0{,}025\\ \\text{m}$. A tensão é $\\tau = \\mu U/h$. Ela age sobre a área lateral $\\pi D L$, com braço $R$, então o torque é $T = \\tau\\,(\\pi D L)\\,R \\approx 0{,}617\\ \\text{N}\\cdot\\text{m}$. A potência é $P = T\\omega \\approx 77{,}5\\ \\text{W}$. A folga é 250 vezes menor que o raio, então a curvatura quase não muda o resultado."
+ }
+]

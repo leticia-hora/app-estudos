@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t">
+ <title id="t">Manômetro em U: do ponto A desce h1 em água até o mercúrio, e do outro lado o mercúrio sobe h2 até a superfície aberta</title>
+ <rect x="10" y="30" width="90" height="70" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <path d="M100 80 H140 V190 H200 V40" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" opacity="0.15"/>
+ <path d="M100 80 H140 V150" fill="none" stroke="var(--area-eesc-suave)" stroke-width="12"/>
+ <path d="M140 150 V190 H200 V110" fill="none" stroke="var(--area-eesc)" stroke-width="12"/>
+ <circle cx="60" cy="80" r="5" fill="var(--area-eesc)"/>
+ <g stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="4 3">
+  <line x1="60" y1="80" x2="250" y2="80"/>
+  <line x1="120" y1="150" x2="250" y2="150"/>
+  <line x1="200" y1="110" x2="250" y2="110"/>
+ </g>
+ <g stroke="currentColor" stroke-width="1.5" fill="none">
+  <line x1="240" y1="80" x2="240" y2="150"/><polyline points="235,88 240,80 245,88"/><polyline points="235,142 240,150 245,142"/>
+  <line x1="275" y1="110" x2="275" y2="150"/><polyline points="270,118 275,110 280,118"/><polyline points="270,142 275,150 280,142"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="44" y="72">A</text>
+  <text x="18" y="50">água</text>
+  <text x="212" y="210">mercúrio</text>
+  <text x="246" y="122">h₁</text>
+  <text x="283" y="135">h₂</text>
+  <text x="188" y="30">aberto</text>
+ </g>
+</svg>
