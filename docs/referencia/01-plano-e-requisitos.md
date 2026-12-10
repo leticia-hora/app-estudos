@@ -195,4 +195,4 @@ Objetivo geral: formar uma engenheira mecânica com ênfase em aeronáutica, com
 - **E03** Acesso a licenças de Ansys e MATLAB/Simulink. Antes dos pacotes SW-2 e SW-5. Resolvida em D32 (`docs/DECISOES.md`).
 - **E04** Prova de proficiência principal (DET, C1 Advanced, IELTS ou TOEFL). Antes do pacote ID-1. Resolvida em D30 (`docs/DECISOES.md`).
 - **E05** Lista final de disciplinas de aeronáutica (proposta no roadmap). Antes do primeiro pacote AER. Resolvida em D31 (`docs/DECISOES.md`).
-- **E06** Meta de mandarim (nível HSK e se haverá prova). Antes do pacote ID-3.
+- **E06** Meta de mandarim (nível HSK e se haverá prova). Antes do pacote ID-3. Resolvida em D33 (`docs/DECISOES.md`).

@@ -97,6 +97,26 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** escolha da Letícia na issue #27.
 - **Consequência:** a SW-2 (#71) e a SW-5 (#74) deixam de esperar decisão; o caminho só com ferramentas gratuitas sai do escopo delas.
 
+## D33 · 10/12/2026 · Meta de mandarim: HSK 2 em 2027, com prova (E06)
+- **Decisão:** a trilha de mandarim (ID-3) mira o HSK 2 em 2027, com prova.
+- **Por quê:** escolha da Letícia na issue #30.
+- **Consequência:** a ID-3 (#77) deixa de esperar decisão e segue o formato do HSK 2, com simulados. Com a E06, todas as pendências E01 a E06 estão resolvidas.
+
+## D34 · 10/12/2026 · Ícone novo; contraste da EESC e meta da semana mantidos
+- **Decisão:** o ícone do app muda para um mais bonito, que lembre um app de estudos universitário. Os segmentos da EESC continuam como estão (2,95:1 no claro, só como reforço do texto), e a meta da semana continua sendo a soma das metas diárias.
+- **Por quê:** escolhas da Letícia na issue #33.
+- **Consequência:** issue #80, com 2 ou 3 propostas de ícone para a Letícia escolher no PR; sem logotipo ou marca da USP, da EESC ou de terceiros.
+
+## D35 · 10/12/2026 · App configurável para outras pessoas
+- **Decisão:** a 5.7 "Minhas trilhas" entra no escopo: cada pessoa escolhe as próprias trilhas.
+- **Por quê:** escolha da Letícia na issue #34, que completa o "configurável depois" da D18.
+- **Consequência:** a 5.7 (#61) entra na fila, no fim do Bloco 5, antes do ponto de controle final.
+
+## D36 · 10/12/2026 · Sincronização automática entre aparelhos
+- **Decisão:** a 5.6 entra no escopo: os dados sincronizam sozinhos entre o iPhone e o computador, com um repositório privado só de dados e um token guardado só no aparelho (D17).
+- **Por quê:** escolha da Letícia na issue #35.
+- **Consequência:** a 5.6 (#60) entra na fila. Na hora, a Letícia cria o repositório privado e o token com acesso só a ele, com um passo a passo; o "Levar/Trazer dados" continua como reserva.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.

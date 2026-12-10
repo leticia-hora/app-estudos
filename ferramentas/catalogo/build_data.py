@@ -76,7 +76,7 @@ trilhas = [
     ("softwares", "SW-5", "MATLAB e Simulink", "Versão de estudante ou licença da universidade (D32)"),
     ("idiomas", "ID-1", "Inglês geral (A2 a C1)", "Com preparação para o Duolingo English Test, meta 115 (D30)"),
     ("idiomas", "ID-2", "Inglês técnico de aviação e engenharia", ""),
-    ("idiomas", "ID-3", "Mandarim do zero", "Meta de HSK a definir (E06)"),
+    ("idiomas", "ID-3", "Mandarim do zero", "Meta: HSK 2 em 2027, com prova (D33)"),
 ]
 json.dump({"origem": "02-roadmap.md, Fase 2 (lista final de aeronáutica na D31)",
            "trilhas": [{"area": a, "codigo": c, "nome": n, "base": b} for a, c, n, b in trilhas]},

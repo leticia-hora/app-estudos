@@ -17,18 +17,18 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 - Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX. O app ainda não mostra os pacotes; o leitor chega na 3.2. A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D32. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D36. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
 2. Mandar ao colega, por mensagem, as provas antigas e listas que tiver das disciplinas do semestre seguinte e marcar na #32 as que mandou (resposta de 10/12: só de algumas). Contar ao colega as datas de prova quando saírem (#31).
-3. Responder as issues que faltam no marco **Decisões e insumos da Letícia**: #33 (ícone, contraste da EESC e meta da semana), #30 (E06, mandarim) e, antes do Bloco 5, #35 (sincronização) e #34 ("Minhas trilhas").
+3. Escolher no PR da #80 uma das propostas de ícone novo (D34).
 4. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #36 3.2 Leitor de unidades · #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #36 3.2 Leitor de unidades · #80 Ícone novo (D34; pequeno, pode entrar a qualquer momento) · #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320.
@@ -40,19 +40,19 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 4. #55 5.1 Vídeos.
 5. #56 5.2 Aeronáutica e certificação, depois #63 a #69 e #79 (AER-1 a AER-8, D31).
 6. #57 5.3 Softwares e prompts do Copilot, depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32).
-7. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (espera a E06, #30).
-8. #59 5.5 Mapa de competências · #60 5.6 Sincronização (se a #35 disser sim) · #61 5.7 "Minhas trilhas" (se a #34 disser sim) · #62 Ponto de controle final e versão 1.0.
+7. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
+8. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
 
 ## Bloqueios
-- Decisões da Letícia em aberto, cada uma travando só as issues que a citam: #30 (E06, trava a ID-3), #34 (trava a 5.7) e #35 (trava a 5.6).
+- Nenhuma decisão em aberto: todas as issues de decisão foram respondidas em 10/12. Seguem abertos dois insumos da Letícia, que não travam etapas: #31 (datas de prova, para a ordem dos pacotes) e #32 (Raio-X, para o nível N4).
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
 
 ### 10/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
-- Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 62 issues (#17 a #77 e #79) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 43 do colega (Blocos 3 a 5 e pacotes, com a AER-8); 9 de decisão ou insumo da Letícia, 3 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
-- Decisões: D29, cada etapa em uma issue, e o PR traz `Resolve #` com o número dela. Respostas da Letícia: D30 (prova de inglês: Duolingo English Test, meta 115), D31 (Aeronáutica: as 7 disciplinas mais a AER-8 Regulamentação e certificação, com o critério de conclusão proposto) e D32 (licenças: versões de estudante ou da universidade). No Raio-X, ela manda o que tiver de algumas disciplinas. Ordem proposta depois do Bloco 3: os cinco pacotes EESC antes do Bloco 4, para o conteúdo estar pronto antes das aulas.
-- Próximo passo: o colega segue com a #36 (3.2). A Letícia manda o Raio-X que tiver (#32) e responde a #33, a #30 e, antes do Bloco 5, a #35 e a #34.
+- Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 63 issues (#17 a #77, #79 e #80) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 44 do colega (Blocos 3 a 5 e pacotes, com a AER-8 e o ícone novo); 9 de decisão ou insumo da Letícia, 7 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
+- Decisões: D29, cada etapa em uma issue, e o PR traz `Resolve #` com o número dela. Respostas da Letícia: D30 (prova de inglês: Duolingo English Test, meta 115), D31 (Aeronáutica: as 7 disciplinas mais a AER-8 Regulamentação e certificação, com o critério de conclusão proposto) e D32 (licenças: versões de estudante ou da universidade). Depois: D33 (mandarim: HSK 2 em 2027, com prova), D34 (ícone novo, issue #80; contraste da EESC e meta da semana mantidos), D35 (app configurável: a 5.7 entra) e D36 (sincronização automática: a 5.6 entra). No Raio-X, ela manda o que tiver de algumas disciplinas. Ordem proposta depois do Bloco 3: os cinco pacotes EESC antes do Bloco 4, para o conteúdo estar pronto antes das aulas.
+- Próximo passo: o colega segue com a #36 (3.2) e o ícone novo (#80). A Letícia reúne as datas de prova (#31) e o Raio-X que tiver (#32).
 
 ### 10/12/2026 · Colega, com o Claude Code (2.6)
 - Feito: Bloco 2.6, a validação dos pacotes no formato da 3.1.

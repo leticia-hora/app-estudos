@@ -9,8 +9,9 @@ a self-taught aeronautics track, software tracks (CATIA V5, FEA, CFD, Python, MA
 **Colega** (her collaborator) builds it and **Letícia** reviews and decides (D26). This repository is the single
 source of truth.
 
-Scope (D18): personal now, configurable later. Tracks live in data files (`conteudo/trilhas.json`, one folder
-per content pack). There is no track-picker screen yet; keep code data-driven so it can be added later.
+Scope (D18, D35): personal now; configurable for other people in 5.7 ("Minhas trilhas"). Tracks live in data
+files (`conteudo/trilhas.json`, one folder per content pack). There is no track-picker screen yet; keep code
+data-driven so it can be added in 5.7.
 
 ## Stack
 - Static site: HTML, CSS and JavaScript ES modules. No build step, no framework, no runtime npm dependencies.
