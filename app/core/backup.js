@@ -2,7 +2,8 @@
    Lógica pura: sem DOM e sem IndexedDB, para os testes rodarem no Node. */
 
 // cada registro tem id e updatedAt (ms); apagar vira lápide { apagado: true }, para a exclusão viajar na mesclagem
-export const LOJAS = ["sessoes", "disciplinas", "config"];
+// leitura: as unidades lidas (3.2), { id: "<pacote>:<unidade>", pacote, unidade, lidaEm }
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);

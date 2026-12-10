@@ -1,7 +1,8 @@
 /* sw.js — service worker: o app abre sem internet.
    Responde do cache e atualiza o cache em segundo plano (stale-while-revalidate),
    então uma publicação nova aparece na abertura seguinte do app. */
-// ponytail: só a casca entra no cache na instalação; o resto entra no primeiro uso. Pacotes de estudo offline: 3.2.
+// ponytail: só a casca entra no cache na instalação; o resto entra no primeiro uso. A página da disciplina baixa o
+// pacote inteiro (unidades, figuras e o KaTeX) em segundo plano, então ele abre offline depois da primeira visita.
 const CACHE = "app-estudos-1";  // troque o número só se a forma de guardar mudar
 // o que o app precisa para abrir offline já na primeira vez; testes/casca.test.mjs confere se cada arquivo existe
 const CASCA = [
@@ -28,6 +29,9 @@ const CASCA = [
   "app/features/constancia/tela.js",
   "app/features/hoje/sugestoes.js",
   "app/features/hoje/tela.js",
+  "app/core/formulas.js",
+  "app/features/leitor/pacote.js",
+  "app/features/leitor/tela.js",
   "app/ui/icones/icone.svg",
   "app/ui/icones/icone-180.png",
   "app/ui/icones/icone-192.png",

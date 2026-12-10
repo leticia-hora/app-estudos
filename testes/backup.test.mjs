@@ -8,9 +8,12 @@ const dados = {
   sessoes: [{ id: 's1', disciplina: 'SEM0169', inicio: 1, fim: 2, duracaoSeg: 1800, updatedAt: 10 }, { id: 's2', apagado: true, updatedAt: 11 }],
   disciplinas: [{ id: 'SEM0169', codigo: 'SEM0169', matriculada: true, updatedAt: 5 }],
   config: [{ id: 'config', metas: [{ desde: '0000-00-00', min: 30 }], updatedAt: 3 }],
+  leitura: [{ id: 'XYZ0001:01-um', pacote: 'XYZ0001', unidade: '01-um', lidaEm: 7, updatedAt: 7 }],
 };
 const volta = lerBackup(JSON.stringify(montarBackup(dados, 0)));
 ok(JSON.stringify(volta.dados) === JSON.stringify(dados), 'ida e volta: o arquivo traz de volta os mesmos registros, com a lápide');
+const semLeitura = lerBackup(JSON.stringify(montarBackup({ sessoes: [], disciplinas: [], config: [] }, 0)));
+ok(Array.isArray(semLeitura.dados.leitura) && !semLeitura.dados.leitura.length, 'arquivo de antes da 3.2, sem a loja leitura: entra com a leitura vazia');
 ok(volta.resumo.sessoes === 1 && volta.resumo.disciplinas === 1 && volta.resumo.config, 'resumo conta só o que não está apagado');
 
 // mesclagem registro a registro (D17)

@@ -6,6 +6,7 @@ import { montarEstudar, montarCatalogo } from "../features/disciplinas/tela.js";
 import { montarCronometro, montarSessao } from "../features/cronometro/tela.js";
 import { montarProgresso } from "../features/constancia/tela.js";
 import { montarHoje } from "../features/hoje/tela.js";
+import { montarUnidade } from "../features/leitor/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
@@ -18,6 +19,7 @@ export const rotas = {
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
+  unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
   componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
 };
 

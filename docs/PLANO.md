@@ -7,7 +7,7 @@ Centralizar a vida acadêmica da Letícia num app de estudos baseado em ciência
 
 ## 2. Onde estamos
 - Bloco 1 concluído no formato antigo (artifact do Claude, v0.5): catálogo 18063, matrícula, página da disciplina, cronômetro e corrente. O que servia foi migrado para cá, e o resto foi refeito no Bloco 2.
-- O código antigo saiu do repositório no ponto de controle do Bloco 2 e continua no histórico do Git, para consulta: `git show 3957a73:legado/bloco1/<arquivo>`. Ainda podem servir o `js/math.js` (carregamento do KaTeX, na 3.2), o `js/views/desempenho.js` (Bloco 4) e o `js/views/areas.js` (5.2 a 5.4).
+- O código antigo saiu do repositório no ponto de controle do Bloco 2 e continua no histórico do Git, para consulta: `git show 3957a73:legado/bloco1/<arquivo>`. Ainda podem servir o `js/views/desempenho.js` (Bloco 4) e o `js/views/areas.js` (5.2 a 5.4).
 - O app novo está no ar desde o Bloco 2; o andamento fica no `ANDAMENTO.md`.
 
 ## 3. Stack

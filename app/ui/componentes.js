@@ -56,6 +56,16 @@ export function vitrine(tela) {
       <p class="continuar-meta">Unidade 3 de 5 · cerca de 6 min</p>
       <a class="botao" href="#estudar">Continuar</a>
     </section>
+    <h2>Unidade de estudo</h2>
+    <article class="unidade" data-area="eesc">
+      <header class="unidade-topo">
+        <span class="pilula-area">Fundamentos da Mecânica dos Fluidos</span>
+        ${segmentos(2, 1)}
+        <p class="unidade-meta">Estática dos fluidos · Unidade 2 de 2 · cerca de 8 min</p>
+        <h3>Barômetro e manômetros</h3>
+      </header>
+      <p>O texto da unidade vem em tamanho de leitura, com <strong>negrito</strong> nos conceitos e a figura logo antes do conceito que ela mostra.</p>
+    </article>
     <h2>Semana</h2>
     <section class="card semana">
       ${anel(190 / 300, "3 h 10", "de 5 h")}
