@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 10/12/2026 · Fase: ponto de controle do Bloco 2 (falta o iPhone da Letícia)
+Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo), começando pelo pacote-piloto; o ponto de controle do Bloco 2 espera o iPhone da Letícia
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -14,6 +14,7 @@ Atualizado em 10/12/2026 · Fase: ponto de controle do Bloco 2 (falta o iPhone d
 - Cronômetro e constância (2.5): o cronômetro (`#cronometro`, pela aba Hoje ou por "Estudar agora" na disciplina) com pausa, interrupções, foco de 1 a 5 e duração ajustável no fim; uma faixa no topo das telas enquanto há sessão em andamento; registrar à mão, editar e apagar sessões; em **Progresso**, a semana (anel até a soma das metas diárias e os sete dias), o mês, a meta diária e as sessões recentes.
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
 - Ponto de controle do Bloco 2 (10/12): o bloco inteiro conferido de novo no site no ar, num WebKit com perfil de iPhone e num Chromium. Falta a parte da Letícia: instalar no iPhone, importar a v0.5 e conferir (passo 2 dela, abaixo).
+- Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. O app ainda não mostra os pacotes; o leitor chega na 3.2. A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público, D26 e D27. Detalhes em `docs/DECISOES.md`.
 
@@ -31,36 +32,53 @@ Atualizado em 10/12/2026 · Fase: ponto de controle do Bloco 2 (falta o iPhone d
    8. Com o modo avião ligado, abrir o app pelo ícone: ele tem de abrir, com os dados.
    9. No Safari, abrir https://leticia-hora.github.io/app-estudos/#componentes, no claro e no escuro; ajustes de design entram por PR ou comentário.
    10. Contar ao colega como foi, com print do que estranhar. Uma correção publicada aparece na segunda vez que o app abre depois da publicação: a primeira abertura baixa a versão nova.
-3. Responder ao colega quando ele pedir: disciplinas em curso e datas de prova (escolha do pacote-piloto e ordem dos pacotes) e as pendências E03 a E06.
+3. Confirmar no PR da 3.1 o pacote-piloto e a ordem dos pacotes (D28): a SEM0403 e depois as outras cinco do próximo semestre. Quando saírem as datas de prova do próximo semestre, contar ao colega, para ajustar a ordem. Continuam abertas as pendências E03 a E06.
 
 ### Colega (executa tudo, nesta ordem)
 **Bloco 2 · Fundação**
 1. Ponto de controle do Bloco 2, fim: atender ao retorno da Letícia depois do iPhone (passo 2 dela); o que ela apontar vira correção antes de seguir.
 
 **Bloco 3 · Estudo ativo**
-2. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
-3. 2.6 Validação dos pacotes no formato da 3.1.
-4. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
-5. 3.3 Teste-se com retorno imediato e nota de confiança.
-6. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
-7. 3.5 Prática intercalada e caderno de erros.
-8. 3.6 Resumo de fim de sessão.
-9. 3.7 "Copiar prompt" (D20).
+2. 2.6 Validação dos pacotes no formato da 3.1.
+3. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
+4. 3.3 Teste-se com retorno imediato e nota de confiança.
+5. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
+6. 3.5 Prática intercalada e caderno de erros.
+7. 3.6 Resumo de fim de sessão.
+8. 3.7 "Copiar prompt" (D20).
 
 **Bloco 4 · Desempenho e notas**
-10. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
+9. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
 
 **Bloco 5 · Trilhas e extras**
-11. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
+10. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
 
 **Pacotes de conteúdo**, a partir da 3.1, intercalados com os blocos
-12. Disciplinas em curso, pela prova mais próxima (perguntar à Letícia); depois Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
+11. Disciplinas: depois do piloto SEM0403, a SEM0172 Vibrações Mecânicas, a SEM0241 Elementos de Máquinas I, a SEL0404 Eletricidade II, a SEM0251 Refrigeração e Ar Condicionado e a SME0320 Estatística I (D28; a ordem muda com as datas de prova). Os tópicos 3 a 9 da SEM0403 entram quando o leitor e o Teste-se estiverem no ar, para o formato ser testado na tela. Depois, Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
 
 ## Bloqueios
 - Continuam abertas, e são decisões da Letícia: E03 (licenças de Ansys e MATLAB), E04 (prova de inglês principal), E05 (lista final de Aeronáutica) e E06 (meta de mandarim). Cada uma trava só os itens que dependem dela.
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 10/12/2026 · Colega, com o Claude Code (3.1 e regressão no repositório)
+- Feito: a regressão no navegador entrou em `testes/` (PR #14): `regressao.mjs` (os fluxos do Bloco 1 no app novo, 119 verificações) e `varredura.mjs` (todas as telas × 4 larguras × 2 temas), sem os caminhos da minha máquina e fora da validação automática, porque precisam de navegador; o `testes/LEIAME.md` diz como rodar. Rodados contra a `main` com o #13: tudo certo. Bloco 3.1: o formato do pacote está fechado no `conteudo/LEIAME.md` e no `docs/PLANO.md` §7. O piloto é a SEM0403, em `conteudo/eesc/SEM0403/`:
+  - a ementa da versão vigente do Júpiter (15/07/2024), em palavras nossas, com os 9 tópicos;
+  - 4 unidades dos dois primeiros (o que é um fluido e viscosidade; massa específica e gases ideais; pressão em repouso; barômetro e manômetros);
+  - 12 questões (3 de N1, 4 de N2, 3 de N3 e 2 de N4);
+  - 3 figuras em SVG que seguem o tema;
+  - o `fontes.md`;
+  - o `verificacao.py`, que confere no SymPy as fórmulas, os 11 exemplos dos textos (e que o número está escrito no texto) e as 9 respostas numéricas.
+  
+  As 141 fórmulas compilam no KaTeX do repositório no modo estrito. As figuras foram conferidas no claro e no escuro.
+- Decisões:
+  - D28: as provas do semestre já passaram, então o piloto é a SEM0403, do próximo semestre, e as outras cinco do próximo semestre vêm depois. A Letícia confirma no merge; as datas de prova não entram no repositório.
+  - O título da unidade fica só no `pacote.json`.
+  - A resposta numérica tem tolerância relativa.
+  - As figuras não têm cor escrita: o leitor coloca o SVG na página.
+  - Os tópicos 3 a 9 esperam o leitor (3.2) e o Teste-se (3.3), para o formato ser provado na tela antes de escrever muito conteúdo.
+- Próximo passo: a Letícia revisa o PR #14 e o da 3.1 e faz o passo 2 dela, no iPhone. O colega segue com a 2.6 (a validação dos pacotes no formato novo, no `validar.py`) e depois a 3.2.
 
 ### 10/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 2)
 - Feito: ponto de controle do Bloco 2, com os PRs #8 a #12 na `main`. Regressão do bloco inteiro, no site no ar e na branch, num WebKit com perfil de iPhone e num Chromium de 1280 px, só com dados sintéticos e com o relógio da página fixo em 29/11/2026, para as contas da tela baterem com as contas à mão do `dados16.mjs`. Os fluxos que os testes do Bloco 1 (t12 a t16) conferiam foram refeitos no app novo, em 119 verificações: importar a v0.5 e de novo, sem duplicar; semana, mês, Estudar e Hoje; o cronômetro com pausa, interrupção, recarregar no meio, foco obrigatório, duração até o medido, sessão encerrada que volta, faixa e descartar; sessão à mão, editada e apagada; meta nova; o catálogo com as 63, busca sem acento, período, matrícula que persiste, adicionar e remover pelo código; a cópia e a ida e volta para um aparelho limpo, com as lápides; offline. A varredura das telas, como a do antigo `visual.mjs` (15 telas × 360, 390, 430 e 1280 px × claro e escuro, também com os `<details>` abertos), não achou rolagem lateral nem erro no console. Também conferido: uma versão publicada aparece na abertura seguinte. Consertos: três links sozinhos no parágrafo tinham 19 px de altura, e a classe `.link` dá os 44 px do `docs/DESIGN.md`; os ícones de 192 e 512 px do manifest entraram na `CASCA`, e o `casca.test.mjs` passou a cobrar. O formato do backup da v0.5 foi para o comentário do `deV05`, em `app/core/backup.js`, e o `legado/bloco1/` saiu; o `docs/PLANO.md` diz como consultar o código antigo no histórico do Git. A D27 registra a divergência da 2.3, aprovada no PR #9. A comparação com o texto original da Letícia e com os requisitos do bloco (R03, R05, R07, R11, R13, R14, R19 e C02) está no PR: sem divergências.
@@ -106,8 +124,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: Bloco 2.1. `calc.js` e `util.js` viraram módulos ES, com o teste de cálculo igual e passando. Casca PWA: `index.html` com as quatro abas do `docs/DESIGN.md` e telas "em construção"; rotas por hash (`#nome/param`) em `app/core/rotas.js`; `manifest.webmanifest`; ícones em `app/ui/icones/` (proposta: quatro quadradinhos das áreas sobre a cor primária); `sw.js`. Teste novo: `testes/casca.test.mjs`. Conferido no Chrome em 360 px e 1280 px, claro e escuro: abas de 86 × 57 px, foco visível, sem rolagem lateral, abre offline num navegador limpo depois de uma visita, manifest sem erros e app instalável. Conferido com o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
 - Decisões: o service worker responde do cache e confere no servidor em segundo plano (com `no-cache`, para não ficar preso ao cache HTTP de 10 min do Pages); por isso uma publicação nova aparece na abertura seguinte do app. Na instalação, só a casca vai para o cache; o resto entra no primeiro uso, e os pacotes offline ficam para a 3.2. Todo arquivo novo que o `index.html` carregar entra na lista `CASCA` do `sw.js` (o teste cobra). As cores do manifest, do `theme-color` e do ícone são escritas por extenso, porque esses arquivos não leem os tokens; os valores são os do `tokens.css`.
 - Próximo passo: a Letícia revisa o PR e aprova ou veta o ícone; a instalação no iPhone fica para o ponto de controle do Bloco 2. O colega segue com o ajuste das Actions para o Node 24 e com a 2.2.
-
-### 05/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
-- Feito: a Letícia ligou o Pages (site no ar), criou a regra "main protegida", apagou a branch do PR #2 e exportou o backup da v0.5. O Claude conferiu a regra pela API e apontou dois ajustes (1 aprovação e o check `validar`). Também atualizou este arquivo, o `CLAUDE.md`, o `docs/PLANO.md`, o `docs/DECISOES.md`, o `README.md` e a Parte 5 do `COMECE-AQUI.md`, e reescreveu o prompt de início do colega com a fila completa. Tirou do repositório público os números de documentos internos da Embraer que estavam na trilha CATIA.
-- Decisões: D26, o colega assume todas as tarefas; a Letícia revisa, aprova e decide. Os PRs #1 e #2 entraram como merge commit; daqui em diante, merge com squash.
-- Próximo passo: a Letícia manda o prompt de início ao colega; o colega começa pela 2.1 e segue a fila.

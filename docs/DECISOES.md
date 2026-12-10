@@ -72,6 +72,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** esses componentes dependem do formato do pacote, que só fecha na 3.1; feitos antes, corriam o risco de ser refeitos.
 - **Consequência:** a página `#componentes` mostra por enquanto só os componentes do Bloco 2; cada um dos outros entra nela na etapa em que for feito.
 
+## D28 · 10/12/2026 · Pacote-piloto: SEM0403, do semestre seguinte
+- **Decisão:** proposta pelo colega com as disciplinas que a Letícia passou em 10/12; ela confirma no merge do PR da 3.1. O pacote-piloto é a SEM0403 Fundamentos da Mecânica dos Fluidos. Depois dele, os pacotes das outras disciplinas do semestre seguinte: SEM0172 Vibrações Mecânicas, SEM0241 Elementos de Máquinas I, SEL0404 Eletricidade II, SEM0251 Sistemas de Refrigeração e Condicionamento de Ar e SME0320 Estatística I.
+- **Por quê:** a regra era começar pela disciplina em curso com a prova mais próxima, mas todas as provas do semestre já tinham passado (a última foi em 08/12). Preparar o semestre seguinte deixa o conteúdo pronto antes das aulas. A Mecânica dos Fluidos é a base da aerodinâmica e do CFD, e tem muita conta para o SymPy conferir.
+- **Consequência:** a ordem dos outros cinco pode mudar quando saírem as datas de prova; as datas não entram no repositório. A Letícia marca as matrículas no próprio app.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
