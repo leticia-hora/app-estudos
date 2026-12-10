@@ -9,8 +9,9 @@ a self-taught aeronautics track, software tracks (CATIA V5, FEA, CFD, Python, MA
 **Colega** (her collaborator) builds it and **Letícia** reviews and decides (D26). This repository is the single
 source of truth.
 
-Scope (D18): personal now, configurable later. Tracks live in data files (`conteudo/trilhas.json`, one folder
-per content pack). There is no track-picker screen yet; keep code data-driven so it can be added later.
+Scope (D18, D35): personal now; configurable for other people in 5.7 ("Minhas trilhas"). Tracks live in data
+files (`conteudo/trilhas.json`, one folder per content pack). There is no track-picker screen yet; keep code
+data-driven so it can be added in 5.7.
 
 ## Stack
 - Static site: HTML, CSS and JavaScript ES modules. No build step, no framework, no runtime npm dependencies.
@@ -55,9 +56,14 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
 - The original split (Letícia and Colega queues) is kept in docs/PLANO.md for reference only.
 
 ## Session ritual
-- Start: `git pull`, read ANDAMENTO.md (imported above), find your next step and any blocker.
-- Work: one task = one branch (`feat/...`, `content/...`, `fix/...`, `docs/...`); small commits in
-  Conventional Commits with a pt-BR description, e.g. `feat(hoje): card Continue de onde parou`.
+- Start: `git pull`, read ANDAMENTO.md (imported above) and take the first open issue in its queue that is
+  not labeled "aguardando decisão"; read it with `gh issue view <n>` (D29). Its checklist is the scope.
+- Work: one issue = one branch (`feat/...`, `content/...`, `fix/...`, `docs/...`) = one PR whose description
+  starts with `Resolve #<n>`, so the issue closes on merge; tick the issue's checklist as items are done.
+  Small commits in Conventional Commits with a pt-BR description, e.g. `feat(hoje): card Continue de onde parou`.
+- A new decision for Letícia becomes an issue labeled "tipo: decisão", assigned to her, in the milestone
+  "Decisões e insumos da Letícia"; label the blocked issues "aguardando decisão". The repo is public: no exam
+  dates, grades or personal data in issues.
 - End: add a handoff entry at the TOP of the log in ANDAMENTO.md (date, who, what was done, decisions,
   next step); keep the last 10 entries and move older ones to `docs/historico.md`; update "Estado atual" and
   your own "Próximos passos"; commit, push, open a PR to `main`. Before the PR: `git pull --rebase origin main`;

@@ -77,6 +77,51 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** a regra era começar pela disciplina em curso com a prova mais próxima, mas todas as provas do semestre já tinham passado (a última foi em 08/12). Preparar o semestre seguinte deixa o conteúdo pronto antes das aulas. A Mecânica dos Fluidos é a base da aerodinâmica e do CFD, e tem muita conta para o SymPy conferir.
 - **Consequência:** a ordem dos outros cinco pode mudar quando saírem as datas de prova; as datas não entram no repositório. A Letícia marca as matrículas no próprio app.
 
+## D29 · 10/12/2026 · Etapas em issues do GitHub
+- **Decisão:** a pedido da Letícia, cada etapa do plano, cada pacote e cada decisão ou insumo dela tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas já feitas ficaram em issues fechadas (#17 a #26), ligadas aos PRs. O PR de cada etapa traz `Resolve #` com o número da issue, que fecha sozinha no merge.
+- **Por quê:** deixar o projeto organizado, descritivo e auditável, etapa por etapa.
+- **Consequência:** a fila do `ANDAMENTO.md` cita as issues, na ordem; o estado vivo e a passagem de bastão continuam no `ANDAMENTO.md`. Issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela. Decisão nova vira issue com o rótulo "tipo: decisão", atribuída à Letícia. O repositório é público: datas de prova, notas e dados pessoais não entram em issues.
+
+## D30 · 10/12/2026 · Prova de inglês principal: Duolingo English Test (E04)
+- **Decisão:** a trilha de inglês geral (ID-1) prepara primeiro para o Duolingo English Test, com meta 115.
+- **Por quê:** escolha da Letícia na issue #28; a meta de 115 já estava no plano (C12).
+- **Consequência:** a ID-1 (#75) deixa de esperar decisão. As outras provas do C12 podem entrar depois, como preparação extra.
+
+## D31 · 10/12/2026 · Lista final de Aeronáutica e critério da certificação (E05)
+- **Decisão:** as 7 disciplinas propostas continuam, com a AER-7 Compósitos opcional, e entra a AER-8 Regulamentação e certificação aeronáutica. Cada disciplina se conclui com a teoria estudada, um acerto mínimo em N3 e N4 e um projeto aplicado; o certificado sai só com todos os critérios cumpridos.
+- **Por quê:** escolha da Letícia na issue #29.
+- **Consequência:** os pacotes AER-1 a AER-7 (#63 a #69) deixam de esperar decisão, e a AER-8 ganhou a issue #79 e a linha no `conteudo/trilhas.json`. O valor do acerto mínimo é proposto na 5.2 (#56) e confirmado pela Letícia no PR. A AER-8 usa só regulamentos públicos, nada de processo interno da Embraer (C04).
+
+## D32 · 10/12/2026 · Licenças de Ansys e MATLAB: versões de estudante ou da universidade (E03)
+- **Decisão:** a prática de FEA e de MATLAB/Simulink usa versões de estudante ou licenças da universidade; as trilhas SW-2 e SW-5 seguem o plano original, com Ansys Mechanical e MATLAB/Simulink.
+- **Por quê:** escolha da Letícia na issue #27.
+- **Consequência:** a SW-2 (#71) e a SW-5 (#74) deixam de esperar decisão; o caminho só com ferramentas gratuitas sai do escopo delas.
+
+## D33 · 10/12/2026 · Meta de mandarim: HSK 2 em 2027, com prova (E06)
+- **Decisão:** a trilha de mandarim (ID-3) mira o HSK 2 em 2027, com prova.
+- **Por quê:** escolha da Letícia na issue #30.
+- **Consequência:** a ID-3 (#77) deixa de esperar decisão e segue o formato do HSK 2, com simulados. Com a E06, todas as pendências E01 a E06 estão resolvidas.
+
+## D34 · 10/12/2026 · Ícone novo; contraste da EESC e meta da semana mantidos
+- **Decisão:** o ícone do app muda para um mais bonito, que lembre um app de estudos universitário. Os segmentos da EESC continuam como estão (2,95:1 no claro, só como reforço do texto), e a meta da semana continua sendo a soma das metas diárias.
+- **Por quê:** escolhas da Letícia na issue #33.
+- **Consequência:** issue #80, com 2 ou 3 propostas de ícone para a Letícia escolher no PR; sem logotipo ou marca da USP, da EESC ou de terceiros.
+
+## D35 · 10/12/2026 · App configurável para outras pessoas
+- **Decisão:** a 5.7 "Minhas trilhas" entra no escopo: cada pessoa escolhe as próprias trilhas.
+- **Por quê:** escolha da Letícia na issue #34, que completa o "configurável depois" da D18.
+- **Consequência:** a 5.7 (#61) entra na fila, no fim do Bloco 5, antes do ponto de controle final.
+
+## D36 · 10/12/2026 · Sincronização automática entre aparelhos
+- **Decisão:** a 5.6 entra no escopo: os dados sincronizam sozinhos entre o iPhone e o computador, com um repositório privado só de dados e um token guardado só no aparelho (D17).
+- **Por quê:** escolha da Letícia na issue #35.
+- **Consequência:** a 5.6 (#60) entra na fila. Na hora, a Letícia cria o repositório privado e o token com acesso só a ele, com um passo a passo; o "Levar/Trazer dados" continua como reserva.
+
+## D37 · 10/12/2026 · Raio-X e datas de prova passam pelo Claude do Projeto
+- **Decisão:** a Letícia manda as provas antigas, as listas, a bibliografia e as datas de prova só ao Claude do Projeto, no claude.ai, que é privado. O Claude faz o Raio-X de cada disciplina e publica num comentário da issue do pacote só a análise, em palavras nossas: tópicos mais cobrados, tipos e estrutura das questões, nível, armadilhas comuns e a bibliografia (título, edição e capítulos), sem reproduzir questões e sem nome de professor. Das datas, publica só a ordem dos pacotes, na #31.
+- **Por quê:** o repositório é público; esses materiais têm direitos autorais (D23) ou são dados pessoais (D28).
+- **Consequência:** o material em si nunca entra no GitHub. O colega lê os comentários da issue do pacote antes de escrever o N4. A #32 marca as disciplinas com Raio-X publicado.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.

@@ -70,9 +70,9 @@ Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6
 
 **Bloco 4 · Desempenho e notas.** 4.1 notas e média com a nota necessária (C) · 4.2 desempenho por conteúdo, matéria e nível (C) · 4.3 resumos do dia, da semana e do mês (C) · 4.4 estudo × nota (L) · 4.5 tempo de foco ideal (C).
 
-**Bloco 5 · Trilhas e extras.** 5.1 vídeos com playlists conferidas (L) · 5.2 Aeronáutica e certificação, AD02 (L) · 5.3 Softwares e prompts do Copilot, AD03 (L) · 5.4 Idiomas com nivelamento (C) · 5.5 mapa de competências, AD01 (C) · 5.6 sincronização opcional (C) · 5.7 "Minhas trilhas", quando decidirem tornar o app configurável (C).
+**Bloco 5 · Trilhas e extras.** 5.1 vídeos com playlists conferidas (L) · 5.2 Aeronáutica e certificação, AD02 (L) · 5.3 Softwares e prompts do Copilot, AD03 (L) · 5.4 Idiomas com nivelamento (C) · 5.5 mapa de competências, AD01 (C) · 5.6 sincronização opcional (C) · 5.7 "Minhas trilhas" (C; no escopo desde a D35).
 
-**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-7, lista ainda pendente em E05), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
+**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-8, D31), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
 
 ## 7. Formato do pacote (fechado na 3.1)
 Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
@@ -94,7 +94,7 @@ Os detalhes estão no `conteudo/LEIAME.md`.
 
 ## 9. Fluxo Git
 1. A `main` é protegida: só recebe pull request aprovado e com a validação passando. O Pages publica a partir dela.
-2. Uma tarefa, uma branch: `feat/hoje-continue`, `content/sel0410-unidade-1`, `fix/...`, `docs/...`.
+2. Cada etapa tem uma issue (D29). Uma issue, uma branch, um PR: `feat/hoje-continue`, `content/sel0410-unidade-1`, `fix/...`, `docs/...`; o PR traz `Resolve #` com o número da issue.
 3. Commits pequenos no padrão Conventional Commits, com descrição em português: `feat(hoje): card Continue de onde parou`.
 4. Pull request com o modelo do repositório; revisão rápida da outra pessoa; merge com squash; branch apagada.
 5. Ritual de sessão: começar com `git pull` e o ANDAMENTO.md; terminar com a passagem de bastão, commit, push e pull request.
@@ -103,4 +103,4 @@ Os detalhes estão no `conteudo/LEIAME.md`.
 Uma sessão por sub-etapa ou pacote, em janelas de 5 horas diferentes. Dias úteis entre 5h e 11h do horário do Pacífico gastam a janela mais rápido (10h às 16h em Brasília até março de 2027). Com duas filas em paralelo, o limite de cada pessoa rende o dobro de trabalho no total. Desde a D26, a fila é uma só e o ritmo é o do limite semanal do colega.
 
 ## 11. Pendências
-E03 licenças de Ansys e MATLAB/Simulink (antes de SW-2 e SW-5) · E04 prova de inglês principal (antes de ID-1) · E05 lista final de Aeronáutica (antes do primeiro AER) · E06 meta de mandarim (antes de ID-3).
+Nenhuma das pendências E01 a E06: as últimas foram resolvidas em 10/12/2026, E03 (D32), E04 (D30), E05 (D31) e E06 (D33). As decisões e os insumos em aberto da Letícia estão no marco "Decisões e insumos da Letícia" das issues.

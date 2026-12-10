@@ -192,7 +192,7 @@ Objetivo geral: formar uma engenheira mecânica com ênfase em aeronáutica, com
 ## E. Pendências (decidir na etapa indicada)
 - **E01** Grade curricular do catálogo: a vigente para quem ingressa em 2027 ou a do vínculo atual. Sub-etapa 1.3. Resolvida em D11.
 - **E02** Critério de um elo da corrente (meta diária mínima). Proposta na 1.6. Resolvida em D12.
-- **E03** Acesso a licenças de Ansys e MATLAB/Simulink. Antes dos pacotes SW-2 e SW-5.
-- **E04** Prova de proficiência principal (DET, C1 Advanced, IELTS ou TOEFL). Antes do pacote ID-1.
-- **E05** Lista final de disciplinas de aeronáutica (proposta no roadmap). Antes do primeiro pacote AER.
-- **E06** Meta de mandarim (nível HSK e se haverá prova). Antes do pacote ID-3.
+- **E03** Acesso a licenças de Ansys e MATLAB/Simulink. Antes dos pacotes SW-2 e SW-5. Resolvida em D32 (`docs/DECISOES.md`).
+- **E04** Prova de proficiência principal (DET, C1 Advanced, IELTS ou TOEFL). Antes do pacote ID-1. Resolvida em D30 (`docs/DECISOES.md`).
+- **E05** Lista final de disciplinas de aeronáutica (proposta no roadmap). Antes do primeiro pacote AER. Resolvida em D31 (`docs/DECISOES.md`).
+- **E06** Meta de mandarim (nível HSK e se haverá prova). Antes do pacote ID-3. Resolvida em D33 (`docs/DECISOES.md`).
