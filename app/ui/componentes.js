@@ -40,8 +40,7 @@ export function vitrine(tela) {
     <h2>Linha tocável</h2>
     <ul class="lista">
       <li><a class="linha" href="#revisoes"><span class="linha-icone">${raw(ic.revisoes)}</span><span class="linha-texto"><span class="linha-titulo">Revisões de hoje</span><span class="linha-sub">4 cartões, de 2 disciplinas</span></span><span class="linha-dir">12 min</span></a></li>
-      <li><a class="linha" href="#estudar/SEM0169"><span class="linha-texto"><span class="linha-titulo">Sistemas de Controle</span><span class="linha-sub">SEM0169 · 6º período</span></span><span class="linha-dir">4 h 29</span></a></li>
-      <li class="linha"><a class="linha-texto" href="#estudar/SEM0169"><span class="linha-titulo">Sistemas de Controle</span><span class="linha-sub">SEM0169 · 4 créditos aula</span></a><label class="marcar"><input type="checkbox" checked><span class="oculto">Matriculada em Sistemas de Controle</span></label></li>
+      <li><a class="linha" href="#estudar"><span class="linha-texto"><span class="linha-titulo">Sistemas de Controle</span><span class="linha-sub">SEM0169 · 6º período</span></span><span class="linha-dir">4 h 29</span></a></li>
     </ul>
     <h2>Continue de onde parou</h2>
     <section class="continuar" data-area="eesc">
