@@ -40,7 +40,7 @@ export function montar(tela) {
     try {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([await exportar()], { type: "application/json" }));
-      a.download = `app-estudos-${diaKey()}.json`;
+      a.download = `app-estudos-backup-${diaKey()}.json`;  // "backup" no nome: o .gitignore barra *backup*.json, e a cópia nunca sobe para o repositório
       a.click();
       try { localStorage.setItem(ULTIMO, String(Date.now())); } catch { /* sem armazenamento local */ }
       avisa(`Cópia pronta: ${a.download}. Guarde o arquivo fora deste aparelho.`);
