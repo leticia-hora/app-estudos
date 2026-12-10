@@ -33,6 +33,21 @@ Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conte
   - a resposta de cada questão `numero`;
   - que toda questão numérica tem conta e que o `pacote.json` bate com os arquivos.
 
+## O que a validação confere sozinha
+Em todo pull request:
+- **`ferramentas/validar.py`:**
+  - confere o formato acima, com a função de `ferramentas/pacote.py`:
+    - os campos do `pacote.json`, com o `id` igual ao da pasta e a `area` igual à da área;
+    - as unidades, sem `.md` sobrando ou faltando;
+    - as figuras citadas, que precisam existir e ter descrição;
+    - as questões: o `id` único, o nível, o tipo, as alternativas, a resposta e a tolerância;
+    - as figuras sem cor escrita e com `role="img"` e `<title>`;
+    - o `fontes.md`;
+  - roda o `verificacao.py`.
+- **`testes/pacotes.test.mjs`:** compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades e das questões, e acusa um `$` sem par.
+
+O `verificacao.py` de cada pacote cuida só das contas.
+
 ## Regras
 - Toda fórmula e resposta numérica tem um assert no `verificacao.py` do pacote (SymPy). A validação roda esse arquivo em todo pull request.
 - Escrito por nós, com as fontes citadas no `fontes.md`. Nada copiado de livros, apostilas, slides ou provas.

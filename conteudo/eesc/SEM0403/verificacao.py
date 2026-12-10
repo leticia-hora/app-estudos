@@ -1,5 +1,6 @@
 """Verificação do pacote SEM0403 no SymPy: as fórmulas das unidades, os exemplos dos textos e todas as
-respostas numéricas das questões. A validação (ferramentas/validar.py) roda este arquivo em todo PR.
+respostas numéricas das questões. A validação (ferramentas/validar.py) roda este arquivo em todo PR; o formato
+do pacote é conferido à parte, pelo ferramentas/pacote.py.
 Uso: python3 verificacao.py (de dentro da pasta do pacote)
 """
 import json
@@ -69,25 +70,14 @@ respostas = {
 }
 assert perto(torque, 0.617), "q04: o torque citado na resolução"
 
-pacote = json.loads((AQUI / "pacote.json").read_text(encoding="utf-8"))
-unidades = [u["id"] for t in pacote["topicos"] for u in t["unidades"]]
-vistas, ids = set(), set()
+# o formato das questões (ids, níveis, alternativas) é conferido pelo ferramentas/pacote.py; aqui, só as contas
+vistas = set()
 for arq in sorted((AQUI / "questoes").glob("*.json")):
-    assert arq.stem in unidades, f"{arq.name}: não há unidade com esse id no pacote.json"
     for q in json.loads(arq.read_text(encoding="utf-8")):
-        assert q["id"] not in ids, f"id repetido: {q['id']}"
-        ids.add(q["id"])
-        assert q["nivel"] in ("N1", "N2", "N3", "N4"), q["id"]
-        if q["tipo"] == "escolha":
-            assert 0 <= q["resposta"] < len(q["alternativas"]), q["id"]
-        else:
-            assert q["tipo"] == "numero", q["id"]
+        if q["tipo"] == "numero":
             assert q["id"] in respostas, f"{q['id']}: resposta numérica sem conta no SymPy"
             assert perto(q["resposta"]["valor"], respostas[q["id"]]), (q["id"], q["resposta"]["valor"], float(respostas[q["id"]]))
             vistas.add(q["id"])
 assert vistas == set(respostas), f"contas sem questão: {set(respostas) - vistas}"
-
-for u in unidades:
-    assert (AQUI / "unidades" / f"{u}.md").exists(), f"falta unidades/{u}.md"
 
 print(f"SEM0403: {len(exemplos)} exemplos e {len(respostas)} respostas conferidos no SymPy.")

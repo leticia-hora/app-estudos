@@ -1,13 +1,15 @@
 """Validação do repositório. Roda nos pull requests e deve rodar antes de cada PR.
 
 Uso: python3 ferramentas/validar.py
-Confere: arquivos proibidos, segredos, JSON válido, catálogo, trilhas, pacotes e a verificação no SymPy de cada pacote.
+Confere: arquivos proibidos, segredos, JSON válido, catálogo, trilhas, o formato de cada pacote e a verificação no SymPy dele.
 """
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from pacote import conferir_pacote
 
 RAIZ = Path(__file__).resolve().parent.parent
 IGNORAR = {".git", "node_modules", "_site"}
@@ -82,7 +84,7 @@ else:
         if not t.get("codigo") or not t.get("nome"):
             erros.append(f"conteudo/trilhas.json: trilha {i} sem código ou nome")
 
-# 5. Pacotes de conteúdo: pacote.json obrigatório e verificacao.py (SymPy) passando
+# 5. Pacotes de conteúdo: o formato da 3.1 (ferramentas/pacote.py) e o verificacao.py (SymPy) passando
 pacotes = 0
 for area in AREAS:
     base = RAIZ / "conteudo" / area
@@ -90,14 +92,10 @@ for area in AREAS:
         continue
     for pasta in sorted(p for p in base.iterdir() if p.is_dir()):
         pacotes += 1
-        meta = pasta / "pacote.json"
-        if not meta.exists():
-            erros.append(f"{rel(pasta)}: falta pacote.json")
+        problemas = conferir_pacote(pasta, area)
+        erros += problemas
+        if problemas and not (pasta / "pacote.json").exists():
             continue
-        info = dados.get(rel(meta), {})
-        for campo in ("id", "titulo", "area"):
-            if not info.get(campo):
-                erros.append(f"{rel(meta)}: falta '{campo}'")
         verif = pasta / "verificacao.py"
         if verif.exists():
             r = subprocess.run([sys.executable, verif.name], capture_output=True, text=True, cwd=pasta)

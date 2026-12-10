@@ -20,6 +20,8 @@ jobs:
         run: pip install -r ferramentas/requirements.txt
       - name: Regras, conteúdo e SymPy
         run: python ferramentas/validar.py
+      - name: Teste do validador de pacotes
+        run: python ferramentas/validar_teste.py
       - name: Contraste do design (WCAG AA)
         run: python ferramentas/contraste.py
       - name: Testes do app

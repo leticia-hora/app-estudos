@@ -29,7 +29,8 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
   questoes, revisoes, notas, desempenho, idiomas, competencias, dados).
 - `conteudo/`: `catalogos/`, `trilhas.json`, and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.
-- `ferramentas/`: `validar.py`, `contraste.py`, `gerar_indice.py`, `catalogo/` (catalog scripts from Block 1).
+- `ferramentas/`: `validar.py` (with `pacote.py`, the pack-format check, and its test `validar_teste.py`), `contraste.py`,
+  `gerar_indice.py`, `catalogo/` (catalog scripts from Block 1).
 - `testes/`: Node tests (`*.test.mjs`).
 - `docs/`: PLANO.md, DECISOES.md, DESIGN.md, historico.md, kickoff-colega.md, referencia/.
 
