@@ -1,0 +1,123 @@
+/* componentes.css · os componentes do docs/DESIGN.md §5, só com tokens.
+   A página #componentes do app mostra cada um com dados de exemplo (app/ui/componentes.js). */
+
+/* Cor da área: data-area="eesc|aeronautica|softwares|idiomas" num componente define --area, --area-suave e --area-texto */
+[data-area="eesc"] { --area: var(--area-eesc); --area-suave: var(--area-eesc-suave); --area-texto: var(--area-eesc-texto); }
+[data-area="aeronautica"] { --area: var(--area-aeronautica); --area-suave: var(--area-aeronautica-suave); --area-texto: var(--area-aeronautica-texto); }
+[data-area="softwares"] { --area: var(--area-softwares); --area-suave: var(--area-softwares-suave); --area-texto: var(--area-softwares-texto); }
+[data-area="idiomas"] { --area: var(--area-idiomas); --area-suave: var(--area-idiomas-suave); --area-texto: var(--area-idiomas-texto); }
+
+/* Botões: o principal é um por tela; o secundário tem contorno; o de ícone sempre leva aria-label */
+.botao, .botao-2 {
+  display: flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  min-height: var(--alvo-min); padding: 0 var(--esp-6);
+  border-radius: var(--raio-pilula); font-weight: var(--peso-medio); text-align: center; text-decoration: none; cursor: pointer;
+}
+.botao { min-height: calc(var(--esp-10) + var(--esp-2)); border: 0; background: var(--cor-primaria); color: var(--cor-primaria-texto); }
+.botao-2 { border: 1.5px solid var(--cor-primaria); background: none; color: var(--cor-primaria); }
+.botao-2:hover { background: var(--cor-primaria-suave); }
+.botao:disabled, .botao-2:disabled { cursor: default; border-color: transparent; background: var(--cor-superficie-2); color: var(--cor-texto-2); }
+@media (min-width: 600px) { .botao, .botao-2 { width: fit-content; } }  /* largura total só no celular */
+.botao-icone {
+  display: inline-grid; place-items: center; width: var(--alvo-min); height: var(--alvo-min); padding: 0;
+  border: 0; border-radius: var(--raio-pilula); background: none; color: var(--cor-texto);
+}
+.botao-icone:hover { background: var(--cor-superficie-2); }
+.botao-icone svg, .linha-icone svg { width: var(--esp-5); height: var(--esp-5); }
+
+/* Linha tocável: ícone, título, subtítulo e tempo à direita */
+.lista { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.linha {
+  display: flex; align-items: center; gap: var(--esp-3); width: 100%;
+  min-height: calc(var(--esp-10) + var(--esp-4)); padding: var(--esp-3) var(--esp-4);
+  border: 0; border-radius: var(--raio-md); background: var(--cor-superficie); box-shadow: var(--sombra-card);
+  color: var(--cor-texto); text-align: start; text-decoration: none;
+}
+.linha:hover { background: var(--cor-superficie-2); }
+.linha-icone {
+  display: grid; place-items: center; flex: none; width: var(--esp-10); height: var(--esp-10);
+  border-radius: var(--raio-sm); background: var(--area-suave, var(--cor-primaria-suave)); color: var(--area-texto, var(--cor-primaria));
+}
+.linha-texto { flex: 1; }
+.linha-titulo { display: block; font-weight: var(--peso-medio); }
+.linha-sub, .linha-dir { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.linha-sub { display: block; }
+.linha-dir { white-space: nowrap; }
+
+/* Card */
+.card {
+  display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-5);
+  border-radius: var(--raio-lg); background: var(--cor-superficie); box-shadow: var(--sombra-card);
+}
+
+/* Pílula de área: o ponto da cor e o nome escrito (a cor nunca é o único sinal) */
+.pilula-area {
+  display: inline-flex; align-items: center; gap: var(--esp-2); width: fit-content; padding: var(--esp-1) var(--esp-3);
+  border-radius: var(--raio-pilula); background: var(--cor-superficie); color: var(--cor-texto);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio);
+}
+.pilula-area::before { content: ""; width: var(--esp-2); height: var(--esp-2); border-radius: var(--raio-pilula); background: var(--area, var(--cor-primaria)); }
+
+/* Segmentos de progresso: feito na cor da área, o atual em tom médio, o restante em branco */
+.segmentos { display: flex; gap: var(--esp-1); }
+.segmentos span { flex: 1; height: var(--esp-2); border-radius: var(--raio-pilula); background: var(--cor-superficie); }
+.segmentos .feito, .segmentos .atual { background: var(--area, var(--cor-primaria)); }
+.segmentos .atual { opacity: .45; }
+
+/* Card "Continue de onde parou" */
+.continuar {
+  display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-6);
+  border-radius: var(--raio-xl); background: var(--area-suave, var(--cor-primaria-suave));
+}
+.continuar-titulo { font-size: var(--titulo-md); }
+.continuar-meta { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+
+/* Semana: anel até a meta, a frase e os sete dias */
+.semana { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--esp-4) var(--esp-5); }
+.semana > .dias { grid-column: 1 / -1; }
+.anel { position: relative; display: grid; place-items: center; width: calc(2 * var(--esp-10) + var(--esp-4)); aspect-ratio: 1; }
+.anel svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 9; stroke-linecap: round; }
+.anel .trilho { stroke: var(--cor-superficie-2); }
+.anel .feito { stroke: var(--cor-primaria); }
+.anel-valor { position: relative; font-family: var(--fonte-titulo); font-size: var(--titulo-sm); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); text-align: center; }
+.anel-valor small { display: block; font-family: var(--fonte-texto); font-size: var(--texto-xs); font-weight: var(--peso-normal); color: var(--cor-texto-2); }
+.dias {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--esp-2); margin: 0; padding: 0; list-style: none;
+  color: var(--cor-texto-2); font-size: var(--texto-xs); text-align: center;
+}
+.dias li::before {
+  content: ""; display: block; width: 100%; max-width: var(--esp-8); aspect-ratio: 1; margin: 0 auto var(--esp-1);
+  border: 1.5px solid var(--cor-texto-2); border-radius: calc(var(--raio-sm) / 2);
+}
+.dias .estudou::before { border-color: var(--cor-primaria); background: var(--cor-primaria); }
+.dias .hoje { color: var(--cor-primaria); font-weight: var(--peso-forte); }
+.dias .hoje::before { border: 2px solid var(--cor-primaria); }
+.dias .futuro::before { border-color: transparent; background: var(--cor-superficie-2); }
+
+/* "Para hoje": blocos 2 × 2 com o fundo suave da área */
+.blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
+.bloco {
+  display: flex; flex-direction: column; gap: var(--esp-1); min-height: calc(3 * var(--esp-10)); padding: var(--esp-4);
+  border-radius: var(--raio-lg); background: var(--area-suave, var(--cor-primaria-suave)); color: var(--cor-texto); text-decoration: none;
+}
+.bloco-area { color: var(--area-texto, var(--cor-primaria)); font-size: var(--texto-xs); font-weight: var(--peso-forte); }
+.bloco-titulo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: var(--peso-medio); }
+.bloco-tempo { margin-top: auto; color: var(--cor-texto-2); font-size: var(--texto-sm); }
+
+/* Campos: sempre com <label>; 16 px no texto, para o iPhone não dar zoom ao tocar */
+.campo { display: grid; gap: var(--esp-1); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.campo :is(input, select, textarea) {
+  min-height: var(--alvo-min); padding: var(--esp-2) var(--esp-3); border: 1.5px solid transparent; border-radius: var(--raio-sm);
+  background: var(--cor-superficie-2); font-size: var(--texto-base); font-weight: var(--peso-normal);
+}
+.campo :is(input, select, textarea):focus { border-color: var(--cor-primaria); }
+.campo input[type="search"] { appearance: none; }
+.campo ::placeholder { color: var(--cor-texto-2); }
+.marcar { display: flex; align-items: center; gap: var(--esp-3); min-height: var(--alvo-min); cursor: pointer; }
+.marcar input { flex: none; width: var(--esp-5); height: var(--esp-5); margin: 0; accent-color: var(--cor-primaria); }
+
+/* Caixa neutra (prévias e detalhes), nota em texto secundário e o "só para leitor de tela" */
+.caixa { display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-4); border-radius: var(--raio-md); background: var(--cor-superficie-2); }
+.nota { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oculto:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }

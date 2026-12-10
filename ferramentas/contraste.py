@@ -40,6 +40,7 @@ for area in ("eesc", "aeronautica", "softwares", "idiomas"):
         ("cor-texto", f"area-{area}-suave", 4.5),
         ("cor-texto-2", f"area-{area}-suave", 4.5),
         (f"area-{area}", "cor-fundo", 3.0),
+        (f"area-{area}", "cor-superficie", 3.0),  # ponto da pílula e segmento feito ao lado do branco
     ]
 
 falhas = 0
