@@ -82,6 +82,21 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** deixar o projeto organizado, descritivo e auditável, etapa por etapa.
 - **Consequência:** a fila do `ANDAMENTO.md` cita as issues, na ordem; o estado vivo e a passagem de bastão continuam no `ANDAMENTO.md`. Issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela. Decisão nova vira issue com o rótulo "tipo: decisão", atribuída à Letícia. O repositório é público: datas de prova, notas e dados pessoais não entram em issues.
 
+## D30 · 10/12/2026 · Prova de inglês principal: Duolingo English Test (E04)
+- **Decisão:** a trilha de inglês geral (ID-1) prepara primeiro para o Duolingo English Test, com meta 115.
+- **Por quê:** escolha da Letícia na issue #28; a meta de 115 já estava no plano (C12).
+- **Consequência:** a ID-1 (#75) deixa de esperar decisão. As outras provas do C12 podem entrar depois, como preparação extra.
+
+## D31 · 10/12/2026 · Lista final de Aeronáutica e critério da certificação (E05)
+- **Decisão:** as 7 disciplinas propostas continuam, com a AER-7 Compósitos opcional, e entra a AER-8 Regulamentação e certificação aeronáutica. Cada disciplina se conclui com a teoria estudada, um acerto mínimo em N3 e N4 e um projeto aplicado; o certificado sai só com todos os critérios cumpridos.
+- **Por quê:** escolha da Letícia na issue #29.
+- **Consequência:** os pacotes AER-1 a AER-7 (#63 a #69) deixam de esperar decisão, e a AER-8 ganhou a issue #79 e a linha no `conteudo/trilhas.json`. O valor do acerto mínimo é proposto na 5.2 (#56) e confirmado pela Letícia no PR. A AER-8 usa só regulamentos públicos, nada de processo interno da Embraer (C04).
+
+## D32 · 10/12/2026 · Licenças de Ansys e MATLAB: versões de estudante ou da universidade (E03)
+- **Decisão:** a prática de FEA e de MATLAB/Simulink usa versões de estudante ou licenças da universidade; as trilhas SW-2 e SW-5 seguem o plano original, com Ansys Mechanical e MATLAB/Simulink.
+- **Por quê:** escolha da Letícia na issue #27.
+- **Consequência:** a SW-2 (#71) e a SW-5 (#74) deixam de esperar decisão; o caminho só com ferramentas gratuitas sai do escopo delas.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.

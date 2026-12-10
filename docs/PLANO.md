@@ -72,7 +72,7 @@ Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6
 
 **Bloco 5 · Trilhas e extras.** 5.1 vídeos com playlists conferidas (L) · 5.2 Aeronáutica e certificação, AD02 (L) · 5.3 Softwares e prompts do Copilot, AD03 (L) · 5.4 Idiomas com nivelamento (C) · 5.5 mapa de competências, AD01 (C) · 5.6 sincronização opcional (C) · 5.7 "Minhas trilhas", quando decidirem tornar o app configurável (C).
 
-**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-7, lista ainda pendente em E05), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
+**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-8, D31), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
 
 ## 7. Formato do pacote (fechado na 3.1)
 Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
@@ -103,4 +103,4 @@ Os detalhes estão no `conteudo/LEIAME.md`.
 Uma sessão por sub-etapa ou pacote, em janelas de 5 horas diferentes. Dias úteis entre 5h e 11h do horário do Pacífico gastam a janela mais rápido (10h às 16h em Brasília até março de 2027). Com duas filas em paralelo, o limite de cada pessoa rende o dobro de trabalho no total. Desde a D26, a fila é uma só e o ritmo é o do limite semanal do colega.
 
 ## 11. Pendências
-E03 licenças de Ansys e MATLAB/Simulink (antes de SW-2 e SW-5) · E04 prova de inglês principal (antes de ID-1) · E05 lista final de Aeronáutica (antes do primeiro AER) · E06 meta de mandarim (antes de ID-3).
+E06 meta de mandarim (antes de ID-3, issue #30). Resolvidas em 10/12/2026: E03 (D32), E04 (D30) e E05 (D31). As decisões e os insumos em aberto da Letícia estão no marco "Decisões e insumos da Letícia" das issues.

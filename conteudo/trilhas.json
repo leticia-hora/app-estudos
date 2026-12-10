@@ -1,5 +1,5 @@
 {
-"origem": "02-roadmap.md, Fase 2 (lista proposta; aeronáutica pendente E05)",
+"origem": "02-roadmap.md, Fase 2 (lista final de aeronáutica na D31)",
 "trilhas": [
 {
 "area": "aeronautica",
@@ -44,6 +44,12 @@
 "base": ""
 },
 {
+"area": "aeronautica",
+"codigo": "AER-8",
+"nome": "Regulamentação e certificação aeronáutica",
+"base": "Regulamentos públicos: RBAC 23 e 25, 14 CFR Parts 23 e 25, CS-23 e CS-25"
+},
+{
 "area": "softwares",
 "codigo": "SW-1",
 "nome": "CATIA V5",
@@ -53,7 +59,7 @@
 "area": "softwares",
 "codigo": "SW-2",
 "nome": "FEA no Ansys Mechanical",
-"base": "Depende de licença (pendência E03)"
+"base": "Versão de estudante ou licença da universidade (D32)"
 },
 {
 "area": "softwares",
@@ -71,13 +77,13 @@
 "area": "softwares",
 "codigo": "SW-5",
 "nome": "MATLAB e Simulink",
-"base": "Depende de licença (pendência E03)"
+"base": "Versão de estudante ou licença da universidade (D32)"
 },
 {
 "area": "idiomas",
 "codigo": "ID-1",
 "nome": "Inglês geral (A2 a C1)",
-"base": "Com preparação para a prova de proficiência (E04)"
+"base": "Com preparação para o Duolingo English Test, meta 115 (D30)"
 },
 {
 "area": "idiomas",
