@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do Bloco 2 concluído
+Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); 3.3 Teste-se em revisão
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -14,6 +14,7 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 - Cronômetro e constância (2.5): o cronômetro (`#cronometro`, pela aba Hoje ou por "Estudar agora" na disciplina) com pausa, interrupções, foco de 1 a 5 e duração ajustável no fim; uma faixa no topo das telas enquanto há sessão em andamento; registrar à mão, editar e apagar sessões; em **Progresso**, a semana (anel até a soma das metas diárias e os sete dias), o mês, a meta diária e as sessões recentes.
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
 - Leitor de unidades (3.2): na página da disciplina com pacote, a seção Teoria lista os tópicos e as unidades; cada unidade (`#unidade/<código>/<id>`) mostra a área, os segmentos, "Unidade k de n", o texto, as figuras no tema e as fórmulas no KaTeX. "Marquei como lida" grava na loja `leitura` (banco na versão 2), que vai junto em "Levar meus dados"; a tela Hoje continua pela próxima unidade. O pacote abre offline depois da primeira visita à disciplina.
+- Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados".
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
@@ -24,12 +25,11 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
 2. Reunir as provas antigas, as listas e a bibliografia das disciplinas do semestre seguinte e mandar ao Claude do Projeto, no claude.ai; mandar também as datas de prova, quando saírem (D37). Nada disso vai para o GitHub: o Claude publica só o Raio-X, em palavras nossas, na issue de cada pacote, e a ordem dos pacotes na #31.
-3. Escolher no PR da #80 uma das propostas de ícone novo (D34).
-4. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
+3. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -49,6 +49,31 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 10/12/2026 · Colega, com o Claude Code (3.3)
+- Feito: Bloco 3.3, o Teste-se (issue #37).
+  - **`app/features/questoes/teste.js`**, só lógica pura: lê o número digitado (vírgula, ponto e milhar), corrige a escolha pelo índice e o número pela tolerância relativa do pacote, e monta o registro da tentativa.
+  - **`app/features/questoes/tela.js`:** o bloco Teste-se no fim da unidade, no lugar da nota "chega na próxima etapa".
+    - cada questão num card, com "Questão k de n", o nível (N1 conceito a N4 nível de prova) e o selo "verificada" nas numéricas, que o `verificacao.py` confere no SymPy (C05);
+    - escolha com as alternativas em linhas de 44 px ou mais; número num campo que aceita vírgula, com a unidade no rótulo;
+    - "Quão seguro você está?", com Chutei, Em dúvida e Sabia, nenhuma marcada, antes do resultado;
+    - "Conferir" sem resposta ou sem confiança pede o que falta e não grava;
+    - o retorno vem na hora: "Certo!" em `--cor-sucesso` ou "Ainda não." em `--cor-atencao`, nunca vermelho, com a resposta certa, a resolução e a próxima ação; o foco vai para o retorno.
+  - **Dados:** a loja `tentativas` (`{ id: "SEM0403:q09:<fim>", pacote, unidade, questao, nivel, acertou, resposta, confianca, tempoMs, em }`), com o banco na versão 3; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a lista vazia. O tempo conta do primeiro toque na questão até "Conferir". O importador da v0.5 não mudou.
+  - **Também:** a página da disciplina baixa as questões junto do pacote, para o Teste-se abrir offline; a fórmula longa dentro de uma frase quebra linha depois do = e do + (antes, presa à pontuação, passava da tela no WebKit); exemplo em `#componentes`; dois pares novos no `contraste.py` (texto sobre o fundo do retorno).
+  - **Testes:** `teste-se.test.mjs` (14 casos, com as 12 questões reais da SEM0403) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, no claro e no escuro, com `prefers-reduced-motion`, as 12 questões, dos dois tipos e dos quatro níveis, respondidas certas e erradas:
+    - o aviso sem resposta, o retorno, o foco, os alvos de 44 px e nenhuma rolagem lateral;
+    - as 12 tentativas gravadas e de volta num aparelho limpo por "Trazer dados";
+    - a unidade 4 com o Teste-se offline;
+    - a regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com o `docs/PLANO.md`, R09, R17, C05, D27 e o `docs/DESIGN.md` §5: duas divergências, no PR para a Letícia decidir (a escala de confiança e as questões discursivas).
+- Decisões:
+  - A confiança tem três opções, Chutei, Em dúvida e Sabia (gravadas como 1, 2 e 3), como no `docs/DESIGN.md` §5; a issue pedia de 1 a 5. É a divergência 1 do PR.
+  - O selo "verificada" vai só nas questões numéricas, as que têm conta no SymPy; as de escolha são conceituais.
+  - Sem discursivas: o formato da 3.1 tem só escolha e número. É a divergência 2 do PR.
+  - Cada tentativa é um registro novo; a fila de revisão (3.4) e o caderno de erros (3.5) vão ler a loja `tentativas`.
+- Próximo passo: a Letícia revisa o PR e decide as duas divergências; no iPhone, responde o Teste-se de uma unidade da SEM0403, no claro e no escuro. O colega segue com a #38 (SEM0403, tópicos 3 a 9), lendo antes os comentários da issue (Raio-X, D37).
 
 ### 10/12/2026 · Colega, com o Claude Code (ícone novo)
 - Feito: o ícone novo (issue #80, D34). No PR #82 saíram três propostas, com prévia numa tela de início com papel de parede claro e escuro; a Letícia escolheu a **B · Capelo**:
@@ -150,8 +175,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: Bloco 2.4, em `app/features/disciplinas/`. `catalogo.js`, só lógica pura: carrega o catálogo (`conteudo/catalogos/eesc-18063.json`), junta as 63 obrigatórias com a matrícula dos registros e com as disciplinas adicionadas pelo código, busca sem acento, agrupa por período, acha o que cada disciplina "abre caminho para" e confere a disciplina adicionada (código de 7 letras ou números, nome, período e créditos). `tela.js`: Estudar mostra as matriculadas, com o tempo já estudado; o catálogo (`#catalogo`) tem busca, filtro por período, a caixa "matriculada" em cada linha e "Adicionar pelo código"; a página da disciplina (`#estudar/<código>`) mostra a matrícula, o tempo estudado (total, últimos 7 dias e última sessão), os requisitos, o que ela abre caminho para, as sessões recentes e, nas adicionadas, "Remover do app". Os registros seguem o formato da v0.5, então a matrícula importada aparece direto. O catálogo, o `calc.js` e os módulos novos entraram na `CASCA`. Teste novo: `testes/disciplinas.test.mjs` (19 casos, com o catálogo do repositório e registros sintéticos). Conferido no Chrome, só com dados sintéticos: backup v0.5 importado (as matriculadas e o tempo aparecem em Estudar); marcar e desmarcar no catálogo e na página (continua depois de recarregar e sai no arquivo de "Levar meus dados", com o `desde`); adicionar pelo código (inválido, do catálogo e certo); remover a adicionada (vira lápide); código desconhecido; tudo offline; 360 px e 1280 px, claro e escuro, alvos de 44 px. Conferido com R13, R14, D11 e o `docs/PLANO.md`: sem divergências.
 - Decisões: a matrícula se marca direto na linha do catálogo, como na v0.5, para o começo de semestre ser rápido; a página tem a mesma caixa. "Adicionar pelo código" e "Remover do app" abrem num `<details>`, sem janela. As abas de conteúdo da disciplina (teoria, questões, revisões, vídeos e notas) ainda são uma nota: chegam nos Blocos 3 e 4. O voltar da página leva a Estudar.
 - Próximo passo: a Letícia revisa os PRs #8 e #9 e depois este, que depende do #9. O colega segue com a 2.5 (cronômetro e constância), começando pelo plano curto.
-
-### 09/12/2026 · Colega, com o Claude Code (2.3)
-- Feito: Bloco 2.3. `app/ui/componentes.css`, só com tokens: botões principal, secundário e de ícone; linha tocável; card; pílula de área; segmentos; card "Continue de onde parou"; Semana (anel até a meta, sete dias e a frase); "Para hoje" 2 × 2; campos; caixa. `app/ui/componentes.js`: a marcação dos que não são só CSS (`segmentos`, `anel` e `semana`) e a página `#componentes`, com dados de exemplo e fora das abas. Os estilos provisórios saíram do `index.html`; o tamanho dos títulos e a cor dos links foram para o `base.css`, junto de um `[hidden]` que vale mesmo em componente com `display` próprio (o tropeço da caixa da 2.2). Teste novo: `testes/componentes.test.mjs` (9 casos). Par novo no contraste: a cor de cada área sobre `cor-superficie` (72 combinações). Conferido no Chrome em 360 px e 1280 px, claro e escuro: sem rolagem lateral, alvos de 44 px ou mais (o principal com 48), foco visível, "Seus dados" igual a antes, tudo abre offline. À parte, no PR #8: a cópia de "Levar meus dados" volta a se chamar `app-estudos-backup-AAAA-MM-DD.json`, que o `.gitignore` barra (`*backup*.json`); com o nome da 2.2, uma cópia salva na pasta do repositório podia subir. A Letícia ajustou a regra da `main` em 09/12: até então ela não exigia aprovação nem o `validar`; agora são 1 aprovação, `validar` e merge só com squash, e as branches se apagam depois do merge.
-- Decisões: Unidade de estudo, Teste-se e Resumo de fim de sessão (§5) ficam para a 3.2, a 3.3 e a 3.6, onde ganham dados; é divergência do plano, registrada no PR para a Letícia decidir. A cor da área entra por `data-area` no componente. O segmento atual é a cor da área com transparência. A cor da EESC sobre o fundo suave da EESC dá 2,95:1 no claro, abaixo dos 3:1 de marca gráfica; os segmentos ficam só como reforço (`aria-hidden`), porque o texto "Unidade 3 de 5" diz o mesmo.
-- Próximo passo: a Letícia revisa o PR #8 e o da 2.3; depois do merge, confere `#componentes` no iPhone. O colega segue com a 2.4, começando pelo plano curto.

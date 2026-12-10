@@ -26,6 +26,7 @@ Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conte
     - em `escolha`, `alternativas` e a `resposta` como o índice da certa, a partir de 0;
     - em `numero`, a `resposta` como `{ "valor", "unidade", "tolerancia" }`, com a tolerância relativa (0.02 = 2%);
   - `enunciado` e `resolucao`, no mesmo Markdown das unidades.
+  - as `alternativas` são de uma linha só: fórmula com `$...$` e `**negrito**`.
 - `figuras/*.svg`: desenhadas por nós, com `role="img"` e `<title>`. Sem cor escrita: só `currentColor` e as variáveis da área (`var(--area-eesc)`, `var(--area-eesc-suave)`…), porque o leitor coloca o SVG dentro da página e ele herda o tema claro ou escuro.
 - `fontes.md`: o programa da disciplina e a bibliografia consultados, com data, e os valores de tabela usados.
 - `verificacao.py`: roda de dentro da pasta e termina com erro se algo falhar. Confere:
