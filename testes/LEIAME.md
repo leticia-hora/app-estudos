@@ -12,5 +12,6 @@ TZ=America/Sao_Paulo node testes/calc.test.mjs
 - `componentes.test.mjs`: a marcação de `app/ui/componentes.js`: os segmentos (feitos, o atual e os restantes), o anel da meta (fica entre vazio e cheio, sem quebrar com meta zero) e os dias da semana, com o estado de cada dia escrito para o leitor de tela.
 - `disciplinas.test.mjs`: o catálogo e a matrícula de `app/features/disciplinas/catalogo.js`, com o catálogo do repositório e registros sintéticos: a junção das obrigatórias com as adicionadas, a busca sem acento, os períodos, "abre caminho para", a matrícula (com o `desde`) e a conferência da disciplina adicionada pelo código.
 - `cronometro.test.mjs`: a sessão de estudo de `app/features/cronometro/sessao.js`: pausas fora do tempo medido, a pausa aberta que fecha no fim, a sessão que conta no dia em que começou, o foco obrigatório e a duração que só diminui no fim, e o registro à mão e a edição (dia no futuro, duração de 1 a 600 min, editar guarda o id).
+- `hoje.test.mjs`: as sugestões da tela Hoje em `app/features/hoje/sugestoes.js`: a última sessão, os blocos "Para hoje" (só matriculadas, as menos estudadas em 7 dias primeiro, no máximo 4) e o lembrete semanal de backup.
 
 Os testes de tela do Bloco 1 dependiam do banco do artifact e estão em `legado/bloco1/testes/` só como referência.
