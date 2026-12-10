@@ -1,5 +1,5 @@
 /* tela.js — Estudar: as disciplinas matriculadas, o catálogo da EESC (R13, R14, D11) e a página de cada disciplina */
-import { H, raw, ic, plural, dur, dataCurta, diaKey, somaDias, hora } from "../../core/util.js";
+import { H, raw, ic, plural, dur, dataCurta, diaKey, somaDias, hora, esperar } from "../../core/util.js";
 import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total, porDisciplina } from "../../core/calc.js";
 import { carregar, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
@@ -10,22 +10,12 @@ const periodo = d => d.periodo ? `${d.periodo}º período` : "sem período";
 const opcoesPeriodo = Array.from({ length: 10 }, (_, i) => H`<option value="${i + 1}">${i + 1}º período</option>`);
 const diaDa = s => s.dia || diaKey(s.inicio);
 
-// catálogo, registros e sessões; quem chama confere se a pessoa ainda está na mesma tela antes de desenhar
+// catálogo, registros e sessões
 async function carregarTudo() {
   const [cat, regs, sessoes] = await Promise.all([carregar(), listar("disciplinas"), listar("sessoes")]);
   return { cat, lista: juntar(cat.disciplinas, regs), sessoes };
 }
-async function abrir(tela, topo) {
-  const aqui = location.hash;
-  tela.innerHTML = H`${topo}<p class="nota">Carregando…</p>`.s;
-  try {
-    const x = await carregarTudo();
-    return location.hash === aqui ? x : null;
-  } catch (e) {
-    if (location.hash === aqui) tela.innerHTML = H`${topo}<p class="nota">Não consegui abrir as disciplinas (${e?.message || "erro"}). Confira a internet e abra de novo.</p>`.s;
-    return null;
-  }
-}
+const abrir = (tela, topo) => esperar(tela, topo, carregarTudo(), "Não consegui abrir as disciplinas");
 
 // marca ou desmarca a matrícula; se a gravação falhar, a caixa volta como estava
 async function marcar(caixa, d, avisa) {
@@ -124,6 +114,7 @@ async function pagina(tela, codigo) {
     ${voltar}
     <h1>${d.nome}</h1>
     <p class="nota">${d.codigo} · ${periodo(d)} · ${creditos(d)} · ${d.ch || 0} h${d.origem === "manual" ? " · adicionada por você" : ""}</p>
+    <a class="botao" href="#cronometro/${d.codigo}">Estudar agora</a>
     <label class="marcar"><input type="checkbox" data-mat${d.matriculada ? raw(" checked") : ""}>Estou matriculada</label>
     <p class="nota" role="status" data-status></p>
     <div class="card">

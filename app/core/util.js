@@ -42,6 +42,19 @@ export const uid = (p = "") => p + agora().toString(36) + Math.random().toString
 export const clone = x => x == null ? x : JSON.parse(JSON.stringify(x));
 export const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 export const semAcento = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// tela que depende de dados: mostra "Carregando…", espera e devolve os dados; devolve null se a pessoa já foi para
+// outra tela (para não desenhar por cima dela) ou se deu erro (a mensagem fica na tela, abaixo de `topo`)
+export async function esperar(tela, topo, promessa, erro = "Não consegui abrir esta tela") {
+  const aqui = location.hash;
+  tela.innerHTML = H`${topo}<p class="nota">Carregando…</p>`.s;
+  try {
+    const x = await promessa;
+    return location.hash === aqui ? x : null;
+  } catch (e) {
+    if (location.hash === aqui) tela.innerHTML = H`${topo}<p class="nota">${erro} (${e?.message || "erro"}). Confira a internet e abra de novo.</p>`.s;
+    return null;
+  }
+}
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // ícones de linha (stroke = currentColor)
