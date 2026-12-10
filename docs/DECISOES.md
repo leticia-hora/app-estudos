@@ -105,7 +105,7 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 ## D34 · 10/12/2026 · Ícone novo; contraste da EESC e meta da semana mantidos
 - **Decisão:** o ícone do app muda para um mais bonito, que lembre um app de estudos universitário. Os segmentos da EESC continuam como estão (2,95:1 no claro, só como reforço do texto), e a meta da semana continua sendo a soma das metas diárias.
 - **Por quê:** escolhas da Letícia na issue #33.
-- **Consequência:** issue #80, com 2 ou 3 propostas de ícone para a Letícia escolher no PR; sem logotipo ou marca da USP, da EESC ou de terceiros.
+- **Consequência:** issue #80, com 2 ou 3 propostas de ícone para a Letícia escolher no PR; sem logotipo ou marca da USP, da EESC ou de terceiros. No PR #82, ela escolheu a B: capelo de formatura em branco sobre a cor primária.
 
 ## D35 · 10/12/2026 · App configurável para outras pessoas
 - **Decisão:** a 5.7 "Minhas trilhas" entra no escopo: cada pessoa escolhe as próprias trilhas.

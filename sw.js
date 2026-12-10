@@ -36,6 +36,7 @@ const CASCA = [
   "app/ui/icones/icone-180.png",
   "app/ui/icones/icone-192.png",
   "app/ui/icones/icone-512.png",
+  "app/ui/icones/icone-maskable-512.png",
   "app/vendor/fonts/figtree-latin-400-normal.woff2",
   "app/vendor/fonts/figtree-latin-600-normal.woff2",
   "app/vendor/fonts/figtree-latin-700-normal.woff2",
