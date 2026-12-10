@@ -22,7 +22,7 @@ ok(novos.find(r => r.id === 'd').updatedAt === 2, 'mesclar: registro repetido no
 ok(ids(mesclar([{ id: 'x', updatedAt: 1 }], [{ id: 'x', apagado: true, updatedAt: 2 }])) === 'x', 'mesclar: lápide mais nova apaga o registro');
 ok(mesclar([], []).length === 0, 'mesclar: arquivo vazio não grava nada');
 
-// importador da v0.5, no formato de legado/bloco1/LEIAME.md (montado aqui, sintético)
+// importador da v0.5, no formato descrito no deV05 de app/core/backup.js (montado aqui, sintético)
 const v05 = {
   app: 'app-estudos', formato: 1, exportadoEm: '2026-11-30T12:00:00.000Z',
   config: { metas: [{ desde: '0000-00-00', min: 30 }], em: 100 },
