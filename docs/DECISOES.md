@@ -117,6 +117,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** escolha da Letícia na issue #35.
 - **Consequência:** a 5.6 (#60) entra na fila. Na hora, a Letícia cria o repositório privado e o token com acesso só a ele, com um passo a passo; o "Levar/Trazer dados" continua como reserva.
 
+## D37 · 10/12/2026 · Raio-X e datas de prova passam pelo Claude do Projeto
+- **Decisão:** a Letícia manda as provas antigas, as listas, a bibliografia e as datas de prova só ao Claude do Projeto, no claude.ai, que é privado. O Claude faz o Raio-X de cada disciplina e publica num comentário da issue do pacote só a análise, em palavras nossas: tópicos mais cobrados, tipos e estrutura das questões, nível, armadilhas comuns e a bibliografia (título, edição e capítulos), sem reproduzir questões e sem nome de professor. Das datas, publica só a ordem dos pacotes, na #31.
+- **Por quê:** o repositório é público; esses materiais têm direitos autorais (D23) ou são dados pessoais (D28).
+- **Consequência:** o material em si nunca entra no GitHub. O colega lê os comentários da issue do pacote antes de escrever o N4. A #32 marca as disciplinas com Raio-X publicado.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
