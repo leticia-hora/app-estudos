@@ -30,6 +30,8 @@ const CASCA = [
   "app/features/hoje/tela.js",
   "app/ui/icones/icone.svg",
   "app/ui/icones/icone-180.png",
+  "app/ui/icones/icone-192.png",
+  "app/ui/icones/icone-512.png",
   "app/vendor/fonts/figtree-latin-400-normal.woff2",
   "app/vendor/fonts/figtree-latin-600-normal.woff2",
   "app/vendor/fonts/figtree-latin-700-normal.woff2",
