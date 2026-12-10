@@ -179,5 +179,34 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 .teoria:not(:empty) { margin-top: var(--esp-6); }
 .teoria h3 { margin-top: var(--esp-3); font-size: var(--texto-base); }
 .tex-junto { white-space: nowrap; }
+.tex-junto .katex { white-space: normal; }  /* a fórmula longa ainda quebra depois do = e do +; só a pontuação fica presa */
 .tex[data-bloco] { overflow-x: auto; overflow-y: hidden; }
 .tex[data-bloco] .katex-display { margin: 0; padding: var(--esp-1) 0; }
+
+/* Teste-se (3.3): a questão num card, as alternativas como linhas tocáveis, a confiança e o retorno (nunca vermelho) */
+.teste-se { display: flex; flex-direction: column; gap: var(--esp-4); }
+.teste-se:not(:empty) { margin-top: var(--esp-6); }
+.questao { gap: var(--esp-4); }
+.questao-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.selo { padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula); background: var(--cor-primaria-suave); color: var(--cor-primaria); font-size: var(--texto-xs); font-weight: var(--peso-medio); }
+.questao-enunciado { display: flex; flex-direction: column; gap: var(--esp-3); font-size: var(--texto-leitura); }
+.questao-resposta { display: flex; flex-direction: column; gap: var(--esp-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+.alternativa {
+  display: flex; align-items: center; gap: var(--esp-3); min-height: var(--alvo-min); padding: var(--esp-3) var(--esp-4);
+  border: 1.5px solid var(--cor-linha); border-radius: var(--raio-md); cursor: pointer;
+}
+.alternativa input { flex: none; width: var(--esp-5); height: var(--esp-5); margin: 0; accent-color: var(--cor-primaria); }
+.alternativa:has(input:checked) { border-color: var(--cor-primaria); background: var(--cor-primaria-suave); }
+.alternativa:has(input:focus-visible) { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+.alternativa.certa { border-color: var(--cor-sucesso); background: var(--cor-sucesso-suave); }
+.questao-resposta:disabled .alternativa, .questao-resposta:disabled .escolha input { cursor: default; }
+.retorno { display: flex; flex-direction: column; gap: var(--esp-3); }
+.retorno:empty { display: none; }
+.retorno[data-res] { padding: var(--esp-4); border-radius: var(--raio-md); }
+.retorno[data-res="certo"] { background: var(--cor-sucesso-suave); }
+.retorno[data-res="ainda"] { background: var(--cor-atencao-suave); }
+.retorno-titulo { font-weight: var(--peso-forte); }
+.retorno[data-res="certo"] .retorno-titulo { color: var(--cor-sucesso); }
+.retorno[data-res="ainda"] .retorno-titulo { color: var(--cor-atencao); }
+.retorno:focus { outline: none; }
+.retorno:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }

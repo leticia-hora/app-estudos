@@ -32,6 +32,7 @@ PARES = [
     ("cor-texto", "cor-primaria-suave", 4.5), ("cor-texto-2", "cor-primaria-suave", 4.5), ("cor-primaria", "cor-primaria-suave", 4.5),
     ("cor-primaria", "cor-superficie-2", 4.5),
     ("cor-sucesso", "cor-sucesso-suave", 4.5), ("cor-atencao", "cor-atencao-suave", 4.5),
+    ("cor-texto", "cor-sucesso-suave", 4.5), ("cor-texto", "cor-atencao-suave", 4.5), ("cor-texto-2", "cor-sucesso-suave", 4.5), ("cor-texto-2", "cor-atencao-suave", 4.5),  # o texto do retorno do Teste-se
     ("cor-foco", "cor-fundo", 3.0),
 ]
 for area in ("eesc", "aeronautica", "softwares", "idiomas"):

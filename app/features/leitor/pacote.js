@@ -6,7 +6,7 @@ export const FIGURA = /^!\[([^\]]*)\]\(\.\.\/figuras\/([\w-]+\.svg)\)$/;
 
 // texto de uma linha: $…$ vira fórmula (o código TeX fica como texto até o KaTeX desenhar); **…** vira negrito.
 // A pontuação logo depois da fórmula fica presa a ela, para não começar a linha seguinte
-const linha = s => s.split(/(\$[^$]+\$[,.;:)]*)/).map((p, i) => {
+export const linha = s => s.split(/(\$[^$]+\$[,.;:)]*)/).map((p, i) => {
   if (i % 2 === 0) return esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const fim = p.lastIndexOf("$"), tex = p.slice(0, fim + 1), pont = p.slice(fim + 1);
   const f = `<span class="tex" data-tex="${esc(tex.slice(1, -1))}">${esc(tex)}</span>`;

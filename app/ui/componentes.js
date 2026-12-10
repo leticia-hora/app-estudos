@@ -66,6 +66,17 @@ export function vitrine(tela) {
       </header>
       <p>O texto da unidade vem em tamanho de leitura, com <strong>negrito</strong> nos conceitos e a figura logo antes do conceito que ela mostra.</p>
     </article>
+    <h2>Teste-se</h2>
+    <div class="card questao">
+      <p class="questao-meta"><span>Questão 1 de 3 · N2, aplicação</span><span class="selo">verificada</span></p>
+      <div class="questao-enunciado" id="ex-enun"><p>Qual é a pressão manométrica a 10 m de profundidade no mar? Dê a resposta em kPa.</p></div>
+      <fieldset class="questao-resposta" aria-labelledby="ex-enun" disabled>
+        <label class="campo">Sua resposta, em kPa<input inputmode="decimal" value="98,1"></label>
+        <fieldset class="escolha"><legend>Quão seguro você está?</legend><div class="escolha-opcoes">${["Chutei", "Em dúvida", "Sabia"].map((c, i) => H`<label><input type="radio" name="ex-conf" value="${i + 1}"${i === 1 ? raw(" checked") : ""}><span>${c}</span></label>`)}</div></fieldset>
+      </fieldset>
+      <div class="retorno" data-res="ainda"><p class="retorno-titulo">Ainda não.</p><p><strong>Resposta certa:</strong> 100,55 kPa</p><p>Com a água do mar, ρ = 1025 kg/m³, e não 1000.</p></div>
+    </div>
+    <div class="retorno" data-res="certo"><p class="retorno-titulo">Certo!</p><p>A pressão depende só da profundidade e do fluido.</p></div>
     <h2>Semana</h2>
     <section class="card semana">
       ${anel(190 / 300, "3 h 10", "de 5 h")}

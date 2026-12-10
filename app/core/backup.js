@@ -3,7 +3,9 @@
 
 // cada registro tem id e updatedAt (ms); apagar vira lápide { apagado: true }, para a exclusão viajar na mesclagem
 // leitura: as unidades lidas (3.2), { id: "<pacote>:<unidade>", pacote, unidade, lidaEm }
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura"];
+// tentativas: o Teste-se (3.3), { id: "<pacote>:<questão>:<fim em base 36>", pacote, unidade, questao, nivel, acertou,
+// resposta, confianca (1 Chutei, 2 Em dúvida, 3 Sabia), tempoMs, em }
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);

@@ -1,0 +1,32 @@
+/* teste.js — o Teste-se (3.3, R09, R17): corrige a resposta e monta o registro da tentativa (loja "tentativas").
+   Lógica pura, sem DOM e sem rede, testada no Node. Formato das questões em conteudo/LEIAME.md. */
+
+// "Quão seguro você está?", gravada como 1, 2 e 3 (docs/DESIGN.md §5)
+export const CONFIANCA = ["Chutei", "Em dúvida", "Sabia"];
+export const NIVEIS = { N1: "conceito", N2: "aplicação", N3: "várias etapas", N4: "nível de prova" };
+
+// o selo "verificada" (C05): a resposta numérica passou pelo verificacao.py do pacote, no SymPy
+export const verificada = q => q.tipo === "numero";
+
+// número digitado: "100,6", "100.6", "1.234,5", "-2,5e3"; com vírgula, o ponto é o separador de milhar. NaN se não for número
+export function lerNumero(texto) {
+  let s = String(texto).trim().replace(/\s/g, "");
+  s = s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s;
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN;
+}
+
+// resposta: o índice da alternativa (escolha) ou o número já lido (numero); tolerância relativa
+export const corrigir = (q, resposta) => q.tipo === "escolha"
+  ? resposta === q.resposta
+  : Math.abs(resposta - q.resposta.valor) <= q.resposta.tolerancia * Math.abs(q.resposta.valor);
+
+// a resposta certa, escrita para o retorno
+export const respostaCerta = q => q.tipo === "escolha"
+  ? q.alternativas[q.resposta]
+  : `${String(q.resposta.valor).replace(".", ",")} ${q.resposta.unidade}`;
+
+// o registro de uma tentativa; o id junta o pacote, a questão e o fim em base 36, para cada tentativa ficar com o seu
+export const tentativa = ({ pacote, unidade, q, resposta, confianca, inicio, fim }) => ({
+  id: `${pacote}:${q.id}:${fim.toString(36)}`, pacote, unidade, questao: q.id, nivel: q.nivel,
+  acertou: corrigir(q, resposta), resposta, confianca, tempoMs: Math.max(0, fim - inicio), em: fim,
+});

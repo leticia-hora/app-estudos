@@ -5,6 +5,7 @@ import { listar, gravar } from "../../core/dados.js";
 import { desenharFormulas, KATEX } from "../../core/formulas.js";
 import { segmentos } from "../../ui/componentes.js";
 import { markdown, figuras, unidades, idLeitura } from "./pacote.js";
+import { testeSe } from "../questoes/tela.js";
 
 // ponytail: só a área EESC tem pacotes por enquanto; as outras trilhas chegam no Bloco 5
 export const pastaPacote = codigo => `conteudo/eesc/${codigo}/`;
@@ -27,6 +28,7 @@ export async function baixarPacote(codigo, pacote) {
   const css = await texto(KATEX + "katex.min.css");
   const fontes = [...css.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)].map(m => KATEX + m[1]);
   const textos = await Promise.all(unidades(pacote).map(u => texto(`${base}unidades/${u.id}.md`)));
+  await Promise.all(unidades(pacote).map(u => fetch(`${base}questoes/${u.id}.json`)));  // unidade sem questões dá 404, e tudo bem
   const figs = new Set(textos.flatMap(figuras).map(f => `${base}figuras/${f}`));
   await Promise.all([KATEX + "katex.min.js", ...fontes, ...figs].map(u => fetch(u)));
 }
@@ -68,7 +70,7 @@ export async function montarUnidade(tela, [codigo = "", id = ""] = []) {
       </header>
       ${raw(markdown(x.md))}
     </article>
-    <p class="nota">O Teste-se desta unidade chega na próxima etapa.</p>
+    <section class="teste-se" data-teste-se></section>
     <button type="button" class="botao" data-lida>${seguinte ? "Marquei como lida, próxima unidade" : "Marquei como lida, voltar à disciplina"}</button>
     <p class="nota" role="status" data-status></p>`.s;
   tela.querySelector("[data-lida]").onclick = async () => {
@@ -78,7 +80,10 @@ export async function montarUnidade(tela, [codigo = "", id = ""] = []) {
     } catch (e) { tela.querySelector("[data-status]").textContent = `Não salvou (${e?.message || "erro"}). Tente de novo.`; }
   };
   const artigo = tela.querySelector(".unidade");
-  await Promise.all([desenharFiguras(artigo, pastaPacote(codigo)), desenharFormulas(artigo)]);
+  await Promise.all([
+    desenharFiguras(artigo, pastaPacote(codigo)), desenharFormulas(artigo),
+    testeSe(tela.querySelector("[data-teste-se]"), { pacote: codigo, unidade: u.id, pasta: pastaPacote(codigo) }).catch(() => {}),
+  ]);
 }
 
 // a seção "Teoria" da página da disciplina: tópicos e unidades, cada unidade a um toque
