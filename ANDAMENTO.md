@@ -13,8 +13,9 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 - Disciplinas (2.4): em **Estudar**, as matriculadas, com o tempo já estudado; o catálogo da EESC (as 63 obrigatórias do currículo 18063), com a matrícula em cada linha e "Adicionar pelo código"; a página de cada disciplina, com o tempo estudado, os requisitos e as sessões recentes.
 - Cronômetro e constância (2.5): o cronômetro (`#cronometro`, pela aba Hoje ou por "Estudar agora" na disciplina) com pausa, interrupções, foco de 1 a 5 e duração ajustável no fim; uma faixa no topo das telas enquanto há sessão em andamento; registrar à mão, editar e apagar sessões; em **Progresso**, a semana (anel até a soma das metas diárias e os sete dias), o mês, a meta diária e as sessões recentes.
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
+- Leitor de unidades (3.2): na página da disciplina com pacote, a seção Teoria lista os tópicos e as unidades; cada unidade (`#unidade/<código>/<id>`) mostra a área, os segmentos, "Unidade k de n", o texto, as figuras no tema e as fórmulas no KaTeX. "Marquei como lida" grava na loja `leitura` (banco na versão 2), que vai junto em "Levar meus dados"; a tela Hoje continua pela próxima unidade. O pacote abre offline depois da primeira visita à disciplina.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
-- Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX. O app ainda não mostra os pacotes; o leitor chega na 3.2. A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
+- Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D37. Detalhes em `docs/DECISOES.md`.
@@ -28,7 +29,7 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #36 3.2 Leitor de unidades · #80 Ícone novo (D34; pequeno, pode entrar a qualquer momento) · #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #80 Ícone novo (D34; pequeno, pode entrar a qualquer momento) · #37 3.3 Teste-se · #38 SEM0403, tópicos 3 a 9 · #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -48,6 +49,27 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); ponto de controle do B
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 10/12/2026 · Colega, com o Claude Code (3.2)
+- Feito: Bloco 3.2, o leitor de unidades (issue #36).
+  - **`app/features/leitor/pacote.js`**, só lógica pura: o Markdown das unidades (o pedaço do `conteudo/LEIAME.md`) vira HTML com escape; a pontuação logo depois de uma fórmula fica presa a ela, para não começar a linha seguinte. Também a ordem das unidades, "Unidade k de n" dentro do tópico e a próxima não lida.
+  - **`app/features/leitor/tela.js`:** a unidade em `#unidade/<código>/<id>`, com voltar, pílula da área, segmentos, o texto em tamanho de leitura, as figuras (o SVG entra na página e herda o tema; a descrição fica na `<figure>`) e as fórmulas. "Marquei como lida" grava e abre a seguinte; na última, volta para a disciplina. A página da disciplina ganhou a seção Teoria, com cada unidade a um toque, e baixa o pacote inteiro em segundo plano (unidades, figuras, o KaTeX e as fontes dele), para o service worker guardar.
+  - **`app/core/formulas.js`:** o `math.js` antigo, agora com o KaTeX de `app/vendor/katex/`, carregado só nas telas com fórmula. A fórmula destacada larga rola dentro dela, sem rolagem lateral na página.
+  - **Progresso:** a loja `leitura` (`{ id: "SEM0403:01-…", pacote, unidade, lidaEm }`), com o banco na versão 2; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a leitura vazia.
+  - **Hoje:** "Continue de onde parou" aponta para a próxima unidade, com os segmentos e "Unidade k de n", quando a última leitura é mais recente que a última sessão; senão, fica como antes.
+  - **Testes:** `leitor.test.mjs` (15 casos, com as 4 unidades reais da SEM0403) e a loja nova no `backup.test.mjs`. A varredura ganhou as telas do pacote e das unidades. A regressão e a varredura ignoram o 404 do `pacote.json`, que é a disciplina ainda sem pacote.
+  - **Conferido:**
+    - no Chromium (360 px) e no WebKit com perfil de iPhone, no claro e no escuro, as 4 unidades, com as 75 fórmulas desenhadas, sem erro do KaTeX, e as 3 figuras;
+    - sem rolagem lateral, com o botão de 48 px;
+    - marcar as quatro como lidas, a tela Hoje apontando para a próxima, "Levar meus dados" com a leitura e a unidade 4 abrindo offline;
+    - a regressão passou nas 119 verificações, e a varredura (360 e 1280 px) achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com o `docs/PLANO.md`, R15, R16, D13 e D27: sem divergências. O bloco Teste-se dentro da unidade é da 3.3.
+- Decisões:
+  - Um pacote é achado pelo `conteudo/eesc/<código>/pacote.json`; a resposta 404 quer dizer "ainda sem pacote", e o `conteudo/indice.json` continua só na publicação.
+  - Os segmentos e "Unidade k de n" contam as unidades do tópico.
+  - O card Hoje escolhe entre a leitura e a sessão pela mais recente.
+  - Este PR saiu da branch do #78, por causa do `ANDAMENTO.md`. Depois do merge do #78, o colega refaz a base na `main`.
+- Próximo passo: a Letícia revisa o #78 e depois este PR; no iPhone, abre a SEM0403 em **Estudar → Catálogo → SEM0403**, lê uma unidade no claro e no escuro e confere com o modo avião. O colega segue com o ícone novo (#80) e depois a 3.3 (#37).
 
 ### 10/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
 - Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 63 issues (#17 a #77, #79 e #80) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 44 do colega (Blocos 3 a 5 e pacotes, com a AER-8 e o ícone novo); 9 de decisão ou insumo da Letícia, 7 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
@@ -124,8 +146,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: Bloco 2.2. `app/core/dados.js` guarda os dados no IndexedDB do aparelho (banco `app-estudos`, versão 1, com as lojas `sessoes`, `disciplinas` e `config`); todo registro tem `id` e `updatedAt`, e apagar grava uma lápide, para a exclusão também viajar no arquivo. `app/core/backup.js`, só lógica pura: formato do arquivo (formato 2), leitura com validação, mesclagem registro a registro (vale o `updatedAt` maior; no empate, fica o do aparelho) e importador da v0.5 (sessão movida de mês: vale a viva). Tela "Seus dados" (`#dados`, dentro de Progresso): "Levar meus dados" baixa `app-estudos-AAAA-MM-DD.json`; "Trazer dados" mostra o resumo do arquivo, grava tudo numa transação só e diz quantos registros entraram. Testes: `testes/backup.test.mjs` (18 casos, só dados sintéticos), e o `casca.test.mjs` agora segue os `import` dos módulos. Conferido no Chrome: v0.5 sintético importado (5 registros), a mesma importação de novo (nenhum entra), cópia baixada, banco apagado e cópia trazida de volta (5 registros), tudo offline também; 360 px e 1280 px, claro e escuro, alvos de 44 e 48 px, foco visível. Conferido com o `docs/PLANO.md` e a D17: sem divergências.
 - Decisões: a data do último backup fica no `localStorage` do aparelho, e não no registro `config`; no `config`, um "Levar meus dados" feito antes de importar a v0.5 deixaria o `config` novo mais recente que as metas antigas, e elas não entrariam. A tela fica em Progresso, sem aba nova (o `docs/DESIGN.md` prevê quatro abas). Os botões `.botao` e `.botao-2` do `index.html` são provisórios, até os componentes da 2.3. O app pede ao navegador para não apagar os dados sozinho (`navigator.storage.persist()`). Par novo no contraste: `cor-primaria` sobre `cor-superficie-2` (64 combinações).
 - Próximo passo: a Letícia revisa; se quiser, testa a importação no computador. O lembrete semanal de backup (D17) entra na tela Hoje, na 2.7, a partir da data do último backup. O colega segue com a 2.3.
-
-### 07/12/2026 · Colega, com o Claude Code
-- Feito: saiu do `CLAUDE.md` a "Legacy note" sobre `calc.js` e `util.js`, que já são módulos ES desde a 2.1. Conferido depois do merge do PR #5: o "Publicar no Pages" e o `validar` passaram sem o aviso do Node 20.
-- Decisões: nenhuma nova.
-- Próximo passo: a Letícia revisa e aprova. O colega segue com a 2.2, começando por um plano curto.
