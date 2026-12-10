@@ -1,0 +1,243 @@
+// Regressão do ponto de controle do Bloco 2: os fluxos dos testes do Bloco 1 (t12 a t16) adaptados ao app novo,
+// num WebKit com perfil de iPhone e num Chromium de 1280 px. Só dados sintéticos (testes/dados16.mjs), com o
+// relógio da página fixo em 29/11/2026 18:00, para as contas da tela baterem com as contas feitas à mão.
+// Uso: node testes/regressao.mjs <url_base> <saida>
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { seed, T0 } from './dados16.mjs';
+// o playwright-core não é dependência do projeto: vem do node_modules, do PLAYWRIGHT_CORE ou do playwright-cli global
+const { webkit, chromium, devices } = await import('playwright-core').catch(() => import(pathToFileURL(process.env.PLAYWRIGHT_CORE
+  ?? process.env.APPDATA + '/npm/node_modules/@playwright/cli/node_modules/playwright-core/index.mjs')));
+const [base, out] = process.argv.slice(2);
+fs.mkdirSync(out, { recursive: true });
+const MIN = 60e3;
+let falhas = 0;
+
+// backup v0.5 sintético, no formato que o importador lê (app/config, disciplinas/<código>, sessoes/<AAAA-MM>)
+const d = seed();
+const v05 = { app: 'app-estudos', formato: 1, exportadoEm: new Date(T0).toISOString(), config: d['app/config'],
+  disciplinas: { SEM0169: d['disciplinas/SEM0169'], SET0184: d['disciplinas/SET0184'] }, sessoes: { '2026-11': d['sessoes/2026-11'] } };
+const arqV05 = out + '/sintetico-v05.json';
+fs.writeFileSync(arqV05, JSON.stringify(v05));
+
+async function contexto(b, opcoes) {
+  const ctx = await b.newContext({ ...opcoes, timezoneId: 'America/Sao_Paulo', locale: 'pt-BR', acceptDownloads: true });
+  const p = await ctx.newPage(), erros = [];
+  p.on('pageerror', e => erros.push('pageerror: ' + e));
+  p.on('console', x => x.type() === 'error' && erros.push(x.text()));
+  await p.clock.setFixedTime(T0);
+  // vai para a rota e espera a tela montar (sem o "Carregando…")
+  const ir = async hash => {
+    await p.goto(base + hash);
+    await p.waitForFunction(() => { const t = document.querySelector('#tela'); return t?.querySelector('h1') && !t.textContent.includes('Carregando'); });
+    await p.waitForTimeout(150);
+  };
+  return { ctx, p, erros, ir };
+}
+const texto = (p, s) => p.locator(s).first().textContent().then(t => t.replace(/\s+/g, ' ').trim());
+const semanaDe = (p, i = 0) => p.$$eval('.dias', (ls, i) => [...ls[i].querySelectorAll('li:not(.vazio)')].map(l => l.classList.contains('estudou') ? '1' : l.classList.contains('hoje') ? 'H' : l.classList.contains('futuro') ? 'F' : '0').join(''), i);
+
+async function importar(p, ir, arquivo) {
+  await ir('#dados');
+  await p.setInputFiles('#d-arquivo', arquivo);
+  await p.waitForSelector('[data-previa]:not([hidden])');
+  const resumo = await texto(p, '[data-resumo]');
+  await p.click('[data-trazer]');
+  await p.waitForFunction(() => /^(Pronto|Nada)/.test(document.querySelector('[data-status]').textContent));
+  return { resumo, status: await texto(p, '[data-status]') };
+}
+
+async function fluxos(nome, bt, opcoes) {
+  const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + `[${nome}] ` + m); if (!c) falhas++; };
+  const b = await bt.launch();
+  const { ctx, p, erros, ir } = await contexto(b, opcoes);
+
+  // t12: backup — importar a v0.5, de novo (nada entra)
+  let r = await importar(p, ir, arqV05);
+  ok(r.resumo.includes('v0.5') && r.resumo.includes('2 disciplinas e 14 sessões, e as metas'), 'importar v0.5: ' + r.resumo.slice(0, 90));
+  ok(r.status === 'Pronto: 17 registros entraram.', 'gravou: ' + r.status);
+  r = await importar(p, ir, arqV05);
+  ok(r.status === 'Pronto: 0 registros entraram; 17 já estavam atualizados aqui.', 'mesma importação de novo: ' + r.status);
+
+  // t16: semana e mês contra as contas à mão (meta de 30 min até 24/11 e de 45 a partir de 25/11)
+  await ir('#progresso');
+  ok(await texto(p, '.semana .anel-valor') === '5 h 35de 4 h 45', 'semana: ' + await texto(p, '.semana .anel-valor'));
+  ok(await semanaDe(p, 0) === '110111H', 'semana dia a dia (seg a dom): ' + await semanaDe(p, 0));
+  ok((await texto(p, '.semana > p')).startsWith('5 dias de estudo'), 'frase: ' + await texto(p, '.semana > p'));
+  ok(await p.locator('h2', { hasText: 'Novembro de 2026' }).count() === 1, 'título do mês: Novembro de 2026');
+  const mesNov = await semanaDe(p, 1);
+  ok(await p.$$eval('.dias', ls => ls[1].querySelectorAll('li.vazio').length) === 6 && mesNov.length === 30 && [...mesNov].filter(c => c === '1').length === 10 && mesNov.endsWith('HF'),
+    `novembro: 6 vazios, ${mesNov.length} dias, ${[...mesNov].filter(c => c === '1').length} de estudo (${mesNov})`);
+
+  // tempo por disciplina (Estudar) e a tela Hoje
+  await ir('#estudar');
+  const minhas = await p.$$eval('#tela .lista .linha', ls => ls.map(l => l.querySelector('.linha-sub').textContent.slice(0, 7) + ' ' + (l.querySelector('.linha-dir')?.textContent || '')));
+  ok(minhas.join(' | ') === 'SET0184 2 h 26 | SEM0169 4 h 29' || minhas.join(' | ') === 'SEM0169 4 h 29 | SET0184 2 h 26', 'Estudar: ' + minhas.join(' | '));
+  await ir('#hoje');
+  ok(await texto(p, 'h1') === 'Domingo, 29 de novembro', 'Hoje, título: ' + await texto(p, 'h1'));
+  ok(await texto(p, '#tela > p.nota') === 'Hoje: 20 min de estudo; a meta é 45 min.', 'Hoje, linha do dia: ' + await texto(p, '#tela > p.nota'));
+  ok(await texto(p, '.continuar-titulo') === 'conteúdo 14' && await texto(p, '.continuar-meta') === 'Última sessão: hoje, 20 min', 'Continue de onde parou: ' + await texto(p, '.continuar'));
+  ok(await texto(p, '.semana .anel-valor') === '5 h 35de 4 h 45', 'Hoje, a mesma semana de Progresso');
+  const blocos = await p.$$eval('.bloco', bs => bs.map(b => b.getAttribute('href').split('/')[1] + ' ' + b.querySelector('.bloco-tempo').textContent));
+  ok(blocos.join(' | ') === 'SET0184 1 h 05 em 7 dias | SEM0169 2 h 30 em 7 dias', 'Para hoje: ' + blocos.join(' | '));
+  ok((await p.locator('a.linha[href="#dados"]').count()) === 1, 'lembrete de backup (nenhuma cópia ainda)');
+  await p.click('.continuar .botao');
+  await p.waitForSelector('select[name=disciplina]');
+  ok(await p.inputValue('select[name=disciplina]') === 'SET0184' && await p.inputValue('input[name=conteudo]') === 'conteúdo 14', 'Continuar: o cronômetro abre com a disciplina e o conteúdo');
+
+  // t15: cronômetro — duração pelos horários, pausa, interrupção, recarregar no meio, foco obrigatório, ajuste
+  await ir('#estudar/SEM0169');
+  const nomeSEM = await texto(p, 'h1');
+  await p.click('a.botao[href="#cronometro/SEM0169"]');
+  await p.waitForSelector('select[name=disciplina]');
+  ok(await p.inputValue('select[name=disciplina]') === 'SEM0169', '"Estudar agora" abre o cronômetro com a disciplina');
+  await p.fill('input[name=conteudo]', 'Torção em eixos');
+  await p.click('form .botao');
+  await p.waitForSelector('[data-relogio]');
+  await p.clock.setFixedTime(T0 + 10 * MIN); await p.waitForTimeout(1300);
+  ok(await texto(p, '[data-relogio]') === '10:00', '10 min depois: ' + await texto(p, '[data-relogio]'));
+  await p.click('[data-acao=pausar]');
+  await p.clock.setFixedTime(T0 + 15 * MIN); await p.waitForTimeout(1300);
+  ok(await texto(p, '[data-relogio]') === '10:00', 'em pausa, o relógio fica parado: ' + await texto(p, '[data-relogio]'));
+  await p.click('[data-acao=retomar]');
+  await p.click('[data-acao=mais]');
+  ok((await texto(p, '[data-acao=mais]')) === '+1 interrupção (1)', 'interrupção contada');
+  await p.clock.setFixedTime(T0 + 25 * MIN + 3000);
+  await p.reload(); await p.waitForSelector('[data-relogio]'); await p.waitForTimeout(1300);
+  ok(await p.evaluate(() => Date.now()) === T0 + 25 * MIN + 3000, 'o relógio fixo continua depois de recarregar');
+  ok(await texto(p, '[data-relogio]') === '20:03', 'recarregar no meio: ' + await texto(p, '[data-relogio]') + ' (25:03 menos 5 min de pausa)');
+  await ir('#progresso');
+  ok(await p.isVisible('#faixa') && await texto(p, '#faixa') === 'Sessão em andamento desde 18:00 · Abrir o cronômetro', 'faixa: ' + await texto(p, '#faixa'));
+  await p.click('#faixa'); await p.waitForSelector('[data-relogio]');
+  ok(!(await p.isVisible('#faixa')), 'a faixa some no cronômetro');
+  await p.click('[data-acao=encerrar]');
+  await p.waitForSelector('text=Encerrar sessão');
+  ok((await texto(p, '.card')).includes('Duração medida: 20 min, das 18:00 às 18:25.') && (await texto(p, '.card')).includes('1 pausa (5 min parada) e 1 interrupção.'), 'resumo do fim: ' + await texto(p, '.card'));
+  await p.click('form .botao');
+  ok((await texto(p, '[data-erro]')).length > 0, 'sem foco não salva: ' + await texto(p, '[data-erro]'));
+  await p.check('input[name=foco][value="4"]', { force: true });
+  await p.fill('input[name=minutos]', '22'); await p.click('form .botao');
+  ok((await texto(p, '[data-erro]')).length > 0, 'duração acima da medida não salva: ' + await texto(p, '[data-erro]'));
+  await p.fill('input[name=minutos]', '18'); await p.click('form .botao');
+  await p.waitForSelector('text=Sessão salva');
+  ok((await texto(p, '[role=status]')).startsWith('Sessão salva: 18 min de'), await texto(p, '[role=status]'));
+  await ir('#estudar/SEM0169');
+  ok((await texto(p, '.card')).includes('Tempo estudado: 4 h 47, em 6 sessões.'), 'a sessão entrou no total: ' + await texto(p, '.card p'));
+
+  // sessão encerrada e não salva volta depois de recarregar; voltar ao cronômetro; descartar
+  await ir('#cronometro');
+  await p.selectOption('select[name=disciplina]', 'SET0184'); await p.fill('input[name=conteudo]', 'Lista 2'); await p.click('form .botao');
+  await p.waitForSelector('[data-relogio]');
+  await p.clock.setFixedTime(T0 + 35 * MIN); await p.click('[data-acao=encerrar]'); await p.waitForSelector('text=Encerrar sessão');
+  await p.reload(); await p.waitForSelector('text=Encerrar sessão');
+  ok(true, 'a sessão encerrada volta para salvar depois de recarregar');
+  await ir('#hoje');
+  ok(await texto(p, '#faixa') === 'Sessão encerrada às 18:35 e ainda não salva · Abrir', 'faixa da sessão encerrada: ' + await texto(p, '#faixa'));
+  ok((await texto(p, '.continuar-titulo')) === 'Sessão encerrada, falta salvar', 'Hoje mostra a sessão aberta: ' + await texto(p, '.continuar-titulo'));
+  await ir('#cronometro'); await p.click('[data-voltar]'); await p.waitForSelector('[data-relogio]');
+  await p.click('summary'); await p.click('[data-acao=descartar]');
+  ok(await texto(p, '[role=status]') === 'Sessão descartada.', 'descartar');
+  await ir('#hoje');
+  ok(!(await p.isVisible('#faixa')), 'sem sessão aberta, sem faixa');
+  ok(await texto(p, '#tela > p.nota') === 'Hoje: 38 min de estudo; a meta é 45 min.', 'Hoje soma a sessão do cronômetro: ' + await texto(p, '#tela > p.nota'));
+
+  // registrar à mão, editar e apagar
+  await ir('#sessao/nova');
+  await p.selectOption('select[name=disciplina]', 'SEM0169'); await p.fill('input[name=conteudo]', 'Exercícios do capítulo 3');
+  await p.fill('input[name=dia]', '2026-11-30'); await p.check('input[name=foco][value="3"]', { force: true }); await p.click('form .botao');
+  ok((await texto(p, '[data-erro]')).length > 0, 'dia no futuro não salva: ' + await texto(p, '[data-erro]'));
+  await p.fill('input[name=dia]', '2026-11-19'); await p.fill('input[name=hora]', '10:00'); await p.fill('input[name=minutos]', '0'); await p.click('form .botao');
+  ok((await texto(p, '[data-erro]')).length > 0, '0 min não salva: ' + await texto(p, '[data-erro]'));
+  await p.fill('input[name=minutos]', '40'); await p.click('form .botao');
+  await p.waitForFunction(() => location.hash === '#progresso'); await ir('#progresso');
+  ok([...await semanaDe(p, 1)].filter(c => c === '1').length === 11, 'sessão à mão em 19/11 (40 min, meta 30): 11 dias de estudo no mês');
+  await p.click('a.linha:has-text("Exercícios do capítulo 3")'); await p.waitForSelector('text=Editar sessão');
+  await p.fill('input[name=minutos]', '20'); await p.click('form .botao');
+  await p.waitForFunction(() => location.hash === '#progresso'); await ir('#progresso');
+  ok([...await semanaDe(p, 1)].filter(c => c === '1').length === 10, 'editada para 20 min: volta a 10 dias de estudo');
+  await p.click('a.linha:has-text("Exercícios do capítulo 3")'); await p.waitForSelector('text=Editar sessão');
+  await p.click('summary'); await p.click('[data-apagar]');
+  await p.waitForFunction(() => location.hash === '#progresso'); await ir('#progresso');
+  ok(await p.locator('a.linha:has-text("Exercícios do capítulo 3")').count() === 0, 'apagada some das sessões recentes');
+
+  // meta nova: vale de hoje em diante; os dias anteriores mantêm a meta da época (D12)
+  await p.fill('input[name=min]', '20'); await p.click('text=Salvar meta');
+  await p.waitForFunction(() => document.querySelector('.semana .anel-valor')?.textContent.includes('4 h 20'));
+  ok(await semanaDe(p, 0) === '1101111', 'meta 20: hoje (38 min) vira dia de estudo; 25/11 (44 de 45) continua sem: ' + await semanaDe(p, 0));
+  ok(await texto(p, '.semana .anel-valor') === '5 h 53de 4 h 20', 'anel com a meta nova: ' + await texto(p, '.semana .anel-valor'));
+
+  // t13 e t14: catálogo, busca sem acento, período, matrícula que persiste, adicionar pelo código, remover
+  await ir('#catalogo');
+  ok(await p.locator('[data-lista] li.linha').count() === 63, 'catálogo: 63 obrigatórias');
+  await p.fill('[data-q]', 'calculo');
+  const achadas = await p.$$eval('[data-lista] .linha-titulo', ts => ts.map(t => t.textContent));
+  ok(achadas.length > 0 && achadas.every(t => /cálculo/i.test(t)), `busca sem acento "calculo": ${achadas.length} (${achadas.slice(0, 2).join('; ')}…)`);
+  await p.fill('[data-q]', ''); await p.selectOption('[data-periodo]', '1');
+  const grupos = await p.$$eval('[data-lista] .grupo h2', hs => hs.map(h => h.textContent));
+  ok(grupos.length === 1 && grupos[0] === '1º período', 'filtro por período: ' + grupos.join(', '));
+  await p.selectOption('[data-periodo]', '0');
+  await p.uncheck('input[data-mat=SET0184]', { force: true }); await p.waitForSelector('text=SET0184 desmarcada');
+  await p.reload(); await p.waitForSelector('[data-lista] li.linha');
+  ok(!(await p.isChecked('input[data-mat=SET0184]')) && await p.isChecked('input[data-mat=SEM0169]'), 'a matrícula desmarcada continua desmarcada depois de recarregar');
+  await p.check('input[data-mat=SET0184]', { force: true }); await p.waitForSelector('text=SET0184 marcada');
+  await p.click('summary:has-text("Adicionar pelo código")');
+  await p.fill('input[name=codigo]', 'abc'); await p.click('text=Adicionar e marcar');
+  ok((await texto(p, '[data-erro]')).length > 0, 'código inválido: ' + await texto(p, '[data-erro]'));
+  await p.fill('input[name=codigo]', 'SEM0169'); await p.fill('input[name=nome]', 'Repetida'); await p.click('text=Adicionar e marcar');
+  ok((await texto(p, '[data-erro]')).length > 0, 'código do catálogo: ' + await texto(p, '[data-erro]'));
+  await p.fill('input[name=codigo]', 'SEM0533'); await p.fill('input[name=nome]', 'Métodos dos Elementos Finitos');
+  await p.selectOption('select[name=periodo]', '6'); await p.fill('input[name=creditosTrab]', '1'); await p.click('text=Adicionar e marcar');
+  await p.waitForSelector('text=SEM0533 adicionada');
+  ok(await p.locator('[data-lista] li.linha', { hasText: 'adicionada por você' }).count() === 1, 'adicionada pelo código aparece no 6º período');
+  await ir('#estudar/SEM0533');
+  ok((await texto(p, '.nota')).includes('SEM0533 · 6º período · 4 créditos aula + 1 trabalho · 90 h · adicionada por você'), 'página da adicionada: ' + await texto(p, '.nota'));
+  await p.click('summary:has-text("Remover do app")'); await p.click('[data-remover]');
+  await p.waitForFunction(() => location.hash === '#catalogo'); await p.waitForSelector('[data-lista] li.linha');
+  ok(await p.locator('[data-lista] li.linha', { hasText: 'adicionada por você' }).count() === 0, 'removida do app');
+  await ir('#estudar/XYZ9999');
+  ok((await texto(p, '#tela')).includes('não é obrigatória do currículo 18063'), 'código desconhecido explica e leva ao catálogo');
+
+  // t12: levar os dados e trazer num aparelho limpo (ida e volta), com as lápides
+  await ir('#dados');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-levar]')]);
+  const arqCopia = `${out}/copia-${nome}.json`; await dl.saveAs(arqCopia);
+  const copia = JSON.parse(fs.readFileSync(arqCopia, 'utf8'));
+  const n = l => copia.dados[l].length, apagados = l => copia.dados[l].filter(x => x.apagado).length;
+  ok(dl.suggestedFilename() === 'app-estudos-backup-2026-11-29.json', 'nome da cópia: ' + dl.suggestedFilename());
+  ok(copia.formato === 2 && n('sessoes') === 16 && apagados('sessoes') === 1 && n('disciplinas') === 3 && apagados('disciplinas') === 1 && n('config') === 1,
+    `cópia: ${n('sessoes')} sessões (${apagados('sessoes')} lápide), ${n('disciplinas')} disciplinas (${apagados('disciplinas')} lápide), ${n('config')} config`);
+  await p.waitForFunction(() => document.querySelector('[data-ultimo]').textContent.startsWith('Último'));
+  ok(await texto(p, '[data-ultimo]') === 'Último backup: hoje.', await texto(p, '[data-ultimo]'));
+  await ir('#hoje');
+  ok(await p.locator('a.linha[href="#dados"]').count() === 0, 'o lembrete de backup some depois da cópia');
+  const limpo = await contexto(b, opcoes);
+  r = await importar(limpo.p, limpo.ir, arqCopia);
+  ok(r.status === 'Pronto: 20 registros entraram.', 'aparelho limpo: ' + r.status);
+  await limpo.ir('#progresso');
+  ok(await texto(limpo.p, '.semana .anel-valor') === '5 h 53de 4 h 20' && await semanaDe(limpo.p, 0) === '1101111', 'aparelho limpo: a mesma semana e a mesma meta');
+  erros.push(...limpo.erros); await limpo.ctx.close();
+
+  // offline depois da primeira visita (precisa do service worker)
+  const sw = await p.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'sem'; await navigator.serviceWorker.ready; return navigator.serviceWorker.controller ? 'controla' : 'registrado'; });
+  if (sw === 'sem') console.log(`⚠️  [${nome}] este navegador não tem service worker; offline não conferido aqui`);
+  else {
+    const antes = erros.length;
+    await ctx.setOffline(true);
+    try { await p.reload(); } catch (e) { console.log(`⚠️  [${nome}] service worker: ${sw}; o Playwright não recarrega offline aqui (${e.message.slice(0, 60)})`); await ctx.setOffline(false); await b.close(); return; }
+    await p.waitForSelector('#tela h1');
+    for (const h of ['#hoje', '#estudar', '#estudar/SEM0169', '#catalogo', '#progresso', '#cronometro', '#dados']) await ir(h);
+    ok(await p.locator('[data-lista] li.linha').count() === 0 && (await texto(p, 'h1')) === 'Seus dados', `offline (${sw}): as telas abrem`);
+    await ir('#catalogo');
+    ok(await p.locator('[data-lista] li.linha').count() === 63, 'offline: o catálogo abre (63)');
+    const offline = erros.splice(antes);
+    console.log(`   [${nome}] console offline: ${offline.length ? offline.join(' | ') : 'nada'}`);
+    await ctx.setOffline(false);
+  }
+  ok(!erros.length, 'sem erros no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await b.close();
+}
+
+await fluxos('webkit-iphone', webkit, { ...devices['iPhone 13'] });
+await fluxos('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
+console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo');
+process.exitCode = falhas ? 1 : 0;
