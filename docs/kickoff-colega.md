@@ -19,7 +19,7 @@ Antes de qualquer coisa:
 2. Leia, nesta ordem: CLAUDE.md (o ANDAMENTO.md já vem junto), docs/PLANO.md, docs/DECISOES.md e docs/DESIGN.md.
 3. Me diga em até 5 linhas o que entendeu do projeto, como está a fila e qual é a primeira tarefa.
 
-Objetivo: avançar o máximo possível na fila abaixo, na ordem, sem abrir mão da qualidade. A fila viva é a da seção "Colega" do ANDAMENTO.md; se as duas forem diferentes, vale o ANDAMENTO.
+Objetivo: avançar o máximo possível na fila abaixo, na ordem, sem abrir mão da qualidade. A fila viva é a da seção "Colega" do ANDAMENTO.md, que cita a issue de cada etapa (D29); se as duas forem diferentes, vale o ANDAMENTO.
 
 Fila:
 - Bloco 2 · Fundação: 2.1 casca PWA e rotas, com calc.js e util.js em módulos ES · ajuste das Actions para o Node 24 · 2.2 IndexedDB, backup com mesclagem e importador da v0.5 (testes só com dados sintéticos) · 2.3 componentes de interface · 2.4 catálogo, matrícula e página da disciplina · 2.5 cronômetro e constância sem punição · 2.7 tela Hoje · ponto de controle do Bloco 2.

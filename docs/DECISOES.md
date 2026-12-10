@@ -77,6 +77,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** a regra era começar pela disciplina em curso com a prova mais próxima, mas todas as provas do semestre já tinham passado (a última foi em 08/12). Preparar o semestre seguinte deixa o conteúdo pronto antes das aulas. A Mecânica dos Fluidos é a base da aerodinâmica e do CFD, e tem muita conta para o SymPy conferir.
 - **Consequência:** a ordem dos outros cinco pode mudar quando saírem as datas de prova; as datas não entram no repositório. A Letícia marca as matrículas no próprio app.
 
+## D29 · 10/12/2026 · Etapas em issues do GitHub
+- **Decisão:** a pedido da Letícia, cada etapa do plano, cada pacote e cada decisão ou insumo dela tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas já feitas ficaram em issues fechadas (#17 a #26), ligadas aos PRs. O PR de cada etapa traz `Resolve #` com o número da issue, que fecha sozinha no merge.
+- **Por quê:** deixar o projeto organizado, descritivo e auditável, etapa por etapa.
+- **Consequência:** a fila do `ANDAMENTO.md` cita as issues, na ordem; o estado vivo e a passagem de bastão continuam no `ANDAMENTO.md`. Issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela. Decisão nova vira issue com o rótulo "tipo: decisão", atribuída à Letícia. O repositório é público: datas de prova, notas e dados pessoais não entram em issues.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.

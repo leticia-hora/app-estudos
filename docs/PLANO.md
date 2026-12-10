@@ -94,7 +94,7 @@ Os detalhes estão no `conteudo/LEIAME.md`.
 
 ## 9. Fluxo Git
 1. A `main` é protegida: só recebe pull request aprovado e com a validação passando. O Pages publica a partir dela.
-2. Uma tarefa, uma branch: `feat/hoje-continue`, `content/sel0410-unidade-1`, `fix/...`, `docs/...`.
+2. Cada etapa tem uma issue (D29). Uma issue, uma branch, um PR: `feat/hoje-continue`, `content/sel0410-unidade-1`, `fix/...`, `docs/...`; o PR traz `Resolve #` com o número da issue.
 3. Commits pequenos no padrão Conventional Commits, com descrição em português: `feat(hoje): card Continue de onde parou`.
 4. Pull request com o modelo do repositório; revisão rápida da outra pessoa; merge com squash; branch apagada.
 5. Ritual de sessão: começar com `git pull` e o ANDAMENTO.md; terminar com a passagem de bastão, commit, push e pull request.
