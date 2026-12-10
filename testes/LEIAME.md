@@ -14,4 +14,4 @@ TZ=America/Sao_Paulo node testes/calc.test.mjs
 - `cronometro.test.mjs`: a sessão de estudo de `app/features/cronometro/sessao.js`: pausas fora do tempo medido, a pausa aberta que fecha no fim, a sessão que conta no dia em que começou, o foco obrigatório e a duração que só diminui no fim, e o registro à mão e a edição (dia no futuro, duração de 1 a 600 min, editar guarda o id).
 - `hoje.test.mjs`: as sugestões da tela Hoje em `app/features/hoje/sugestoes.js`: a última sessão, os blocos "Para hoje" (só matriculadas, as menos estudadas em 7 dias primeiro, no máximo 4) e o lembrete semanal de backup.
 
-Os testes de tela do Bloco 1 dependiam do banco do artifact e estão em `legado/bloco1/testes/` só como referência.
+Os testes de tela do Bloco 1 dependiam do banco do artifact. Eles saíram do repositório junto com o `legado/bloco1/`, no ponto de controle do Bloco 2, e continuam no histórico do Git (`git show 3957a73:legado/bloco1/testes/<arquivo>`).

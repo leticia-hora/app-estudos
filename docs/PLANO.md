@@ -6,8 +6,9 @@ Versão 1.0 · 04/12/2026. Linha de base dos requisitos: `docs/referencia/01-pla
 Centralizar a vida acadêmica da Letícia num app de estudos baseado em ciência da aprendizagem e em desempenho: disciplinas obrigatórias da Mecânica EESC com teoria profunda e questões por nível (do básico ao nível de prova USP), uma certificação aeronáutica autodidata, trilhas de software com projetos práticos (CATIA V5, FEA, CFD, Python, MATLAB/Simulink) e idiomas (inglês até C1 com inglês técnico de aviação; mandarim do zero), com registro de tempo, constância, notas e desempenho.
 
 ## 2. Onde estamos
-- Bloco 1 concluído no formato antigo (artifact do Claude, v0.5): catálogo 18063, matrícula, página da disciplina, cronômetro e corrente. O que serve foi migrado para cá; o resto está em `legado/bloco1/` para ser refeito.
-- O app novo começa no Bloco 2 deste plano.
+- Bloco 1 concluído no formato antigo (artifact do Claude, v0.5): catálogo 18063, matrícula, página da disciplina, cronômetro e corrente. O que servia foi migrado para cá, e o resto foi refeito no Bloco 2.
+- O código antigo saiu do repositório no ponto de controle do Bloco 2 e continua no histórico do Git, para consulta: `git show 3957a73:legado/bloco1/<arquivo>`. Ainda podem servir o `js/math.js` (carregamento do KaTeX, na 3.2), o `js/views/desempenho.js` (Bloco 4) e o `js/views/areas.js` (5.2 a 5.4).
+- O app novo está no ar desde o Bloco 2; o andamento fica no `ANDAMENTO.md`.
 
 ## 3. Stack
 Site estático em HTML, CSS e JavaScript (módulos ES, sem build), instalável no iPhone como PWA, publicado no GitHub Pages pela Action `pages.yml`. Dados de estudo no IndexedDB do navegador, com "Levar meus dados" e "Trazer dados" (JSON com mesclagem). KaTeX e fontes servidos pelo próprio app. Ferramentas de conteúdo em Python com SymPy.
@@ -24,7 +25,6 @@ Site estático em HTML, CSS e JavaScript (módulos ES, sem build), instalável n
 │                      eesc/, aeronautica/, softwares/, idiomas/
 ├── ferramentas/       validar.py, contraste.py, gerar_indice.py, catalogo/
 ├── testes/            testes do app (*.test.mjs)
-├── legado/bloco1/     referência do app antigo (apagar depois de portar)
 └── docs/              este plano, decisões, design, histórico
 ```
 1. Cada pull request mexe em uma pasta de função ou em um pacote.
