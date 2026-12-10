@@ -5,6 +5,12 @@ import { porDisciplina } from "../../core/calc.js";
 
 export const ultimaSessao = sessoes => sessoes.reduce((u, s) => !u || s.inicio > u.inicio ? s : u, null);
 
+// a unidade lida mais recente, quando é mais nova que a última sessão: aí o card continua pela leitura (3.2)
+export function ultimaLeitura(leituras, sessao) {
+  const l = leituras.reduce((u, x) => !u || x.lidaEm > u.lidaEm ? x : u, null);
+  return l && (!sessao || l.lidaEm > sessao.inicio) ? l : null;
+}
+
 // até 4 matriculadas, das menos estudadas nos últimos 7 dias para as mais estudadas; empate pelo nome
 export function paraHoje(lista, sessoes, hoje = diaKey()) {
   const seg = new Map(porDisciplina(sessoes, somaDias(hoje, -6)).map(x => [x.codigo, x.seg]));

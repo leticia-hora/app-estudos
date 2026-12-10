@@ -164,3 +164,20 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 .nota { color: var(--cor-texto-2); font-size: var(--texto-sm); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .oculto:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+
+/* Unidade de estudo (3.2): cabeçalho com área e segmentos, texto em tamanho de leitura, figura e fórmulas */
+.unidade { display: flex; flex-direction: column; gap: var(--esp-4); font-size: var(--texto-leitura); }
+.unidade-topo { display: flex; flex-direction: column; gap: var(--esp-3); }
+.unidade-meta { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.unidade h2 { margin-top: var(--esp-4); font-size: var(--titulo-sm); }
+.unidade ul { display: flex; flex-direction: column; gap: var(--esp-2); margin: 0; padding-left: var(--esp-6); }
+.figura { margin: 0; padding: var(--esp-4); border-radius: var(--raio-lg); background: var(--cor-superficie); color: var(--cor-texto); }
+.figura svg { display: block; width: 100%; height: auto; max-height: min(50vh, calc(8 * var(--esp-10))); }
+
+/* Teoria na página da disciplina: os tópicos e as unidades de cada um */
+.teoria { display: flex; flex-direction: column; gap: var(--esp-3); }
+.teoria:not(:empty) { margin-top: var(--esp-6); }
+.teoria h3 { margin-top: var(--esp-3); font-size: var(--texto-base); }
+.tex-junto { white-space: nowrap; }
+.tex[data-bloco] { overflow-x: auto; overflow-y: hidden; }
+.tex[data-bloco] .katex-display { margin: 0; padding: var(--esp-1) 0; }

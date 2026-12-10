@@ -3,6 +3,7 @@ import { H, raw, ic, plural, dur, dataCurta, diaKey, somaDias, hora, esperar } f
 import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total, porDisciplina } from "../../core/calc.js";
 import { carregar, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
+import { teoria } from "../leitor/tela.js";
 
 const jupiter = cod => "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=" + encodeURIComponent(cod);
 const creditos = d => `${d.creditosAula || 0} créditos aula${d.creditosTrab ? ` + ${d.creditosTrab} trabalho` : ""}`;
@@ -123,7 +124,8 @@ async function pagina(tela, codigo) {
       <p>Última sessão: ${ses.length ? dataCurta(diaDa(ses[0])) : "nenhuma ainda"}.</p>
     </div>
     <p><a class="link" href="${jupiter(codigo)}" target="_blank" rel="noopener">Ementa no Júpiter</a></p>
-    <p class="nota">A teoria, as questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.</p>
+    <div class="teoria" data-teoria></div>
+    <p class="nota" data-falta>A teoria, as questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.</p>
     <h2>Requisitos</h2>
     ${links(d.requisitos || [], r => r.tipo === "forte" ? "requisito" : "requisito fraco") || H`<p class="nota">${d.origem === "manual" ? "Sem informação de requisitos." : "Nenhum requisito no Júpiter."}</p>`}
     <h2>Abre caminho para</h2>
@@ -134,6 +136,11 @@ async function pagina(tela, codigo) {
       : H`<p class="nota">Nenhuma sessão desta disciplina ainda.</p>`}
     ${d.origem === "manual" && H`<details><summary class="botao-2">Remover do app</summary><div class="caixa"><p>A disciplina sai do app. As sessões já registradas continuam no histórico.</p><button type="button" class="botao-2" data-remover>Remover ${codigo}</button></div></details>`}`.s;
   const status = tela.querySelector("[data-status]");
+  teoria(codigo).then(t => {
+    if (!t || !tela.contains(status)) return;
+    tela.querySelector("[data-teoria]").innerHTML = t.s;
+    tela.querySelector("[data-falta]").textContent = "As questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.";
+  }).catch(() => {});
   tela.querySelector("[data-mat]").onchange = e => marcar(e.target, d, t => { status.textContent = t; });
   const remover = tela.querySelector("[data-remover]");
   if (remover) remover.onclick = async () => {
