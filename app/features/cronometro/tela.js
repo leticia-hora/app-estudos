@@ -24,16 +24,17 @@ function seletor(x, sel) {
 const nomeDe = (x, cod) => x.nomes.get(cod) || cod;
 const falhou = e => `Não salvou (${e?.message || "erro"}).`;
 
-export async function montarCronometro(tela, [codigo] = []) {
+// #cronometro/<CÓDIGO>/<conteúdo>: vindo da disciplina ou do "Continuar" de Hoje, já chega escolhido
+export async function montarCronometro(tela, [codigo, conteudo] = []) {
   const x = await esperar(tela, H`<h1>Cronômetro</h1>`, dadosDoEstudo());
   if (!x) return;
   const a = lerAtiva();
-  if (!a) comecar(tela, x, codigo?.toUpperCase());
+  if (!a) comecar(tela, x, codigo?.toUpperCase(), "", conteudo);
   else if (a.fim) encerrada(tela, x, a);
   else rodando(tela, x, a);
 }
 
-function comecar(tela, x, codigo, aviso = "") {
+function comecar(tela, x, codigo, aviso = "", conteudo = "") {
   const hoje = diaKey();
   tela.innerHTML = H`
     <h1>Cronômetro</h1>
@@ -41,7 +42,7 @@ function comecar(tela, x, codigo, aviso = "") {
     <p>Hoje: ${dur(total(x.sessoes, hoje, hoje))} de estudo. A meta do dia é ${metaDoDia(x.metas, hoje)} min.</p>
     <form novalidate>
       ${seletor(x, codigo)}
-      <label class="campo">Conteúdo desta sessão<input name="conteudo" list="cr-sugestoes" autocomplete="off" maxlength="120" placeholder="Ex.: lista 3, revisão da P1"></label>
+      <label class="campo">Conteúdo desta sessão<input name="conteudo" list="cr-sugestoes" autocomplete="off" maxlength="120" placeholder="Ex.: lista 3, revisão da P1" value="${conteudo}"></label>
       <datalist id="cr-sugestoes"></datalist>
       <p class="nota" role="alert" data-erro></p>
       <button class="botao">Começar</button>

@@ -1,12 +1,11 @@
 /* tela.js — "Seus dados": levar uma cópia (backup) e trazer dados de outro aparelho ou da v0.5 (D17) */
-import { H, plural, diaKey, dataCurta, difDias } from "../../core/util.js";
+import { H, plural, diaKey, dataCurta, quandoFoi } from "../../core/util.js";
 import { listar, exportar, importar } from "../../core/dados.js";
 import { lerBackup } from "../../core/backup.js";
 
-// data do último backup: só uma lembrança deste aparelho, por isso no localStorage
+// data do último backup: só uma lembrança deste aparelho, por isso no localStorage; a tela Hoje lembra toda semana (D17)
 const ULTIMO = "app-estudos:ultimoBackup";
-const lerUltimo = () => { try { return Number(localStorage.getItem(ULTIMO)) || 0; } catch { return 0; } };
-const quando = t => { const n = difDias(diaKey(t), diaKey()); return n <= 0 ? "hoje" : n === 1 ? "ontem" : `há ${n} dias`; };
+export const lerUltimo = () => { try { return Number(localStorage.getItem(ULTIMO)) || 0; } catch { return 0; } };
 
 export function montar(tela) {
   tela.innerHTML = H`
@@ -34,7 +33,7 @@ export function montar(tela) {
     const [ss, ds] = await Promise.all([listar("sessoes"), listar("disciplinas")]);
     conta.textContent = `Guardado aqui: ${plural(ds.length, "disciplina", "disciplinas")} e ${plural(ss.length, "sessão", "sessões")}.`;
     const u = lerUltimo();
-    ultimo.textContent = u ? `Último backup: ${quando(u)}.` : "Você ainda não levou uma cópia deste aparelho.";
+    ultimo.textContent = u ? `Último backup: ${quandoFoi(diaKey(u))}.` : "Você ainda não levou uma cópia deste aparelho.";
   }
 
   levar.onclick = async () => {
