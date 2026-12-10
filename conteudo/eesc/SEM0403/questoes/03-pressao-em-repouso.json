@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q08",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Três recipientes abertos têm formatos diferentes (um largo, um estreito e um em funil), e os três têm água até a mesma altura. Como se comparam as pressões no fundo?",
+  "alternativas": [
+   "É maior no recipiente largo, que tem mais água.",
+   "É maior no funil, porque a água converge para o fundo.",
+   "É igual nos três.",
+   "Depende da área do fundo de cada um."
+  ],
+  "resposta": 2,
+  "resolucao": "Pela equação $p = p_0 + \\gamma h$, a pressão depende só da profundidade e do fluido, e não da forma do recipiente nem da quantidade de água. É o paradoxo hidrostático. A força no fundo, sim, depende da área."
+ },
+ {
+  "id": "q09",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Qual é a pressão manométrica a $10\\ \\text{m}$ de profundidade no mar, com $\\rho = 1025\\ \\text{kg/m}^3$ e $g = 9{,}81\\ \\text{m/s}^2$? Dê a resposta em kPa.",
+  "resposta": { "valor": 100.55, "unidade": "kPa", "tolerancia": 0.02 },
+  "resolucao": "$p_{\\text{man}} = \\rho g h = 1025 \\cdot 9{,}81 \\cdot 10 \\approx 100\\,553\\ \\text{Pa} \\approx 100{,}6\\ \\text{kPa}$, praticamente uma atmosfera a mais."
+ },
+ {
+  "id": "q10",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um tanque aberto tem $3\\ \\text{m}$ de água e, por cima dela, uma camada de $2\\ \\text{m}$ de óleo com $SG = 0{,}8$. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, qual é a pressão manométrica no fundo, em kPa?",
+  "resposta": { "valor": 45.126, "unidade": "kPa", "tolerancia": 0.02 },
+  "resolucao": "Desça camada por camada, somando $\\gamma h$ de cada fluido: $p = 0{,}8 \\cdot 9810 \\cdot 2 + 9810 \\cdot 3 = 15\\,696 + 29\\,430 = 45\\,126\\ \\text{Pa} \\approx 45{,}1\\ \\text{kPa}$. Usar $5\\ \\text{m}$ de água daria $49{,}1\\ \\text{kPa}$, um erro comum."
+ }
+]

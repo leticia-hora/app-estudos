@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q05",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Na lei dos gases ideais, $p = \\rho R T$, quais pressão e temperatura entram na conta?",
+  "alternativas": [
+   "A pressão manométrica e a temperatura em graus Celsius.",
+   "A pressão manométrica e a temperatura em kelvin.",
+   "A pressão absoluta e a temperatura em kelvin.",
+   "A pressão absoluta e a temperatura em graus Celsius."
+  ],
+  "resposta": 2,
+  "resolucao": "A lei dos gases vale para grandezas absolutas: a pressão a partir do vácuo e a temperatura a partir do zero absoluto. Com a pressão manométrica ou com graus Celsius, a massa específica sai errada, às vezes muito."
+ },
+ {
+  "id": "q06",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Um óleo tem densidade relativa $SG = 0{,}85$. Com $g = 9{,}81\\ \\text{m/s}^2$, qual é o peso específico dele?",
+  "resposta": { "valor": 8338.5, "unidade": "N/m³", "tolerancia": 0.02 },
+  "resolucao": "$\\rho = SG \\cdot 1000 = 850\\ \\text{kg/m}^3$ e $\\gamma = \\rho g = 850 \\cdot 9{,}81 \\approx 8339\\ \\text{N/m}^3$, ou cerca de $8{,}34\\ \\text{kN/m}^3$."
+ },
+ {
+  "id": "q07",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um pneu de $0{,}025\\ \\text{m}^3$ está calibrado com $220\\ \\text{kPa}$ (manométrica), num dia com $p_{\\text{atm}} = 100\\ \\text{kPa}$ e $27\\ °\\text{C}$. Considerando o ar um gás ideal com $R = 287\\ \\text{J/(kg}\\cdot\\text{K)}$, qual é a massa de ar dentro do pneu, em kg?",
+  "resposta": { "valor": 0.0929, "unidade": "kg", "tolerancia": 0.02 },
+  "resolucao": "A pressão absoluta é $220 + 100 = 320\\ \\text{kPa}$, e $T = 300{,}15\\ \\text{K}$. Então $\\rho = p/(RT) = 320\\,000/(287 \\cdot 300{,}15) \\approx 3{,}715\\ \\text{kg/m}^3$ e $m = \\rho V \\approx 0{,}0929\\ \\text{kg}$. Com a pressão manométrica, a resposta sairia cerca de 31% menor."
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "id": "SEM0403",
+ "titulo": "Fundamentos da Mecânica dos Fluidos",
+ "area": "eesc",
+ "codigo": "SEM0403",
+ "ementa": "Fluidos e suas propriedades; estática dos fluidos; dinâmica e a equação de Bernoulli; cinemática; análise integral com volume de controle; escoamento viscoso em tubulações; análise diferencial e as equações de Navier-Stokes; semelhança dinâmica; escoamento externo, arrasto e sustentação; noções de camada limite.",
+ "topicos": [
+  {
+   "titulo": "Fluidos e suas propriedades",
+   "unidades": [
+    { "id": "01-o-que-e-um-fluido", "titulo": "O que é um fluido", "minutos": 7 },
+    { "id": "02-massa-especifica", "titulo": "Massa específica, peso específico e densidade relativa", "minutos": 6 }
+   ]
+  },
+  {
+   "titulo": "Estática dos fluidos",
+   "unidades": [
+    { "id": "03-pressao-em-repouso", "titulo": "A pressão num fluido em repouso", "minutos": 8 },
+    { "id": "04-manometros", "titulo": "Barômetro e manômetros", "minutos": 8 }
+   ]
+  },
+  { "titulo": "Dinâmica dos fluidos e a equação de Bernoulli", "unidades": [] },
+  { "titulo": "Cinemática dos fluidos", "unidades": [] },
+  { "titulo": "Análise integral com volume de controle", "unidades": [] },
+  { "titulo": "Escoamento viscoso em tubulações", "unidades": [] },
+  { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },
+  { "titulo": "Semelhança dinâmica", "unidades": [] },
+  { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
+ ]
+}
