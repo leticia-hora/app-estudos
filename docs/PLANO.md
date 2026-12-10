@@ -72,10 +72,18 @@ Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6
 
 **Bloco 5 · Trilhas e extras.** 5.1 vídeos com playlists conferidas (L) · 5.2 Aeronáutica e certificação, AD02 (L) · 5.3 Softwares e prompts do Copilot, AD03 (L) · 5.4 Idiomas com nivelamento (C) · 5.5 mapa de competências, AD01 (C) · 5.6 sincronização opcional (C) · 5.7 "Minhas trilhas", quando decidirem tornar o app configurável (C).
 
-**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima; depois Aeronáutica (AER-1 a AER-7, lista ainda pendente em E05), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
+**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-7, lista ainda pendente em E05), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
 
-## 7. Formato do pacote (proposta; fechado na 3.1)
-Uma pasta por pacote, por exemplo `conteudo/eesc/SEL0410/`: `pacote.json` (id, titulo, area, ementa e tópicos), `unidades/*.md` (teoria em unidades de 5 a 10 min, com fórmulas em LaTeX), `questoes/*.json` (níveis N1 a N4, resolução e gabarito), `figuras/*.svg`, `fontes.md` (fontes citadas) e `verificacao.py` (asserts em SymPy para toda fórmula e resposta numérica; a validação roda esse arquivo).
+## 7. Formato do pacote (fechado na 3.1)
+Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
+- `pacote.json`: id, título, área, ementa e tópicos, com as unidades de cada um e os minutos de cada unidade;
+- `unidades/*.md`: teoria em unidades de 5 a 10 min, num Markdown pequeno com fórmulas para o KaTeX e a figura antes do conceito;
+- `questoes/*.json`: uma lista por unidade, com nível de N1 a N4, escolha ou resposta numérica com tolerância, e a resolução;
+- `figuras/*.svg`: só com `currentColor` e as cores da área, para os temas claro e escuro;
+- `fontes.md`;
+- `verificacao.py`: no SymPy, as fórmulas, os exemplos dos textos e toda resposta numérica; a validação roda esse arquivo.
+
+Os detalhes estão no `conteudo/LEIAME.md`.
 
 ## 8. Verificação de cada etapa
 1. Entregar funcionando.

@@ -4,8 +4,34 @@
 - `trilhas.json`: as trilhas de Aeronáutica, Softwares e Idiomas. Arquivo compartilhado: só a dona muda (Letícia).
 - Pacotes: uma pasta por disciplina ou trilha, dentro da área: `eesc/`, `aeronautica/`, `softwares/`, `idiomas/`. O nome da área é o mesmo dos dados e das cores do design.
 
-## Formato de um pacote (proposta; fechado na sub-etapa 3.1)
-`pacote.json` (id, titulo, area, ementa, tópicos) · `unidades/*.md` (teoria em unidades de 5 a 10 min, fórmulas em LaTeX) · `questoes/*.json` (níveis N1 a N4, resolução, gabarito) · `figuras/*.svg` · `fontes.md` · `verificacao.py`.
+## Formato de um pacote (fechado na 3.1; o piloto é `eesc/SEM0403/`)
+Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conteudo/<área>/<código>/`.
+
+- `pacote.json`: `id` (o código), `titulo`, `area` (`eesc`, `aeronautica`, `softwares` ou `idiomas`), `codigo`, `ementa` (em palavras nossas) e `topicos`, na ordem de estudo. Cada tópico tem `titulo` e `unidades`, e cada unidade tem `id` (o nome do arquivo, sem extensão, como `01-o-que-e-um-fluido`), `titulo` e `minutos` (de 5 a 10). Um tópico ainda sem unidades fica com `"unidades": []`, para a ementa inteira aparecer desde o começo.
+- `unidades/<id>.md`: o texto da unidade. O título fica no `pacote.json`, não no arquivo. Só este pedaço de Markdown, que o leitor da 3.2 vai entender:
+  - parágrafos;
+  - `## subtítulo`;
+  - listas com `- `;
+  - `**negrito**`;
+  - fórmula na linha com `$...$` e destacada com `$$...$$`, para o KaTeX, usando a vírgula decimal `0{,}30`;
+  - figura com `![descrição completa](../figuras/<nome>.svg)`, logo antes do conceito que ela mostra. A descrição é o que o leitor de tela lê.
+- `questoes/<id da unidade>.json`: uma lista de questões da unidade. Cada questão tem:
+  - `id`, único no pacote (`q01`, `q02`…);
+  - `nivel`, que vai de `N1` a `N4`:
+    - `N1`: conceito;
+    - `N2`: aplicação direta de uma fórmula;
+    - `N3`: problema de várias etapas;
+    - `N4`: nível de prova da USP;
+  - `tipo`, que é `escolha` ou `numero`:
+    - em `escolha`, `alternativas` e a `resposta` como o índice da certa, a partir de 0;
+    - em `numero`, a `resposta` como `{ "valor", "unidade", "tolerancia" }`, com a tolerância relativa (0.02 = 2%);
+  - `enunciado` e `resolucao`, no mesmo Markdown das unidades.
+- `figuras/*.svg`: desenhadas por nós, com `role="img"` e `<title>`. Sem cor escrita: só `currentColor` e as variáveis da área (`var(--area-eesc)`, `var(--area-eesc-suave)`…), porque o leitor coloca o SVG dentro da página e ele herda o tema claro ou escuro.
+- `fontes.md`: o programa da disciplina e a bibliografia consultados, com data, e os valores de tabela usados.
+- `verificacao.py`: roda de dentro da pasta e termina com erro se algo falhar. Confere:
+  - no SymPy, as fórmulas das unidades e a conta de cada exemplo, com o trecho exato que tem de estar no texto;
+  - a resposta de cada questão `numero`;
+  - que toda questão numérica tem conta e que o `pacote.json` bate com os arquivos.
 
 ## Regras
 - Toda fórmula e resposta numérica tem um assert no `verificacao.py` do pacote (SymPy). A validação roda esse arquivo em todo pull request.
