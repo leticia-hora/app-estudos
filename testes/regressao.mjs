@@ -24,7 +24,7 @@ async function contexto(b, opcoes) {
   const ctx = await b.newContext({ ...opcoes, timezoneId: 'America/Sao_Paulo', locale: 'pt-BR', acceptDownloads: true });
   const p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push('pageerror: ' + e));
-  p.on('console', x => x.type() === 'error' && erros.push(x.text()));
+  p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
   await p.clock.setFixedTime(T0);
   // vai para a rota e espera a tela montar (sem o "Carregando…")
   const ir = async hash => {

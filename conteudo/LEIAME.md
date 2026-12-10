@@ -8,7 +8,7 @@
 Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conteudo/<área>/<código>/`.
 
 - `pacote.json`: `id` (o código), `titulo`, `area` (`eesc`, `aeronautica`, `softwares` ou `idiomas`), `codigo`, `ementa` (em palavras nossas) e `topicos`, na ordem de estudo. Cada tópico tem `titulo` e `unidades`, e cada unidade tem `id` (o nome do arquivo, sem extensão, como `01-o-que-e-um-fluido`), `titulo` e `minutos` (de 5 a 10). Um tópico ainda sem unidades fica com `"unidades": []`, para a ementa inteira aparecer desde o começo.
-- `unidades/<id>.md`: o texto da unidade. O título fica no `pacote.json`, não no arquivo. Só este pedaço de Markdown, que o leitor da 3.2 vai entender:
+- `unidades/<id>.md`: o texto da unidade. O título fica no `pacote.json`, não no arquivo. Só este pedaço de Markdown, que o leitor (`app/features/leitor/pacote.js`) entende:
   - parágrafos;
   - `## subtítulo`;
   - listas com `- `;

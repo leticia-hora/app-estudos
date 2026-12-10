@@ -15,6 +15,7 @@ const ativa = { id: 'a1', disciplina: 'SEM0169', conteudo: 'Torção em eixos', 
 const rotas = [
   ['hoje', '#hoje'], ['estudar', '#estudar'], ['disciplina', '#estudar/SEM0169'], ['desconhecida', '#estudar/XYZ9999'],
   ['catalogo', '#catalogo'], ['cronometro', '#cronometro'], ['sessao-nova', '#sessao/nova'], ['sessao-editar', '#sessao/s1'],
+  ['pacote', '#estudar/SEM0403'], ['unidade', '#unidade/SEM0403/04-manometros'], ['unidade-figura', '#unidade/SEM0403/01-o-que-e-um-fluido'],
   ['progresso', '#progresso'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['componentes', '#componentes'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
 ];
@@ -45,7 +46,7 @@ for (const [alvo, bt, opcoes] of alvos.filter(a => !so || a[0] === so)) {
     const ctx = await b.newContext({ ...opcoes, colorScheme: tema, timezoneId: 'America/Sao_Paulo', locale: 'pt-BR' });
     const p = await ctx.newPage(), erros = [];
     p.on('pageerror', e => erros.push('pageerror: ' + e));
-    p.on('console', x => x.type() === 'error' && erros.push(x.text()));
+    p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
     await p.clock.setFixedTime(T0);
     await p.goto(base + '#dados');
     await p.setInputFiles('#d-arquivo', arqV05); await p.click('[data-trazer]');
