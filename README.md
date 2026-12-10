@@ -4,6 +4,7 @@ App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em 
 
 **Situação:** a primeira versão do app está no ar (Bloco 2, Fundação): catálogo e matrícula, cronômetro, constância e a tela Hoje. O Bloco 3 (estudo ativo) vem a seguir, conduzido pelo colega (D26); veja o `ANDAMENTO.md`.
 **Endereço:** https://leticia-hora.github.io/app-estudos/
+**No iPhone:** abra o endereço no Safari e toque em Compartilhar → Adicionar à Tela de Início (precisa do iOS 17.5 ou mais novo). Use sempre pelo ícone: ele guarda os dados separados do Safari.
 
 ## Como abrir no computador
 O app é um site estático, sem instalação:
