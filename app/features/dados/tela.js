@@ -19,7 +19,7 @@ export function montar(tela) {
     <p>Um arquivo do App de Estudos: deste app ou da versão antiga (v0.5).</p>
     <input type="file" id="d-arquivo" accept="application/json,.json" class="oculto">
     <label for="d-arquivo" class="botao-2">Escolher arquivo</label>
-    <div class="previa" data-previa hidden>
+    <div class="caixa" data-previa hidden>
       <p data-resumo></p>
       <button type="button" class="botao-2" data-trazer>Trazer estes dados</button>
     </div>

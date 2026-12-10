@@ -1,0 +1,73 @@
+/* componentes.js — a marcação dos componentes que não são só CSS (docs/DESIGN.md §5) e a página #componentes.
+   Nada de DOM no topo do módulo, para os testes importarem no Node. */
+import { H, raw, ic } from "../core/util.js";
+
+// segmentos de progresso; o texto ao lado ("Unidade 3 de 5") diz o mesmo, por isso aria-hidden
+export const segmentos = (total, feitos) => H`<span class="segmentos" aria-hidden="true">${
+  Array.from({ length: total }, (_, i) => H`<span class="${i < feitos ? "feito" : i === feitos ? "atual" : "resto"}"></span>`)}</span>`;
+
+// anel até a meta: fracao de 0 a 1 (passou da meta, fica cheio); sem nada feito, só o trilho,
+// porque a ponta redonda de um arco de tamanho zero desenharia um ponto
+const R = 45, VOLTA = 2 * Math.PI * R;
+export function anel(fracao, valor, meta) {
+  const f = Math.min(1, Math.max(0, fracao || 0));
+  return H`<div class="anel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="${R}"/>${
+    f > 0 && H`<circle class="feito" cx="50" cy="50" r="${R}" stroke-dasharray="${(f * VOLTA).toFixed(1)} ${VOLTA.toFixed(1)}"/>`
+  }</svg><p class="anel-valor">${valor}<small>${meta}</small></p></div>`;
+}
+
+// os sete dias, de segunda a domingo: [{ nome: "segunda", estudou, hoje, futuro }]; o estado vai escrito para o leitor de tela
+const estado = d => d.futuro ? "ainda não chegou" : d.estudou ? "estudou" : d.hoje ? "em aberto" : "sem estudo";
+export const semana = dias => H`<ol class="dias">${dias.map(d => H`<li class="${[d.estudou && "estudou", d.hoje && "hoje", d.futuro && "futuro"].filter(Boolean).join(" ")}"><span class="oculto">${d.nome}${d.hoje ? " (hoje)" : ""}: ${estado(d)}</span><span aria-hidden="true">${d.nome[0].toUpperCase()}</span></li>`)}</ol>`;
+
+// página de conferência do design: cada componente com dados de exemplo, fora das abas
+const DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
+const PARA_HOJE = [
+  ["eesc", "EESC", "Mecânica dos Sólidos II: torção em eixos", "25 min"],
+  ["aeronautica", "Aeronáutica", "Aerodinâmica: sustentação e ângulo de ataque", "15 min"],
+  ["softwares", "Softwares", "CATIA V5: esboço com restrições", "30 min"],
+  ["idiomas", "Idiomas", "Inglês técnico: fraseologia de controle de tráfego aéreo", "20 min"],
+];
+export function vitrine(tela) {
+  tela.innerHTML = H`
+    <p class="nota">Página de conferência do docs/DESIGN.md, seção 5. Os dados são de exemplo.</p>
+    <h1>Componentes</h1>
+    <h2>Botões</h2>
+    <button type="button" class="botao">Começar a estudar</button>
+    <button type="button" class="botao-2">Escolher arquivo</button>
+    <button type="button" class="botao-2" disabled>Indisponível por enquanto</button>
+    <p><button type="button" class="botao-icone" aria-label="Voltar">${raw(ic.voltar)}</button><button type="button" class="botao-icone" aria-label="Fechar">${raw(ic.x)}</button></p>
+    <h2>Linha tocável</h2>
+    <ul class="lista">
+      <li><a class="linha" href="#revisoes"><span class="linha-icone">${raw(ic.revisoes)}</span><span class="linha-texto"><span class="linha-titulo">Revisões de hoje</span><span class="linha-sub">4 cartões, de 2 disciplinas</span></span><span class="linha-dir">12 min</span></a></li>
+      <li><a class="linha" href="#estudar"><span class="linha-texto"><span class="linha-titulo">Sistemas de Controle</span><span class="linha-sub">SEM0169 · 6º período</span></span><span class="linha-dir">4 h 29</span></a></li>
+    </ul>
+    <h2>Continue de onde parou</h2>
+    <section class="continuar" data-area="eesc">
+      <span class="pilula-area">Sistemas de Controle</span>
+      <h3 class="continuar-titulo">Resposta ao degrau de um sistema de 1ª ordem</h3>
+      ${segmentos(5, 2)}
+      <p class="continuar-meta">Unidade 3 de 5 · cerca de 6 min</p>
+      <a class="botao" href="#estudar">Continuar</a>
+    </section>
+    <h2>Semana</h2>
+    <section class="card semana">
+      ${anel(190 / 300, "3 h 10", "de 5 h")}
+      <p>3 dias de estudo. Pausas fazem parte.</p>
+      ${semana(DIAS.map((nome, i) => ({ nome, estudou: [0, 1, 3].includes(i), hoje: i === 4, futuro: i > 4 })))}
+    </section>
+    <h2>Para hoje</h2>
+    <div class="blocos">${PARA_HOJE.map(([area, nome, titulo, tempo]) => H`<a class="bloco" data-area="${area}" href="#estudar"><span class="bloco-area">${nome}</span><span class="bloco-titulo">${titulo}</span><span class="bloco-tempo">${tempo}</span></a>`)}</div>
+    <h2>Pílulas de área</h2>
+    <ul class="lista">${PARA_HOJE.map(([area, nome]) => H`<li class="pilula-area" data-area="${area}">${nome}</li>`)}</ul>
+    <h2>Card</h2>
+    <div class="card"><p>Um card comum: superfície, cantos de 20 px e sombra só no tema claro.</p></div>
+    <h2>Campos</h2>
+    <label class="campo">Buscar disciplina<input type="search" placeholder="Nome ou código"></label>
+    <label class="campo">Período<select><option>Todos</option><option>1º período</option><option>2º período</option></select></label>
+    <label class="campo">Anotação<textarea rows="3"></textarea></label>
+    <label class="marcar"><input type="checkbox" checked>Estou matriculada nesta disciplina</label>
+    <h2>Caixa e nota</h2>
+    <div class="caixa"><p>Backup da versão antiga (v0.5): 2 disciplinas e 2 sessões, e as metas.</p><button type="button" class="botao-2">Trazer estes dados</button></div>
+    <p class="nota">Uma nota em texto secundário.</p>`.s;
+}

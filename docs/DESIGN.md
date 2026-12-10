@@ -64,6 +64,8 @@ Formato: claro · escuro. Tokens: `--area-<área>`, `--area-<área>-suave`, `--a
 - Movimento: 150 a 200 ms, curva suave (`--curva`). Uma animação com propósito por tela, no máximo. Tudo desliga com `prefers-reduced-motion`.
 
 ## 5. Componentes
+Os componentes prontos ficam em `app/ui/componentes.css`; os que pedem marcação, em `app/ui/componentes.js`. A página `#componentes` do app mostra cada um com dados de exemplo, para conferir no celular, no claro e no escuro.
+
 - **Botão principal:** pílula com `--cor-primaria`, texto `--cor-primaria-texto`, 48 px de altura, largura total no celular. Um por tela.
 - **Botão secundário:** contorno de 1,5 px ou linha tocável (ícone, título, subtítulo e tempo à direita), como o de "Revisões de hoje".
 - **Card "Continue de onde parou":** fundo suave da área, pílula branca com o ponto da área, título em Fraunces, cinco segmentos de progresso (feito em cor da área, atual em tom médio, restante em branco), "Unidade 3 de 5 · cerca de 6 min" e o botão principal.

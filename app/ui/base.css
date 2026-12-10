@@ -1,6 +1,8 @@
-/* base.css · padrões dos elementos, a partir dos tokens. Os componentes ficam em arquivos próprios (Bloco 2.3). */
+/* base.css · padrões dos elementos, a partir dos tokens. Os componentes ficam em componentes.css. */
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+[hidden] { display: none !important; }  /* vale mesmo num componente com display próprio */
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -21,8 +23,13 @@ h1, h2, h3 {
   line-height: var(--altura-linha-titulo);
   text-wrap: balance;
 }
+h1 { font-size: var(--titulo-lg); }
+h2 { font-size: var(--titulo-sm); }
+h3 { font-size: var(--texto-leitura); }
 
 p { margin: 0; }
+
+a { color: var(--cor-primaria); }
 
 button, input, select, textarea { font: inherit; color: inherit; }
 

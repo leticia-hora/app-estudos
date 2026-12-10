@@ -10,6 +10,8 @@ const CASCA = [
   "app/ui/fontes.css",
   "app/ui/tokens.css",
   "app/ui/base.css",
+  "app/ui/componentes.css",
+  "app/ui/componentes.js",
   "app/core/rotas.js",
   "app/core/util.js",
   "app/core/backup.js",
