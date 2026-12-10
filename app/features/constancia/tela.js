@@ -42,7 +42,7 @@ export async function montarProgresso(tela) {
       ? H`<ul class="lista">${recentes.map(r => H`<li><a class="linha" href="#sessao/${r.id}"><span class="linha-texto"><span class="linha-titulo">${r.conteudo || "Sem conteúdo anotado"}</span><span class="linha-sub">${dataCurta(r.dia || diaKey(r.inicio))} · ${hora(r.inicio)} · ${x.nomes.get(r.disciplina) || r.disciplina}</span></span><span class="linha-dir">${dur(r.duracaoSeg)}</span></a></li>`)}</ul>`
       : H`<p class="nota">Nenhuma sessão ainda. O cronômetro fica na aba Hoje e na página de cada disciplina.</p>`}
     <a class="botao-2" href="#sessao/nova">Registrar sessão à mão</a>
-    <p><a href="#dados">Seus dados: levar e trazer backup</a></p>`.s;
+    <p><a class="link" href="#dados">Seus dados: levar e trazer backup</a></p>`.s;
   const form = tela.querySelector("form"), status = tela.querySelector("[data-status]");
   form.onsubmit = async e => {
     e.preventDefault();

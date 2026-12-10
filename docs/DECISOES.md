@@ -67,6 +67,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** a Letícia quer que o app avance o máximo possível com o colega à frente do desenvolvimento.
 - **Consequência:** substitui as duas filas da D24 por uma só; o fluxo Git da D24 continua igual. O ritmo passa a ser o do limite semanal do Pro do colega. Continuam com a Letícia: aprovar os pull requests (a `main` exige 1 aprovação e ninguém aprova o próprio), decidir as divergências do plano e as pendências E03 a E06, informar as disciplinas em curso e as datas de prova, importar o backup real da v0.5 e testar no iPhone. Uma divergência trava só a tarefa afetada; o colega segue com as tarefas independentes enquanto a Letícia decide. Se o colega bater o limite semanal, a Letícia pode puxar a próxima tarefa.
 
+## D27 · 09/12/2026 · Componentes do estudo ativo entram com as telas que os usam
+- **Decisão:** a Unidade de estudo, o Teste-se e o Resumo de fim de sessão (`docs/DESIGN.md` §5) entram na 3.2, na 3.3 e na 3.6, junto das telas que os usam, e não na 2.3. Foi a opção 1 da divergência registrada no PR #9, que a Letícia aprovou no merge.
+- **Por quê:** esses componentes dependem do formato do pacote, que só fecha na 3.1; feitos antes, corriam o risco de ser refeitos.
+- **Consequência:** a página `#componentes` mostra por enquanto só os componentes do Bloco 2; cada um dos outros entra nela na etapa em que for feito.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.

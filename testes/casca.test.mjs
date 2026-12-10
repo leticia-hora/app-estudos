@@ -26,5 +26,5 @@ for (const p of refs) {  // o Set também percorre o que entra durante o laço
 }
 const fora = [...refs].filter(p => !existe(p) || !casca.includes(p));
 ok(!fora.length, `index.html: os ${refs.size} arquivos que ele carrega existem e estão na casca` + (fora.length ? ` (fora: ${fora.join(', ')})` : ''));
-const icones = JSON.parse(ler('manifest.webmanifest')).icons.map(i => i.src).filter(p => !existe(p));
-ok(!icones.length, 'manifest: os ícones existem' + (icones.length ? ` (faltam: ${icones.join(', ')})` : ''));
+const icones = JSON.parse(ler('manifest.webmanifest')).icons.map(i => i.src).filter(p => !existe(p) || !casca.includes(p));
+ok(!icones.length, 'manifest: os ícones existem e estão na casca' + (icones.length ? ` (fora: ${icones.join(', ')})` : ''));

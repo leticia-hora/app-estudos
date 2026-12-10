@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 09/12/2026 · Fase: Bloco 2 (Fundação), pronto para o ponto de controle
+Atualizado em 10/12/2026 · Fase: ponto de controle do Bloco 2 (falta o iPhone da Letícia)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -13,19 +13,29 @@ Atualizado em 09/12/2026 · Fase: Bloco 2 (Fundação), pronto para o ponto de c
 - Disciplinas (2.4): em **Estudar**, as matriculadas, com o tempo já estudado; o catálogo da EESC (as 63 obrigatórias do currículo 18063), com a matrícula em cada linha e "Adicionar pelo código"; a página de cada disciplina, com o tempo estudado, os requisitos e as sessões recentes.
 - Cronômetro e constância (2.5): o cronômetro (`#cronometro`, pela aba Hoje ou por "Estudar agora" na disciplina) com pausa, interrupções, foco de 1 a 5 e duração ajustável no fim; uma faixa no topo das telas enquanto há sessão em andamento; registrar à mão, editar e apagar sessões; em **Progresso**, a semana (anel até a soma das metas diárias e os sete dias), o mês, a meta diária e as sessões recentes.
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
-- O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia. O código dele está em `legado/bloco1/` só como referência.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público, D26. Detalhes em `docs/DECISOES.md`.
+- Ponto de controle do Bloco 2 (10/12): o bloco inteiro conferido de novo no site no ar, num WebKit com perfil de iPhone e num Chromium. Falta a parte da Letícia: instalar no iPhone, importar a v0.5 e conferir (passo 2 dela, abaixo).
+- O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público, D26 e D27. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
-2. Se quiser, testar a importação no computador: **Progresso → Seus dados → Escolher arquivo**, com o backup da v0.5; a tela mostra o resumo antes de gravar. A importação de verdade é no ponto de controle do Bloco 2, no iPhone, de dentro do app instalado pelo ícone: lá o app guarda os dados separados do Safari. Importe antes de mudar a meta diária no app novo; senão as metas antigas não entram.
-3. Depois do merge da 2.3, conferir o visual em https://leticia-hora.github.io/app-estudos/#componentes no iPhone, no claro e no escuro; ajustes de design entram por PR ou comentário.
-4. Responder ao colega quando ele pedir: disciplinas em curso e datas de prova (escolha do pacote-piloto e ordem dos pacotes) e as pendências E03 a E06.
+2. **Ponto de controle do Bloco 2, no iPhone.** O app já está no ar; não precisa esperar o merge do PR do ponto de controle.
+   1. Em **Ajustes → Geral → Sobre**, conferir a versão do iOS: precisa ser 17.5 ou mais nova. Se for mais antiga, avisar o colega antes de seguir.
+   2. No Safari, abrir https://leticia-hora.github.io/app-estudos/ e tocar em **Compartilhar → Adicionar à Tela de Início**. Daí em diante, abrir sempre pelo ícone: o app do ícone guarda os dados separados do Safari.
+   3. Na v0.5, em "Dados e backup", exportar um backup novo e salvar em **Arquivos** (iCloud Drive).
+   4. No app instalado, em **Progresso → Seus dados → Escolher arquivo**, escolher esse backup, conferir o resumo (disciplinas, sessões e metas) e tocar em **Trazer estes dados**. Fazer isso antes de mudar a meta diária; senão as metas antigas não entram.
+   5. Conferir com a v0.5: as matriculadas e o tempo de cada uma em **Estudar**, a semana e o mês em **Progresso**, a última sessão em **Hoje**.
+   6. Daqui em diante, registrar só no app novo.
+   7. Tocar em **Levar meus dados** e guardar a cópia no iCloud Drive; a tela Hoje lembra toda semana.
+   8. Com o modo avião ligado, abrir o app pelo ícone: ele tem de abrir, com os dados.
+   9. No Safari, abrir https://leticia-hora.github.io/app-estudos/#componentes, no claro e no escuro; ajustes de design entram por PR ou comentário.
+   10. Contar ao colega como foi, com print do que estranhar. Uma correção publicada aparece na segunda vez que o app abre depois da publicação: a primeira abertura baixa a versão nova.
+3. Responder ao colega quando ele pedir: disciplinas em curso e datas de prova (escolha do pacote-piloto e ordem dos pacotes) e as pendências E03 a E06.
 
 ### Colega (executa tudo, nesta ordem)
 **Bloco 2 · Fundação**
-1. Ponto de controle do Bloco 2: verificação do bloco inteiro e teste de regressão; avisar a Letícia para importar o backup e instalar no iPhone. Depois, apagar `legado/bloco1/` (antes, levar o formato dos dados antigos para a documentação do importador).
+1. Ponto de controle do Bloco 2, fim: atender ao retorno da Letícia depois do iPhone (passo 2 dela); o que ela apontar vira correção antes de seguir.
 
 **Bloco 3 · Estudo ativo**
 2. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
@@ -51,6 +61,11 @@ Atualizado em 09/12/2026 · Fase: Bloco 2 (Fundação), pronto para o ponto de c
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 10/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 2)
+- Feito: ponto de controle do Bloco 2, com os PRs #8 a #12 na `main`. Regressão do bloco inteiro, no site no ar e na branch, num WebKit com perfil de iPhone e num Chromium de 1280 px, só com dados sintéticos e com o relógio da página fixo em 29/11/2026, para as contas da tela baterem com as contas à mão do `dados16.mjs`. Os fluxos que os testes do Bloco 1 (t12 a t16) conferiam foram refeitos no app novo, em 119 verificações: importar a v0.5 e de novo, sem duplicar; semana, mês, Estudar e Hoje; o cronômetro com pausa, interrupção, recarregar no meio, foco obrigatório, duração até o medido, sessão encerrada que volta, faixa e descartar; sessão à mão, editada e apagada; meta nova; o catálogo com as 63, busca sem acento, período, matrícula que persiste, adicionar e remover pelo código; a cópia e a ida e volta para um aparelho limpo, com as lápides; offline. A varredura das telas, como a do antigo `visual.mjs` (15 telas × 360, 390, 430 e 1280 px × claro e escuro, também com os `<details>` abertos), não achou rolagem lateral nem erro no console. Também conferido: uma versão publicada aparece na abertura seguinte. Consertos: três links sozinhos no parágrafo tinham 19 px de altura, e a classe `.link` dá os 44 px do `docs/DESIGN.md`; os ícones de 192 e 512 px do manifest entraram na `CASCA`, e o `casca.test.mjs` passou a cobrar. O formato do backup da v0.5 foi para o comentário do `deV05`, em `app/core/backup.js`, e o `legado/bloco1/` saiu; o `docs/PLANO.md` diz como consultar o código antigo no histórico do Git. A D27 registra a divergência da 2.3, aprovada no PR #9. A comparação com o texto original da Letícia e com os requisitos do bloco (R03, R05, R07, R11, R13, R14, R19 e C02) está no PR: sem divergências.
+- Decisões: os scripts da regressão ficaram fora do repositório, porque o Playwright não é dependência do projeto. O iOS mínimo é o 17.5: todas as cores do `tokens.css` usam `light-dark()`, e o catálogo usa `Map.groupBy` (17.4); isso está no README e no passo 2 da Letícia. O WebKit do Playwright no Windows não recarrega offline, então o offline no iPhone fica com o teste do modo avião.
+- Próximo passo: a Letícia revisa este PR e faz o passo 2 dela, no iPhone. O colega atende ao retorno dela e segue para a 3.1 quando souber as disciplinas em curso e as datas de prova.
 
 ### 09/12/2026 · Colega, com o Claude Code (2.7)
 - Feito: Bloco 2.7, a tela Hoje, versão 1. `app/features/hoje/sugestoes.js`, só lógica pura: a última sessão, os blocos "Para hoje" (até 4 matriculadas, das menos estudadas nos últimos 7 dias para as mais estudadas) e o lembrete semanal de backup (nada sem dados; "nunca" sem nenhuma cópia; os dias, a partir de 7). `hoje/tela.js`: a data por extenso e o estudo de hoje contra a meta; "Continue de onde parou" com a disciplina na cor da área, o último conteúdo, "Última sessão: ontem, 40 min" e "Continuar", que abre o cronômetro já com a disciplina e o conteúdo (`#cronometro/<código>/<conteúdo>`); com sessão aberta, o card vira "Sessão em andamento"; sem nenhuma sessão, o botão principal é "Começar a estudar"; a Semana, o mesmo card de Progresso (função comum); "Para hoje" em blocos 2 × 2, que levam ao cronômetro; o lembrete de backup numa linha no fim. Também: `quandoFoi` no `util.js` ("hoje", "ontem", "há N dias"), usado por "Seus dados"; o cronômetro aceita o conteúdo na rota. Teste novo: `hoje.test.mjs` (6 casos). Conferido no Chrome, só com dados sintéticos: app vazio (convites e "Começar a estudar"), backup v0.5 importado ("Continuar" abriu o cronômetro com a disciplina e o conteúdo; "Para hoje" na ordem certa; a Semana idêntica à de Progresso; o card com sessão aberta; o lembrete some depois de "Levar meus dados"), offline, 360 px e 1280 px, claro e escuro. Conferido com o `docs/DESIGN.md` §5, a D17, a D22 e o `docs/PLANO.md`: sem divergências; a entrada mais antiga do registro foi para o `docs/historico.md`.
@@ -96,8 +111,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: a Letícia ligou o Pages (site no ar), criou a regra "main protegida", apagou a branch do PR #2 e exportou o backup da v0.5. O Claude conferiu a regra pela API e apontou dois ajustes (1 aprovação e o check `validar`). Também atualizou este arquivo, o `CLAUDE.md`, o `docs/PLANO.md`, o `docs/DECISOES.md`, o `README.md` e a Parte 5 do `COMECE-AQUI.md`, e reescreveu o prompt de início do colega com a fila completa. Tirou do repositório público os números de documentos internos da Embraer que estavam na trilha CATIA.
 - Decisões: D26, o colega assume todas as tarefas; a Letícia revisa, aprova e decide. Os PRs #1 e #2 entraram como merge commit; daqui em diante, merge com squash.
 - Próximo passo: a Letícia manda o prompt de início ao colega; o colega começa pela 2.1 e segue a fila.
-
-### 04/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
-- Feito: a Letícia criou o repositório, e o colega aceitou o convite. O Claude enviou o kit no primeiro commit, direto na `main` (a única exceção prevista); a verificação `validar` passou. A criação da regra de proteção da `main` foi recusada pelo acesso do Claude do Projeto ao GitHub, assim como a configuração do Pages. As correções deste arquivo e do `COMECE-AQUI.md` entraram por pull request.
-- Decisões: o Pages e a proteção da `main` ficam com a Letícia (Partes 4 e 5 do `COMECE-AQUI.md`). Como o colega já entrou, a regra nasce com 1 aprovação obrigatória e merge só com squash, como pede o `docs/PLANO.md`.
-- Próximo passo: Letícia liga o Pages, protege a `main` e manda o prompt de início ao colega; depois as duas filas do Bloco 2 começam.

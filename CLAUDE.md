@@ -31,7 +31,6 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.
 - `ferramentas/`: `validar.py`, `contraste.py`, `gerar_indice.py`, `catalogo/` (catalog scripts from Block 1).
 - `testes/`: Node tests (`*.test.mjs`).
-- `legado/bloco1/`: read-only reference of the Block 1 app (artifact version). Port logic from here, then delete.
 - `docs/`: PLANO.md, DECISOES.md, DESIGN.md, historico.md, kickoff-colega.md, referencia/.
 
 ## Language rules
@@ -89,4 +88,4 @@ per content pack). There is no track-picker screen yet; keep code data-driven so
 
 ## Other docs (read when needed; not imported)
 docs/PLANO.md · docs/DECISOES.md · docs/DESIGN.md · docs/referencia/01-plano-e-requisitos.md ·
-conteudo/LEIAME.md · legado/bloco1/LEIAME.md · COMECE-AQUI.md · docs/kickoff-colega.md
+conteudo/LEIAME.md · COMECE-AQUI.md · docs/kickoff-colega.md

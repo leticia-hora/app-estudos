@@ -10,7 +10,10 @@ const exigeObjeto = x => { if (!objeto(x)) throw new Error("O backup tem um regi
 
 export const montarBackup = (dados, t = Date.now()) => ({ app: "app-estudos", formato: 2, exportadoEm: new Date(t).toISOString(), dados });
 
-// backup da v0.5 (formato 1): app/config, disciplinas/<código>, sessoes/<AAAA-MM> = { mes, sessoes: { id: {...} } }
+// backup da v0.5 (formato 1), da tela "Dados e backup" do app antigo, com os documentos do banco do artifact:
+// config (app/config: as metas e `em`), disciplinas (disciplinas/<código>: a matrícula e `em`) e
+// sessoes (sessoes/<AAAA-MM> = { mes, sessoes: { id: {...} } }, cada sessão com criadoEm, editadoEm e `doc`).
+// o updatedAt sai de `em` ou, na sessão, de editadoEm, criadoEm ou fim; `doc` sai; `apagada: true` vira lápide
 export function deV05(o) {
   const config = objeto(o.config) ? [{ ...o.config, id: "config", updatedAt: o.config.em }] : [];
   const disciplinas = Object.entries(objeto(o.disciplinas) ? o.disciplinas : {})

@@ -122,7 +122,7 @@ async function pagina(tela, codigo) {
       <p>Nos últimos 7 dias: <strong>${dur(total(ses, somaDias(diaKey(), -6)))}</strong>.</p>
       <p>Última sessão: ${ses.length ? dataCurta(diaDa(ses[0])) : "nenhuma ainda"}.</p>
     </div>
-    <p><a href="${jupiter(codigo)}" target="_blank" rel="noopener">Ementa no Júpiter</a></p>
+    <p><a class="link" href="${jupiter(codigo)}" target="_blank" rel="noopener">Ementa no Júpiter</a></p>
     <p class="nota">A teoria, as questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.</p>
     <h2>Requisitos</h2>
     ${links(d.requisitos || [], r => r.tipo === "forte" ? "requisito" : "requisito fraco") || H`<p class="nota">${d.origem === "manual" ? "Sem informação de requisitos." : "Nenhum requisito no Júpiter."}</p>`}
