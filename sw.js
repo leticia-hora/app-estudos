@@ -26,6 +26,8 @@ const CASCA = [
   "app/features/cronometro/ativa.js",
   "app/features/cronometro/tela.js",
   "app/features/constancia/tela.js",
+  "app/features/hoje/sugestoes.js",
+  "app/features/hoje/tela.js",
   "app/ui/icones/icone.svg",
   "app/ui/icones/icone-180.png",
   "app/vendor/fonts/figtree-latin-400-normal.woff2",

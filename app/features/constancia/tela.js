@@ -9,20 +9,22 @@ const NOMES = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "dom
 const fMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
 const fDia = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" });
 
+// o card da semana: anel até a soma das metas diárias, a frase gentil e os sete dias (Progresso e Hoje)
+export function cartaoSemana(x, hoje = diaKey()) {
+  const s = semana(x.sessoes, x.metas, hoje), meta = metaDoDia(x.metas, hoje);
+  const frase = s.diasDeEstudo ? `${plural(s.diasDeEstudo, "dia de estudo", "dias de estudo")}. Pausas fazem parte.` : `A semana está começando. Um dia com ${meta} min ou mais já conta.`;
+  return H`<section class="card semana">${anel(s.seg / s.metaSeg, dur(s.seg), `de ${dur(s.metaSeg)}`)}<p>${frase}</p>${dias(s.dias.map((d, i) => ({ ...d, nome: NOMES[i] })))}</section>`;
+}
+
 export async function montarProgresso(tela) {
   const x = await esperar(tela, H`<h1>Progresso</h1>`, dadosDoEstudo());
   if (!x) return;
-  const hoje = diaKey(), s = semana(x.sessoes, x.metas, hoje), m = mes(x.sessoes, x.metas, hoje), meta = metaDoDia(x.metas, hoje);
-  const frase = s.diasDeEstudo ? `${plural(s.diasDeEstudo, "dia de estudo", "dias de estudo")}. Pausas fazem parte.` : `A semana está começando. Um dia com ${meta} min ou mais já conta.`;
+  const hoje = diaKey(), m = mes(x.sessoes, x.metas, hoje), meta = metaDoDia(x.metas, hoje);
   const titulo = fMes.format(deDia(hoje)), recentes = [...x.sessoes].sort((p, q) => q.inicio - p.inicio).slice(0, 20);
   tela.innerHTML = H`
     <h1>Progresso</h1>
     <h2>Semana</h2>
-    <section class="card semana">
-      ${anel(s.seg / s.metaSeg, dur(s.seg), `de ${dur(s.metaSeg)}`)}
-      <p>${frase}</p>
-      ${dias(s.dias.map((d, i) => ({ ...d, nome: NOMES[i] })))}
-    </section>
+    ${cartaoSemana(x, hoje)}
     <h2>${titulo[0].toUpperCase() + titulo.slice(1)}</h2>
     <section class="card">
       ${dias(m.dias.map(d => ({ ...d, nome: fDia.format(deDia(d.dia)), rotulo: String(Number(d.dia.slice(8))) })), m.vazios)}

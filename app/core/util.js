@@ -12,6 +12,7 @@ export const mesKey = t => diaKey(t).slice(0, 7);
 export const deDia = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
 export const somaDias = (k, n) => { const d = deDia(k); d.setDate(d.getDate() + n); return diaKey(d.getTime()); };
 export const difDias = (a, b) => Math.round((deDia(b) - deDia(a)) / 864e5);
+export const quandoFoi = (k, hoje = diaKey()) => { const n = difDias(k, hoje); return n <= 0 ? "hoje" : n === 1 ? "ontem" : `há ${n} dias`; };
 export const relogio = s => {
   s = Math.max(0, Math.floor(s));
   const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
