@@ -105,6 +105,34 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 .dias .hoje { color: var(--cor-primaria); font-weight: var(--peso-forte); }
 .dias .hoje::before { border: 2px solid var(--cor-primaria); }
 .dias .futuro::before { border-color: transparent; background: var(--cor-superficie-2); }
+.dias .vazio::before { visibility: hidden; }
+
+/* Escolha: opções com o mesmo peso, nenhuma marcada de início (o foco de 1 a 5; depois, a confiança do Teste-se) */
+.escolha { margin: 0; padding: 0; border: 0; }
+.escolha legend { padding: 0; margin-bottom: var(--esp-2); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.escolha-opcoes { display: flex; gap: var(--esp-2); }
+.escolha label { position: relative; flex: 1; }
+.escolha input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.escolha label span {
+  display: grid; place-items: center; min-height: var(--alvo-min);
+  border: 1.5px solid var(--cor-texto-2); border-radius: var(--raio-pilula); font-weight: var(--peso-medio);
+}
+.escolha input:checked + span { border-color: var(--cor-primaria); background: var(--cor-primaria); color: var(--cor-primaria-texto); }
+.escolha input:focus-visible + span { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+.escolha-legenda { display: flex; justify-content: space-between; margin-top: var(--esp-1); color: var(--cor-texto-2); font-size: var(--texto-xs); }
+
+/* Ações lado a lado, cada uma com a largura do seu texto e dividindo a sobra */
+.acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.acoes > * { flex: 1 1 auto; }
+
+/* Relógio do cronômetro: números de largura fixa, para não tremer a cada segundo */
+.relogio { font-size: calc(var(--titulo-lg) * 1.6); font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; line-height: var(--altura-linha-titulo); text-align: center; }
+
+/* Faixa da sessão em andamento, no topo das outras telas */
+.faixa {
+  display: flex; align-items: center; justify-content: center; min-height: var(--alvo-min); padding: var(--esp-2) var(--esp-6);
+  background: var(--cor-primaria-suave); color: var(--cor-primaria); font-size: var(--texto-sm); font-weight: var(--peso-medio); text-align: center; text-decoration: none;
+}
 
 /* "Para hoje": blocos 2 × 2 com o fundo suave da área */
 .blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
@@ -130,6 +158,7 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 
 /* Caixa neutra (prévias e detalhes), nota em texto secundário e o "só para leitor de tela" */
 .caixa { display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-4); border-radius: var(--raio-md); background: var(--cor-superficie-2); }
+.caixa .campo :is(input, select, textarea) { background: var(--cor-superficie); }  /* o campo não some no fundo da caixa */
 .nota { color: var(--cor-texto-2); font-size: var(--texto-sm); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .oculto:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }

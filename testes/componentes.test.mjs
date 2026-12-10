@@ -19,3 +19,5 @@ const dias = semana(nomes.map((nome, i) => ({ nome, estudou: i < 2, hoje: i === 
 ok(conta(dias, /<li/g) === 7, 'semana: sete dias');
 ok(['segunda: estudou', 'quarta: sem estudo', 'quinta (hoje): em aberto', 'sexta: ainda não chegou'].every(t => dias.includes(t)), 'semana: o estado de cada dia escrito para o leitor de tela');
 ok(semana([{ nome: 'quinta', estudou: true, hoje: true }]).s.includes('quinta (hoje): estudou'), 'semana: hoje com estudo');
+const mesSaida = semana([{ nome: '1 de dezembro', rotulo: '1', estudou: true }, { nome: '2 de dezembro', rotulo: '2' }], 1).s;
+ok(conta(mesSaida, /class="vazio"/g) === 1 && mesSaida.includes('>1</span>') && mesSaida.includes('1 de dezembro: estudou') && mesSaida.includes('2 de dezembro: sem estudo'), 'semana no mês: casa vazia antes do dia 1, o número como rótulo');

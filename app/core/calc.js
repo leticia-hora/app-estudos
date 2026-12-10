@@ -1,6 +1,6 @@
 /* calc.js — contas puras, sem DOM: tempo ativo, metas, totais e corrente de elos.
    Uma sessão conta no dia (fuso do aparelho) em que começou. */
-import { diaKey, somaDias, difDias } from "./util.js";
+import { diaKey, somaDias, difDias, deDia } from "./util.js";
 
 // segundos ativos de uma sessão em andamento: (agora - início) - pausas; a pausa aberta vai até agora
 export function segAtivos(a, agora) {
@@ -21,6 +21,30 @@ export function metaDoDia(hist, dia) {
   let m = hist && hist.length ? hist[0].min : 30;
   for (const h of hist || []) if (h.desde <= dia) m = h.min;
   return m;
+}
+
+// meta nova a partir de hoje (D12): os dias anteriores mantêm a meta da época; sem histórico, antes valia 30 min
+export function novaMeta(hist, min, hoje = diaKey()) {
+  const antes = (hist || []).filter(h => h.desde !== hoje);
+  return [...(antes.length ? antes : [{ desde: "0000-00-00", min: 30 }]), { desde: hoje, min }].sort((a, b) => a.desde.localeCompare(b.desde));
+}
+
+// constância sem punição (D22): um dia é dia de estudo quando o tempo alcança a meta daquele dia (D12)
+const umDia = (t, hist, dia, hoje) => {
+  const seg = t.get(dia) || 0, meta = metaDoDia(hist, dia);
+  return { dia, seg, meta, estudou: seg >= meta * 60, hoje: dia === hoje, futuro: dia > hoje };
+};
+// a semana de segunda a domingo que contém `hoje`; a meta da semana é a soma das metas dos sete dias
+export function semana(sessoes, hist, hoje = diaKey()) {
+  const t = porDia(sessoes), inicio = somaDias(hoje, -((deDia(hoje).getDay() + 6) % 7));
+  const dias = Array.from({ length: 7 }, (_, i) => umDia(t, hist, somaDias(inicio, i), hoje));
+  return { dias, seg: dias.reduce((s, d) => s + d.seg, 0), metaSeg: dias.reduce((s, d) => s + d.meta * 60, 0), diasDeEstudo: dias.filter(d => d.estudou).length };
+}
+// o mês de `hoje` numa grade de sete colunas que começa na segunda: `vazios` vêm antes do dia 1
+export function mes(sessoes, hist, hoje = diaKey()) {
+  const t = porDia(sessoes), primeiro = hoje.slice(0, 8) + "01", n = new Date(+hoje.slice(0, 4), +hoje.slice(5, 7), 0).getDate();
+  const dias = Array.from({ length: n }, (_, i) => umDia(t, hist, somaDias(primeiro, i), hoje));
+  return { dias, vazios: (deDia(primeiro).getDay() + 6) % 7, diasDeEstudo: dias.filter(d => d.estudou).length };
 }
 
 export function porDia(sessoes) {

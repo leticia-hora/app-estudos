@@ -2,11 +2,16 @@
    Lógica pura, sem DOM, para os testes rodarem no Node; só carregar() usa a rede. */
 import { semAcento, diaKey } from "../../core/util.js";
 
-// o catálogo vem do repositório (conteudo/catalogos/); o service worker guarda uma cópia para abrir offline
-let pedido = null;
-export const carregar = () => pedido ??= fetch("conteudo/catalogos/eesc-18063.json")
-  .then(r => { if (!r.ok) throw new Error(`catálogo indisponível (${r.status})`); return r.json(); })
-  .catch(e => { pedido = null; throw e; });
+// o catálogo e as trilhas vêm do repositório (conteudo/); o service worker guarda uma cópia para abrir offline
+const pedidos = new Map();
+const buscar = caminho => {
+  if (!pedidos.has(caminho)) pedidos.set(caminho, fetch(caminho)
+    .then(r => { if (!r.ok) throw new Error(`indisponível (${r.status})`); return r.json(); })
+    .catch(e => { pedidos.delete(caminho); throw e; }));
+  return pedidos.get(caminho);
+};
+export const carregar = () => buscar("conteudo/catalogos/eesc-18063.json");
+export const carregarTrilhas = () => buscar("conteudo/trilhas.json");
 
 // as obrigatórias com a matrícula dos registros, mais as adicionadas pelo código (registros com manual: true).
 // Uma adicionada com código que está no catálogo não se repete: vale a do catálogo, com a matrícula do registro.
