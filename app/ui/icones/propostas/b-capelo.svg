@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Proposta B: capelo de formatura, sobre a cor primária -->
+  <rect width="512" height="512" fill="#5B4FCF"/>
+  <g transform="translate(256 256) scale(1.15) translate(-256 -256)">
+    <path d="M168 248v64c0 40 176 40 176 0v-64l-88 36z" fill="#EFEBFD"/>
+    <path d="M256 140 420 210 256 280 92 210z" fill="#FFFFFF"/>
+    <path d="M256 210 376 238v88" fill="none" stroke="#FFEBDD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="376" cy="336" r="16" fill="#FFEBDD"/>
+  </g>
+</svg>
