@@ -1,56 +1,61 @@
 # Andamento
 
-Atualizado em 07/12/2026 · Fase: Bloco 2 (Fundação)
+Atualizado em 09/12/2026 · Fase: Bloco 2 (Fundação)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
-- Configuração concluída em 05/12. O site está no ar em https://leticia-hora.github.io/app-estudos/ e é publicado de novo a cada merge na `main`. A `main` está protegida pela regra "main protegida": pull request com 1 aprovação, verificação `validar` passando, sem force push e sem exclusão. Merge com squash.
+- Configuração concluída em 05/12. O site está no ar em https://leticia-hora.github.io/app-estudos/ e é publicado de novo a cada merge na `main`. A `main` está protegida pela regra "main protegida": pull request com 1 aprovação, verificação `validar` passando, sem force push e sem exclusão. Merge só com squash, e a branch se apaga sozinha depois do merge (regra ajustada pela Letícia em 09/12).
 - **D26 (05/12):** o colega assume todas as tarefas, inclusive as que eram da Letícia, e segue a fila abaixo, na ordem. A Letícia revisa e aprova os pull requests (ninguém aprova o próprio) e toma as decisões de produto.
-- Backup da v0.5 exportado pela Letícia em 05/12 e guardado fora do repositório. Ela mesma importa quando a 2.2 sair.
+- Backup da v0.5 exportado pela Letícia em 05/12 e guardado fora do repositório. A importação de verdade é no ponto de controle do Bloco 2, de dentro do app instalado no iPhone, com um backup novo da v0.5 exportado no dia.
 - Casca do app pronta (2.1) e no ar: `index.html` com as quatro abas do `docs/DESIGN.md` (Hoje, Estudar, Revisões e Progresso, ainda "em construção"), rotas por hash em `app/core/rotas.js`, `manifest.webmanifest`, ícones em `app/ui/icones/` e `sw.js` (abre offline a partir da primeira visita). `app/core/calc.js` e `util.js` já são módulos ES.
 - Dados no aparelho (2.2): IndexedDB em `app/core/dados.js`. Em **Progresso → Seus dados**, "Levar meus dados" baixa uma cópia em JSON e "Trazer dados" mistura registro a registro (vale o mais novo); aceita também o backup da v0.5.
+- Componentes de interface (2.3): `app/ui/componentes.css` e `app/ui/componentes.js`, a partir do `docs/DESIGN.md` §5. A página `#componentes` mostra cada um com dados de exemplo.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia. O código dele está em `legado/bloco1/` só como referência.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público, D26. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
-1. Mandar ao colega o link de `docs/kickoff-colega.md`.
-2. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
-3. Quando a 2.2 entrar, se quiser, testar no computador: **Progresso → Seus dados → Escolher arquivo**, com o backup da v0.5; a tela mostra o resumo antes de gravar. A importação de verdade é no ponto de controle do Bloco 2, no iPhone, de dentro do app instalado pelo ícone: lá o app guarda os dados separados do Safari.
+1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
+2. Se quiser, testar a importação no computador: **Progresso → Seus dados → Escolher arquivo**, com o backup da v0.5; a tela mostra o resumo antes de gravar. A importação de verdade é no ponto de controle do Bloco 2, no iPhone, de dentro do app instalado pelo ícone: lá o app guarda os dados separados do Safari.
+3. Depois do merge da 2.3, conferir o visual em https://leticia-hora.github.io/app-estudos/#componentes no iPhone, no claro e no escuro; ajustes de design entram por PR ou comentário.
 4. Responder ao colega quando ele pedir: disciplinas em curso e datas de prova (escolha do pacote-piloto e ordem dos pacotes) e as pendências E03 a E06.
 
 ### Colega (executa tudo, nesta ordem)
 **Bloco 2 · Fundação**
-1. 2.3 Componentes de interface a partir do `docs/DESIGN.md`.
-2. 2.4 Catálogo, matrícula e página da disciplina (catálogo em `conteudo/catalogos/eesc-18063.json`, D11).
-3. 2.5 Cronômetro e constância sem punição (D12: dia de estudo com 30 min ou mais; D22).
-4. 2.7 Tela Hoje, versão 1.
-5. Ponto de controle do Bloco 2: verificação do bloco inteiro e teste de regressão; avisar a Letícia para importar o backup e instalar no iPhone. Depois, apagar `legado/bloco1/` (antes, levar o formato dos dados antigos para a documentação do importador).
+1. 2.4 Catálogo, matrícula e página da disciplina (catálogo em `conteudo/catalogos/eesc-18063.json`, D11).
+2. 2.5 Cronômetro e constância sem punição (D12: dia de estudo com 30 min ou mais; D22).
+3. 2.7 Tela Hoje, versão 1.
+4. Ponto de controle do Bloco 2: verificação do bloco inteiro e teste de regressão; avisar a Letícia para importar o backup e instalar no iPhone. Depois, apagar `legado/bloco1/` (antes, levar o formato dos dados antigos para a documentação do importador).
 
 **Bloco 3 · Estudo ativo**
-6. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
-7. 2.6 Validação dos pacotes no formato da 3.1.
-8. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
-9. 3.3 Teste-se com retorno imediato e nota de confiança.
-10. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
-11. 3.5 Prática intercalada e caderno de erros.
-12. 3.6 Resumo de fim de sessão.
-13. 3.7 "Copiar prompt" (D20).
+5. 3.1 Formato do pacote e pacote-piloto (proposta no `docs/PLANO.md`, seção 7). O piloto é uma disciplina em curso com a prova mais próxima: perguntar à Letícia.
+6. 2.6 Validação dos pacotes no formato da 3.1.
+7. 3.2 Leitor de unidades de 5 a 10 min, com figura ao lado do conceito.
+8. 3.3 Teste-se com retorno imediato e nota de confiança.
+9. 3.4 Revisões de hoje (1, 3, 7, 14 e 30 dias; erro volta para 1; D21).
+10. 3.5 Prática intercalada e caderno de erros.
+11. 3.6 Resumo de fim de sessão.
+12. 3.7 "Copiar prompt" (D20).
 
 **Bloco 4 · Desempenho e notas**
-14. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
+13. 4.1 Notas e média com a nota necessária · 4.2 desempenho por conteúdo, matéria e nível · 4.3 resumos do dia, da semana e do mês · 4.4 estudo × nota · 4.5 tempo de foco ideal.
 
 **Bloco 5 · Trilhas e extras**
-15. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
+14. 5.1 Vídeos com playlists conferidas (D05) · 5.2 Aeronáutica e certificação, AD02 (depende da E05) · 5.3 Softwares e prompts do Copilot, AD03 (prompts genéricos, sem nada da Embraer) · 5.4 Idiomas com nivelamento · 5.5 mapa de competências, AD01 · 5.6 sincronização opcional. A 5.7 ("Minhas trilhas") só se a Letícia decidir tornar o app configurável (D18).
 
 **Pacotes de conteúdo**, a partir da 3.1, intercalados com os blocos
-16. Disciplinas em curso, pela prova mais próxima (perguntar à Letícia); depois Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
+15. Disciplinas em curso, pela prova mais próxima (perguntar à Letícia); depois Aeronáutica (AER-1 a AER-7, depende da E05), Softwares (SW-1 a SW-5; SW-2 e SW-5 dependem da E03) e Idiomas (ID-1 a ID-3; ID-1 depende da E04 e ID-3 da E06). Cada pacote com `verificacao.py` em SymPy e `fontes.md`.
 
 ## Bloqueios
 - Continuam abertas, e são decisões da Letícia: E03 (licenças de Ansys e MATLAB), E04 (prova de inglês principal), E05 (lista final de Aeronáutica) e E06 (meta de mandarim). Cada uma trava só os itens que dependem dela.
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 09/12/2026 · Colega, com o Claude Code (2.3)
+- Feito: Bloco 2.3. `app/ui/componentes.css`, só com tokens: botões principal, secundário e de ícone; linha tocável; card; pílula de área; segmentos; card "Continue de onde parou"; Semana (anel até a meta, sete dias e a frase); "Para hoje" 2 × 2; campos; caixa. `app/ui/componentes.js`: a marcação dos que não são só CSS (`segmentos`, `anel` e `semana`) e a página `#componentes`, com dados de exemplo e fora das abas. Os estilos provisórios saíram do `index.html`; o tamanho dos títulos e a cor dos links foram para o `base.css`, junto de um `[hidden]` que vale mesmo em componente com `display` próprio (o tropeço da caixa da 2.2). Teste novo: `testes/componentes.test.mjs` (9 casos). Par novo no contraste: a cor de cada área sobre `cor-superficie` (72 combinações). Conferido no Chrome em 360 px e 1280 px, claro e escuro: sem rolagem lateral, alvos de 44 px ou mais (o principal com 48), foco visível, "Seus dados" igual a antes, tudo abre offline. À parte, no PR #8: a cópia de "Levar meus dados" volta a se chamar `app-estudos-backup-AAAA-MM-DD.json`, que o `.gitignore` barra (`*backup*.json`); com o nome da 2.2, uma cópia salva na pasta do repositório podia subir. A Letícia ajustou a regra da `main` em 09/12: até então ela não exigia aprovação nem o `validar`; agora são 1 aprovação, `validar` e merge só com squash, e as branches se apagam depois do merge.
+- Decisões: Unidade de estudo, Teste-se e Resumo de fim de sessão (§5) ficam para a 3.2, a 3.3 e a 3.6, onde ganham dados; é divergência do plano, registrada no PR para a Letícia decidir. A cor da área entra por `data-area` no componente. O segmento atual é a cor da área com transparência. A cor da EESC sobre o fundo suave da EESC dá 2,95:1 no claro, abaixo dos 3:1 de marca gráfica; os segmentos ficam só como reforço (`aria-hidden`), porque o texto "Unidade 3 de 5" diz o mesmo.
+- Próximo passo: a Letícia revisa o PR #8 e o da 2.3; depois do merge, confere `#componentes` no iPhone. O colega segue com a 2.4, começando pelo plano curto.
 
 ### 07/12/2026 · Colega, com o Claude Code (2.2)
 - Feito: Bloco 2.2. `app/core/dados.js` guarda os dados no IndexedDB do aparelho (banco `app-estudos`, versão 1, com as lojas `sessoes`, `disciplinas` e `config`); todo registro tem `id` e `updatedAt`, e apagar grava uma lápide, para a exclusão também viajar no arquivo. `app/core/backup.js`, só lógica pura: formato do arquivo (formato 2), leitura com validação, mesclagem registro a registro (vale o `updatedAt` maior; no empate, fica o do aparelho) e importador da v0.5 (sessão movida de mês: vale a viva). Tela "Seus dados" (`#dados`, dentro de Progresso): "Levar meus dados" baixa `app-estudos-AAAA-MM-DD.json`; "Trazer dados" mostra o resumo do arquivo, grava tudo numa transação só e diz quantos registros entraram. Testes: `testes/backup.test.mjs` (18 casos, só dados sintéticos), e o `casca.test.mjs` agora segue os `import` dos módulos. Conferido no Chrome: v0.5 sintético importado (5 registros), a mesma importação de novo (nenhum entra), cópia baixada, banco apagado e cópia trazida de volta (5 registros), tudo offline também; 360 px e 1280 px, claro e escuro, alvos de 44 e 48 px, foco visível. Conferido com o `docs/PLANO.md` e a D17: sem divergências.
