@@ -2,15 +2,17 @@
    Nada de DOM no topo do módulo, para os testes importarem no Node. */
 import { H } from "./util.js";
 import { montar as montarDados } from "../features/dados/tela.js";
+import { montarEstudar, montarCatalogo } from "../features/disciplinas/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
 export const rotas = {
   hoje: { titulo: "Hoje", texto: "O “Continue de onde parou”, a sua semana e o que estudar hoje." },
-  estudar: { titulo: "Estudar", texto: "As disciplinas da EESC e as trilhas de Aeronáutica, Softwares e Idiomas." },
+  estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina
   revisoes: { titulo: "Revisões", texto: "As revisões do dia, em 1, 3, 7, 14 e 30 dias." },
   progresso: { titulo: "Progresso", texto: "Tempo de estudo, constância, notas e desempenho.", link: ["#dados", "Seus dados: levar e trazer backup"] },
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
+  catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
 };
 
