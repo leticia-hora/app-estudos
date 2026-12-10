@@ -47,7 +47,7 @@ function comecar(tela, x, codigo, aviso = "", conteudo = "") {
       <p class="nota" role="alert" data-erro></p>
       <button class="botao">Começar</button>
     </form>
-    <p><a href="#sessao/nova">Registrar uma sessão que já aconteceu</a></p>`.s;
+    <p><a class="link" href="#sessao/nova">Registrar uma sessão que já aconteceu</a></p>`.s;
   const form = tela.querySelector("form"), sugestoes = tela.querySelector("#cr-sugestoes"), erro = tela.querySelector("[data-erro]");
   // os últimos conteúdos daquela disciplina, para não digitar de novo
   const sugerir = () => {

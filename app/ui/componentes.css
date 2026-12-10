@@ -24,6 +24,8 @@
 }
 .botao-icone:hover { background: var(--cor-superficie-2); }
 .botao-icone svg, .linha-icone svg { width: var(--esp-5); height: var(--esp-5); }
+/* Link sozinho no parágrafo: o visual de link, com alvo de 44 px (o link no meio de uma frase fica como está) */
+.link { display: inline-flex; align-items: center; min-height: var(--alvo-min); }
 
 /* Linha tocável: ícone, título, subtítulo e tempo à direita */
 .lista { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }

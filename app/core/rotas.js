@@ -35,7 +35,7 @@ export function iniciarRotas(tela, abas) {
   const mostrar = () => {
     const { nome, params } = lerRota(location.hash), { titulo, texto, link, aba = nome, montar } = rotas[nome];
     if (montar) montar(tela, params);
-    else tela.innerHTML = H`<p class="nota">Em construção</p><h1>${titulo}</h1><p>${texto}</p>${link && H`<p><a href="${link[0]}">${link[1]}</a></p>`}`.s;
+    else tela.innerHTML = H`<p class="nota">Em construção</p><h1>${titulo}</h1><p>${texto}</p>${link && H`<p><a class="link" href="${link[0]}">${link[1]}</a></p>`}`.s;
     for (const a of abas.querySelectorAll("a")) {
       if (a.hash === "#" + aba) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
