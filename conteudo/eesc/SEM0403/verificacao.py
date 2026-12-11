@@ -107,6 +107,50 @@ q42_V1 = Q(5, 100) / (pi * Q(15, 100)**2 / 4)
 q42_V2 = Q(5, 100) / (pi * Q(1, 10)**2 / 4)
 q42_hb = 320000 / gama_agua + (q42_V2**2 - q42_V1**2) / (2 * g) + Q(1, 2)
 
+# tópico 6: fator de atrito turbulento (Haaland explícita; Colebrook por iteração de ponto fixo)
+nu_agua = Q(1004, 10**9)
+
+
+def haaland(e, Re):
+    return (1 / (-Q(18, 10) * log((e / Q(37, 10))**Q(111, 100) + Q(69, 10) / Re, 10)))**2
+
+
+def colebrook(e, Re):
+    x = 8.0
+    for _ in range(60):
+        x = float(-2 * log(e / Q(37, 10) + Q(251, 100) * x / Re, 10))
+    return 1 / x**2
+
+
+def perda(f, L, D, V, K=0):
+    return (f * L / D + K) * V**2 / (2 * g)
+
+
+ex15_Re = Q(1, 10) * Q(2, 100) / nu_agua
+ex15_f = 64 / ex15_Re
+e_aco5 = Q(45, 1000) / 50
+q48_Re = 2 * Q(5, 100) / nu_agua
+q48_f = haaland(e_aco5, q48_Re)
+assert perto(q48_f, colebrook(e_aco5, q48_Re), Q(2, 100)), "Haaland a menos de 2% de Colebrook"
+q48_hL = perda(q48_f, 50, Q(5, 100), 2, 3)
+
+
+def vazao_ex17():
+    V = sqrt(2 * g * 10 / (Q(2, 100) * 100 / Q(5, 100) + Q(15, 10)))
+    passos = [V]
+    for _ in range(5):
+        f17 = haaland(e_aco5, V * Q(5, 100) / nu_agua)
+        V = sqrt(2 * g * 10 / (f17 * 100 / Q(5, 100) + Q(15, 10)))
+        passos.append(V)
+    return passos
+
+
+ex17 = vazao_ex17()
+q51_V = Q(1, 100) / (pi * Q(8, 100)**2 / 4)
+q51_Re = q51_V * Q(8, 100) / nu_agua
+q51_f = haaland(Q(45, 1000) / 80, q51_Re)
+q51_hb = 25 + perda(q51_f, 200, Q(8, 100), q51_V, 4)
+
 contas = [
     ("01-o-que-e-um-fluido", tau_ex, 225, "= 225\\ \\text{Pa}"),
     ("01-o-que-e-um-fluido", tau_ex * Q(4, 10), 90, "= 90\\ \\text{N}"),
@@ -176,6 +220,29 @@ contas = [
     ("q42", (q42_V2**2 - q42_V1**2) / (2 * g), 1.66, "1{,}66"),
     ("q42", q42_hb, 34.8, "34{,}8\\ \\text{m}"),
     ("q42", gama_agua * Q(5, 100) * q42_hb / Q(8, 10), 21323, "21\\,323\\ \\text{W}"),
+    # tópico 6: tubulações
+    ("15-reynolds-e-perda-de-carga", ex15_Re, 1992, "\\approx 1992$"),
+    ("15-reynolds-e-perda-de-carga", ex15_f, 0.0321, "0{,}0321"),
+    ("15-reynolds-e-perda-de-carga", perda(ex15_f, 10, Q(2, 100), Q(1, 10)) * 1000, 8.19, "8{,}19\\ \\text{mm}"),
+    ("16-moody-e-perdas-localizadas", q48_Re, 99600, "Re \\approx 99\\,600"),
+    ("16-moody-e-perdas-localizadas", q48_f, 0.0216, "f \\approx 0{,}0216"),
+    ("16-moody-e-perdas-localizadas", colebrook(e_aco5, q48_Re), 0.0218, "Colebrook, $0{,}0218$"),
+    ("17-sistemas-de-tubulacoes", ex17[0], 2.17, "V \\approx 2{,}17\\ \\text{m/s}"),
+    ("17-sistemas-de-tubulacoes", ex17[0] * Q(5, 100) / nu_agua, 108000, "Re \\approx 108\\,000"),
+    ("17-sistemas-de-tubulacoes", haaland(e_aco5, ex17[0] * Q(5, 100) / nu_agua), 0.0215, "f \\approx 0{,}0215"),
+    ("17-sistemas-de-tubulacoes", ex17[-1], 2.10, "V \\approx 2{,}10\\ \\text{m/s}"),
+    ("17-sistemas-de-tubulacoes", ex17[-1] * pi * Q(5, 100)**2 / 4 * 1000, 4.12, "Q \\approx 4{,}12\\ \\text{L/s}"),
+    ("q48", q48_f * 50 / Q(5, 100) * 4 / (2 * g), 4.41, "4{,}41\\ \\text{m}"),
+    ("q48", 3 * 4 / (2 * g), 0.61, "0{,}61\\ \\text{m}"),
+    ("q48", q48_hL, 5.02, "5{,}02\\ \\text{m}"),
+    ("q48", gama_agua * q48_hL / 1000, 49.2, "49{,}2\\ \\text{kPa}"),
+    ("q48", gama_agua * perda(colebrook(e_aco5, q48_Re), 50, Q(5, 100), 2, 3) / 1000, 49.7, "49{,}7\\ \\text{kPa}"),
+    ("q51", q51_V, 1.99, "1{,}99\\ \\text{m/s}"),
+    ("q51", q51_Re, 158500, "158\\,500"),
+    ("q51", q51_f, 0.0193, "f \\approx 0{,}0193"),
+    ("q51", perda(q51_f, 200, Q(8, 100), q51_V), 9.76, "9{,}76\\ \\text{m}"),
+    ("q51", q51_hb, 35.6, "h_b \\approx 35{,}6\\ \\text{m}"),
+    ("q51", gama_agua * Q(1, 100) * q51_hb / Q(7, 10), 4984, "4984\\ \\text{W}"),
 ]
 
 
@@ -214,6 +281,10 @@ respostas = {
     "q35": 1000 * pi * Q(3, 100)**2 / 4 * 15**2,
     "q38": 1000 * Q(2, 1000) * 25 * 2 * (25 - 10) * 10 / 1000,
     "q41": Q(9, 10) * gama_agua * 2 * 50 / 1000,
+    "q44": 2300 * nu_agua / Q(4, 100) * 100,
+    "q45": Q(64, 100) * 20 / Q(2, 100) * 900 * Q(1, 2)**2 / 2 / 1000,
+    "q47": 5 * 3**2 / (2 * g),
+    "q50": 30 * Q(2, 3),
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

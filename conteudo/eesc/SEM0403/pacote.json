@@ -44,7 +44,14 @@
     { "id": "14-equacao-da-energia", "titulo": "A equação da energia: bombas, turbinas e perdas", "minutos": 9 }
    ]
   },
-  { "titulo": "Escoamento viscoso em tubulações", "unidades": [] },
+  {
+   "titulo": "Escoamento viscoso em tubulações",
+   "unidades": [
+    { "id": "15-reynolds-e-perda-de-carga", "titulo": "Reynolds, regime e a perda de carga", "minutos": 8 },
+    { "id": "16-moody-e-perdas-localizadas", "titulo": "Diagrama de Moody e perdas localizadas", "minutos": 9 },
+    { "id": "17-sistemas-de-tubulacoes", "titulo": "Sistemas de tubulações: iteração, série, paralelo e bomba", "minutos": 10 }
+   ]
+  },
   { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },
   { "titulo": "Semelhança dinâmica", "unidades": [] },
   { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
