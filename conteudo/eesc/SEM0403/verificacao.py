@@ -104,6 +104,14 @@ assert simplify(filme - rho * g * sin(th7) / mu * (hh * y - y**2 / 2)) == 0, "fi
 q57 = {G: 2000, mu: Q(1, 2), hh: Q(1, 100)}
 q60 = {rho: 900, mu: Q(9, 100), th7: pi / 6, hh: Q(2, 1000)}
 
+# 21: teorema Pi no arrasto da esfera; colunas F, D, V, ρ, μ e linhas M, L, T
+from sympy import Matrix
+dim = Matrix([[1, 0, 0, 1, 1], [1, 1, 1, -3, -1], [-2, 0, -1, 0, -1]])
+assert 5 - dim.rank() == 2, "5 grandezas e 3 dimensões: 2 grupos"
+for grupo in ([-1, 2, 2, 1, 0], [0, 1, 1, 1, -1]):     # F/(ρV²D²) e ρVD/μ
+    assert dim * Matrix(grupo) == Matrix([0, 0, 0]), f"grupo não adimensional: {grupo}"
+assert Matrix([[1, 1, 0, 0, 1, 1, 0], [-1, 1, 1, 1, -3, -1, 1], [-2, -1, 0, 0, 0, -1, 0]]).rank() == 3, "q62: 7 − 3 = 4"
+
 # 2. Contas escritas: (onde, valor calculado, valor escrito, trecho que tem de estar no texto).
 # "onde" é o id de uma unidade (o trecho fica no texto dela) ou de uma questão (no enunciado, nos critérios ou na
 # resolução); assim as resoluções-modelo das discursivas também passam pelo SymPy
@@ -175,6 +183,8 @@ q51_V = Q(1, 100) / (pi * Q(8, 100)**2 / 4)
 q51_Re = q51_V * Q(8, 100) / nu_agua
 q51_f = haaland(Q(45, 1000) / 80, q51_Re)
 q51_hb = 25 + perda(q51_f, 200, Q(8, 100), q51_V, 4)
+
+q66_Vm = 25 * 4 * Q(142, 160)    # Reynolds igual, com a viscosidade de cada ar na sua temperatura
 
 contas = [
     ("01-o-que-e-um-fluido", tau_ex, 225, "= 225\\ \\text{Pa}"),
@@ -273,6 +283,13 @@ contas = [
     ("q57", integrate(poise, (y, 0, hh)).subs(q57), 3.33e-4, "3{,}33 \\times 10^{-4}\\ \\text{m}^2/\\text{s}"),
     ("q60", filme.subs(y, hh).subs(q60), 0.0981, "0{,}0981\\ \\text{m/s}"),
     ("q60", integrate(filme, (y, 0, hh)).subs(q60), 1.31e-4, "1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}"),
+    # tópico 8: semelhança
+    ("22-modelos-e-semelhanca", 30 * 5 * Q(10, 10**7) / Q(15, 10**6), 10, "= 10\\ \\text{m/s}$"),
+    ("22-modelos-e-semelhanca", 30 * 5, 150, "seriam $150\\ \\text{m/s}$"),
+    ("22-modelos-e-semelhanca", 1000 * Q(12, 10000) * 3**2 * 5**2, 270, "= 270\\ \\text{N}"),
+    ("q66", q66_Vm, 88.75, "88{,}75\\ \\text{m/s}"),
+    ("q66", q66_Vm / 337, 0.263, "Ma \\approx 0{,}26"),
+    ("q66", 400 * Q(1164, 1247) * (25 / q66_Vm)**2 * 16, 474, "474\\ \\text{N}"),
 ]
 
 
@@ -318,6 +335,8 @@ respostas = {
     "q53": v18.subs({x: 1, y: 2}),
     "q54": psi.subs({x: 2, y: 2}) - psi.subs({x: 1, y: 1}),
     "q59": Q_hp.subs({G: 8000, mu: Q(1, 10), R: Q(5, 1000)}) * 10**6,
+    "q62": 7 - 3,
+    "q65": 10 * sqrt(Q(1, 25)),
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

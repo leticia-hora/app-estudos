@@ -1,0 +1,42 @@
+[
+ {
+  "id": "q61",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O arrasto $F$ num corpo depende de um comprimento $D$, da velocidade $V$, de $\\rho$ e de $\\mu$. Quantos grupos adimensionais descrevem o problema?",
+  "alternativas": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "resposta": 1,
+  "resolucao": "São $n = 5$ grandezas ($F$, $D$, $V$, $\\rho$, $\\mu$) com $k = 3$ dimensões ($M$, $L$, $T$). Pelo teorema Pi, $5 - 3 = 2$ grupos: o coeficiente de arrasto e o número de Reynolds."
+ },
+ {
+  "id": "q62",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "A queda de pressão $\\Delta p$ num tubo depende da velocidade $V$, do diâmetro $D$, do comprimento $L$, da rugosidade $\\varepsilon$, de $\\rho$ e de $\\mu$. Quantos grupos adimensionais o teorema Pi dá?",
+  "resposta": {
+   "valor": 4,
+   "unidade": "grupos",
+   "tolerancia": 0.02
+  },
+  "resolucao": "São $7$ grandezas ($\\Delta p$, $V$, $D$, $L$, $\\varepsilon$, $\\rho$, $\\mu$) e $3$ dimensões, então $7 - 3 = 4$ grupos: $\\Delta p/\\rho V^2$, $Re$, $L/D$ e $\\varepsilon/D$."
+ },
+ {
+  "id": "q63",
+  "nivel": "N3",
+  "tipo": "escolha",
+  "enunciado": "Para a queda de pressão num tubo, com $\\rho$, $V$ e $D$ como variáveis repetidas, qual relação está na forma certa?",
+  "alternativas": [
+   "$\\Delta p = \\phi(Re, L/D, \\varepsilon/D)$",
+   "$\\dfrac{\\Delta p}{\\rho V^2} = \\phi\\left(\\dfrac{\\rho V D}{\\mu}, \\dfrac{L}{D}, \\dfrac{\\varepsilon}{D}\\right)$",
+   "$\\dfrac{\\Delta p}{\\mu V} = \\phi\\left(\\dfrac{L}{D}\\right)$",
+   "$\\dfrac{\\Delta p\\, D}{\\rho V} = \\phi(Re)$"
+  ],
+  "resposta": 1,
+  "resolucao": "Cada grupo tem de ser adimensional, e todos os quatro precisam aparecer. $\\Delta p/\\rho V^2$ é adimensional ($M L^{-1} T^{-2}$ sobre $M L^{-3} \\cdot L^2 T^{-2}$). A primeira opção deixa $\\Delta p$ com dimensão; a terceira não é adimensional e perde grupos; a quarta também não é adimensional. Com $\\Delta p$ proporcional a $L/D$, sai Darcy: $\\Delta p/\\rho V^2 = (f/2)(L/D)$."
+ }
+]

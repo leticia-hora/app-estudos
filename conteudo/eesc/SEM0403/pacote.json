@@ -60,7 +60,13 @@
     { "id": "20-solucoes-exatas", "titulo": "Soluções exatas: Couette, Poiseuille e o filme que escorre", "minutos": 10 }
    ]
   },
-  { "titulo": "Semelhança dinâmica", "unidades": [] },
+  {
+   "titulo": "Semelhança dinâmica",
+   "unidades": [
+    { "id": "21-analise-dimensional", "titulo": "Análise dimensional e o teorema Pi", "minutos": 8 },
+    { "id": "22-modelos-e-semelhanca", "titulo": "Modelos e semelhança: Reynolds e Froude", "minutos": 9 }
+   ]
+  },
   { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
  ]
 }
