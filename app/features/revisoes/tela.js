@@ -1,13 +1,12 @@
 /* tela.js — a aba Revisões (3.4, D21, D22): as questões que vencem hoje, respondidas como no Teste-se. Cada resposta
    grava mais uma tentativa (origem "revisao"), e a escada recalcula a próxima data. Sem nada vencido, a data da
    próxima revisão, sem culpa. */
-import { H, raw, ic, diaKey, difDias, dia, plural, esperar } from "../../core/util.js";
+import { H, raw, ic, diaKey, plural, esperar } from "../../core/util.js";
 import { listar } from "../../core/dados.js";
 import { carregarPacote, pastaPacote } from "../leitor/tela.js";
 import { carregarQuestoes, montarQuestoes } from "../questoes/tela.js";
-import { cartoes, paraHoje, proximaData } from "./escada.js";
+import { cartoes, paraHoje, proximaData, quando } from "./escada.js";
 
-const quando = (d, hoje) => { const n = difDias(hoje, d); return n === 1 ? `amanhã (${dia(d)})` : `em ${n} dias (${dia(d)})`; };
 const disciplinas = cs => new Set(cs.map(c => c.pacote)).size;
 
 // a prática intercalada e o caderno de erros (3.5), no fim da aba

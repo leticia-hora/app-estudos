@@ -2,6 +2,29 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 10/12/2026 · Colega, com o Claude Code (2.6)
+- Feito: Bloco 2.6, a validação dos pacotes no formato da 3.1.
+  - **`ferramentas/pacote.py`:** a função `conferir_pacote`, chamada pelo `validar.py` para todo pacote. Ela confere:
+    - no `pacote.json`, o `id` igual ao da pasta, a `area` igual à da área, o título, o código, a ementa e os tópicos;
+    - nas unidades, o id `NN-nome` único e os minutos de 5 a 10;
+    - nenhum `.md` faltando ou sobrando, e nenhum `# título` no texto;
+    - as figuras citadas, que precisam existir e ter descrição;
+    - nas questões, o arquivo de uma unidade que existe, o id único no pacote, o nível N1 a N4, o tipo e o enunciado e a resolução preenchidos;
+    - na questão de escolha, 2 ou mais alternativas e uma resposta que seja uma delas;
+    - na questão numérica, o valor, a unidade e a tolerância de até 10%;
+    - nas figuras, que sejam usadas, que tenham `role="img"` e `<title>` e que não tenham cor escrita;
+    - o `fontes.md`.
+  - **`ferramentas/validar_teste.py`:** monta um pacote sintético. O certo passa, e os 25 tipos de erro são barrados. Virou um passo do `validar.yml`.
+  - **`testes/pacotes.test.mjs`:** compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades e das questões, e acusa um `$` sem par. Foi conferido com uma fórmula quebrada de propósito e com um `$` a mais.
+  - **SEM0403:** o `verificacao.py` ficou só com as contas, porque a estrutura passou para o validador.
+  - **Documentação:** o `conteudo/LEIAME.md` e o `testes/LEIAME.md` dizem o que a validação confere sozinha.
+  - Conferido com o `docs/PLANO.md` §7 e §8: sem divergências.
+- Decisões:
+  - A conferência do formato fica num módulo à parte (`ferramentas/pacote.py`), porque o `validar.py` roda tudo assim que é importado e não daria para testá-lo.
+  - As fórmulas são conferidas no Node, com o mesmo KaTeX que o app usa, e não em Python.
+  - Os PRs #14 e #15 entraram, e com o #15 a Letícia confirmou a D28.
+- Próximo passo: a Letícia revisa este PR e faz o passo 2 dela, no iPhone. O colega segue com a 3.2, o leitor de unidades, começando pelo plano curto.
+
 ### 10/12/2026 · Colega, com o Claude Code (3.1 e regressão no repositório)
 - Feito: a regressão no navegador entrou em `testes/` (PR #14): `regressao.mjs` (os fluxos do Bloco 1 no app novo, 119 verificações) e `varredura.mjs` (todas as telas × 4 larguras × 2 temas), sem os caminhos da minha máquina e fora da validação automática, porque precisam de navegador; o `testes/LEIAME.md` diz como rodar. Rodados contra a `main` com o #13: tudo certo. Bloco 3.1: o formato do pacote está fechado no `conteudo/LEIAME.md` e no `docs/PLANO.md` §7. O piloto é a SEM0403, em `conteudo/eesc/SEM0403/`:
   - a ementa da versão vigente do Júpiter (15/07/2024), em palavras nossas, com os 9 tópicos;

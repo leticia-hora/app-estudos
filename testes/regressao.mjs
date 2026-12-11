@@ -120,7 +120,7 @@ async function fluxos(nome, bt, opcoes) {
   ok((await texto(p, '[data-erro]')).length > 0, 'duração acima da medida não salva: ' + await texto(p, '[data-erro]'));
   await p.fill('input[name=minutos]', '18'); await p.click('form .botao');
   await p.waitForSelector('text=Sessão salva');
-  ok((await texto(p, '[role=status]')).startsWith('Sessão salva: 18 min de'), await texto(p, '[role=status]'));
+  ok((await texto(p, '.resumo')).startsWith('18 min de'), 'resumo de fim de sessão: ' + await texto(p, '.resumo'));
   await ir('#estudar/SEM0169');
   ok((await texto(p, '.card')).includes('Tempo estudado: 4 h 47, em 6 sessões.'), 'a sessão entrou no total: ' + await texto(p, '.card p'));
 

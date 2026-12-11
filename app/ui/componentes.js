@@ -77,6 +77,8 @@ export function vitrine(tela) {
       <div class="retorno" data-res="ainda"><p class="retorno-titulo">Ainda não.</p><p><strong>Resposta certa:</strong> 100,55 kPa</p><p>Com a água do mar, ρ = 1025 kg/m³, e não 1000.</p></div>
     </div>
     <div class="retorno" data-res="certo"><p class="retorno-titulo">Certo!</p><p>A pressão depende só da profundidade e do fluido.</p></div>
+    <h2>Resumo de fim de sessão</h2>
+    <section class="card resumo"><p><strong>42 min</strong> de Fundamentos da Mecânica dos Fluidos. Hoje são 1 h 10, e a meta de 30 min está cumprida.</p><p>Você leu 2 unidades e respondeu 6 questões, 4 certas.</p><p>Próxima revisão: amanhã (sáb, 12 de dez).</p></section>
     <h2>Semana</h2>
     <section class="card semana">
       ${anel(190 / 300, "3 h 10", "de 5 h")}

@@ -26,6 +26,7 @@ const CASCA = [
   "app/features/cronometro/sessao.js",
   "app/features/cronometro/ativa.js",
   "app/features/cronometro/tela.js",
+  "app/features/cronometro/resumo.js",
   "app/features/constancia/tela.js",
   "app/features/hoje/sugestoes.js",
   "app/features/hoje/tela.js",
