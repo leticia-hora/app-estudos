@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q67",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Em que condição a camada limite tende a separar da superfície?",
+  "alternativas": [
+   "Quando a pressão diminui no sentido do escoamento.",
+   "Quando a pressão aumenta no sentido do escoamento.",
+   "Quando a velocidade fora dela é constante.",
+   "Só quando o escoamento é turbulento."
+  ],
+  "resposta": 1,
+  "resolucao": "Com a pressão crescendo no sentido do escoamento (gradiente adverso), o fluido lento junto à parede perde a energia para seguir em frente, para e volta: a camada limite descola. Uma camada turbulenta aguenta mais tempo antes de separar."
+ },
+ {
+  "id": "q68",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Ar a $3\\ \\text{m/s}$ ($\\nu = 1{,}5 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$) passa por uma placa plana alinhada. Qual é a espessura da camada limite a $0{,}5\\ \\text{m}$ da borda de ataque, em mm?",
+  "resposta": {
+   "valor": 7.906,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$Re_x = 3 \\cdot 0{,}5/(1{,}5 \\times 10^{-5}) = 10^5$, laminar. Por Blasius, $\\delta \\approx 5x/\\sqrt{Re_x} = 5 \\cdot 0{,}5/\\sqrt{10^5} \\approx 0{,}007\\,91\\ \\text{m} \\approx 7{,}91\\ \\text{mm}$."
+ },
+ {
+  "id": "q69",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Ar ($\\rho = 1{,}2\\ \\text{kg/m}^3$) chega a uma placa plana com velocidade uniforme $U = 10\\ \\text{m/s}$. No fim da placa, a camada limite tem $\\delta = 5\\ \\text{mm}$, e o perfil é aproximado por $u = U y/\\delta$. Use um volume de controle retangular de altura $\\delta$ em volta da placa. (a) Escreva as hipóteses. (b) Pela continuidade, ache a vazão mássica que sai pela fronteira de cima, por metro de largura. (c) Pela quantidade de movimento, ache o arrasto na placa (um lado), por metro de largura.",
+  "criterios": [
+   "Escreveu as hipóteses: permanente, incompressível, pressão uniforme no volume de controle (fora da camada limite vale $U$ constante).",
+   "Pela continuidade, achou $\\rho U \\delta/2 = 0{,}03\\ \\text{kg/s}$ por metro saindo por cima, com a velocidade $U$ na direção $x$.",
+   "Montou a quantidade de movimento em $x$ com a entrada, a saída do perfil e a massa que sai por cima.",
+   "Chegou a $D = \\rho \\int_0^\\delta u(U - u)\\,dy = \\rho U^2 \\delta/6 = 0{,}1\\ \\text{N/m}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, incompressível, pressão uniforme (sem gradiente de pressão numa placa plana), e na fronteira de cima a velocidade em $x$ é $U$. **Continuidade:** entra $\\rho U \\delta$; sai pelo perfil $\\int_0^\\delta \\rho U y/\\delta\\, dy = \\rho U\\delta/2$; então sai por cima $\\rho U\\delta/2 = 1{,}2 \\cdot 10 \\cdot 0{,}005/2 = 0{,}03\\ \\text{kg/s}$ por metro. **Quantidade de movimento em $x$:** $-D = \\int_0^\\delta \\rho u^2\\, dy + \\dot m_{\\text{cima}} U - \\rho U^2 \\delta$. Com o perfil linear, $\\int_0^\\delta \\rho u^2\\,dy = \\rho U^2 \\delta/3$, e $\\dot m_{\\text{cima}} U = \\rho U^2\\delta/2$. Daí $D = \\rho U^2 \\delta (1 - 1/3 - 1/2) = \\rho U^2\\delta/6$, que é o mesmo que $\\rho \\int_0^\\delta u(U - u)\\,dy$. **Número:** $D = 1{,}2 \\cdot 10^2 \\cdot 0{,}005/6 = 0{,}1\\ \\text{N/m}$."
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q70",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Num corpo rombudo, como uma esfera ou um carro, que parcela do arrasto costuma dominar?",
+  "alternativas": [
+   "O arrasto de atrito.",
+   "O arrasto de pressão, causado pela separação e pela esteira.",
+   "O arrasto induzido.",
+   "As duas são sempre iguais."
+  ],
+  "resposta": 1,
+  "resolucao": "No corpo rombudo, a camada limite separa cedo e deixa uma esteira larga de pressão baixa; a diferença de pressão entre a frente e a traseira é a maior parte do arrasto. Em corpos afilados, é o contrário: domina o atrito. O arrasto induzido vem da sustentação de uma asa finita."
+ },
+ {
+  "id": "q71",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Uma bola de $22\\ \\text{cm}$ de diâmetro, com $C_D = 0{,}47$, voa a $20\\ \\text{m/s}$ no ar ($\\rho = 1{,}2\\ \\text{kg/m}^3$). Qual é a força de arrasto, em N?",
+  "resposta": {
+   "valor": 4.288,
+   "unidade": "N",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A área frontal é $A = \\pi \\cdot 0{,}11^2 \\approx 0{,}0380\\ \\text{m}^2$. Então $F_D = C_D \\cdot \\rho V^2/2 \\cdot A = 0{,}47 \\cdot 0{,}6 \\cdot 400 \\cdot 0{,}0380 \\approx 4{,}29\\ \\text{N}$."
+ },
+ {
+  "id": "q72",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Um carro com $C_D = 0{,}32$ e área frontal de $2{,}2\\ \\text{m}^2$ anda a $25\\ \\text{m/s}$ contra um vento de $5\\ \\text{m/s}$ ($\\rho = 1{,}2\\ \\text{kg/m}^3$). (a) Que velocidade entra na força e qual entra na potência? (b) Ache a força de arrasto e a potência para vencê-la. (c) O motor converte $30\\%$ da energia da gasolina ($32\\ \\text{MJ/L}$) em trabalho. Quantos litros o arrasto consome em $100\\ \\text{km}$?",
+  "criterios": [
+   "Usou a velocidade em relação ao ar, $30\\ \\text{m/s}$, na força, e a em relação ao chão, $25\\ \\text{m/s}$, na potência.",
+   "Achou $F_D \\approx 380\\ \\text{N}$ e $P \\approx 9{,}50\\ \\text{kW}$.",
+   "Achou a energia como força vezes distância, $38{,}0\\ \\text{MJ}$ em $100\\ \\text{km}$, e dividiu pelo rendimento.",
+   "Chegou a cerca de $3{,}96\\ \\text{L}$ de gasolina."
+  ],
+  "resolucao": "**(a)** O arrasto depende do ar que bate no carro: $V_{\\text{rel}} = 25 + 5 = 30\\ \\text{m/s}$. A potência é a força vezes a velocidade com que o motor desloca o carro, em relação ao chão: $25\\ \\text{m/s}$. **(b)** $F_D = 0{,}32 \\cdot 0{,}5 \\cdot 1{,}2 \\cdot 30^2 \\cdot 2{,}2 \\approx 380{,}2\\ \\text{N}$ e $P = 380{,}2 \\cdot 25 \\approx 9504\\ \\text{W} \\approx 9{,}50\\ \\text{kW}$. **(c)** Em $100\\ \\text{km}$, o trabalho contra o arrasto é $380{,}2 \\cdot 10^5 \\approx 38{,}0\\ \\text{MJ}$. Com $30\\%$ de rendimento, a gasolina precisa fornecer $126{,}7\\ \\text{MJ}$, ou $126{,}7/32 \\approx 3{,}96\\ \\text{L}$."
+ }
+]

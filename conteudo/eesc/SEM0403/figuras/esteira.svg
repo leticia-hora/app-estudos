@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Cilindro com separação e esteira larga; perfil aerodinâmico com esteira fina</title>
+ <path d="M 82 60 C 120 58 140 66 150 78 L 150 122 C 140 134 120 142 82 140 Z" fill="var(--area-eesc-suave)"/>
+ <circle cx="60" cy="100" r="32" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="1.3" fill="none">
+  <path d="M 5 58 C 40 50 70 56 82 64 C 110 54 140 60 150 64"/>
+  <path d="M 5 142 C 40 150 70 144 82 136 C 110 146 140 140 150 136"/>
+  <path d="M 100 86 a 8 8 0 1 1 10 10"/>
+  <path d="M 112 112 a 8 8 0 1 0 10 -10"/>
+  <path d="M 130 92 a 6 6 0 1 1 8 8"/>
+ </g>
+ <circle cx="82" cy="64" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="82" cy="136" r="3.5" fill="var(--area-eesc)"/>
+ <path d="M 190 100 C 190 88 205 84 225 86 C 255 90 285 97 310 100 C 285 103 255 110 225 114 C 205 116 190 112 190 100 Z" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="1.3" fill="none">
+  <path d="M 170 76 C 200 70 260 80 318 94"/>
+  <path d="M 170 124 C 200 130 260 120 318 106"/>
+ </g>
+ <g fill="currentColor" font-size="13" font-family="inherit">
+  <text x="40" y="180">esteira larga</text>
+  <text x="200" y="160">esteira fina</text>
+  <text x="70" y="44">separação</text>
+ </g>
+</svg>

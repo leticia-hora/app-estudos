@@ -67,6 +67,13 @@
     { "id": "22-modelos-e-semelhanca", "titulo": "Modelos e semelhança: Reynolds e Froude", "minutos": 9 }
    ]
   },
-  { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
+  {
+   "titulo": "Escoamento externo e noções de camada limite",
+   "unidades": [
+    { "id": "23-camada-limite", "titulo": "A camada limite e a separação", "minutos": 9 },
+    { "id": "24-arrasto", "titulo": "Arrasto: atrito, pressão e potência", "minutos": 9 },
+    { "id": "25-sustentacao", "titulo": "Sustentação, ângulo de ataque e estol", "minutos": 9 }
+   ]
+  }
  ]
 }

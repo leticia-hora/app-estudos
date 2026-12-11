@@ -186,6 +186,18 @@ q51_hb = 25 + perda(q51_f, 200, Q(8, 100), q51_V, 4)
 
 q66_Vm = 25 * 4 * Q(142, 160)    # Reynolds igual, com a viscosidade de cada ar na sua temperatura
 
+# tópico 9: camada limite (perfil linear no volume de controle), arrasto e sustentação
+nu_ar = Q(15, 10**6)
+dl = symbols("dl", positive=True)
+u_lin = U * y / dl
+assert simplify(integrate(rho * (U - u_lin), (y, 0, dl)) - rho * U * dl / 2) == 0, "massa que sai por cima"
+D_lin = rho * U**2 * dl - integrate(rho * u_lin**2, (y, 0, dl)) - rho * U * dl / 2 * U
+assert simplify(D_lin - rho * integrate(u_lin * (U - u_lin), (y, 0, dl))) == 0 and simplify(D_lin - rho * U**2 * dl / 6) == 0, "D = ρU²δ/6"
+q69 = {rho: Q(12, 10), U: 10, dl: Q(5, 1000)}
+arrasto = lambda CD, rho_, V, A: CD * rho_ * V**2 / 2 * A
+q72_F = arrasto(Q(32, 100), Q(12, 10), 30, Q(22, 10))
+v_estol = lambda m, S, CL: sqrt(2 * m * g / (Q(1225, 1000) * S * CL))
+
 contas = [
     ("01-o-que-e-um-fluido", tau_ex, 225, "= 225\\ \\text{Pa}"),
     ("01-o-que-e-um-fluido", tau_ex * Q(4, 10), 90, "= 90\\ \\text{N}"),
@@ -290,6 +302,24 @@ contas = [
     ("q66", q66_Vm, 88.75, "88{,}75\\ \\text{m/s}"),
     ("q66", q66_Vm / 337, 0.263, "Ma \\approx 0{,}26"),
     ("q66", 400 * Q(1164, 1247) * (25 / q66_Vm)**2 * 16, 474, "474\\ \\text{N}"),
+    # tópico 9: escoamento externo
+    ("23-camada-limite", 5 / nu_ar, 3.33e5, "3{,}33 \\times 10^5"),
+    ("23-camada-limite", 5 / sqrt(5 / nu_ar) * 1000, 8.66, "8{,}66\\ \\text{mm}"),
+    ("q69", (rho * U * dl / 2).subs(q69), 0.03, "= 0{,}03\\ \\text{kg/s}"),
+    ("q69", (rho * U**2 * dl / 6).subs(q69), 0.1, "= 0{,}1\\ \\text{N/m}"),
+    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 30, 2), 324, "= 324\\ \\text{N}"),
+    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 30, 2) * 30, 9720, "= 9720\\ \\text{W}"),
+    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 40, 2), 576, "F_D = 576\\ \\text{N}"),
+    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 40, 2) * 30, 17280, "17\\,280\\ \\text{W}"),
+    ("q72", q72_F, 380.2, "380{,}2\\ \\text{N}"),
+    ("q72", q72_F * 25, 9504, "9504\\ \\text{W}"),
+    ("q72", q72_F * 10**5 / 10**6, 38.0, "38{,}0\\ \\text{MJ}"),
+    ("q72", q72_F * 10**5 / Q(3, 10) / 10**6, 126.7, "126{,}7\\ \\text{MJ}"),
+    ("q72", q72_F * 10**5 / Q(3, 10) / (32 * 10**6), 3.96, "3{,}96\\ \\text{L}"),
+    ("25-sustentacao", 2 * pi * 5 * graus, 0.55, "cerca de $0{,}55$"),
+    ("25-sustentacao", v_estol(1000, 16, Q(16, 10)), 25.0, "25{,}0\\ \\text{m/s}"),
+    ("25-sustentacao", v_estol(1000, 16, Q(16, 10)) * Q(36, 10), 90, "Cerca de $90\\ \\text{km/h}$"),
+    ("q75", v_estol(1200, 18, Q(15, 10)) * Q(36, 10), 96, "cerca de $96\\ \\text{km/h}$"),
 ]
 
 
@@ -337,6 +367,10 @@ respostas = {
     "q59": Q_hp.subs({G: 8000, mu: Q(1, 10), R: Q(5, 1000)}) * 10**6,
     "q62": 7 - 3,
     "q65": 10 * sqrt(Q(1, 25)),
+    "q68": 5 * Q(1, 2) / sqrt(3 * Q(1, 2) / nu_ar) * 1000,
+    "q71": arrasto(Q(47, 100), Q(12, 10), 20, pi * Q(11, 100)**2),
+    "q74": arrasto(Q(1, 2), Q(1225, 1000), 60, 20) / 1000,
+    "q75": v_estol(1200, 18, Q(15, 10)),
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as
