@@ -7,13 +7,14 @@ import { montarCronometro, montarSessao } from "../features/cronometro/tela.js";
 import { montarProgresso } from "../features/constancia/tela.js";
 import { montarHoje } from "../features/hoje/tela.js";
 import { montarUnidade } from "../features/leitor/tela.js";
+import { montarRevisoes } from "../features/revisoes/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
 export const rotas = {
   hoje: { titulo: "Hoje", montar: montarHoje },
   estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina
-  revisoes: { titulo: "Revisões", texto: "As revisões do dia, em 1, 3, 7, 14 e 30 dias." },
+  revisoes: { titulo: "Revisões", montar: montarRevisoes },
   progresso: { titulo: "Progresso", montar: montarProgresso },
   cronometro: { titulo: "Cronômetro", aba: "hoje", montar: montarCronometro },  // #cronometro/<CÓDIGO> já escolhe a disciplina
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>

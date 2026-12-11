@@ -27,8 +27,9 @@ export const respostaCerta = q => q.tipo === "escolha"
   ? q.alternativas[q.resposta]
   : `${String(q.resposta.valor).replace(".", ",")} ${q.resposta.unidade}`;
 
-// o registro de uma tentativa; o id junta o pacote, a questão e o fim em base 36, para cada tentativa ficar com o seu
-export const tentativa = ({ pacote, unidade, q, resposta, confianca, inicio, fim }) => ({
+// o registro de uma tentativa; o id junta o pacote, a questão e o fim em base 36, para cada tentativa ficar com o seu;
+// origem: "teste" (no fim da unidade) ou "revisao" (na aba Revisões); as gravadas antes da 3.4 não têm o campo
+export const tentativa = ({ pacote, unidade, q, resposta, confianca, inicio, fim, origem = "teste" }) => ({
   id: `${pacote}:${q.id}:${fim.toString(36)}`, pacote, unidade, questao: q.id, nivel: q.nivel,
-  acertou: corrigir(q, resposta), resposta, confianca, tempoMs: Math.max(0, fim - inicio), em: fim,
+  acertou: corrigir(q, resposta), resposta, confianca, tempoMs: Math.max(0, fim - inicio), em: fim, origem,
 });

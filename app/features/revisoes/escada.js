@@ -1,0 +1,38 @@
+/* escada.js — Revisões de hoje (3.4, D21): a escada de 1, 3, 7, 14 e 30 dias, calculada a partir da loja
+   "tentativas". O cartão é a questão; o histórico é a lista de tentativas dela, guardada inteira, então trocar pelo
+   FSRS no futuro é trocar só esta conta. Lógica pura, sem DOM e sem rede, testada no Node. */
+import { diaKey, somaDias } from "../../core/util.js";
+
+export const ESCADA = [1, 3, 7, 14, 30];
+
+// tentativas → cartões { id, pacote, unidade, questao, degrau, proxima (AAAA-MM-DD), historico }.
+// Repassa as tentativas de cada questão em ordem: a primeira abre o cartão no degrau 0; um erro volta ao 0;
+// um acerto no dia da revisão ou depois sobe um degrau (até 30 dias); um acerto antes do dia não muda nada
+export function cartoes(tentativas) {
+  const porQuestao = new Map();
+  for (const t of tentativas) {
+    const id = `${t.pacote}:${t.questao}`;
+    if (!porQuestao.has(id)) porQuestao.set(id, []);
+    porQuestao.get(id).push(t);
+  }
+  return [...porQuestao].map(([id, ts]) => {
+    ts.sort((a, b) => a.em - b.em);
+    let degrau = null, proxima = "";
+    for (const t of ts) {
+      const dia = diaKey(t.em);
+      if (degrau === null || !t.acertou) degrau = 0;
+      else if (dia >= proxima) degrau = Math.min(degrau + 1, ESCADA.length - 1);
+      else continue;
+      proxima = somaDias(dia, ESCADA[degrau]);
+    }
+    const ultima = ts.at(-1);
+    return { id, pacote: ultima.pacote, unidade: ultima.unidade, questao: ultima.questao, degrau, proxima, historico: ts };
+  });
+}
+
+// os cartões que vencem hoje ou já venceram, dos mais atrasados para os outros
+export const paraHoje = (cs, hoje = diaKey()) => cs.filter(c => c.proxima <= hoje)
+  .sort((a, b) => a.proxima.localeCompare(b.proxima) || a.id.localeCompare(b.id));
+
+// a data da próxima revisão depois de hoje, ou null
+export const proximaData = (cs, hoje = diaKey()) => cs.map(c => c.proxima).filter(d => d > hoje).sort()[0] ?? null;
