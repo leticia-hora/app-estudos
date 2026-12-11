@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q73",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que acontece no estol de uma asa?",
+  "alternativas": [
+   "O motor perde potência.",
+   "A camada limite separa do extradorso, e a sustentação cai.",
+   "A sustentação cresce sem limite.",
+   "O arrasto cai a zero."
+  ],
+  "resposta": 1,
+  "resolucao": "Acima do ângulo de ataque crítico, o gradiente adverso de pressão no extradorso faz a camada limite descolar. O $C_L$ despenca, e o arrasto sobe. Não tem a ver com o motor."
+ },
+ {
+  "id": "q74",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Uma asa de $20\\ \\text{m}^2$ voa a $60\\ \\text{m/s}$ ao nível do mar ($\\rho = 1{,}225\\ \\text{kg/m}^3$), com $C_L = 0{,}5$. Qual é a sustentação, em kN?",
+  "resposta": {
+   "valor": 22.05,
+   "unidade": "kN",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$F_L = C_L \\cdot \\rho V^2/2 \\cdot S = 0{,}5 \\cdot 0{,}5 \\cdot 1{,}225 \\cdot 60^2 \\cdot 20 = 22\\,050\\ \\text{N} \\approx 22{,}1\\ \\text{kN}$."
+ },
+ {
+  "id": "q75",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um avião de $1200\\ \\text{kg}$ tem asa de $18\\ \\text{m}^2$ e $C_{L,\\max} = 1{,}5$. Qual é a velocidade de estol ao nível do mar ($\\rho = 1{,}225\\ \\text{kg/m}^3$), em m/s?",
+  "resposta": {
+   "valor": 26.68,
+   "unidade": "m/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em voo nivelado, $L = W$. Com o $C_L$ máximo: $V_{\\text{estol}} = \\sqrt{2W/(\\rho S C_{L,\\max})} = \\sqrt{2 \\cdot 1200 \\cdot 9{,}81/(1{,}225 \\cdot 18 \\cdot 1{,}5)} \\approx 26{,}7\\ \\text{m/s}$, cerca de $96\\ \\text{km/h}$."
+ }
+]

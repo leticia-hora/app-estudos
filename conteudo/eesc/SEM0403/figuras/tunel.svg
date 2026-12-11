@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Túnel de vento com um modelo de carro sobre uma balança</title>
+ <rect x="20" y="40" width="280" height="110" fill="var(--area-eesc-suave)"/>
+ <g stroke="currentColor" stroke-width="2.5">
+  <line x1="20" y1="40" x2="300" y2="40"/><line x1="20" y1="150" x2="300" y2="150"/>
+ </g>
+ <g stroke="var(--area-eesc)" stroke-width="2" fill="none">
+  <line x1="30" y1="70" x2="80" y2="70"/><polyline points="72,65 80,70 72,75"/>
+  <line x1="30" y1="95" x2="80" y2="95"/><polyline points="72,90 80,95 72,100"/>
+  <line x1="30" y1="120" x2="80" y2="120"/><polyline points="72,115 80,120 72,125"/>
+ </g>
+ <path d="M 130 130 L 130 115 C 140 110 150 96 170 94 L 205 94 C 220 96 228 108 240 112 L 250 116 L 250 130 Z" fill="currentColor" opacity="0.8"/>
+ <circle cx="150" cy="132" r="7" fill="currentColor"/><circle cx="230" cy="132" r="7" fill="currentColor"/>
+ <rect x="175" y="150" width="30" height="22" fill="none" stroke="currentColor" stroke-width="2"/>
+ <line x1="190" y1="139" x2="190" y2="150" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="255" y1="100" x2="290" y2="100"/><polyline points="282,95 290,100 282,105"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="34" y="60">V<tspan baseline-shift="sub" font-size="10">m</tspan></text>
+  <text x="262" y="90">F<tspan baseline-shift="sub" font-size="10">m</tspan></text>
+  <text x="212" y="168">balança</text>
+ </g>
+</svg>

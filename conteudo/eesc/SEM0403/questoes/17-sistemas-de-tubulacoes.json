@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q49",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Dois tubos estão em paralelo entre os mesmos dois pontos. O que é igual nos dois ramos?",
+  "alternativas": [
+   "A vazão.",
+   "A velocidade.",
+   "A perda de carga.",
+   "O fator de atrito."
+  ],
+  "resposta": 2,
+  "resolucao": "Os dois ramos começam e terminam nos mesmos pontos, então a diferença de carga entre eles é a mesma: a perda de carga é igual. As vazões se dividem até isso acontecer, e a vazão total é a soma das dos ramos."
+ },
+ {
+  "id": "q50",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Uma vazão de $30\\ \\text{L/s}$ se divide entre dois ramos em paralelo, de mesmo diâmetro e mesmo fator de atrito, um com $100\\ \\text{m}$ e outro com $400\\ \\text{m}$. Despreze as perdas localizadas. Qual é a vazão no ramo curto, em L/s?",
+  "resposta": {
+   "valor": 20.0,
+   "unidade": "L/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A perda é igual: $f (L_1/D) V_1^2/2g = f (L_2/D) V_2^2/2g$, então $V_1/V_2 = \\sqrt{L_2/L_1} = 2$. Com o mesmo diâmetro, $Q_1 = 2 Q_2$, e $Q_1 + Q_2 = 30$ dá $Q_1 = 20\\ \\text{L/s}$."
+ },
+ {
+  "id": "q51",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Uma bomba com rendimento de $70\\%$ leva $10\\ \\text{L/s}$ de água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) de um reservatório para outro, $25\\ \\text{m}$ mais alto, por $200\\ \\text{m}$ de tubo de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $8\\ \\text{cm}$. As perdas localizadas somam $\\sum K = 4$. (a) Escreva as hipóteses e a equação da energia entre as superfícies livres. (b) Ache a carga da bomba. (c) Ache a potência do motor.",
+  "criterios": [
+   "Escreveu a equação da energia entre as superfícies livres, com pressão atmosférica e velocidade desprezível nas duas.",
+   "Calculou $V \\approx 1{,}99\\ \\text{m/s}$, $Re \\approx 1{,}6 \\times 10^5$ e $f \\approx 0{,}019$.",
+   "Somou o desnível, a perda distribuída e as localizadas: $h_b \\approx 35{,}6\\ \\text{m}$.",
+   "Dividiu pelo rendimento: $\\dot W \\approx 4{,}98\\ \\text{kW}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, água incompressível, superfícies livres na pressão atmosférica e com velocidade desprezível. **Equação:** $h_b = (z_2 - z_1) + (f L/D + \\sum K)\\, V^2/2g$. **Velocidade e atrito:** $V = 0{,}01/(\\pi \\cdot 0{,}08^2/4) \\approx 1{,}99\\ \\text{m/s}$; $Re \\approx 158\\,500$; $\\varepsilon/D \\approx 0{,}000\\,56$; Haaland dá $f \\approx 0{,}0193$. **Perdas:** distribuída $0{,}0193 \\cdot (200/0{,}08) \\cdot 1{,}99^2/19{,}62 \\approx 9{,}76\\ \\text{m}$; localizadas $4 \\cdot 1{,}99^2/19{,}62 \\approx 0{,}81\\ \\text{m}$. **Carga:** $h_b \\approx 25 + 9{,}76 + 0{,}81 \\approx 35{,}6\\ \\text{m}$. **Potência:** $\\dot W = 9810 \\cdot 0{,}01 \\cdot 35{,}6/0{,}7 \\approx 4984\\ \\text{W} \\approx 4{,}98\\ \\text{kW}$."
+ }
+]

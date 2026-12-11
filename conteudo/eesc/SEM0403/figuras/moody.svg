@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Esboço do diagrama de Moody: fator de atrito contra número de Reynolds</title>
+ <rect x="50" y="15" width="255" height="160" fill="var(--area-eesc-suave)"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="50,15 50,175 305,175"/>
+ </g>
+ <path d="M 55 40 L 105 120" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <g stroke="currentColor" stroke-width="1.5" fill="none">
+  <path d="M 125 95 C 175 120 220 152 300 160"/>
+  <path d="M 125 88 C 170 105 210 118 300 120"/>
+  <path d="M 125 80 C 160 88 190 92 300 92"/>
+  <path d="M 125 70 C 150 72 175 72 300 72"/>
+ </g>
+ <line x1="105" y1="20" x2="125" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+ <g fill="currentColor" font-size="13" font-family="inherit">
+  <text x="58" y="34">laminar</text>
+  <text x="58" y="148">f = 64/Re</text>
+  <text x="220" y="66">ε/D maior</text>
+  <text x="250" y="154">liso</text>
+  <text x="285" y="198">Re</text>
+  <text x="30" y="22">f</text>
+  <text x="140" y="196">escalas logarítmicas</text>
+ </g>
+</svg>

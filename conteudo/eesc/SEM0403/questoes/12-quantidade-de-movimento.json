@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q34",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Ao aplicar a quantidade de movimento numa curva de tubulação, que força costuma ser esquecida?",
+  "alternativas": [
+   "A força do suporte sobre a curva.",
+   "As forças de pressão nas seções de entrada e de saída.",
+   "A força de atrito do ar em volta do tubo.",
+   "A força centrífuga do fluido."
+  ],
+  "resposta": 1,
+  "resolucao": "Nas seções cortadas pela superfície de controle, o fluido de fora empurra o de dentro com $pA$. Com pressão manométrica alta, essa força costuma ser muito maior que o fluxo de quantidade de movimento. A força centrífuga não entra: ela já está na variação de $\\dot m \\vec V$."
+ },
+ {
+  "id": "q35",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Um jato de água de $3\\ \\text{cm}$ de diâmetro, a $15\\ \\text{m/s}$, bate numa placa vertical fixa e se espalha na vertical. Qual é a força do jato sobre a placa, em N?",
+  "resposta": {
+   "valor": 159.04,
+   "unidade": "N",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$\\dot m = \\rho A V = 1000 \\cdot \\pi \\cdot 0{,}03^2/4 \\cdot 15 \\approx 10{,}6\\ \\text{kg/s}$. Na horizontal, toda a quantidade de movimento que entra é perdida: $F = \\dot m V \\approx 10{,}6 \\cdot 15 \\approx 159\\ \\text{N}$."
+ },
+ {
+  "id": "q36",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Uma curva de $90^\\circ$ num plano horizontal liga dois tubos de $10\\ \\text{cm}$ de diâmetro e leva $0{,}03\\ \\text{m}^3/\\text{s}$ de água. A água entra no sentido $+x$ e sai no sentido $+y$, com pressão manométrica de $200\\ \\text{kPa}$ na entrada e na saída (despreze as perdas). (a) Escreva as hipóteses e desenhe o volume de controle. (b) Ache as componentes da força que o suporte faz sobre a curva. (c) Ache o módulo.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, incompressível, velocidade uniforme nas seções, peso fora do plano horizontal.",
+   "Incluiu as forças de pressão $p A \\approx 1571\\ \\text{N}$ nas duas seções, apontando para dentro do volume de controle.",
+   "Usou $\\dot m V \\approx 115\\ \\text{N}$, com os sinais certos em $x$ e em $y$.",
+   "Chegou a $F_x \\approx -1685\\ \\text{N}$, $F_y \\approx +1685\\ \\text{N}$ e $|F| \\approx 2{,}38\\ \\text{kN}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, água incompressível, velocidade uniforme em cada seção, curva horizontal (o peso não tem componente no plano). **Dados:** $A = \\pi \\cdot 0{,}1^2/4 \\approx 0{,}007\\,85\\ \\text{m}^2$, $V = Q/A \\approx 3{,}82\\ \\text{m/s}$, $\\dot m = 30\\ \\text{kg/s}$, $\\dot m V \\approx 114{,}6\\ \\text{N}$ e $pA \\approx 1570{,}8\\ \\text{N}$. **Em $x$:** a pressão na entrada empurra no sentido $+x$, e o fluido entra com $+V$ e sai sem componente $x$: $F_x + pA = \\dot m (0 - V)$, então $F_x \\approx -1685\\ \\text{N}$. **Em $y$:** a pressão na saída empurra no sentido $-y$, e o fluido sai com $+V$: $F_y - pA = \\dot m V$, então $F_y \\approx +1685\\ \\text{N}$. **Módulo:** $|F| = \\sqrt{F_x^2 + F_y^2} \\approx 2383\\ \\text{N}$, a $45^\\circ$. A pressão responde por mais de 90% da força."
+ }
+]

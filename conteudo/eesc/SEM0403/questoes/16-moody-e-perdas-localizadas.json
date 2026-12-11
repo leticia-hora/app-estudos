@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q46",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "No regime completamente rugoso do diagrama de Moody, de que depende o fator de atrito?",
+  "alternativas": [
+   "Só do número de Reynolds.",
+   "Só da rugosidade relativa $\\varepsilon/D$.",
+   "Dos dois, igualmente.",
+   "Do comprimento do tubo."
+  ],
+  "resposta": 1,
+  "resolucao": "Em $Re$ muito alto, as curvas do diagrama ficam horizontais: as rugosidades atravessam a subcamada viscosa, e $f$ passa a depender só de $\\varepsilon/D$. No laminar, é o contrário: $f = 64/Re$, sem a rugosidade."
+ },
+ {
+  "id": "q47",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Uma válvula com coeficiente de perda $K = 5$ está num tubo de água a $3\\ \\text{m/s}$. Qual é a perda de carga na válvula, em m?",
+  "resposta": {
+   "valor": 2.294,
+   "unidade": "m",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$h_L = K V^2/2g = 5 \\cdot 3^2/(2 \\cdot 9{,}81) \\approx 2{,}29\\ \\text{m}$."
+ },
+ {
+  "id": "q48",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa a $2\\ \\text{m/s}$ em $50\\ \\text{m}$ de tubo horizontal de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $5\\ \\text{cm}$, com conexões que somam $\\sum K = 3$. (a) Escreva as hipóteses e a equação de partida. (b) Ache o regime e o fator de atrito. (c) Ache a queda de pressão total, em kPa.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, incompressível, tubo horizontal de diâmetro constante (a perda vira queda de pressão).",
+   "Calculou $Re \\approx 99\\,600$ e $\\varepsilon/D = 0{,}0009$ e concluiu que é turbulento.",
+   "Achou $f \\approx 0{,}022$ pelo diagrama de Moody, por Colebrook ou por Haaland.",
+   "Somou a perda distribuída e as localizadas e chegou a $\\Delta p \\approx 49\\ \\text{kPa}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, água incompressível, tubo horizontal de diâmetro constante; pela equação da energia, $\\Delta p = \\gamma h_L$. **Regime:** $Re = 2 \\cdot 0{,}05/(1{,}004 \\times 10^{-6}) \\approx 99\\,600$, turbulento, com $\\varepsilon/D = 0{,}0009$. **Atrito:** Haaland dá $f \\approx 0{,}0216$ (Colebrook, $0{,}0218$). **Perdas:** a distribuída é $0{,}0216 \\cdot (50/0{,}05) \\cdot 2^2/19{,}62 \\approx 4{,}41\\ \\text{m}$; as localizadas, $3 \\cdot 2^2/19{,}62 \\approx 0{,}61\\ \\text{m}$; no total, $5{,}02\\ \\text{m}$. **Pressão:** $\\Delta p = 9810 \\cdot 5{,}02 \\approx 49{,}2\\ \\text{kPa}$. Com Colebrook, $49{,}7\\ \\text{kPa}$; qualquer valor perto de $49\\ \\text{kPa}$ está certo para a leitura do diagrama."
+ }
+]

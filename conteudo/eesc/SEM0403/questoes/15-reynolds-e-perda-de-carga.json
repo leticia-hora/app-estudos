@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q43",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Num tubo, a partir de que número de Reynolds o escoamento costuma ser laminar?",
+  "alternativas": [
+   "Acima de 4000.",
+   "Abaixo de cerca de 2300.",
+   "Abaixo de 1, só.",
+   "O número de Reynolds não diz o regime."
+  ],
+  "resposta": 1,
+  "resolucao": "Abaixo de cerca de $2300$, o atrito viscoso amortece as perturbações, e o escoamento é laminar. Acima de cerca de $4000$, é turbulento. Entre os dois, há a transição."
+ },
+ {
+  "id": "q44",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa num tubo de $4\\ \\text{cm}$. Até que velocidade o escoamento continua laminar, tomando $Re = 2300$ como limite? Dê a resposta em cm/s.",
+  "resposta": {
+   "valor": 5.773,
+   "unidade": "cm/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$V = Re\\,\\nu/D = 2300 \\cdot 1{,}004 \\times 10^{-6}/0{,}04 \\approx 0{,}0577\\ \\text{m/s} \\approx 5{,}77\\ \\text{cm/s}$. Água em tubo quase nunca é laminar: basta passar de uns $6\\ \\text{cm/s}$."
+ },
+ {
+  "id": "q45",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Óleo com $\\rho = 900\\ \\text{kg/m}^3$ e $\\nu = 1 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$ escoa a $0{,}5\\ \\text{m/s}$ num tubo horizontal de $2\\ \\text{cm}$ e $20\\ \\text{m}$ de comprimento. Qual é a queda de pressão, em kPa?",
+  "resposta": {
+   "valor": 72.0,
+   "unidade": "kPa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$Re = 0{,}5 \\cdot 0{,}02/10^{-4} = 100$: laminar, com $f = 64/100 = 0{,}64$. No tubo horizontal, $\\Delta p = f (L/D)\\, \\rho V^2/2 = 0{,}64 \\cdot 1000 \\cdot 900 \\cdot 0{,}5^2/2 = 72\\,000\\ \\text{Pa} = 72{,}0\\ \\text{kPa}$."
+ }
+]

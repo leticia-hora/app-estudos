@@ -16,15 +16,64 @@
    "titulo": "Estática dos fluidos",
    "unidades": [
     { "id": "03-pressao-em-repouso", "titulo": "A pressão num fluido em repouso", "minutos": 8 },
-    { "id": "04-manometros", "titulo": "Barômetro e manômetros", "minutos": 8 }
+    { "id": "04-manometros", "titulo": "Barômetro e manômetros", "minutos": 8 },
+    { "id": "05-forca-em-superficies-planas", "titulo": "Força em superfícies planas submersas", "minutos": 9 }
    ]
   },
-  { "titulo": "Dinâmica dos fluidos e a equação de Bernoulli", "unidades": [] },
-  { "titulo": "Cinemática dos fluidos", "unidades": [] },
-  { "titulo": "Análise integral com volume de controle", "unidades": [] },
-  { "titulo": "Escoamento viscoso em tubulações", "unidades": [] },
-  { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },
-  { "titulo": "Semelhança dinâmica", "unidades": [] },
-  { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
+  {
+   "titulo": "Dinâmica dos fluidos e a equação de Bernoulli",
+   "unidades": [
+    { "id": "06-equacao-de-bernoulli", "titulo": "A equação de Bernoulli", "minutos": 8 },
+    { "id": "07-pitot-venturi-e-jatos", "titulo": "Jatos, tubo de Pitot e Venturi", "minutos": 9 },
+    { "id": "08-escoamento-em-torno-do-cilindro", "titulo": "Escoamento potencial em torno de um cilindro", "minutos": 8 }
+   ]
+  },
+  {
+   "titulo": "Cinemática dos fluidos",
+   "unidades": [
+    { "id": "09-descricoes-do-escoamento", "titulo": "Lagrange, Euler e as linhas do escoamento", "minutos": 7 },
+    { "id": "10-aceleracao-e-vazao", "titulo": "Aceleração, vazão e continuidade", "minutos": 9 }
+   ]
+  },
+  {
+   "titulo": "Análise integral com volume de controle",
+   "unidades": [
+    { "id": "11-transporte-de-reynolds-e-massa", "titulo": "Teorema de transporte de Reynolds e conservação da massa", "minutos": 8 },
+    { "id": "12-quantidade-de-movimento", "titulo": "Quantidade de movimento: jatos, curvas e bocais", "minutos": 9 },
+    { "id": "13-volume-de-controle-movel", "titulo": "Volume de controle em movimento: pás e foguetes", "minutos": 8 },
+    { "id": "14-equacao-da-energia", "titulo": "A equação da energia: bombas, turbinas e perdas", "minutos": 9 }
+   ]
+  },
+  {
+   "titulo": "Escoamento viscoso em tubulações",
+   "unidades": [
+    { "id": "15-reynolds-e-perda-de-carga", "titulo": "Reynolds, regime e a perda de carga", "minutos": 8 },
+    { "id": "16-moody-e-perdas-localizadas", "titulo": "Diagrama de Moody e perdas localizadas", "minutos": 9 },
+    { "id": "17-sistemas-de-tubulacoes", "titulo": "Sistemas de tubulações: iteração, série, paralelo e bomba", "minutos": 10 }
+   ]
+  },
+  {
+   "titulo": "Análise diferencial e as equações de Navier-Stokes",
+   "unidades": [
+    { "id": "18-continuidade-diferencial", "titulo": "A continuidade na forma diferencial e a função corrente", "minutos": 8 },
+    { "id": "19-navier-stokes", "titulo": "As equações de Navier-Stokes e como simplificá-las", "minutos": 9 },
+    { "id": "20-solucoes-exatas", "titulo": "Soluções exatas: Couette, Poiseuille e o filme que escorre", "minutos": 10 }
+   ]
+  },
+  {
+   "titulo": "Semelhança dinâmica",
+   "unidades": [
+    { "id": "21-analise-dimensional", "titulo": "Análise dimensional e o teorema Pi", "minutos": 8 },
+    { "id": "22-modelos-e-semelhanca", "titulo": "Modelos e semelhança: Reynolds e Froude", "minutos": 9 }
+   ]
+  },
+  {
+   "titulo": "Escoamento externo e noções de camada limite",
+   "unidades": [
+    { "id": "23-camada-limite", "titulo": "A camada limite e a separação", "minutos": 9 },
+    { "id": "24-arrasto", "titulo": "Arrasto: atrito, pressão e potência", "minutos": 9 },
+    { "id": "25-sustentacao", "titulo": "Sustentação, ângulo de ataque e estol", "minutos": 9 }
+   ]
+  }
  ]
 }

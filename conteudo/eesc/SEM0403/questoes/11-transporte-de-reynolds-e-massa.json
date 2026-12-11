@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q31",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Na superfície de controle, com o vetor normal $\\vec n$ apontando para fora, qual é o sinal de $\\vec V \\cdot \\vec n$ numa entrada de fluido?",
+  "alternativas": [
+   "Positivo.",
+   "Negativo.",
+   "Zero.",
+   "Depende da pressão na entrada."
+  ],
+  "resposta": 1,
+  "resolucao": "Na entrada, o fluido vem de fora para dentro, contra a normal que aponta para fora: $\\vec V \\cdot \\vec n < 0$. Por isso a integral $\\int \\rho\\, \\vec V \\cdot \\vec n\\, dA$ soma as saídas e subtrai as entradas. Numa parede sólida, $\\vec V \\cdot \\vec n = 0$."
+ },
+ {
+  "id": "q32",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Um tanque cilíndrico de $1\\ \\text{m}$ de diâmetro recebe $3\\ \\text{L/s}$ de água e perde $1\\ \\text{L/s}$ por um dreno. Com que rapidez o nível sobe, em mm/s?",
+  "resposta": {
+   "valor": 2.546,
+   "unidade": "mm/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Pela conservação da massa no volume de controle do tanque, $A\\,dh/dt = Q_{\\text{entra}} - Q_{\\text{sai}} = 0{,}002\\ \\text{m}^3/\\text{s}$. Com $A = \\pi \\cdot 1^2/4 \\approx 0{,}785\\ \\text{m}^2$, $dh/dt \\approx 0{,}002\\,55\\ \\text{m/s} = 2{,}55\\ \\text{mm/s}$."
+ },
+ {
+  "id": "q33",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Ar entra num volume de controle retangular junto a uma placa com velocidade uniforme $U = 10\\ \\text{m/s}$ numa altura $\\delta = 2\\ \\text{cm}$. Na saída, à mesma altura, o perfil é linear, $u = U y/\\delta$, nulo na placa. O ar tem massa específica constante. Que vazão, por metro de largura, sai pela fronteira de cima do volume de controle, em m²/s?",
+  "resposta": {
+   "valor": 0.1,
+   "unidade": "m²/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Por metro de largura, entra $U\\delta = 10 \\cdot 0{,}02 = 0{,}2\\ \\text{m}^2/\\text{s}$. Na saída, $\\int_0^\\delta U y/\\delta\\, dy = U\\delta/2 = 0{,}1\\ \\text{m}^2/\\text{s}$. Pela placa não passa nada, então a diferença, $0{,}1\\ \\text{m}^2/\\text{s}$, sai pela fronteira de cima. É a velocidade normal que a camada limite empurra para fora."
+ }
+]

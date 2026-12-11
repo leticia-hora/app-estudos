@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q37",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Um jato atinge uma pá que se move com velocidade constante. Que velocidade entra na vazão mássica que chega à pá?",
+  "alternativas": [
+   "A velocidade do jato em relação ao chão.",
+   "A velocidade da pá.",
+   "A velocidade do jato em relação à pá.",
+   "A soma da velocidade do jato com a da pá."
+  ],
+  "resposta": 2,
+  "resolucao": "O volume de controle anda com a pá, então a massa que o atravessa depende da velocidade relativa: $\\dot m = \\rho A (V - V_{\\text{pá}})$. A mesma velocidade relativa entra nos fluxos de quantidade de movimento."
+ },
+ {
+  "id": "q38",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um jato de água com área $A = 0{,}002\\ \\text{m}^2$ e velocidade $25\\ \\text{m/s}$ atinge pás que se movem a $10\\ \\text{m/s}$ no mesmo sentido e devolvem o jato a $180^\\circ$, sem perdas. Considere que todo o jato é aproveitado, como numa roda com várias pás. Qual é a potência entregue às pás, em kW?",
+  "resposta": {
+   "valor": 15.0,
+   "unidade": "kW",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em relação às pás, o jato chega a $W = 25 - 10 = 15\\ \\text{m/s}$ e volta a $15\\ \\text{m/s}$ no sentido oposto. Com a roda aproveitando todo o jato, $\\dot m = \\rho A V = 1000 \\cdot 0{,}002 \\cdot 25 = 50\\ \\text{kg/s}$, e a força é $F = \\dot m \\cdot 2W = 1500\\ \\text{N}$. A potência é $F \\cdot 10 = 15\\ \\text{kW}$."
+ },
+ {
+  "id": "q39",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Um foguete de $500\\ \\text{kg}$ parte na vertical, queimando $5\\ \\text{kg/s}$ de propelente, com os gases saindo a $1500\\ \\text{m/s}$ em relação a ele, na pressão do ambiente. Despreze o arrasto. (a) Escolha o volume de controle e escreva as hipóteses. (b) Escreva a equação do movimento. (c) Ache a aceleração na partida e depois de $20\\ \\text{s}$ de queima.",
+  "criterios": [
+   "Escolheu um volume de controle preso ao foguete e usou a velocidade dos gases em relação a ele.",
+   "Escreveu as hipóteses: sem arrasto, gases na pressão do ambiente, vazão e velocidade de saída constantes.",
+   "Chegou a $m\\, dV/dt = \\dot m V_e - m g$, com a massa que diminui no tempo.",
+   "Achou $5{,}19\\ \\text{m/s}^2$ na partida e $8{,}94\\ \\text{m/s}^2$ aos $20\\ \\text{s}$."
+  ],
+  "resolucao": "**Volume de controle:** envolve o foguete e anda com ele; os gases cruzam a saída com $V_e = 1500\\ \\text{m/s}$ em relação ao foguete. **Hipóteses:** sem arrasto, saída na pressão do ambiente (o termo de pressão some), vazão e $V_e$ constantes. **Equação:** $m\\,dV/dt = \\dot m V_e - m g$, com $m = 500 - 5t$. O empuxo é $\\dot m V_e = 7500\\ \\text{N}$. **Na partida:** $dV/dt = 7500/500 - 9{,}81 = 5{,}19\\ \\text{m/s}^2$. **Aos 20 s:** $m = 400\\ \\text{kg}$, e $dV/dt = 7500/400 - 9{,}81 \\approx 8{,}94\\ \\text{m/s}^2$. A aceleração cresce porque o mesmo empuxo empurra cada vez menos massa."
+ }
+]
