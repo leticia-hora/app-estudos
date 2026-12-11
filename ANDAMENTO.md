@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); 3.3 Teste-se em revisão
+Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); SEM0403 completa (#38) em andamento
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -14,17 +14,17 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); 3.3 Teste-se em revis�
 - Cronômetro e constância (2.5): o cronômetro (`#cronometro`, pela aba Hoje ou por "Estudar agora" na disciplina) com pausa, interrupções, foco de 1 a 5 e duração ajustável no fim; uma faixa no topo das telas enquanto há sessão em andamento; registrar à mão, editar e apagar sessões; em **Progresso**, a semana (anel até a soma das metas diárias e os sete dias), o mês, a meta diária e as sessões recentes.
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
 - Leitor de unidades (3.2): na página da disciplina com pacote, a seção Teoria lista os tópicos e as unidades; cada unidade (`#unidade/<código>/<id>`) mostra a área, os segmentos, "Unidade k de n", o texto, as figuras no tema e as fórmulas no KaTeX. "Marquei como lida" grava na loja `leitura` (banco na versão 2), que vai junto em "Levar meus dados"; a tela Hoje continua pela próxima unidade. O pacote abre offline depois da primeira visita à disciplina.
-- Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados".
+- Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados". Desde a D38, a questão discursiva (o N4 das provas dissertativas): a pessoa resolve no papel, vê a resolução-modelo e marca os critérios que cumpriu.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote-piloto da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28): 4 unidades dos dois primeiros tópicos, 12 questões de N1 a N4, 3 figuras e o `verificacao.py`. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D37. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D38. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
-2. Reunir as provas antigas, as listas e a bibliografia das disciplinas do semestre seguinte e mandar ao Claude do Projeto, no claude.ai; mandar também as datas de prova, quando saírem (D37). Nada disso vai para o GitHub: o Claude publica só o Raio-X, em palavras nossas, na issue de cada pacote, e a ordem dos pacotes na #31.
+2. Mandar ao Claude do Projeto, no claude.ai, as datas de prova do semestre seguinte, quando saírem, e o material que ainda faltar (D37). O Raio-X das seis disciplinas já está nas issues dos pacotes (11/12). Nada disso vai para o GitHub: o Claude publica só o Raio-X, em palavras nossas, na issue de cada pacote, e a ordem dos pacotes na #31.
 3. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
@@ -45,10 +45,31 @@ Atualizado em 10/12/2026 · Fase: Bloco 3 (estudo ativo); 3.3 Teste-se em revis�
 8. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
 
 ## Bloqueios
-- Nenhuma decisão em aberto: todas as issues de decisão foram respondidas em 10/12. Seguem abertos dois insumos da Letícia, que não travam etapas: #31 (datas de prova, para a ordem dos pacotes) e #32 (Raio-X, para o nível N4).
+- Nenhuma decisão em aberto: todas as issues de decisão foram respondidas em 10/12. Seguem abertos dois insumos da Letícia, que não travam etapas: #31 (datas de prova, para a ordem dos pacotes) e #32 (Raio-X: as seis disciplinas publicadas em 11/12; fecha quando ela disser que não há mais nada a mandar).
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 11/12/2026 · Colega, com o Claude Code (questão discursiva, D38)
+- Feito: o tipo de questão `discursiva`, que prepara a #38.
+  - **Por quê:** o Raio-X das seis disciplinas chegou em 11/12, nos comentários das issues dos pacotes (#38 e #50 a #54). O da SEM0403 e o da SEL0404 mostram provas dissertativas, em que parte da nota vem do método.
+  - **Formato** (`conteudo/LEIAME.md`): `tipo: "discursiva"`, sem `resposta`, com a `resolucao` como resolução-modelo e `criterios`, de 2 a 6 frases. O `ferramentas/pacote.py` confere, e o `validar_teste.py` barra os dois erros novos (27 ao todo); o `pacotes.test.mjs` compila as fórmulas dos critérios.
+  - **Teste-se:** a discursiva vai em duas fases. Primeiro, "Resolva no papel", a confiança e "Ver a resolução"; depois, a resolução-modelo e "O que a sua resolução tem?", com os critérios em caixas de marcar, e "Registrar". O retorno é "Completa!" ou "Ainda não.", com o que faltou. A tentativa grava os critérios marcados; o tempo conta até "Ver a resolução".
+  - **Testes:** a correção da discursiva (todos os critérios, sem contar repetido ou inexistente) e o selo no `teste-se.test.mjs`.
+  - **Conferido:** com uma discursiva sintética injetada na resposta do servidor, no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 78 verificações:
+    - o aviso sem confiança;
+    - o modelo escondido até "Ver a resolução", com o foco no primeiro critério;
+    - os alvos de 44 px e a largura;
+    - a tentativa completa e a incompleta gravadas.
+    
+    As 212 verificações da 3.3 continuam passando.
+- Decisões: D38. O selo "verificada" vale também para a discursiva, cujas contas da resolução-modelo o `verificacao.py` do pacote confere (C05). Sem issue própria, a pedido do colega; a Letícia confirma no merge.
+- Próximo passo: a Letícia revisa este PR. O colega segue com a #38, pelo plano revisado com o Raio-X:
+  - a força em superfície submersa no tópico 2;
+  - o escoamento potencial no cilindro;
+  - a energia com bomba e turbina no tópico 5;
+  - mais unidades em tubulações, Navier-Stokes e arrasto;
+  - N4 discursivas, que cobram as hipóteses e a equação de partida.
 
 ### 10/12/2026 · Colega, com o Claude Code (3.3)
 - Feito: Bloco 3.3, o Teste-se (issue #37).
@@ -170,8 +191,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: Bloco 2.5, com o escopo da v0.5. `app/features/cronometro/sessao.js`, só lógica pura: começar, pausar, retomar e encerrar (o tempo sai dos horários gravados, nunca de contagem; a pausa aberta fecha no fim; a sessão conta no dia em que começou), a confirmação do fim (foco de 1 a 5 obrigatório, duração que só diminui) e o registro à mão ou a edição. A sessão em andamento fica só no aparelho (`ativa.js`, no `localStorage`): sobrevive ao app fechar no meio, e "Encerrar" grava o fim antes de salvar. `cronometro/tela.js`: o cronômetro (`#cronometro`; `#cronometro/<código>` vem de "Estudar agora", na página da disciplina), `#sessao/nova` e `#sessao/<id>` (registrar, editar e apagar, que vira lápide) e a faixa no topo das outras telas. `constancia/tela.js`: a aba Progresso, com a semana (anel e sete dias), o mês em grade, a meta diária e as sessões recentes. No `calc.js`: `semana`, `mes` e `novaMeta`. Componentes novos: escolha de 1 a 5 (a confiança do Teste-se vai usar), ações lado a lado, relógio e faixa; os dias da semana servem também ao mês. Também: um `esperar()` no `util.js` para as telas que carregam dados (a 2.4 passou a usar); formulários em coluna no `base.css`; o campo dentro de uma caixa ganhou fundo branco, porque sumia no formulário "Adicionar pelo código" da 2.4. Testes: `cronometro.test.mjs` (16 casos) e semana, mês e meta no `calc.test.mjs`, com as contas à mão da 1.6. Conferido no Chrome, só com dados sintéticos: começar pela disciplina, pausar, retomar, interrupções, recarregar no meio (o tempo continua certo), encerrar (foco obrigatório, duração até o medido), fechar o app com a sessão encerrada (ela volta para salvar), salvar, faixa, descartar, editar, registrar à mão (dia no futuro e 0 min recusados), apagar (lápide no arquivo), meta nova (a segunda com 40 min continuou dia de estudo com a meta antiga), tudo offline; 360 px e 1280 px, claro e escuro, alvos de 44 px. Conferido com R05, R07, R11, D12, D22 e o `docs/PLANO.md`: sem divergências.
 - Decisões: a meta do anel da semana é a soma das metas diárias da semana (7 × 30 min = 3 h 30), sem configuração nova. Um dia é dia de estudo quando cumpre a meta daquele dia (D12); sem estudo, o quadradinho fica com contorno neutro (D22). A faixa diz desde quando a sessão está aberta, sem relógio correndo. Mudar a meta grava o registro `config`: por isso, no ponto de controle, a Letícia importa o backup da v0.5 antes de mexer na meta no app novo, senão as metas antigas não entram (vale o registro mais novo).
 - Próximo passo: a Letícia revisa os PRs #8, #9 e #10 e depois este, que depende do #10. O colega segue com a 2.7 (tela Hoje), começando pelo plano curto.
-
-### 09/12/2026 · Colega, com o Claude Code (2.4)
-- Feito: Bloco 2.4, em `app/features/disciplinas/`. `catalogo.js`, só lógica pura: carrega o catálogo (`conteudo/catalogos/eesc-18063.json`), junta as 63 obrigatórias com a matrícula dos registros e com as disciplinas adicionadas pelo código, busca sem acento, agrupa por período, acha o que cada disciplina "abre caminho para" e confere a disciplina adicionada (código de 7 letras ou números, nome, período e créditos). `tela.js`: Estudar mostra as matriculadas, com o tempo já estudado; o catálogo (`#catalogo`) tem busca, filtro por período, a caixa "matriculada" em cada linha e "Adicionar pelo código"; a página da disciplina (`#estudar/<código>`) mostra a matrícula, o tempo estudado (total, últimos 7 dias e última sessão), os requisitos, o que ela abre caminho para, as sessões recentes e, nas adicionadas, "Remover do app". Os registros seguem o formato da v0.5, então a matrícula importada aparece direto. O catálogo, o `calc.js` e os módulos novos entraram na `CASCA`. Teste novo: `testes/disciplinas.test.mjs` (19 casos, com o catálogo do repositório e registros sintéticos). Conferido no Chrome, só com dados sintéticos: backup v0.5 importado (as matriculadas e o tempo aparecem em Estudar); marcar e desmarcar no catálogo e na página (continua depois de recarregar e sai no arquivo de "Levar meus dados", com o `desde`); adicionar pelo código (inválido, do catálogo e certo); remover a adicionada (vira lápide); código desconhecido; tudo offline; 360 px e 1280 px, claro e escuro, alvos de 44 px. Conferido com R13, R14, D11 e o `docs/PLANO.md`: sem divergências.
-- Decisões: a matrícula se marca direto na linha do catálogo, como na v0.5, para o começo de semestre ser rápido; a página tem a mesma caixa. "Adicionar pelo código" e "Remover do app" abrem num `<details>`, sem janela. As abas de conteúdo da disciplina (teoria, questões, revisões, vídeos e notas) ainda são uma nota: chegam nos Blocos 3 e 4. O voltar da página leva a Estudar.
-- Próximo passo: a Letícia revisa os PRs #8 e #9 e depois este, que depende do #9. O colega segue com a 2.5 (cronômetro e constância), começando pelo plano curto.

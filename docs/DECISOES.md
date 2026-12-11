@@ -122,6 +122,11 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** o repositório é público; esses materiais têm direitos autorais (D23) ou são dados pessoais (D28).
 - **Consequência:** o material em si nunca entra no GitHub. O colega lê os comentários da issue do pacote antes de escrever o N4. A #32 marca as disciplinas com Raio-X publicado.
 
+## D38 · 11/12/2026 · Questão discursiva com autoavaliação no Teste-se
+- **Decisão:** o pacote ganha o tipo `discursiva`, com a resolução-modelo e de 2 a 6 critérios. A pessoa resolve no papel, marca a confiança, vê o modelo e marca os critérios que cumpriu; a tentativa conta como certa quando cumpre todos. O selo "verificada" vale para a numérica e para a discursiva, cujas contas o `verificacao.py` confere.
+- **Por quê:** o Raio-X da SEM0403 e o da SEL0404 (#38 e #52) mostram provas dissertativas, em que parte da nota vem do método (hipóteses, equação de partida, volume de controle). Só escolha e número não treinam isso. Era a divergência 2 do PR #83; o colega escolheu a opção 1 em 11/12, e a Letícia confirma no merge.
+- **Consequência:** o N4 dos pacotes com prova dissertativa usa a discursiva, a começar pela SEM0403 (#38). Sem issue própria: entra num PR que prepara a #38.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
