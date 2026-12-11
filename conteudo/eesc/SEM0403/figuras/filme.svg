@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Filme de líquido escorrendo num plano inclinado, com o perfil de velocidade</title>
+ <polygon points="20,40 300,180 300,150 20,10" fill="var(--area-eesc-suave)"/>
+ <line x1="20" y1="40" x2="300" y2="180" stroke="currentColor" stroke-width="3"/>
+ <line x1="20" y1="10" x2="300" y2="150" stroke="var(--area-eesc)" stroke-width="2"/>
+ <line x1="200" y1="180" x2="300" y2="180" stroke="currentColor" stroke-width="1.2"/>
+ <path d="M 262 180 A 38 38 0 0 0 266 163" fill="none" stroke="currentColor" stroke-width="1.2"/>
+ <g stroke="currentColor" stroke-width="1.2" fill="none">
+  <line x1="130" y1="95" x2="142" y2="71"/>
+ </g>
+ <polyline points="130.0,95.0 137.0,95.5 143.3,95.7 149.1,95.6 154.3,95.1 158.8,94.4 162.7,93.4 166.1,92.0 168.8,90.4 170.9,88.4 172.4,86.2" fill="none" stroke="var(--area-eesc)" stroke-width="2.2"/>
+ <g stroke="var(--area-eesc)" stroke-width="1.6" fill="none">
+  <line x1="137" y1="81" x2="160" y2="92"/><polyline points="151,91 160,92 154,85"/>
+ </g>
+ <g stroke="currentColor" stroke-width="1.2" fill="none">
+  <line x1="60" y1="60" x2="100" y2="80"/><polyline points="91,80 100,80 94,73"/>
+  <line x1="60" y1="60" x2="71" y2="38"/><polyline points="64,44 71,38 72,47"/>
+  <line x1="236" y1="152" x2="247" y2="129"/><polyline points="243,135 247,129 248,137"/><polyline points="240,146 236,152 235,144"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="98" y="96">x</text>
+  <text x="58" y="36">y</text>
+  <text x="240" y="174">θ</text>
+  <text x="250" y="138">h</text>
+  <text x="176" y="76">τ = 0</text>
+ </g>
+</svg>

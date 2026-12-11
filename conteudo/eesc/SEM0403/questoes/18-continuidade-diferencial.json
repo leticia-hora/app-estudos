@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q52",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Qual destes campos planos pode ser o de um escoamento incompressível?",
+  "alternativas": [
+   "$u = x$, $v = y$.",
+   "$u = 2x$, $v = -2y$.",
+   "$u = y$, $v = y$.",
+   "$u = x^2$, $v = 0$."
+  ],
+  "resposta": 1,
+  "resolucao": "Incompressível exige $\\partial u/\\partial x + \\partial v/\\partial y = 0$. Em $u = 2x$, $v = -2y$: $2 - 2 = 0$. Nos outros: $1 + 1$, $0 + 1$ e $2x$, diferentes de zero."
+ },
+ {
+  "id": "q53",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Num escoamento plano incompressível, $u = 3x^2 - y^2$ (em m/s, com $x$ e $y$ em m), e $v = 0$ em $y = 0$. Quanto vale $v$ no ponto $(1, 2)$, em m/s?",
+  "resposta": {
+   "valor": -12,
+   "unidade": "m/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Pela continuidade, $\\partial v/\\partial y = -\\partial u/\\partial x = -6x$, então $v = -6xy + f(x)$. Com $v = 0$ em $y = 0$, $f(x) = 0$. No ponto $(1, 2)$: $v = -6 \\cdot 1 \\cdot 2 = -12\\ \\text{m/s}$."
+ },
+ {
+  "id": "q54",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "A função corrente de um escoamento plano é $\\psi = 2xy$ (em m²/s, com $x$ e $y$ em m). Qual é a vazão, por metro de largura, entre a linha de corrente que passa por $(1, 1)$ e a que passa por $(2, 2)$, em m²/s?",
+  "resposta": {
+   "valor": 6,
+   "unidade": "m²/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A vazão entre duas linhas de corrente é a diferença dos valores de $\\psi$: $\\psi(2, 2) - \\psi(1, 1) = 8 - 2 = 6\\ \\text{m}^2/\\text{s}$ por metro de largura."
+ }
+]

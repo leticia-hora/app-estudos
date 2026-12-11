@@ -79,6 +79,31 @@ assert simplify(Q_tubo - pi * R**2 * um / 2) == 0, "Q = πR²u_max/2"
 assert simplify(M_tubo / ((Q_tubo / (pi * R**2))**2 * pi * R**2) - Q(4, 3)) == 0, "β = 4/3 no perfil laminar"
 q30 = {R: Q(2, 100), um: Q(1, 2)}
 
+# 18 a 20: continuidade diferencial, função corrente e as soluções exatas de Navier-Stokes
+u18 = 3 * x**2 - y**2
+v18 = -integrate(diff(u18, x), y)
+assert simplify(diff(u18, x) + diff(v18, y)) == 0 and v18.subs(y, 0) == 0, "v = -6xy pela continuidade"
+psi = 2 * x * y
+assert diff(psi, y) == uc and -diff(psi, x) == vc, "ψ = 2xy dá u = 2x, v = -2y"
+G, hh, th7 = symbols("G hh theta7", positive=True)   # G = -dp/dx
+uf = Function("uf")
+couette = dsolve(Eq(uf(y).diff(y, 2), 0), uf(y), ics={uf(0): 0, uf(hh): U}).rhs
+assert simplify(couette - U * y / hh) == 0, "Couette: u = U y/h"
+poise = dsolve(Eq(mu * uf(y).diff(y, 2), -G), uf(y), ics={uf(0): 0, uf(hh): 0}).rhs
+assert simplify(poise - G / (2 * mu) * y * (hh - y)) == 0, "Poiseuille plano"
+assert simplify(poise.subs(y, hh / 2) - G * hh**2 / (8 * mu)) == 0 and simplify(integrate(poise, (y, 0, hh)) - G * hh**3 / (12 * mu)) == 0
+u_tubo = G / (4 * mu) * (R**2 - r**2)
+assert simplify(mu / r * diff(r * diff(u_tubo, r), r) + G) == 0 and u_tubo.subs(r, R) == 0, "Hagen-Poiseuille satisfaz NS"
+Q_hp = integrate(u_tubo * 2 * pi * r, (r, 0, R))
+assert simplify(Q_hp - pi * R**4 * G / (8 * mu)) == 0, "Q = πR⁴(-dp/dx)/8μ"
+Dt, Vt = symbols("Dt Vt", positive=True)
+G_de_V = solve(Eq(Vt, (Q_hp / (pi * R**2)).subs(R, Dt / 2)), G)[0]
+assert simplify(G_de_V * Dt / (rho * Vt**2 / 2) * rho * Vt * Dt / mu) == 64, "f = 64/Re sai de Hagen-Poiseuille"
+filme = dsolve(Eq(mu * uf(y).diff(y, 2), -rho * g * sin(th7)), uf(y), ics={uf(0): 0, uf(y).diff(y).subs(y, hh): 0}).rhs
+assert simplify(filme - rho * g * sin(th7) / mu * (hh * y - y**2 / 2)) == 0, "filme: u = ρg sen θ (hy − y²/2)/μ"
+q57 = {G: 2000, mu: Q(1, 2), hh: Q(1, 100)}
+q60 = {rho: 900, mu: Q(9, 100), th7: pi / 6, hh: Q(2, 1000)}
+
 # 2. Contas escritas: (onde, valor calculado, valor escrito, trecho que tem de estar no texto).
 # "onde" é o id de uma unidade (o trecho fica no texto dela) ou de uma questão (no enunciado, nos critérios ou na
 # resolução); assim as resoluções-modelo das discursivas também passam pelo SymPy
@@ -243,6 +268,11 @@ contas = [
     ("q51", perda(q51_f, 200, Q(8, 100), q51_V), 9.76, "9{,}76\\ \\text{m}"),
     ("q51", q51_hb, 35.6, "h_b \\approx 35{,}6\\ \\text{m}"),
     ("q51", gama_agua * Q(1, 100) * q51_hb / Q(7, 10), 4984, "4984\\ \\text{W}"),
+    # tópico 7: Navier-Stokes
+    ("q57", poise.subs(y, hh / 2).subs(q57), 0.05, "= 0{,}05\\ \\text{m/s}"),
+    ("q57", integrate(poise, (y, 0, hh)).subs(q57), 3.33e-4, "3{,}33 \\times 10^{-4}\\ \\text{m}^2/\\text{s}"),
+    ("q60", filme.subs(y, hh).subs(q60), 0.0981, "0{,}0981\\ \\text{m/s}"),
+    ("q60", integrate(filme, (y, 0, hh)).subs(q60), 1.31e-4, "1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}"),
 ]
 
 
@@ -285,6 +315,9 @@ respostas = {
     "q45": Q(64, 100) * 20 / Q(2, 100) * 900 * Q(1, 2)**2 / 2 / 1000,
     "q47": 5 * 3**2 / (2 * g),
     "q50": 30 * Q(2, 3),
+    "q53": v18.subs({x: 1, y: 2}),
+    "q54": psi.subs({x: 2, y: 2}) - psi.subs({x: 1, y: 1}),
+    "q59": Q_hp.subs({G: 8000, mu: Q(1, 10), R: Q(5, 1000)}) * 10**6,
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

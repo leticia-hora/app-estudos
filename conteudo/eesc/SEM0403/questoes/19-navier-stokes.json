@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q55",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Num escoamento plano totalmente desenvolvido entre placas, com $v = 0$, por que a aceleração convectiva $u\\,\\partial u/\\partial x + v\\,\\partial u/\\partial y$ some?",
+  "alternativas": [
+   "Porque o escoamento é permanente.",
+   "Porque $\\partial u/\\partial x = 0$ e $v = 0$.",
+   "Porque a viscosidade é constante.",
+   "Porque a pressão é constante."
+  ],
+  "resposta": 1,
+  "resolucao": "Totalmente desenvolvido quer dizer que o perfil não muda ao longo de $x$: $\\partial u/\\partial x = 0$, e o primeiro termo some. Com $v = 0$, o segundo também. Regime permanente zera só a aceleração local, $\\partial u/\\partial t$."
+ },
+ {
+  "id": "q56",
+  "nivel": "N2",
+  "tipo": "escolha",
+  "enunciado": "Qual é a condição de contorno na superfície livre de um filme de líquido que escorre em contato com o ar parado?",
+  "alternativas": [
+   "$u = 0$.",
+   "$u = U$, a velocidade do ar.",
+   "$\\partial u/\\partial y = 0$: tensão de cisalhamento nula.",
+   "$p = 0$ absoluta."
+  ],
+  "resposta": 2,
+  "resolucao": "O ar quase não exerce cisalhamento sobre o líquido, então $\\tau = \\mu\\, \\partial u/\\partial y = 0$ na superfície. A condição $u = 0$ é a do não escorregamento, que vale na parede sólida."
+ },
+ {
+  "id": "q57",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Óleo ($\\mu = 0{,}5\\ \\text{Pa}\\cdot\\text{s}$) escoa entre duas placas fixas, horizontais e paralelas, separadas por $h = 1\\ \\text{cm}$, empurrado por um gradiente de pressão $dp/dx = -2000\\ \\text{Pa/m}$. (a) Escreva as hipóteses e simplifique as equações de Navier-Stokes e da continuidade, termo a termo. (b) Escreva as condições de contorno e ache o perfil $u(y)$. (c) Ache a velocidade máxima e a vazão por metro de largura.",
+  "criterios": [
+   "Escreveu as hipóteses: permanente, incompressível, plano, totalmente desenvolvido, e usou a continuidade para concluir $v = 0$.",
+   "Riscou os termos com justificativa e chegou a $\\mu\\, d^2u/dy^2 = dp/dx$.",
+   "Usou o não escorregamento nas duas placas, $u(0) = u(h) = 0$, e achou $u = \\frac{1}{2\\mu}\\left(-\\frac{dp}{dx}\\right) y (h - y)$.",
+   "Achou $u_{\\max} = 0{,}05\\ \\text{m/s}$ e $q \\approx 3{,}33 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, incompressível, escoamento plano ($w = 0$), totalmente desenvolvido ($\\partial u/\\partial x = 0$). Pela continuidade, $\\partial v/\\partial y = 0$; com $v = 0$ nas placas, $v = 0$ em todo lugar. **Navier-Stokes em $x$:** a aceleração local some (permanente), a convectiva some ($\\partial u/\\partial x = 0$, $v = 0$), $g_x = 0$ (placas horizontais) e $\\partial^2 u/\\partial x^2 = 0$. Sobra $\\mu\\, d^2u/dy^2 = dp/dx$. Em $y$, sobra $\\partial p/\\partial y = -\\rho g$: a hidrostática, que não afeta $u$. **Integrando** com $u(0) = u(h) = 0$: $u = \\frac{1}{2\\mu}\\left(-\\frac{dp}{dx}\\right) y(h - y)$. **Máximo,** em $y = h/2$: $u_{\\max} = (-dp/dx)\\, h^2/8\\mu = 2000 \\cdot 0{,}01^2/(8 \\cdot 0{,}5) = 0{,}05\\ \\text{m/s}$. **Vazão:** $q = \\int_0^h u\\,dy = (-dp/dx)\\, h^3/12\\mu = 2000 \\cdot 10^{-6}/6 \\approx 3{,}33 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$."
+ }
+]

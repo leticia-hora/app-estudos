@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q58",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Entre duas placas paralelas, sem gradiente de pressão, com uma placa parada e a outra se movendo, como é o perfil de velocidade?",
+  "alternativas": [
+   "Parabólico, com máximo no meio.",
+   "Linear, de zero na placa parada até a velocidade da placa móvel.",
+   "Uniforme, igual à velocidade da placa móvel.",
+   "Nulo em toda a folga."
+  ],
+  "resposta": 1,
+  "resolucao": "Sem gradiente de pressão, Navier-Stokes fica $d^2u/dy^2 = 0$: o perfil é uma reta. Com o não escorregamento nas duas placas, ele vai de $0$ a $U$. É o escoamento de Couette."
+ },
+ {
+  "id": "q59",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Óleo com $\\mu = 0{,}1\\ \\text{Pa}\\cdot\\text{s}$ escoa em regime laminar num tubo de raio $5\\ \\text{mm}$, com $dp/dx = -8000\\ \\text{Pa/m}$. Qual é a vazão, em mL/s?",
+  "resposta": {
+   "valor": 19.635,
+   "unidade": "mL/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Hagen-Poiseuille: $Q = \\pi R^4 (-dp/dx)/8\\mu = \\pi \\cdot 0{,}005^4 \\cdot 8000/(8 \\cdot 0{,}1) \\approx 1{,}96 \\times 10^{-5}\\ \\text{m}^3/\\text{s} \\approx 19{,}6\\ \\text{mL/s}$."
+ },
+ {
+  "id": "q60",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Um filme de óleo ($\\rho = 900\\ \\text{kg/m}^3$, $\\mu = 0{,}09\\ \\text{Pa}\\cdot\\text{s}$) de espessura constante $h = 2\\ \\text{mm}$ escorre por um plano inclinado a $30^\\circ$, com o ar parado em cima. (a) Escolha os eixos, escreva as hipóteses e simplifique Navier-Stokes. (b) Escreva as condições de contorno e ache o perfil de velocidade. (c) Ache a velocidade na superfície e a vazão por metro de largura.",
+  "criterios": [
+   "Pôs o eixo $x$ ao longo do plano e o $y$ perpendicular, e escreveu as hipóteses: permanente, incompressível, plano, totalmente desenvolvido, pressão constante ao longo de $x$.",
+   "Chegou a $\\mu\\, d^2u/dy^2 = -\\rho g \\sin\\theta$, com o peso como a força que move o filme.",
+   "Usou $u(0) = 0$ na parede e $du/dy = 0$ na superfície livre.",
+   "Achou $u_s \\approx 0{,}0981\\ \\text{m/s}$ e $q \\approx 1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$."
+  ],
+  "resolucao": "**Eixos e hipóteses:** $x$ ao longo do plano, para baixo; $y$ perpendicular a ele. Regime permanente, incompressível, plano, totalmente desenvolvido; a superfície livre está na pressão atmosférica, então $\\partial p/\\partial x = 0$. **Navier-Stokes em $x$:** sobram o peso e a viscosidade, $0 = \\rho g \\sin\\theta + \\mu\\, d^2u/dy^2$. **Condições:** $u(0) = 0$ (não escorregamento) e $\\mu\\, du/dy = 0$ em $y = h$ (tensão nula sob o ar parado). **Perfil:** $u = \\frac{\\rho g \\sin\\theta}{\\mu}\\left(hy - y^2/2\\right)$. **Superfície:** $u_s = \\rho g \\sin\\theta\\, h^2/2\\mu = 900 \\cdot 9{,}81 \\cdot 0{,}5 \\cdot 0{,}002^2/(2 \\cdot 0{,}09) \\approx 0{,}0981\\ \\text{m/s}$. **Vazão:** $q = \\rho g \\sin\\theta\\, h^3/3\\mu \\approx 1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$, ou $0{,}131\\ \\text{L/s}$ por metro de largura."
+ }
+]

@@ -52,7 +52,14 @@
     { "id": "17-sistemas-de-tubulacoes", "titulo": "Sistemas de tubulações: iteração, série, paralelo e bomba", "minutos": 10 }
    ]
   },
-  { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },
+  {
+   "titulo": "Análise diferencial e as equações de Navier-Stokes",
+   "unidades": [
+    { "id": "18-continuidade-diferencial", "titulo": "A continuidade na forma diferencial e a função corrente", "minutos": 8 },
+    { "id": "19-navier-stokes", "titulo": "As equações de Navier-Stokes e como simplificá-las", "minutos": 9 },
+    { "id": "20-solucoes-exatas", "titulo": "Soluções exatas: Couette, Poiseuille e o filme que escorre", "minutos": 10 }
+   ]
+  },
   { "titulo": "Semelhança dinâmica", "unidades": [] },
   { "titulo": "Escoamento externo e noções de camada limite", "unidades": [] }
  ]
