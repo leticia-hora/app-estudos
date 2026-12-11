@@ -36,8 +36,6 @@ const CASCA = [
   "app/features/questoes/tela.js",
   "app/features/revisoes/escada.js",
   "app/features/revisoes/tela.js",
-  "app/features/revisoes/pratica.js",
-  "app/features/revisoes/pratica-tela.js",
   "app/ui/icones/icone.svg",
   "app/ui/icones/icone-180.png",
   "app/ui/icones/icone-192.png",

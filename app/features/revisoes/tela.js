@@ -10,12 +10,6 @@ import { cartoes, paraHoje, proximaData } from "./escada.js";
 const quando = (d, hoje) => { const n = difDias(hoje, d); return n === 1 ? `amanhã (${dia(d)})` : `em ${n} dias (${dia(d)})`; };
 const disciplinas = cs => new Set(cs.map(c => c.pacote)).size;
 
-// a prática intercalada e o caderno de erros (3.5), no fim da aba
-const mais = H`<h2>Praticar mais</h2><ul class="lista">
-  <li><a class="linha" href="#pratica"><span class="linha-texto"><span class="linha-titulo">Prática intercalada</span><span class="linha-sub">6 questões misturadas, de unidades e disciplinas diferentes</span></span></a></li>
-  <li><a class="linha" href="#erros"><span class="linha-texto"><span class="linha-titulo">Caderno de erros</span><span class="linha-sub">As questões que você errou, com a resolução</span></span></a></li>
-</ul>`;
-
 // a linha da tela Hoje, ou nada se não há revisão vencida
 export function linhaRevisoes(tentativas, hoje = diaKey()) {
   const cs = paraHoje(cartoes(tentativas), hoje);
@@ -47,14 +41,12 @@ export async function montarRevisoes(tela) {
     tela.innerHTML = H`${titulo}
       <p>Nada para revisar hoje.</p>
       <p class="nota">${prox ? `A próxima revisão é ${quando(prox, hoje)}.` : "As questões que você responder no Teste-se, no fim de cada unidade, voltam aqui no dia certo: 1, 3, 7, 14 e 30 dias depois."}</p>
-      <a class="botao-2" href="#estudar">Estudar</a>
-      ${mais}`.s;
+      <a class="botao-2" href="#estudar">Estudar</a>`.s;
     return;
   }
   tela.innerHTML = H`${titulo}
     <p class="nota">${plural(x.itens.length, "questão", "questões")}, de ${plural(new Set(x.itens.map(i => i.pacote)).size, "disciplina", "disciplinas")}. Cada acerto afasta a próxima revisão (1, 3, 7, 14 e 30 dias); um erro traz a questão de volta amanhã.</p>
-    <div class="questoes" data-questoes></div>
-    ${mais}`.s;
+    <div class="questoes" data-questoes></div>`.s;
   // depois de cada resposta, a próxima data daquela questão, já com a tentativa nova
   const aoGravar = async (it, retorno) => {
     const c = cartoes(await listar("tentativas")).find(c => c.id === `${it.pacote}:${it.q.id}`);
