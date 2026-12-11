@@ -17,7 +17,7 @@
   "id": "q44",
   "nivel": "N2",
   "tipo": "numero",
-  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa num tubo de $4\\ \\text{cm}$. Até que velocidade o escoamento continua laminar, tomando $Re = 2300$ como limite? Dê a resposta em cm/s.",
+  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa num tubo de $4\\ \\text{cm}$. Até que velocidade o escoamento continua laminar, tomando $Re = 2300$ como limite? Dê a resposta em cm/s.",
   "resposta": {
    "valor": 5.773,
    "unidade": "cm/s",

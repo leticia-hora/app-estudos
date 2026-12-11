@@ -29,13 +29,13 @@
   "id": "q66",
   "nivel": "N4",
   "tipo": "discursiva",
-  "enunciado": "Um modelo 1:4 de um carro é ensaiado num túnel de vento com ar a 10 °C ($\\rho = 1{,}247\\ \\text{kg/m}^3$, $\\nu = 1{,}42 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$). O carro anda a $25\\ \\text{m/s}$ no ar a 30 °C ($\\rho = 1{,}164\\ \\text{kg/m}^3$, $\\nu = 1{,}60 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$). (a) Que grupos adimensionais regem o arrasto, e qual tem de ser igual? (b) Ache a velocidade do ar no túnel. (c) O modelo mede $400\\ \\text{N}$ de arrasto. Qual é o arrasto do carro?",
+  "enunciado": "Um modelo 1:4 de um carro é ensaiado num túnel de vento com ar a 10 °C ($\\rho = 1{,}247\\ \\text{kg/m}^3$, $\\nu = 1{,}42 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$). O carro anda a $25\\ \\text{m/s}$ no ar a 30 °C ($\\rho = 1{,}164\\ \\text{kg/m}^3$, $\\nu = 1{,}60 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$). (a) Que grupos adimensionais regem o arrasto, e qual tem de ser igual? (b) Ache a velocidade do ar no túnel. (c) O modelo mede $400\\ \\text{N}$ de arrasto. Qual é o arrasto do carro?",
   "criterios": [
    "Identificou $C_D = F/(\\rho V^2 L^2)$ e $Re$, e igualou o Reynolds (corpo sem superfície livre).",
    "Usou a viscosidade de cada ar na sua temperatura: $V_m = V_p (L_p/L_m)(\\nu_m/\\nu_p) \\approx 88{,}8\\ \\text{m/s}$.",
    "Conferiu que o Mach do túnel fica abaixo de $0{,}3$, então a compressibilidade não atrapalha.",
    "Passou a força com o coeficiente de arrasto igual e chegou a $F_p \\approx 474\\ \\text{N}$."
   ],
-  "resolucao": "**(a)** $F = f(L, V, \\rho, \\mu)$ dá $C_D = F/(\\rho V^2 L^2) = \\phi(Re)$. Sem superfície livre, basta igualar o Reynolds; aí o $C_D$ também fica igual. **(b)** $Re_m = Re_p$: $V_m = 25 \\cdot 4 \\cdot (1{,}42/1{,}60) \\approx 88{,}75\\ \\text{m/s}$. Com o som a cerca de $337\\ \\text{m/s}$ a 10 °C, $Ma \\approx 0{,}263$: ainda incompressível. **(c)** Com $C_D$ igual, $F_p = F_m (\\rho_p/\\rho_m)(V_p/V_m)^2 (L_p/L_m)^2 = 400 \\cdot (1{,}164/1{,}247) \\cdot (25/88{,}75)^2 \\cdot 16 \\approx 474\\ \\text{N}$. Usar a mesma viscosidade nos dois ensaios daria $100\\ \\text{m/s}$ no túnel e outra força: é a armadilha da temperatura."
+  "resolucao": "**(a)** $F = f(L, V, \\rho, \\mu)$ dá $C_D = F/(\\rho V^2 L^2) = \\phi(Re)$. Sem superfície livre, basta igualar o Reynolds; aí o $C_D$ também fica igual. **(b)** $Re_m = Re_p$: $V_m = 25 \\cdot 4 \\cdot (1{,}42/1{,}60) \\approx 88{,}75\\ \\text{m/s}$. Com o som a cerca de $337\\ \\text{m/s}$ a 10 °C, $Ma \\approx 0{,}263$: ainda incompressível. **(c)** Com $C_D$ igual, $F_p = F_m (\\rho_p/\\rho_m)(V_p/V_m)^2 (L_p/L_m)^2 = 400 \\cdot (1{,}164/1{,}247) \\cdot (25/88{,}75)^2 \\cdot 16 \\approx 474\\ \\text{N}$. Usar a mesma viscosidade nos dois ensaios daria $100\\ \\text{m/s}$ no túnel e outra força: é a armadilha da temperatura."
  }
 ]

@@ -31,7 +31,7 @@ $$f = \frac{64}{Re}$$
 
 Não depende da rugosidade da parede.
 
-**Exemplo.** Água a 20 °C ($\nu = 1{,}004 \times 10^{-6}\ \text{m}^2/\text{s}$) a $0{,}1\ \text{m/s}$ num tubo de $2\ \text{cm}$:
+**Exemplo.** Água a 20 °C ($\nu = 1{,}004 \times 10^{-6}\ \text{m}^2/\text{s}$) a $0{,}1\ \text{m/s}$ num tubo de $2\ \text{cm}$:
 
 $$Re = \frac{0{,}1 \cdot 0{,}02}{1{,}004 \times 10^{-6}} \approx 1992$$
 

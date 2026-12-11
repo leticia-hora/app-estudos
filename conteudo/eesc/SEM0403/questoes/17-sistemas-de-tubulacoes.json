@@ -29,7 +29,7 @@
   "id": "q51",
   "nivel": "N4",
   "tipo": "discursiva",
-  "enunciado": "Uma bomba com rendimento de $70\\%$ leva $10\\ \\text{L/s}$ de água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) de um reservatório para outro, $25\\ \\text{m}$ mais alto, por $200\\ \\text{m}$ de tubo de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $8\\ \\text{cm}$. As perdas localizadas somam $\\sum K = 4$. (a) Escreva as hipóteses e a equação da energia entre as superfícies livres. (b) Ache a carga da bomba. (c) Ache a potência do motor.",
+  "enunciado": "Uma bomba com rendimento de $70\\%$ leva $10\\ \\text{L/s}$ de água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) de um reservatório para outro, $25\\ \\text{m}$ mais alto, por $200\\ \\text{m}$ de tubo de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $8\\ \\text{cm}$. As perdas localizadas somam $\\sum K = 4$. (a) Escreva as hipóteses e a equação da energia entre as superfícies livres. (b) Ache a carga da bomba. (c) Ache a potência do motor.",
   "criterios": [
    "Escreveu a equação da energia entre as superfícies livres, com pressão atmosférica e velocidade desprezível nas duas.",
    "Calculou $V \\approx 1{,}99\\ \\text{m/s}$, $Re \\approx 1{,}6 \\times 10^5$ e $f \\approx 0{,}019$.",

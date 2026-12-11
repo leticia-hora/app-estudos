@@ -29,7 +29,7 @@
   "id": "q48",
   "nivel": "N4",
   "tipo": "discursiva",
-  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa a $2\\ \\text{m/s}$ em $50\\ \\text{m}$ de tubo horizontal de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $5\\ \\text{cm}$, com conexões que somam $\\sum K = 3$. (a) Escreva as hipóteses e a equação de partida. (b) Ache o regime e o fator de atrito. (c) Ache a queda de pressão total, em kPa.",
+  "enunciado": "Água a 20 °C ($\\nu = 1{,}004 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) escoa a $2\\ \\text{m/s}$ em $50\\ \\text{m}$ de tubo horizontal de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $5\\ \\text{cm}$, com conexões que somam $\\sum K = 3$. (a) Escreva as hipóteses e a equação de partida. (b) Ache o regime e o fator de atrito. (c) Ache a queda de pressão total, em kPa.",
   "criterios": [
    "Escreveu as hipóteses: regime permanente, incompressível, tubo horizontal de diâmetro constante (a perda vira queda de pressão).",
    "Calculou $Re \\approx 99\\,600$ e $\\varepsilon/D = 0{,}0009$ e concluiu que é turbulento.",
