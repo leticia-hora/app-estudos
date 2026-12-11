@@ -1,26 +1,30 @@
-"""Verificação do pacote SEM0403 no SymPy: as fórmulas das unidades, os exemplos dos textos e todas as
-respostas numéricas das questões. A validação (ferramentas/validar.py) roda este arquivo em todo PR; o formato
-do pacote é conferido à parte, pelo ferramentas/pacote.py.
+"""Verificação do pacote SEM0403 no SymPy: as fórmulas das unidades, os exemplos dos textos, as respostas
+numéricas e as contas das resoluções-modelo das questões discursivas. A validação (ferramentas/validar.py) roda
+este arquivo em todo PR; o formato do pacote é conferido à parte, pelo ferramentas/pacote.py.
 Uso: python3 verificacao.py (de dentro da pasta do pacote)
 """
 import json
 from pathlib import Path
-from sympy import Function, Rational as Q, diff, dsolve, Eq, integrate, pi, simplify, symbols
+from sympy import Function, Rational as Q, cos, diff, dsolve, Eq, integrate, pi, simplify, sin, solve, sqrt, symbols
 
 AQUI = Path(__file__).resolve().parent
 g = Q(981, 100)
 gama_agua = 1000 * g          # N/m³, com ρ = 1000 kg/m³
 R_ar = 287                    # J/(kg·K)
 patm = 101325                 # Pa, atmosfera padrão
+graus = pi / 180
+
+QUESTOES = {q["id"]: q for arq in sorted((AQUI / "questoes").glob("*.json"))
+            for q in json.loads(arq.read_text(encoding="utf-8"))}
 
 
 def perto(a, b, rel=Q(1, 200)):
-    """a e b iguais a menos de 0,5% (o valor da questão é arredondado)."""
+    """a e b iguais a menos de 0,5% (o valor escrito é arredondado)."""
     return abs(float(a) - float(b)) <= float(rel) * abs(float(b))
 
 
-# 1. Fórmulas
-y, h, U, mu, z, p0, gama = symbols("y h U mu z p0 gamma", positive=True)
+# 1. Fórmulas das unidades
+y, h, U, mu, z, p0, gama, rho, R, t = symbols("y h U mu z p0 gamma rho R theta", positive=True)
 u = U * y / h
 assert u.subs(y, 0) == 0 and u.subs(y, h) == U, "perfil das placas: não escorregamento nas duas placas"
 assert simplify(mu * diff(u, y) - mu * U / h) == 0, "τ = μ du/dy = μU/h no perfil linear"
@@ -29,13 +33,55 @@ p = Function("p")
 sol = dsolve(Eq(p(z).diff(z), -gama), p(z), ics={p(0): p0}).rhs   # z para cima, superfície livre em z = 0
 prof = symbols("prof", positive=True)
 assert simplify(sol.subs(z, -prof) - (p0 + gama * prof)) == 0, "dp/dz = -γ integrada dá p = p0 + γh"
-
-# o mesmo resultado pela integral direta, da superfície até a profundidade
 assert simplify(p0 + integrate(gama, (z, 0, prof)) - (p0 + gama * prof)) == 0
 
-# 2. Exemplos dos textos: (unidade, valor calculado, valor escrito, trecho que tem de estar no texto)
+# 05: força e centro de pressão numa placa retangular (largura b, comprimento a ao longo dela, topo em y1)
+b, a, y1, th = symbols("b a y1 theta_p", positive=True)
+yy = symbols("yy", positive=True)
+F = integrate(gama * yy * sin(th) * b, (yy, y1, y1 + a))
+yc = y1 + a / 2
+assert simplify(F - gama * yc * sin(th) * b * a) == 0, "F_R = γ h_c A"
+yR = integrate(gama * yy * sin(th) * b * yy, (yy, y1, y1 + a)) / F
+assert simplify(yR - (yc + (b * a**3 / 12) / (yc * b * a))) == 0, "y_R = y_c + I_xc/(y_c A)"
+
+# 06 e 07: Torricelli e o Venturi saem de Bernoulli com a continuidade
+V, V1, V2, A1, A2, dp = symbols("V V1 V2 A1 A2 dp", positive=True)
+assert solve(Eq(rho * g * h, rho * V**2 / 2), V) == [sqrt(2 * g * h)], "V = √(2gh)"
+V2_sol = solve(Eq(dp, rho * V2**2 / 2 - rho * (V2 * A2 / A1)**2 / 2), V2)[0]
+assert simplify(V2_sol**2 - 2 * dp / (rho * (1 - (A2 / A1)**2))) == 0, "Venturi: Q = A2 √(2Δp/(ρ(1 − (A2/A1)²)))"
+
+# 08: cilindro no escoamento potencial; φ = U (r + R²/r) cos θ
+r = symbols("r", positive=True)
+phi = U * (r + R**2 / r) * cos(t)
+Vs = (diff(phi, t) / r).subs(r, R)
+assert simplify(Vs + 2 * U * sin(t)) == 0, "velocidade na superfície: |V_s| = 2U sen θ"
+assert simplify(diff(phi, r).subs(r, R)) == 0, "a superfície do cilindro é uma linha de corrente"
+Cp = 1 - (Vs / U)**2
+assert simplify(Cp - (1 - 4 * sin(t)**2)) == 0, "C_p = 1 − 4 sen²θ"
+assert integrate(Cp * cos(t), (t, 0, 2 * pi)) == 0 and integrate(Cp * sin(t), (t, 0, 2 * pi)) == 0, "d'Alembert"
+assert set(solve(Eq(Cp, 0), t)) >= {pi / 6, 5 * pi / 6}, "C_p = 0 em 30° e 150°"
+
+# 2. Contas escritas: (onde, valor calculado, valor escrito, trecho que tem de estar no texto).
+# "onde" é o id de uma unidade (o trecho fica no texto dela) ou de uma questão (no enunciado, nos critérios ou na
+# resolução); assim as resoluções-modelo das discursivas também passam pelo SymPy
 tau_ex = Q(30, 100) * Q(3, 2) / Q(2, 1000)
-exemplos = [
+w = 1200 * 2 * pi / 60
+R_eixo, D, L, folga = Q(25, 1000), Q(50, 1000), Q(1, 10), Q(1, 10000)
+torque = Q(5, 100) * w * R_eixo / folga * pi * D * L * R_eixo
+
+# q15: comporta inclinada a 60°, articulada na borda de cima
+q15_y1 = 1 / sin(60 * graus)
+q15_yc = q15_y1 + Q(3, 2)
+q15_hc = q15_yc * sin(60 * graus)
+q15_F = gama_agua * q15_hc * 6
+q15_yR = q15_yc + Q(9, 2) / (q15_yc * 6)
+q15_P = q15_F * (q15_yR - q15_y1) / 3
+# q21: Venturi com manômetro de mercúrio
+q21_dp = (Q(136, 10) - 1) * gama_agua * Q(2, 10)
+q21_V2 = sqrt(2 * q21_dp / (1000 * Q(15, 16)))
+q21_Q = pi / 4 * Q(75, 1000)**2 * q21_V2
+
+contas = [
     ("01-o-que-e-um-fluido", tau_ex, 225, "= 225\\ \\text{Pa}"),
     ("01-o-que-e-um-fluido", tau_ex * Q(4, 10), 90, "= 90\\ \\text{N}"),
     ("02-massa-especifica", 101325 / (R_ar * Q(28815, 100)), 1.225, "1{,}225\\ \\text{kg/m}^3"),
@@ -47,16 +93,45 @@ exemplos = [
     ("04-manometros", patm / (Q(136, 10) * gama_agua), 0.759, "0{,}759\\ \\text{m}"),
     ("04-manometros", patm / gama_agua, 10.33, "passaria de $10\\ \\text{m}$"),
     ("04-manometros", Q(136, 10) * gama_agua * Q(15, 100) - gama_agua * Q(10, 100), 19031, "19\\,031\\ \\text{Pa}"),
+    ("q04", torque, 0.617, "0{,}617"),
+    # tópico 2: força em superfícies planas
+    ("05-forca-em-superficies-planas", gama_agua * 2 * 2, 39240, "39\\,240\\ \\text{N}"),
+    ("05-forca-em-superficies-planas", 2 + Q(8, 12) / 4, 2.17, "2{,}17\\ \\text{m}"),
+    ("05-forca-em-superficies-planas", (20000 + gama_agua * 2) * 2, 79200, "79{,}2\\ \\text{kN}"),
+    ("q15", q15_hc, 2.299, "2{,}299\\ \\text{m}"),
+    ("q15", q15_yc, 2.655, "2{,}655\\ \\text{m}"),
+    ("q15", q15_F, 135321, "135\\,321\\ \\text{N}"),
+    ("q15", q15_yR, 2.937, "2{,}937\\ \\text{m}"),
+    ("q15", q15_yR - q15_y1, 1.783, "1{,}783\\ \\text{m}"),
+    ("q15", q15_P, 80404, "80\\,404\\ \\text{N}"),
+    ("q15", q15_P, 80400, "P \\approx 80{,}4\\ \\text{kN}"),
+    # tópico 3: Bernoulli
+    ("06-equacao-de-bernoulli", Q(12, 10) * 50**2 / 2, 1500, "= 1500\\ \\text{Pa}"),
+    ("07-pitot-venturi-e-jatos", sqrt(2 * g * 3), 7.67, "7{,}67\\ \\text{m/s}"),
+    ("07-pitot-venturi-e-jatos", sqrt(2 * 15000 / (1000 * Q(15, 16))), 5.66, "5{,}66\\ \\text{m/s}"),
+    ("07-pitot-venturi-e-jatos", pi / 4 * Q(5, 100)**2 * sqrt(32) * 1000, 11.1, "11{,}1\\ \\text{L/s}"),
+    ("08-escoamento-em-torno-do-cilindro", Q(12, 10) * 10**2 / 2, 60, "= 60\\ \\text{Pa}"),
+    ("08-escoamento-em-torno-do-cilindro", 60 * (1 - 4), -180, "-180\\ \\text{Pa}"),
+    ("q18", sqrt(2 * g * 4), 8.86, "8{,}86\\ \\text{m/s}"),
+    ("q20", sqrt(2 * 1200), 176 / Q(36, 10), "176\\ \\text{km/h}"),
+    ("q21", q21_dp, 24721, "24\\,721\\ \\text{Pa}"),
+    ("q21", q21_V2, 7.26, "7{,}26\\ \\text{m/s}"),
+    ("q21", q21_Q * 1000, 32.1, "32{,}1\\ \\text{L/s}"),
 ]
-for unidade, calculado, escrito, trecho in exemplos:
-    assert perto(escrito, calculado), (unidade, escrito, float(calculado))
-    texto = (AQUI / "unidades" / f"{unidade}.md").read_text(encoding="utf-8")
-    assert trecho in texto, f"{unidade}: o texto não tem '{trecho}'"
 
-# 3. Respostas das questões
-w = 1200 * 2 * pi / 60
-R_eixo, D, L, folga = Q(25, 1000), Q(50, 1000), Q(1, 10), Q(1, 10000)
-torque = Q(5, 100) * w * R_eixo / folga * pi * D * L * R_eixo
+
+def texto_de(onde):
+    if onde in QUESTOES:
+        q = QUESTOES[onde]
+        return "\n".join([q["enunciado"], q["resolucao"], *q.get("criterios", []), *q.get("alternativas", [])])
+    return (AQUI / "unidades" / f"{onde}.md").read_text(encoding="utf-8")
+
+
+for onde, calculado, escrito, trecho in contas:
+    assert perto(escrito, calculado), (onde, escrito, float(calculado))
+    assert trecho in texto_de(onde), f"{onde}: o texto não tem '{trecho}'"
+
+# 3. Respostas das questões numéricas
 respostas = {
     "q02": Q(10, 100) * Q(1, 2) / Q(1, 1000),
     "q03": (Q(2, 10) + Q(4, 10)) * 1 / Q(1, 1000) * Q(3, 10),
@@ -67,17 +142,22 @@ respostas = {
     "q10": (Q(8, 10) * gama_agua * 2 + gama_agua * 3) / 1000,
     "q11": patm / gama_agua,
     "q12": gama_agua * (Q(136, 10) * Q(2, 10) + Q(9, 10) * Q(4, 10) - Q(3, 10)) / 1000,
+    "q14": gama_agua * Q(3, 4) * Q(9, 4) / 1000,
+    "q17": Q(12, 10) * 30**2 / 2,
+    "q18": (gama_agua * 3 - 1000 * (sqrt(2 * g * 4) / 4)**2 / 2) / 1000,
+    "q20": sqrt(2 * 1200 / 1),
+    "q23": Q(12, 10) * 20**2 / 2 * (1 - 4 * sin(45 * graus)**2),
 }
-assert perto(torque, 0.617), "q04: o torque citado na resolução"
 
-# o formato das questões (ids, níveis, alternativas) é conferido pelo ferramentas/pacote.py; aqui, só as contas
-vistas = set()
-for arq in sorted((AQUI / "questoes").glob("*.json")):
-    for q in json.loads(arq.read_text(encoding="utf-8")):
-        if q["tipo"] == "numero":
-            assert q["id"] in respostas, f"{q['id']}: resposta numérica sem conta no SymPy"
-            assert perto(q["resposta"]["valor"], respostas[q["id"]]), (q["id"], q["resposta"]["valor"], float(respostas[q["id"]]))
-            vistas.add(q["id"])
-assert vistas == set(respostas), f"contas sem questão: {set(respostas) - vistas}"
+# o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as
+# contas: toda numérica tem resposta conferida, e toda discursiva tem ao menos uma conta da resolução conferida
+numericas = {i for i, q in QUESTOES.items() if q["tipo"] == "numero"}
+assert numericas == set(respostas), f"numéricas sem conta: {numericas - set(respostas)}; contas sem questão: {set(respostas) - numericas}"
+for i in numericas:
+    assert perto(QUESTOES[i]["resposta"]["valor"], respostas[i]), (i, QUESTOES[i]["resposta"]["valor"], float(respostas[i]))
+discursivas = {i for i, q in QUESTOES.items() if q["tipo"] == "discursiva"}
+simbolicas = {"q24"}   # discursivas só simbólicas, conferidas na seção 1 (o cilindro)
+sem_conta = discursivas - simbolicas - {onde for onde, *_ in contas}
+assert not sem_conta, f"discursivas sem conta no SymPy: {sem_conta}"
 
-print(f"SEM0403: {len(exemplos)} exemplos e {len(respostas)} respostas conferidos no SymPy.")
+print(f"SEM0403: {len(contas)} contas escritas, {len(respostas)} respostas numéricas e {len(discursivas)} discursivas conferidas no SymPy.")

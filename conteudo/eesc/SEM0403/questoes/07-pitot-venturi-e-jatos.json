@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q19",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O furo da frente de um tubo de Pitot, virado contra o escoamento, mede qual pressão?",
+  "alternativas": [
+   "A pressão estática.",
+   "A pressão dinâmica, sozinha.",
+   "A pressão de estagnação, a estática mais a dinâmica.",
+   "A pressão atmosférica."
+  ],
+  "resposta": 2,
+  "resolucao": "No furo da frente o fluido para, então a pressão ali é a de estagnação, $p_0 = p + \\rho V^2/2$. Os furos laterais medem a estática $p$, e a diferença dá a velocidade: $V = \\sqrt{2(p_0 - p)/\\rho}$."
+ },
+ {
+  "id": "q20",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "O Pitot de um avião mede $p_0 - p = 1{,}2\\ \\text{kPa}$, numa altitude em que $\\rho = 1{,}0\\ \\text{kg/m}^3$. Qual é a velocidade do avião em relação ao ar, em m/s?",
+  "resposta": {
+   "valor": 48.99,
+   "unidade": "m/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$V = \\sqrt{2 (p_0 - p)/\\rho} = \\sqrt{2 \\cdot 1200/1{,}0} \\approx 49{,}0\\ \\text{m/s}$, cerca de $176\\ \\text{km/h}$."
+ },
+ {
+  "id": "q21",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Um Venturi com entrada de $150\\ \\text{mm}$ e garganta de $75\\ \\text{mm}$ mede a vazão de água. Um manômetro em U com mercúrio ($SG = 13{,}6$) liga a entrada à garganta e mostra um desnível de $0{,}2\\ \\text{m}$; acima do mercúrio, os dois ramos estão cheios de água. (a) Escreva as hipóteses e as equações de partida. (b) Ache a diferença de pressão entre a entrada e a garganta. (c) Ache a vazão, em L/s. Use $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$.",
+  "criterios": [
+   "Escreveu as hipóteses de Bernoulli: regime permanente, incompressível, sem atrito, ao longo de uma linha de corrente.",
+   "Partiu de Bernoulli entre a entrada e a garganta, com a continuidade $V_1 A_1 = V_2 A_2$.",
+   "Na manometria, usou $\\gamma_{\\text{Hg}} - \\gamma_{\\text{água}}$, e não só $\\gamma_{\\text{Hg}}$: $\\Delta p \\approx 24{,}7\\ \\text{kPa}$.",
+   "Chegou a $Q \\approx 32{,}1\\ \\text{L/s}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, água incompressível, sem atrito entre a entrada e a garganta, Venturi horizontal. **Manometria:** descendo por um ramo e subindo pelo outro, as colunas de água acima do mercúrio se cancelam, menos o trecho do desnível: $p_1 - p_2 = (13{,}6 - 1) \\cdot 9810 \\cdot 0{,}2 \\approx 24\\,721\\ \\text{Pa}$. **Bernoulli e continuidade:** com $(A_2/A_1)^2 = (75/150)^4 = 1/16$, $V_2 = \\sqrt{2 \\cdot 24\\,721/(1000 \\cdot 15/16)} \\approx 7{,}26\\ \\text{m/s}$. **Vazão:** $A_2 = \\pi \\cdot 0{,}075^2/4 \\approx 0{,}004\\,42\\ \\text{m}^2$, então $Q \\approx 0{,}0321\\ \\text{m}^3/\\text{s} = 32{,}1\\ \\text{L/s}$."
+ }
+]

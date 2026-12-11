@@ -1,0 +1,42 @@
+[
+ {
+  "id": "q13",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Numa comporta plana submersa, onde atua a força resultante da água?",
+  "alternativas": [
+   "No centroide da comporta.",
+   "Abaixo do centroide, no centro de pressão.",
+   "Acima do centroide, porque a superfície puxa a força para cima.",
+   "Na borda de baixo, onde a pressão é maior."
+  ],
+  "resposta": 1,
+  "resolucao": "A pressão cresce com a profundidade, então a parte de baixo da comporta recebe mais força. A resultante passa abaixo do centroide, a $y_R = y_c + I_{xc}/(y_c A)$ ao longo da placa. O módulo, esse sim, é a pressão no centroide vezes a área."
+ },
+ {
+  "id": "q14",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Uma comporta quadrada vertical, de $1{,}5\\ \\text{m}$ de lado, tem a borda de cima na superfície da água. Qual é o módulo da força da água sobre ela, em kN? Use $\\gamma = 9810\\ \\text{N/m}^3$.",
+  "resposta": {
+   "valor": 16.554,
+   "unidade": "kN",
+   "tolerancia": 0.02
+  },
+  "resolucao": "O centroide está a $h_c = 0{,}75\\ \\text{m}$ e a área é $A = 2{,}25\\ \\text{m}^2$: $F_R = \\gamma h_c A = 9810 \\cdot 0{,}75 \\cdot 2{,}25 \\approx 16\\,554\\ \\text{N} \\approx 16{,}6\\ \\text{kN}$."
+ },
+ {
+  "id": "q15",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Uma comporta retangular, de $3\\ \\text{m}$ de comprimento ao longo da placa e $2\\ \\text{m}$ de largura, está inclinada a $60^\\circ$ com a horizontal, com a água de um lado e o ar do outro. Ela é articulada na borda de cima, que fica $1\\ \\text{m}$ abaixo da superfície. (a) Escreva as hipóteses. (b) Ache a força resultante da água e o centro de pressão. (c) Que força perpendicular à comporta, aplicada na borda de baixo, a mantém fechada? Despreze o peso da comporta e use $\\gamma = 9810\\ \\text{N/m}^3$.",
+  "criterios": [
+   "Escreveu as hipóteses: água em repouso, e a pressão atmosférica age dos dois lados e se cancela.",
+   "Usou $F_R = \\gamma h_c A$ com a profundidade vertical do centroide, $h_c \\approx 2{,}30\\ \\text{m}$.",
+   "Achou o centro de pressão ao longo da placa, $y_R = y_c + I_{xc}/(y_c A)$, com $y_c \\approx 2{,}65\\ \\text{m}$.",
+   "Fez o equilíbrio de momentos em torno da articulação.",
+   "Chegou a $F_R \\approx 135\\ \\text{kN}$ e $P \\approx 80{,}4\\ \\text{kN}$."
+  ],
+  "resolucao": "**Hipóteses:** água em repouso e incompressível; a atmosfera age dos dois lados e se cancela, então basta a pressão manométrica. **Geometria:** ao longo da placa, a borda de cima está a $y_1 = 1/\\sin 60^\\circ \\approx 1{,}155\\ \\text{m}$ da linha da superfície, e o centroide a $y_c = y_1 + 1{,}5 \\approx 2{,}655\\ \\text{m}$. A profundidade vertical do centroide é $h_c = 1 + 1{,}5 \\sin 60^\\circ \\approx 2{,}299\\ \\text{m}$. **Força:** $F_R = 9810 \\cdot 2{,}299 \\cdot 6 \\approx 135\\,321\\ \\text{N}$. **Centro de pressão:** $I_{xc} = 2 \\cdot 3^3/12 = 4{,}5\\ \\text{m}^4$, então $y_R = 2{,}655 + 4{,}5/(2{,}655 \\cdot 6) \\approx 2{,}937\\ \\text{m}$, a $1{,}783\\ \\text{m}$ da articulação. **Momentos na articulação:** $P \\cdot 3 = 135\\,321 \\cdot 1{,}783$, logo $P \\approx 80\\,404\\ \\text{N} \\approx 80{,}4\\ \\text{kN}$."
+ }
+]

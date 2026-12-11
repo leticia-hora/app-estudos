@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q22",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Por que a teoria potencial prevê arrasto nulo num cilindro?",
+  "alternativas": [
+   "Porque a velocidade na superfície é zero.",
+   "Porque a pressão na frente e na traseira é simétrica, e as forças se cancelam.",
+   "Porque o cilindro não tem área frontal.",
+   "Porque a pressão é igual em toda a superfície."
+  ],
+  "resposta": 1,
+  "resolucao": "Sem viscosidade, $C_p = 1 - 4\\sin^2\\theta$ é simétrico entre a frente e a traseira: a pressão alta da frente é compensada pela da traseira, e a integral da componente horizontal dá zero (paradoxo de d'Alembert). A pressão não é igual em toda a superfície: é mínima no topo e na base."
+ },
+ {
+  "id": "q23",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Ar com $\\rho = 1{,}2\\ \\text{kg/m}^3$ passa por um cilindro a $U = 20\\ \\text{m/s}$. Pela teoria potencial, quanto vale $p - p_\\infty$ num ponto da superfície a $45^\\circ$ do ponto de estagnação, em Pa?",
+  "resposta": {
+   "valor": -240,
+   "unidade": "Pa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$C_p = 1 - 4 \\sin^2 45^\\circ = 1 - 2 = -1$, e $\\rho U^2/2 = 1{,}2 \\cdot 20^2/2 = 240\\ \\text{Pa}$. Então $p - p_\\infty = -240\\ \\text{Pa}$: o ar ali já está mais rápido que o escoamento livre."
+ },
+ {
+  "id": "q24",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Um cilindro de raio $R$ está num escoamento uniforme $U$ de um fluido sem atrito, com massa específica $\\rho$. (a) A partir da velocidade na superfície dada pela teoria potencial, ache a distribuição de pressão em termos de $C_p$. (b) Mostre que o arrasto e a sustentação são nulos. (c) Em que pontos da superfície a pressão é igual à do escoamento livre? (d) Por que um cilindro real tem arrasto?",
+  "criterios": [
+   "Usou $V_s = 2U\\sin\\theta$ e Bernoulli entre o escoamento livre e a superfície, chegando a $C_p = 1 - 4\\sin^2\\theta$.",
+   "Montou as integrais de $-(p - p_\\infty)\\cos\\theta\\,R\\,d\\theta$ e $-(p - p_\\infty)\\sin\\theta\\,R\\,d\\theta$ de $0$ a $2\\pi$ e mostrou que dão zero.",
+   "Achou $\\sin\\theta = 1/2$: $\\theta = 30^\\circ$, $150^\\circ$, $210^\\circ$ e $330^\\circ$.",
+   "Explicou o arrasto real pela separação da camada limite na traseira."
+  ],
+  "resolucao": "**(a)** Todas as linhas de corrente vêm do escoamento uniforme, então Bernoulli vale entre ele e a superfície: $p - p_\\infty = \\rho (U^2 - V_s^2)/2$. Com $V_s = 2U\\sin\\theta$, $C_p = 1 - 4\\sin^2\\theta$. **(b)** Por unidade de comprimento, $F_x = -\\int_0^{2\\pi} (p - p_\\infty)\\cos\\theta\\,R\\,d\\theta$ e $F_y = -\\int_0^{2\\pi} (p - p_\\infty)\\sin\\theta\\,R\\,d\\theta$. As duas integrais de $(1 - 4\\sin^2\\theta)$ vezes $\\cos\\theta$ ou $\\sin\\theta$ dão zero: arrasto e sustentação nulos. **(c)** $C_p = 0$ quando $\\sin^2\\theta = 1/4$, ou seja, $\\theta = 30^\\circ$, $150^\\circ$, $210^\\circ$ e $330^\\circ$. **(d)** No fluido real, a camada limite não aguenta o aumento de pressão da traseira e descola; atrás do cilindro fica uma esteira de pressão baixa, e a diferença entre a frente e a traseira é o arrasto de pressão."
+ }
+]

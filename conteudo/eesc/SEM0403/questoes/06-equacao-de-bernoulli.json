@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q16",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Entre dois pontos de um escoamento de água, qual situação impede usar Bernoulli diretamente entre eles?",
+  "alternativas": [
+   "Os pontos estão em alturas diferentes.",
+   "Há uma bomba entre os dois pontos.",
+   "A velocidade muda entre os pontos.",
+   "Um dos pontos é um jato livre na atmosfera."
+  ],
+  "resposta": 1,
+  "resolucao": "Bernoulli supõe que não há trabalho de eixo nem atrito entre os pontos. Uma bomba entrega energia ao fluido; aí é preciso a equação da energia, com a carga da bomba (tópico 5). Altura, velocidade e jato livre fazem parte do uso normal de Bernoulli."
+ },
+ {
+  "id": "q17",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Um carro anda a $108\\ \\text{km/h}$ no ar parado, com $\\rho = 1{,}2\\ \\text{kg/m}^3$. Quanto a pressão no ponto de estagnação da frente do carro fica acima da pressão atmosférica, em Pa?",
+  "resposta": {
+   "valor": 540,
+   "unidade": "Pa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "No referencial do carro, o ar chega a $V = 108/3{,}6 = 30\\ \\text{m/s}$ e para na frente. A diferença é a pressão dinâmica: $\\rho V^2/2 = 1{,}2 \\cdot 30^2/2 = 540\\ \\text{Pa}$."
+ },
+ {
+  "id": "q18",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um reservatório grande, aberto, esvazia por um tubo de $4\\ \\text{cm}$ de diâmetro que termina num bocal de $2\\ \\text{cm}$, onde sai um jato livre $4\\ \\text{m}$ abaixo da superfície. Despreze as perdas. Qual é a pressão manométrica no tubo de $4\\ \\text{cm}$, num ponto $1\\ \\text{m}$ acima da saída do bocal, em kPa?",
+  "resposta": {
+   "valor": 26.978,
+   "unidade": "kPa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Da superfície ao jato: $V_j = \\sqrt{2 g \\cdot 4} \\approx 8{,}86\\ \\text{m/s}$. Pela continuidade, no tubo de diâmetro duas vezes maior a velocidade é quatro vezes menor: $V = 2{,}21\\ \\text{m/s}$. Bernoulli da superfície ao ponto do tubo, que está $3\\ \\text{m}$ abaixo dela: $p = \\rho g \\cdot 3 - \\rho V^2/2 = 29\\,430 - 2452{,}5 \\approx 26\\,978\\ \\text{Pa} \\approx 27{,}0\\ \\text{kPa}$."
+ }
+]

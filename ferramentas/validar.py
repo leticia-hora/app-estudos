@@ -4,6 +4,7 @@ Uso: python3 ferramentas/validar.py
 Confere: arquivos proibidos, segredos, JSON válido, catálogo, trilhas, o formato de cada pacote e a verificação no SymPy dele.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -98,7 +99,8 @@ for area in AREAS:
             continue
         verif = pasta / "verificacao.py"
         if verif.exists():
-            r = subprocess.run([sys.executable, verif.name], capture_output=True, text=True, cwd=pasta)
+            r = subprocess.run([sys.executable, verif.name], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=pasta,
+                               env={**os.environ, "PYTHONIOENCODING": "utf-8"})  # o acento da mensagem chega certo no Windows
             if r.returncode != 0:
                 erros.append(f"{rel(verif)}: a verificação no SymPy falhou\n{(r.stdout + r.stderr)[-1200:]}")
         elif (pasta / "questoes").exists():
