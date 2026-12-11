@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); SEM0403 completa (#38) em andamento
+Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.4 Revisões de hoje (#39) em revisão
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -15,6 +15,7 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); SEM0403 completa (#38)
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
 - Leitor de unidades (3.2): na página da disciplina com pacote, a seção Teoria lista os tópicos e as unidades; cada unidade (`#unidade/<código>/<id>`) mostra a área, os segmentos, "Unidade k de n", o texto, as figuras no tema e as fórmulas no KaTeX. "Marquei como lida" grava na loja `leitura` (banco na versão 2), que vai junto em "Levar meus dados"; a tela Hoje continua pela próxima unidade. O pacote abre offline depois da primeira visita à disciplina.
 - Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados". Desde a D38, a questão discursiva (o N4 das provas dissertativas): a pessoa resolve no papel, vê a resolução-modelo e marca os critérios que cumpriu.
+- Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
@@ -29,7 +30,7 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); SEM0403 completa (#38)
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #39 3.4 Revisões de hoje · #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -49,6 +50,64 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); SEM0403 completa (#38)
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 11/12/2026 · Colega, com o Claude Code (3.4)
+- Feito: Bloco 3.4, as Revisões de hoje (issue #39).
+  - **`app/features/revisoes/escada.js`**, só lógica pura: a escada da D21 recalculada a partir da loja `tentativas`, repassando as tentativas de cada questão em ordem:
+    - a primeira abre o cartão em 1 dia;
+    - um acerto no dia da revisão ou depois sobe um degrau (1, 3, 7, 14 e 30 dias, e fica em 30);
+    - um erro, em qualquer dia, volta para 1 dia;
+    - um acerto antes do dia não muda nada.
+
+    Também a fila do dia (as mais atrasadas primeiro) e a próxima data.
+  - **`app/features/revisoes/tela.js`:** a aba Revisões deixa de estar "em construção".
+    - Mostra as questões vencidas, de todos os pacotes, nos mesmos cards do Teste-se, com o pacote e a unidade no cabeçalho.
+    - Depois de cada resposta, aparece "Próxima revisão: em N dias".
+    - Sem nada vencido: "Nada para revisar hoje", com a próxima data, sem culpa (D22).
+    - A tela Hoje ganha a linha "Revisões de hoje · N questões, de M disciplinas" quando há revisão vencida.
+  - **`app/features/questoes/tela.js`:** o desenho das questões virou `montarQuestoes`, usado pelo Teste-se e pela aba Revisões. Cada questão ganhou uma chave com o pacote, para duas questões `q01` de pacotes diferentes não se misturarem. A tentativa grava `origem` (`"teste"` ou `"revisao"`).
+  - **Testes:** `revisoes.test.mjs`, com 22 casos e as datas conferidas à mão: a escada inteira até 30 dias, virando o ano, o erro, o acerto antecipado e o atrasado, o mesmo dia, o fuso e a fila.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, com o relógio da página avançado dia a dia de 1/12 a 6/12, em 86 verificações:
+    - as datas batem com a conta à mão;
+    - a linha na tela Hoje;
+    - "Trazer dados" num aparelho limpo dá a mesma fila;
+    - a aba abre offline;
+    - alvos de 44 px e nenhuma rolagem lateral.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R01, D21, D22 e o `docs/DESIGN.md` §1: sem divergências.
+- Decisões:
+  - O cartão é a questão, e o histórico é a própria loja `tentativas`, sem loja nova: "Levar meus dados" já leva tudo, e trocar pelo FSRS é trocar só a conta. Registrado na D21.
+  - Um acerto com "Chutei" sobe o degrau, como diz a D21; fica no PR a opção de tratá-lo como erro, para a Letícia decidir.
+  - Esta branch saiu da `feat/discursiva` (#84), porque mexe no mesmo `questoes/tela.js`.
+- Próximo passo: a Letícia revisa o #84, o #85 e este PR. No iPhone, responde um Teste-se e confere no dia seguinte a aba Revisões e a linha na tela Hoje. O colega segue com a 3.5 (#40), começando pelo plano curto.
+
+### 11/12/2026 · Colega, com o Claude Code (SEM0403 completa)
+- Feito: o pacote da SEM0403 inteiro (issue #38), com os tópicos 3 a 9 e uma unidade nova no tópico 2, pelo plano revisado com o Raio-X.
+  - **Unidades 05 a 25**, de 7 a 10 min cada:
+    - força em superfícies planas e centro de pressão;
+    - Bernoulli; Pitot, Venturi e jatos; o cilindro no escoamento potencial;
+    - Lagrange e Euler; aceleração e vazão;
+    - transporte de Reynolds e massa; quantidade de movimento; volume de controle móvel; energia;
+    - Reynolds e Darcy; Moody e perdas localizadas; sistemas de tubulações;
+    - continuidade diferencial; Navier-Stokes; Couette, Poiseuille e o filme;
+    - análise dimensional; modelos e semelhança;
+    - camada limite; arrasto; sustentação.
+  - **63 questões novas** (q13 a q75): cada tópico de N1 a N4, com 14 discursivas N4 que cobram as hipóteses e a equação de partida, como a prova. As armadilhas do Raio-X estão nas questões: absoluta e manométrica, o manômetro com mercúrio, as forças de pressão na curva, a velocidade relativa, o rendimento na bomba e na turbina, o paralelo, a temperatura na semelhança e o vento contrário.
+  - **15 figuras novas**, no tema.
+  - **`verificacao.py`:** passa a conferir também as contas das resoluções-modelo das discursivas, com o trecho exato no texto. As soluções de Navier-Stokes saem do `dsolve`, a fórmula de Haaland é conferida contra Colebrook, e os grupos Pi, pela matriz de dimensões. São 113 contas escritas, 35 respostas numéricas e 14 discursivas.
+  - **`fontes.md`:** os capítulos de cada tópico no Hibbeler e no Fox, a calibração pelo Raio-X e os valores de tabela novos.
+  - **`ferramentas/validar.py`:** a mensagem de erro do `verificacao.py` chegava como `None` no Windows (acento fora do UTF-8); agora chega certa.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, as 25 unidades e as 75 questões, respondidas certas e erradas, em 856 verificações:
+    - fórmulas sem erro do KaTeX e figuras desenhadas;
+    - nenhuma rolagem lateral;
+    - as 75 tentativas gravadas;
+    - a última unidade offline.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com a ementa e com o Raio-X: os 9 tópicos cobertos.
+- Decisões: a unidade da força em comportas entrou no tópico 2, fora da faixa "tópicos 3 a 9" da issue, porque o Raio-X a põe em todas as P1. Os ids seguem a ordem de leitura (`05-…` a `25-…`), e os do piloto não mudaram, para não perder leituras e tentativas já gravadas. Esta branch saiu da `feat/discursiva` (PR #84), porque os N4 usam o tipo novo.
+- Próximo passo: a Letícia revisa o #84 e depois este PR; no iPhone, faz o Teste-se de uma unidade com discursiva. O colega segue com a 3.4 (#39), começando pelo plano curto.
 
 ### 11/12/2026 · Colega, com o Claude Code (questão discursiva, D38)
 - Feito: o tipo de questão `discursiva`, que prepara a #38.
@@ -181,13 +240,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
 - Feito: ponto de controle do Bloco 2, com os PRs #8 a #12 na `main`. Regressão do bloco inteiro, no site no ar e na branch, num WebKit com perfil de iPhone e num Chromium de 1280 px, só com dados sintéticos e com o relógio da página fixo em 29/11/2026, para as contas da tela baterem com as contas à mão do `dados16.mjs`. Os fluxos que os testes do Bloco 1 (t12 a t16) conferiam foram refeitos no app novo, em 119 verificações: importar a v0.5 e de novo, sem duplicar; semana, mês, Estudar e Hoje; o cronômetro com pausa, interrupção, recarregar no meio, foco obrigatório, duração até o medido, sessão encerrada que volta, faixa e descartar; sessão à mão, editada e apagada; meta nova; o catálogo com as 63, busca sem acento, período, matrícula que persiste, adicionar e remover pelo código; a cópia e a ida e volta para um aparelho limpo, com as lápides; offline. A varredura das telas, como a do antigo `visual.mjs` (15 telas × 360, 390, 430 e 1280 px × claro e escuro, também com os `<details>` abertos), não achou rolagem lateral nem erro no console. Também conferido: uma versão publicada aparece na abertura seguinte. Consertos: três links sozinhos no parágrafo tinham 19 px de altura, e a classe `.link` dá os 44 px do `docs/DESIGN.md`; os ícones de 192 e 512 px do manifest entraram na `CASCA`, e o `casca.test.mjs` passou a cobrar. O formato do backup da v0.5 foi para o comentário do `deV05`, em `app/core/backup.js`, e o `legado/bloco1/` saiu; o `docs/PLANO.md` diz como consultar o código antigo no histórico do Git. A D27 registra a divergência da 2.3, aprovada no PR #9. A comparação com o texto original da Letícia e com os requisitos do bloco (R03, R05, R07, R11, R13, R14, R19 e C02) está no PR: sem divergências.
 - Decisões: os scripts da regressão ficaram fora do repositório, porque o Playwright não é dependência do projeto. O iOS mínimo é o 17.5: todas as cores do `tokens.css` usam `light-dark()`, e o catálogo usa `Map.groupBy` (17.4); isso está no README e no passo 2 da Letícia. O WebKit do Playwright no Windows não recarrega offline, então o offline no iPhone fica com o teste do modo avião.
 - Próximo passo: a Letícia revisa este PR e faz o passo 2 dela, no iPhone. O colega atende ao retorno dela e segue para a 3.1 quando souber as disciplinas em curso e as datas de prova.
-
-### 09/12/2026 · Colega, com o Claude Code (2.7)
-- Feito: Bloco 2.7, a tela Hoje, versão 1. `app/features/hoje/sugestoes.js`, só lógica pura: a última sessão, os blocos "Para hoje" (até 4 matriculadas, das menos estudadas nos últimos 7 dias para as mais estudadas) e o lembrete semanal de backup (nada sem dados; "nunca" sem nenhuma cópia; os dias, a partir de 7). `hoje/tela.js`: a data por extenso e o estudo de hoje contra a meta; "Continue de onde parou" com a disciplina na cor da área, o último conteúdo, "Última sessão: ontem, 40 min" e "Continuar", que abre o cronômetro já com a disciplina e o conteúdo (`#cronometro/<código>/<conteúdo>`); com sessão aberta, o card vira "Sessão em andamento"; sem nenhuma sessão, o botão principal é "Começar a estudar"; a Semana, o mesmo card de Progresso (função comum); "Para hoje" em blocos 2 × 2, que levam ao cronômetro; o lembrete de backup numa linha no fim. Também: `quandoFoi` no `util.js` ("hoje", "ontem", "há N dias"), usado por "Seus dados"; o cronômetro aceita o conteúdo na rota. Teste novo: `hoje.test.mjs` (6 casos). Conferido no Chrome, só com dados sintéticos: app vazio (convites e "Começar a estudar"), backup v0.5 importado ("Continuar" abriu o cronômetro com a disciplina e o conteúdo; "Para hoje" na ordem certa; a Semana idêntica à de Progresso; o card com sessão aberta; o lembrete some depois de "Levar meus dados"), offline, 360 px e 1280 px, claro e escuro. Conferido com o `docs/DESIGN.md` §5, a D17, a D22 e o `docs/PLANO.md`: sem divergências; a entrada mais antiga do registro foi para o `docs/historico.md`.
-- Decisões: sem unidades de estudo, que chegam no Bloco 3, o card "Continue de onde parou" parte da última sessão; os cinco segmentos e o "Unidade 3 de 5" entram quando houver unidades. "Para hoje" usa os últimos 7 dias, e não a semana do calendário, para a segunda-feira não começar com tudo zerado. "Revisões de hoje" entra na 3.4. Observação para o ponto de controle: offline, o navegador avisa no console que não baixou o ícone de 192 px do manifest, que não está na casca desde a 2.1; o app abre normal.
-- Próximo passo: a Letícia revisa e aprova, nesta ordem, os PRs #8, #9, #10, #11 e o desta etapa, que dependem um do outro. Com tudo na `main`, o colega faz o ponto de controle do Bloco 2 (verificação do bloco inteiro e teste de regressão) e avisa a Letícia para instalar no iPhone e importar o backup da v0.5.
-
-### 09/12/2026 · Colega, com o Claude Code (2.5)
-- Feito: Bloco 2.5, com o escopo da v0.5. `app/features/cronometro/sessao.js`, só lógica pura: começar, pausar, retomar e encerrar (o tempo sai dos horários gravados, nunca de contagem; a pausa aberta fecha no fim; a sessão conta no dia em que começou), a confirmação do fim (foco de 1 a 5 obrigatório, duração que só diminui) e o registro à mão ou a edição. A sessão em andamento fica só no aparelho (`ativa.js`, no `localStorage`): sobrevive ao app fechar no meio, e "Encerrar" grava o fim antes de salvar. `cronometro/tela.js`: o cronômetro (`#cronometro`; `#cronometro/<código>` vem de "Estudar agora", na página da disciplina), `#sessao/nova` e `#sessao/<id>` (registrar, editar e apagar, que vira lápide) e a faixa no topo das outras telas. `constancia/tela.js`: a aba Progresso, com a semana (anel e sete dias), o mês em grade, a meta diária e as sessões recentes. No `calc.js`: `semana`, `mes` e `novaMeta`. Componentes novos: escolha de 1 a 5 (a confiança do Teste-se vai usar), ações lado a lado, relógio e faixa; os dias da semana servem também ao mês. Também: um `esperar()` no `util.js` para as telas que carregam dados (a 2.4 passou a usar); formulários em coluna no `base.css`; o campo dentro de uma caixa ganhou fundo branco, porque sumia no formulário "Adicionar pelo código" da 2.4. Testes: `cronometro.test.mjs` (16 casos) e semana, mês e meta no `calc.test.mjs`, com as contas à mão da 1.6. Conferido no Chrome, só com dados sintéticos: começar pela disciplina, pausar, retomar, interrupções, recarregar no meio (o tempo continua certo), encerrar (foco obrigatório, duração até o medido), fechar o app com a sessão encerrada (ela volta para salvar), salvar, faixa, descartar, editar, registrar à mão (dia no futuro e 0 min recusados), apagar (lápide no arquivo), meta nova (a segunda com 40 min continuou dia de estudo com a meta antiga), tudo offline; 360 px e 1280 px, claro e escuro, alvos de 44 px. Conferido com R05, R07, R11, D12, D22 e o `docs/PLANO.md`: sem divergências.
-- Decisões: a meta do anel da semana é a soma das metas diárias da semana (7 × 30 min = 3 h 30), sem configuração nova. Um dia é dia de estudo quando cumpre a meta daquele dia (D12); sem estudo, o quadradinho fica com contorno neutro (D22). A faixa diz desde quando a sessão está aberta, sem relógio correndo. Mudar a meta grava o registro `config`: por isso, no ponto de controle, a Letícia importa o backup da v0.5 antes de mexer na meta no app novo, senão as metas antigas não entram (vale o registro mais novo).
-- Próximo passo: a Letícia revisa os PRs #8, #9 e #10 e depois este, que depende do #10. O colega segue com a 2.7 (tela Hoje), começando pelo plano curto.
