@@ -5,8 +5,9 @@
 export const CONFIANCA = ["Chutei", "Em dúvida", "Sabia"];
 export const NIVEIS = { N1: "conceito", N2: "aplicação", N3: "várias etapas", N4: "nível de prova" };
 
-// o selo "verificada" (C05): a resposta numérica passou pelo verificacao.py do pacote, no SymPy
-export const verificada = q => q.tipo === "numero";
+// o selo "verificada" (C05): as contas da numérica e da resolução-modelo da discursiva passam pelo verificacao.py do
+// pacote, no SymPy; a de escolha é conceitual
+export const verificada = q => q.tipo !== "escolha";
 
 // número digitado: "100,6", "100.6", "1.234,5", "-2,5e3"; com vírgula, o ponto é o separador de milhar. NaN se não for número
 export function lerNumero(texto) {
@@ -15,9 +16,10 @@ export function lerNumero(texto) {
   return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN;
 }
 
-// resposta: o índice da alternativa (escolha) ou o número já lido (numero); tolerância relativa
-export const corrigir = (q, resposta) => q.tipo === "escolha"
-  ? resposta === q.resposta
+// resposta: o índice da alternativa (escolha), o número já lido (numero, com tolerância relativa) ou os índices dos
+// critérios que a pessoa cumpriu (discursiva, autoavaliação: acerta quem cumpriu todos)
+export const corrigir = (q, resposta) => q.tipo === "escolha" ? resposta === q.resposta
+  : q.tipo === "discursiva" ? new Set(resposta.filter(i => q.criterios[i] !== undefined)).size === q.criterios.length
   : Math.abs(resposta - q.resposta.valor) <= q.resposta.tolerancia * Math.abs(q.resposta.valor);
 
 // a resposta certa, escrita para o retorno

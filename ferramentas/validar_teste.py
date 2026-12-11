@@ -20,7 +20,8 @@ def montar(raiz):
               "topicos": [{"titulo": "Um", "unidades": [{"id": "01-um", "titulo": "Um", "minutos": 6}]},
                           {"titulo": "Dois", "unidades": []}]}
     questoes = [{"id": "q01", "nivel": "N1", "tipo": "escolha", "enunciado": "E?", "alternativas": ["a", "b"], "resposta": 1, "resolucao": "R."},
-                {"id": "q02", "nivel": "N2", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 2.5, "unidade": "Pa", "tolerancia": 0.02}, "resolucao": "R."}]
+                {"id": "q02", "nivel": "N2", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 2.5, "unidade": "Pa", "tolerancia": 0.02}, "resolucao": "R."},
+                {"id": "q03", "nivel": "N4", "tipo": "discursiva", "enunciado": "E?", "criterios": ["Hipóteses.", "Resultado."], "resolucao": "R."}]
     (p / "pacote.json").write_text(json.dumps(pacote), encoding="utf-8")
     (p / "unidades" / "01-um.md").write_text("Texto $x$.\n\n![Uma figura](../figuras/f.svg)\n", encoding="utf-8")
     (p / "questoes" / "01-um.json").write_text(json.dumps(questoes), encoding="utf-8")
@@ -56,6 +57,8 @@ casos = [
     (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[1].update(resolucao="")), "q02 sem 'resolucao'"),
     (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[1]["resposta"].pop("unidade")), "{valor, unidade, tolerancia}"),
     (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[1]["resposta"].update(tolerancia=0.5)), "tolerância fora"),
+    (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[2].update(criterios=["Só um."])), "q03 precisa de 2 a 6 critérios"),
+    (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[2].update(resposta=1)), "q03 é discursiva e não leva 'resposta'"),
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace("currentColor", "#8B7BE8"), encoding="utf-8"), "tem cor escrita"),
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace("currentColor", "black"), encoding="utf-8"), 'stroke="black"'),
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace(' role="img"', ""), encoding="utf-8"), 'falta role="img"'),

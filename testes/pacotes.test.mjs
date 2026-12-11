@@ -20,7 +20,7 @@ for (const area of ['eesc', 'aeronautica', 'softwares', 'idiomas']) {
     const textos = lista(base + 'unidades/').filter(f => f.endsWith('.md')).map(f => [f, ler(base + 'unidades/' + f)]);
     for (const f of lista(base + 'questoes/').filter(f => f.endsWith('.json')))
       for (const q of JSON.parse(ler(base + 'questoes/' + f)))
-        textos.push([`${f} ${q.id}`, [q.enunciado, q.resolucao, ...(q.alternativas ?? [])].join('\n')]);
+        textos.push([`${f} ${q.id}`, [q.enunciado, q.resolucao, ...(q.alternativas ?? []), ...(q.criterios ?? [])].join('\n')]);
     let n = 0;
     const ruins = [];
     for (const [onde, texto] of textos) {

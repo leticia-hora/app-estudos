@@ -17,7 +17,9 @@ ok(corrigir(esc, 2) && !corrigir(esc, 0) && !corrigir(esc, NaN), 'corrigir: esco
 ok(corrigir(num, 102) && corrigir(num, 98) && !corrigir(num, 102.01) && !corrigir(num, 97.9), 'corrigir: número dentro e fora da tolerância de 2%');
 ok(corrigir(neg, -54) && !corrigir(neg, 54), 'corrigir: valor negativo, a tolerância vale para o módulo');
 ok(respostaCerta(esc) === 'c' && respostaCerta({ ...num, resposta: { ...num.resposta, valor: 100.55 } }) === '100,55 kPa', 'respostaCerta: a alternativa ou o valor com vírgula e unidade');
-ok(verificada(num) && !verificada(esc), 'verificada: o selo vai nas numéricas, conferidas no SymPy');
+const disc = { id: 'q03', nivel: 'N4', tipo: 'discursiva', criterios: ['hipóteses', 'equação', 'resultado'] };
+ok(corrigir(disc, [2, 0, 1]) && !corrigir(disc, [0, 1]) && !corrigir(disc, []) && !corrigir(disc, [0, 0, 1]) && !corrigir(disc, [0, 1, 7]), 'corrigir: discursiva completa só com todos os critérios, sem contar repetido ou inexistente');
+ok(verificada(num) && verificada(disc) && !verificada(esc), 'verificada: o selo vai nas numéricas e nas discursivas, com as contas no SymPy');
 ok(CONFIANCA.join(', ') === 'Chutei, Em dúvida, Sabia', 'CONFIANCA: as três do docs/DESIGN.md §5');
 
 // a tentativa: o registro da loja "tentativas"
@@ -33,10 +35,10 @@ for (const area of fs.readdirSync(raiz).filter(a => fs.statSync(new URL(a, raiz)
     const pasta = new URL(`${area}/${cod}/questoes/`, raiz);
     if (!fs.existsSync(pasta)) continue;
     const qs = fs.readdirSync(pasta).flatMap(f => JSON.parse(fs.readFileSync(new URL(f, pasta), 'utf8')));
-    const ruins = qs.filter(q => !corrigir(q, q.tipo === 'escolha' ? q.resposta : lerNumero(String(q.resposta.valor).replace('.', ',')))).map(q => q.id);
+    const ruins = qs.filter(q => !corrigir(q, q.tipo === 'escolha' ? q.resposta : q.tipo === 'discursiva' ? q.criterios.map((c, i) => i) : lerNumero(String(q.resposta.valor).replace('.', ',')))).map(q => q.id);
     ok(!ruins.length, `${area}/${cod}: as ${qs.length} questões aceitam a própria resposta` + (ruins.length ? ` (${ruins.join(', ')})` : ''));
   }
 }
 const sem = new URL('eesc/SEM0403/questoes/', raiz);
 const qs = fs.readdirSync(sem).flatMap(f => JSON.parse(fs.readFileSync(new URL(f, sem), 'utf8')));
-ok(new Set(qs.map(q => q.tipo)).size === 2 && new Set(qs.map(q => q.nivel)).size === 4, 'SEM0403: os dois tipos e os quatro níveis');
+ok(new Set(qs.map(q => q.tipo)).size >= 2 && new Set(qs.map(q => q.nivel)).size === 4, 'SEM0403: escolha e número, e os quatro níveis');

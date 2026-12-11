@@ -125,8 +125,14 @@ def conferir_pacote(pasta, area):
                     err(f"{onde}: {qid} precisa de resposta {{valor, unidade, tolerancia}}")
                 elif not _numero(r.get("tolerancia")) or not 0 < r["tolerancia"] <= 0.1:
                     err(f"{onde}: {qid} com tolerância fora de (0; 0,1]")
+            elif q.get("tipo") == "discursiva":
+                crit = q.get("criterios")
+                if not isinstance(crit, list) or not 2 <= len(crit) <= 6 or not all(_texto(c) for c in crit):
+                    err(f"{onde}: {qid} precisa de 2 a 6 critérios")
+                if r is not None:
+                    err(f"{onde}: {qid} é discursiva e não leva 'resposta'; a resposta-modelo vai na 'resolucao'")
             else:
-                err(f"{onde}: {qid} com tipo inválido ({q.get('tipo')!r}); use escolha ou numero")
+                err(f"{onde}: {qid} com tipo inválido ({q.get('tipo')!r}); use escolha, numero ou discursiva")
 
     # figuras/
     for svg in sorted((pasta / "figuras").glob("*.svg")):
