@@ -186,6 +186,7 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 /* Teste-se (3.3): a questão num card, as alternativas como linhas tocáveis, a confiança e o retorno (nunca vermelho) */
 .teste-se { display: flex; flex-direction: column; gap: var(--esp-4); }
 .teste-se:not(:empty) { margin-top: var(--esp-6); }
+.questoes { display: flex; flex-direction: column; gap: var(--esp-4); }
 .questao { gap: var(--esp-4); }
 .questao-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); color: var(--cor-texto-2); font-size: var(--texto-sm); }
 .selo { padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula); background: var(--cor-primaria-suave); color: var(--cor-primaria); font-size: var(--texto-xs); font-weight: var(--peso-medio); }

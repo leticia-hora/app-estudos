@@ -16,22 +16,23 @@ export async function carregarQuestoes(pasta, unidade) {
 
 const confianca = id => H`<fieldset class="escolha"><legend>Quão seguro você está?</legend><div class="escolha-opcoes">${CONFIANCA.map((c, i) => H`<label><input type="radio" name="${id}-conf" value="${i + 1}"><span>${c}</span></label>`)}</div></fieldset>`;
 
-const questao = (q, n, total) => H`
-  <form class="card questao" data-q="${q.id}" novalidate>
-    <p class="questao-meta"><span>Questão ${n} de ${total} · ${q.nivel}, ${NIVEIS[q.nivel]}</span>${verificada(q) && H`<span class="selo" title="Resposta conferida no SymPy">verificada</span>`}</p>
-    <div class="questao-enunciado" id="${q.id}-enun">${raw(markdown(q.enunciado))}</div>
-    <fieldset class="questao-resposta" aria-labelledby="${q.id}-enun">
+// `k` identifica a questão na página (pacote e id), porque a aba Revisões junta questões de pacotes diferentes
+const questao = ({ q, pacote, cabeca }, k) => H`
+  <form class="card questao" data-q="${q.id}" data-pacote="${pacote}" novalidate>
+    <p class="questao-meta"><span>${cabeca} · ${q.nivel}, ${NIVEIS[q.nivel]}</span>${verificada(q) && H`<span class="selo" title="Resposta conferida no SymPy">verificada</span>`}</p>
+    <div class="questao-enunciado" id="${k}-enun">${raw(markdown(q.enunciado))}</div>
+    <fieldset class="questao-resposta" aria-labelledby="${k}-enun">
       ${q.tipo === "escolha"
-        ? q.alternativas.map((a, i) => H`<label class="alternativa"><input type="radio" name="${q.id}" value="${i}"><span>${raw(linha(a))}</span></label>`)
+        ? q.alternativas.map((a, i) => H`<label class="alternativa"><input type="radio" name="${k}" value="${i}"><span>${raw(linha(a))}</span></label>`)
         : q.tipo === "discursiva" ? H`<p class="nota">Resolva no papel, como na prova: as hipóteses, a equação de partida e as contas.</p>`
-        : H`<label class="campo">Sua resposta, em ${q.resposta.unidade}<input name="${q.id}" inputmode="decimal" autocomplete="off" spellcheck="false"></label>`}
-      ${confianca(q.id)}
+        : H`<label class="campo">Sua resposta, em ${q.resposta.unidade}<input name="${k}" inputmode="decimal" autocomplete="off" spellcheck="false"></label>`}
+      ${confianca(k)}
       <button type="submit" class="botao-2">${q.tipo === "discursiva" ? "Ver a resolução" : "Conferir"}</button>
     </fieldset>
     ${q.tipo === "discursiva" && H`<div class="questao-modelo" hidden>
       <div class="questao-enunciado"><p><strong>Resolução-modelo</strong></p>${raw(markdown(q.resolucao))}</div>
       <fieldset class="questao-resposta"><legend>O que a sua resolução tem?</legend>
-        ${q.criterios.map((c, i) => H`<label class="alternativa"><input type="checkbox" name="${q.id}-crit" value="${i}"><span>${raw(linha(c))}</span></label>`)}
+        ${q.criterios.map((c, i) => H`<label class="alternativa"><input type="checkbox" name="${k}-crit" value="${i}"><span>${raw(linha(c))}</span></label>`)}
         <button type="submit" class="botao-2">Registrar</button>
       </fieldset>
     </div>`}
@@ -42,15 +43,22 @@ const questao = (q, n, total) => H`
 export async function testeSe(raiz, { pacote, unidade, pasta }) {
   const qs = await carregarQuestoes(pasta, unidade);
   if (!qs.length) return;
-  raiz.innerHTML = H`<h2>Teste-se</h2><p class="nota">Responda antes de ver a resolução. Errar aqui faz parte: é assim que a memória se firma.</p>${qs.map((q, i) => questao(q, i + 1, qs.length))}`.s;
-  for (const form of raiz.querySelectorAll(".questao")) {
-    const q = qs.find(x => x.id === form.dataset.q), retorno = form.querySelector(".retorno");
+  raiz.innerHTML = H`<h2>Teste-se</h2><p class="nota">Responda antes de ver a resolução. Errar aqui faz parte: é assim que a memória se firma.</p><div class="questoes" data-questoes></div>`.s;
+  await montarQuestoes(raiz.querySelector("[data-questoes]"), qs.map((q, i) => ({ q, pacote, unidade, cabeca: `Questão ${i + 1} de ${qs.length}` })), { origem: "teste" });
+}
+
+// desenha as questões `itens` ({ q, pacote, unidade, cabeca }) em `raiz`, com a correção e a tentativa gravada.
+// `aoGravar(item, retorno)` roda depois de gravar, para a tela acrescentar algo ao retorno (a próxima revisão)
+export async function montarQuestoes(raiz, itens, { origem, aoGravar } = {}) {
+  raiz.innerHTML = H`${itens.map(it => questao(it, `${it.pacote}-${it.q.id}`))}`.s;
+  for (const [n, form] of [...raiz.querySelectorAll(".questao")].entries()) {
+    const it = itens[n], { q, pacote, unidade } = it, k = `${pacote}-${q.id}`, retorno = form.querySelector(".retorno");
     let inicio = 0, fim = 0, conf = 0;  // o tempo conta do primeiro toque na questão até "Conferir" (ou "Ver a resolução")
     form.addEventListener("focusin", () => { inicio ||= Date.now(); });
     form.onsubmit = async ev => {
       ev.preventDefault();
       const f = new FormData(form);
-      conf = Number(f.get(`${q.id}-conf`)) || conf;  // na segunda fase da discursiva o campo já está desativado e fica fora do FormData
+      conf = Number(f.get(`${k}-conf`)) || conf;  // na segunda fase da discursiva o campo já está desativado e fica fora do FormData
       if (q.tipo === "discursiva" && !fim) {  // primeira fase: abre a resolução-modelo e os critérios
         if (!conf) { retorno.innerHTML = H`<p>Marque quão seguro você está e veja a resolução.</p>`.s; return; }
         fim = Date.now();
@@ -63,8 +71,8 @@ export async function testeSe(raiz, { pacote, unidade, pasta }) {
         modelo.querySelector("input").focus();
         return;
       }
-      const resposta = q.tipo === "escolha" ? (f.has(q.id) ? Number(f.get(q.id)) : NaN)
-        : q.tipo === "discursiva" ? f.getAll(`${q.id}-crit`).map(Number) : lerNumero(f.get(q.id) ?? "");
+      const resposta = q.tipo === "escolha" ? (f.has(k) ? Number(f.get(k)) : NaN)
+        : q.tipo === "discursiva" ? f.getAll(`${k}-crit`).map(Number) : lerNumero(f.get(k) ?? "");
       if (Number.isNaN(resposta) || !conf) {
         retorno.innerHTML = H`<p>${Number.isNaN(resposta) ? (q.tipo === "escolha" ? "Escolha uma alternativa" : "Escreva um número, como 12,5") : "Marque quão seguro você está"} e confira de novo.</p>`.s;
         return;
@@ -86,7 +94,8 @@ export async function testeSe(raiz, { pacote, unidade, pasta }) {
       retorno.tabIndex = -1;
       retorno.focus();  // o botão some; o foco vai para o retorno, e não para o topo da página
       try {
-        await gravar("tentativas", tentativa({ pacote, unidade, q, resposta, confianca: conf, inicio: inicio || fim, fim }));
+        await gravar("tentativas", tentativa({ pacote, unidade, q, resposta, confianca: conf, inicio: inicio || fim, fim, origem }));
+        await aoGravar?.(it, retorno).catch(() => {});
       } catch (e) { retorno.querySelector("[data-salvo]").textContent = `Esta tentativa não foi salva (${e?.message || "erro"}).`; }
       await desenharFormulas(retorno);
     };

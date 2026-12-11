@@ -41,6 +41,7 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Decisão:** cada cartão sobe na escada a cada acerto; um erro volta para 1 dia.
 - **Por quê:** é simples de conferir e é o exemplo dado pela Letícia.
 - **Consequência:** o histórico de revisões é guardado completo, para trocar pelo FSRS no futuro sem perder nada.
+- **Como ficou na 3.4 (11/12/2026):** o cartão é a questão. O histórico é a loja `tentativas` (cada resposta do Teste-se ou da aba Revisões, com `origem`), e a escada é recalculada a partir dela em `app/features/revisoes/escada.js`: a primeira tentativa abre o cartão em 1 dia; um acerto no dia da revisão ou depois sobe um degrau; um erro, em qualquer dia, volta para 1 dia; um acerto antes do dia não muda nada. Trocar pelo FSRS é trocar só essa conta.
 
 ## D22 · 04/12/2026 · Constância sem punição
 - **Decisão:** o critério da D12 continua (um dia com 30 min ou mais de estudo conta). A tela mostra a semana e o mês, com dias sem estudo em cinza neutro, sem "elo quebrado" em destaque, sem vermelho e sem excesso de medalhas.

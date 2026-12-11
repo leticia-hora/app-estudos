@@ -1,4 +1,5 @@
-/* tela.js — Hoje, versão 1: de onde continuar, a semana, o que estudar hoje e o lembrete semanal de backup (D17).
+/* tela.js — Hoje, versão 1: de onde continuar, as revisões de hoje (3.4), a semana, o que estudar hoje e o lembrete
+   semanal de backup (D17).
    "Continue de onde parou" parte da próxima unidade a ler (3.2) ou, se a última sessão é mais recente, da sessão. */
 import { H, dur, diaKey, diaLongo, quandoFoi, esperar } from "../../core/util.js";
 import { listar } from "../../core/dados.js";
@@ -11,6 +12,7 @@ import { lerAtiva } from "../cronometro/ativa.js";
 import { cartaoSemana } from "../constancia/tela.js";
 import { lerUltimo } from "../dados/tela.js";
 import { ultimaSessao, ultimaLeitura, paraHoje, lembreteBackup } from "./sugestoes.js";
+import { linhaRevisoes } from "../revisoes/tela.js";
 
 const area = (x, cod) => x.trilhas.find(t => t.codigo === cod)?.area || "eesc";
 const nome = (x, cod) => x.nomes.get(cod) || cod;
@@ -33,7 +35,7 @@ function continuar(x, a, u, p) {
 
 export async function montarHoje(tela) {
   const hoje = diaKey(), titulo = H`<h1>${diaLongo(hoje)}</h1>`;
-  const x = await esperar(tela, titulo, dadosDoEstudo().then(async x => ({ ...x, p: await proximaLeitura(await listar("leitura"), ultimaSessao(x.sessoes)) })));
+  const x = await esperar(tela, titulo, dadosDoEstudo().then(async x => ({ ...x, p: await proximaLeitura(await listar("leitura"), ultimaSessao(x.sessoes)), tentativas: await listar("tentativas") })));
   if (!x) return;
   const sugestoes = paraHoje(x.lista, x.sessoes, hoje);
   const lembrete = lembreteBackup(lerUltimo(), x.sessoes.length > 0 || x.lista.some(d => d.matriculada), hoje);
@@ -41,6 +43,7 @@ export async function montarHoje(tela) {
     ${titulo}
     <p class="nota">Hoje: ${dur(total(x.sessoes, hoje, hoje))} de estudo; a meta é ${metaDoDia(x.metas, hoje)} min.</p>
     ${continuar(x, lerAtiva(), ultimaSessao(x.sessoes), x.p)}
+    ${linhaRevisoes(x.tentativas, hoje)}
     <h2>Semana</h2>
     ${cartaoSemana(x, hoje)}
     <h2>Para hoje</h2>
