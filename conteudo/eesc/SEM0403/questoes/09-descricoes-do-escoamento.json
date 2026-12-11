@@ -1,0 +1,40 @@
+[
+ {
+  "id": "q25",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Em que situação a linha de corrente, a trajetória e a linha de emissão que passam por um ponto coincidem?",
+  "alternativas": [
+   "Sempre.",
+   "Só quando o escoamento é permanente.",
+   "Só quando o fluido é incompressível.",
+   "Só quando o escoamento é sem atrito."
+  ],
+  "resposta": 1,
+  "resolucao": "Em regime permanente, o campo de velocidade não muda com o tempo: a partícula segue a linha de corrente, e todas as que passam pelo mesmo ponto fazem o mesmo caminho. Num escoamento transitório, as três linhas podem ser bem diferentes."
+ },
+ {
+  "id": "q26",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "No escoamento $u = 2x$, $v = -2y$ (em m/s, com $x$ e $y$ em m), a linha de corrente que passa por $(1, 3)$ cruza a reta $x = 3$ em que valor de $y$, em m?",
+  "resposta": {
+   "valor": 1,
+   "unidade": "m",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Ao longo da linha de corrente, $dy/dx = v/u = -y/x$, e a integral dá $xy = C$. Pelo ponto $(1, 3)$, $C = 3$. Em $x = 3$, $y = 3/3 = 1\\ \\text{m}$."
+ },
+ {
+  "id": "q27",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "No mesmo escoamento, $u = 2x$, $v = -2y$, quanto tempo leva uma partícula para ir de $x = 1\\ \\text{m}$ até $x = 5\\ \\text{m}$, em s?",
+  "resposta": {
+   "valor": 0.8047,
+   "unidade": "s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Seguindo a partícula (Lagrange): $dx/dt = 2x$, então $x = x_0 e^{2t}$. De $1$ a $5$: $e^{2t} = 5$, logo $t = \\ln 5/2 \\approx 0{,}805\\ \\text{s}$."
+ }
+]

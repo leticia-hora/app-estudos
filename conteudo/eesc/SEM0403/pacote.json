@@ -28,7 +28,13 @@
     { "id": "08-escoamento-em-torno-do-cilindro", "titulo": "Escoamento potencial em torno de um cilindro", "minutos": 8 }
    ]
   },
-  { "titulo": "Cinemática dos fluidos", "unidades": [] },
+  {
+   "titulo": "Cinemática dos fluidos",
+   "unidades": [
+    { "id": "09-descricoes-do-escoamento", "titulo": "Lagrange, Euler e as linhas do escoamento", "minutos": 7 },
+    { "id": "10-aceleracao-e-vazao", "titulo": "Aceleração, vazão e continuidade", "minutos": 9 }
+   ]
+  },
   { "titulo": "Análise integral com volume de controle", "unidades": [] },
   { "titulo": "Escoamento viscoso em tubulações", "unidades": [] },
   { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },

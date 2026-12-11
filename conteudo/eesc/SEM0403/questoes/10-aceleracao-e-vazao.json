@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q28",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Água escoa em regime permanente por um bocal que se estreita. As partículas de água aceleram dentro do bocal?",
+  "alternativas": [
+   "Não, porque o escoamento é permanente.",
+   "Sim: a aceleração local é zero, mas a convectiva não.",
+   "Sim, mas só por causa da aceleração local.",
+   "Só se o bocal for vertical."
+  ],
+  "resposta": 1,
+  "resolucao": "Regime permanente zera só o termo $\\partial \\vec V/\\partial t$. A partícula anda para uma região onde a velocidade é maior, e isso é a aceleração convectiva, $u\\,\\partial \\vec V/\\partial x + \\dots$, que existe mesmo sem mudança no tempo."
+ },
+ {
+  "id": "q29",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "No escoamento $u = 2x$, $v = -2y$ (em m/s, com $x$ e $y$ em m), qual é o módulo da aceleração de uma partícula no ponto $(2, 1)$, em m/s²?",
+  "resposta": {
+   "valor": 8.944,
+   "unidade": "m/s²",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em regime permanente, só há aceleração convectiva: $a_x = u\\,\\partial u/\\partial x + v\\,\\partial u/\\partial y = 2x \\cdot 2 = 4x = 8$ e $a_y = u\\,\\partial v/\\partial x + v\\,\\partial v/\\partial y = (-2y)(-2) = 4y = 4$. O módulo é $\\sqrt{8^2 + 4^2} \\approx 8{,}94\\ \\text{m/s}^2$."
+ },
+ {
+  "id": "q30",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Água ($\\rho = 1000\\ \\text{kg/m}^3$) escoa em regime laminar num tubo de raio $R = 2\\ \\text{cm}$, com o perfil $u = u_{\\max}(1 - r^2/R^2)$ e $u_{\\max} = 0{,}5\\ \\text{m/s}$. (a) Ache a vazão por integração. (b) Ache a velocidade média. (c) Ache o fluxo de quantidade de movimento $\\int \\rho u^2\\, dA$ e compare com $\\rho \\bar V^2 A$.",
+  "criterios": [
+   "Montou a integral em anéis, com $dA = 2\\pi r\\, dr$.",
+   "Achou $Q = \\pi R^2 u_{\\max}/2 \\approx 0{,}314\\ \\text{L/s}$ e $\\bar V = u_{\\max}/2 = 0{,}25\\ \\text{m/s}$.",
+   "Integrou $\\rho u^2$ e achou $\\pi \\rho R^2 u_{\\max}^2/3 \\approx 0{,}105\\ \\text{N}$.",
+   "Mostrou que o fluxo real é $4/3$ de $\\rho \\bar V^2 A \\approx 0{,}0785\\ \\text{N}$."
+  ],
+  "resolucao": "**(a)** Em anéis de área $2\\pi r\\,dr$: $Q = \\int_0^R u_{\\max}(1 - r^2/R^2)\\,2\\pi r\\,dr = \\pi R^2 u_{\\max}/2 = \\pi \\cdot 0{,}02^2 \\cdot 0{,}5/2 \\approx 3{,}14 \\times 10^{-4}\\ \\text{m}^3/\\text{s} = 0{,}314\\ \\text{L/s}$. **(b)** $\\bar V = Q/(\\pi R^2) = u_{\\max}/2 = 0{,}25\\ \\text{m/s}$. **(c)** $\\int_0^R \\rho u_{\\max}^2 (1 - r^2/R^2)^2\\, 2\\pi r\\, dr = \\pi \\rho R^2 u_{\\max}^2/3 \\approx 0{,}105\\ \\text{N}$. Com o perfil uniforme, daria $\\rho \\bar V^2 A = 1000 \\cdot 0{,}25^2 \\cdot \\pi \\cdot 0{,}02^2 \\approx 0{,}0785\\ \\text{N}$. A razão é $4/3$: usar a velocidade média no fluxo de quantidade de movimento subestima a força em 25% no escoamento laminar."
+ }
+]

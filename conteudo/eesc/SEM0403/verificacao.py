@@ -5,7 +5,7 @@ Uso: python3 verificacao.py (de dentro da pasta do pacote)
 """
 import json
 from pathlib import Path
-from sympy import Function, Rational as Q, cos, diff, dsolve, Eq, integrate, pi, simplify, sin, solve, sqrt, symbols
+from sympy import Function, Rational as Q, cos, diff, dsolve, Eq, exp, integrate, log, pi, simplify, sin, solve, sqrt, symbols
 
 AQUI = Path(__file__).resolve().parent
 g = Q(981, 100)
@@ -60,6 +60,24 @@ Cp = 1 - (Vs / U)**2
 assert simplify(Cp - (1 - 4 * sin(t)**2)) == 0, "C_p = 1 − 4 sen²θ"
 assert integrate(Cp * cos(t), (t, 0, 2 * pi)) == 0 and integrate(Cp * sin(t), (t, 0, 2 * pi)) == 0, "d'Alembert"
 assert set(solve(Eq(Cp, 0), t)) >= {pi / 6, 5 * pi / 6}, "C_p = 0 em 30° e 150°"
+
+# 09 e 10: o escoamento no canto, u = 2x e v = -2y
+x, x0, tt = symbols("x x0 t", positive=True)
+f = Function("f")
+assert dsolve(Eq(f(x).diff(x), -2 * f(x) / (2 * x)), f(x)).rhs.has(1 / x), "linha de corrente: xy = C"
+xt = Function("xt")
+assert simplify(dsolve(Eq(xt(tt).diff(tt), 2 * xt(tt)), xt(tt), ics={xt(0): x0}).rhs - x0 * exp(2 * tt)) == 0, "x = x0 e^(2t)"
+uc, vc = 2 * x, -2 * y
+ax_c, ay_c = uc * diff(uc, x) + vc * diff(uc, y), uc * diff(vc, x) + vc * diff(vc, y)
+assert simplify(ax_c - 4 * x) == 0 and simplify(ay_c - 4 * y) == 0, "a = (4x, 4y) no canto"
+# perfil laminar no tubo: Q = πR²u_max/2 e fluxo de quantidade de movimento 4/3 do uniforme
+um = symbols("u_max", positive=True)
+up = um * (1 - r**2 / R**2)
+Q_tubo = integrate(up * 2 * pi * r, (r, 0, R))
+M_tubo = integrate(up**2 * 2 * pi * r, (r, 0, R))
+assert simplify(Q_tubo - pi * R**2 * um / 2) == 0, "Q = πR²u_max/2"
+assert simplify(M_tubo / ((Q_tubo / (pi * R**2))**2 * pi * R**2) - Q(4, 3)) == 0, "β = 4/3 no perfil laminar"
+q30 = {R: Q(2, 100), um: Q(1, 2)}
 
 # 2. Contas escritas: (onde, valor calculado, valor escrito, trecho que tem de estar no texto).
 # "onde" é o id de uma unidade (o trecho fica no texto dela) ou de uma questão (no enunciado, nos critérios ou na
@@ -117,6 +135,15 @@ contas = [
     ("q21", q21_dp, 24721, "24\\,721\\ \\text{Pa}"),
     ("q21", q21_V2, 7.26, "7{,}26\\ \\text{m/s}"),
     ("q21", q21_Q * 1000, 32.1, "32{,}1\\ \\text{L/s}"),
+    # tópico 4: cinemática
+    ("10-aceleracao-e-vazao", sqrt(ax_c.subs(x, 1)**2 + ay_c.subs(y, 1)**2), 5.66, "5{,}66\\ \\text{m/s}^2"),
+    ("10-aceleracao-e-vazao", pi / 4 * Q(1, 10)**2 * 2, 0.0157, "0{,}0157\\ \\text{m}^3/\\text{s}"),
+    ("10-aceleracao-e-vazao", pi / 4 * Q(1, 10)**2 * 2 * 1000, 15.7, "15{,}7\\ \\text{kg/s}"),
+    ("10-aceleracao-e-vazao", 2 * 2**2, 8, "vai a $8\\ \\text{m/s}$"),
+    ("q27", log(5) / 2, 0.805, "0{,}805\\ \\text{s}"),
+    ("q30", Q_tubo.subs(q30) * 1000, 0.314, "0{,}314\\ \\text{L/s}"),
+    ("q30", 1000 * M_tubo.subs(q30), 0.105, "0{,}105\\ \\text{N}"),
+    ("q30", (1000 * (um / 2)**2 * pi * R**2).subs(q30), 0.0785, "0{,}0785\\ \\text{N}"),
 ]
 
 
@@ -147,6 +174,9 @@ respostas = {
     "q18": (gama_agua * 3 - 1000 * (sqrt(2 * g * 4) / 4)**2 / 2) / 1000,
     "q20": sqrt(2 * 1200 / 1),
     "q23": Q(12, 10) * 20**2 / 2 * (1 - 4 * sin(45 * graus)**2),
+    "q26": Q(3, 3),
+    "q27": log(5) / 2,
+    "q29": sqrt(ax_c.subs(x, 2)**2 + ay_c.subs(y, 1)**2),
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as
