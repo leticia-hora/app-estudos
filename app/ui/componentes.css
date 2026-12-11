@@ -206,6 +206,9 @@ details[open] > summary { margin-bottom: var(--esp-3); }
 .retorno[data-res="certo"] { background: var(--cor-sucesso-suave); }
 .retorno[data-res="ainda"] { background: var(--cor-atencao-suave); }
 .retorno-titulo { font-weight: var(--peso-forte); }
+.retorno ul { display: flex; flex-direction: column; gap: var(--esp-1); margin: 0; padding-left: var(--esp-6); }
+.questao-modelo { display: flex; flex-direction: column; gap: var(--esp-4); }
+.questao-resposta legend { padding: 0; margin-bottom: var(--esp-2); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
 .retorno[data-res="certo"] .retorno-titulo { color: var(--cor-sucesso); }
 .retorno[data-res="ainda"] .retorno-titulo { color: var(--cor-atencao); }
 .retorno:focus { outline: none; }

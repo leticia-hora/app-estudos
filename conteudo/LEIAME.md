@@ -22,16 +22,17 @@ Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conte
     - `N2`: aplicação direta de uma fórmula;
     - `N3`: problema de várias etapas;
     - `N4`: nível de prova da USP;
-  - `tipo`, que é `escolha` ou `numero`:
+  - `tipo`, que é `escolha`, `numero` ou `discursiva`:
     - em `escolha`, `alternativas` e a `resposta` como o índice da certa, a partir de 0;
     - em `numero`, a `resposta` como `{ "valor", "unidade", "tolerancia" }`, com a tolerância relativa (0.02 = 2%);
+    - em `discursiva`, sem `resposta`: a `resolucao` é a resolução-modelo, e `criterios` é uma lista de 2 a 6 frases curtas do que a resolução precisa ter (as hipóteses, a equação de partida, o volume de controle, o resultado). A pessoa resolve no papel, vê o modelo e marca os critérios que cumpriu; acerta quem cumpriu todos. É o N4 das disciplinas com prova dissertativa, em que parte da nota vem do método;
   - `enunciado` e `resolucao`, no mesmo Markdown das unidades.
-  - as `alternativas` são de uma linha só: fórmula com `$...$` e `**negrito**`.
+  - as `alternativas` e os `criterios` são de uma linha só: fórmula com `$...$` e `**negrito**`.
 - `figuras/*.svg`: desenhadas por nós, com `role="img"` e `<title>`. Sem cor escrita: só `currentColor` e as variáveis da área (`var(--area-eesc)`, `var(--area-eesc-suave)`…), porque o leitor coloca o SVG dentro da página e ele herda o tema claro ou escuro.
 - `fontes.md`: o programa da disciplina e a bibliografia consultados, com data, e os valores de tabela usados.
 - `verificacao.py`: roda de dentro da pasta e termina com erro se algo falhar. Confere:
   - no SymPy, as fórmulas das unidades e a conta de cada exemplo, com o trecho exato que tem de estar no texto;
-  - a resposta de cada questão `numero`;
+  - a resposta de cada questão `numero` e cada conta da resolução-modelo das `discursiva`, com o trecho exato que tem de estar nela;
   - que toda questão numérica tem conta e que o `pacote.json` bate com os arquivos.
 
 ## O que a validação confere sozinha
