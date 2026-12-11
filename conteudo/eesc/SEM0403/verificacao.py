@@ -300,7 +300,7 @@ contas = [
     ("22-modelos-e-semelhanca", 30 * 5, 150, "seriam $150\\ \\text{m/s}$"),
     ("22-modelos-e-semelhanca", 1000 * Q(12, 10000) * 3**2 * 5**2, 270, "= 270\\ \\text{N}"),
     ("q66", q66_Vm, 88.75, "88{,}75\\ \\text{m/s}"),
-    ("q66", q66_Vm / 337, 0.263, "Ma \\approx 0{,}26"),
+    ("q66", q66_Vm / 337, 0.263, "Ma \\approx 0{,}263"),
     ("q66", 400 * Q(1164, 1247) * (25 / q66_Vm)**2 * 16, 474, "474\\ \\text{N}"),
     # tópico 9: escoamento externo
     ("23-camada-limite", 5 / nu_ar, 3.33e5, "3{,}33 \\times 10^5"),
