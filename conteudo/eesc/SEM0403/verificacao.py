@@ -99,6 +99,14 @@ q21_dp = (Q(136, 10) - 1) * gama_agua * Q(2, 10)
 q21_V2 = sqrt(2 * q21_dp / (1000 * Q(15, 16)))
 q21_Q = pi / 4 * Q(75, 1000)**2 * q21_V2
 
+# tópico 5
+jato_m = 1000 * pi * Q(5, 100)**2 / 4 * 20          # jato de 5 cm a 20 m/s
+q36_V = Q(3, 100) / (pi * Q(1, 10)**2 / 4)
+q36_pA = 200000 * pi * Q(1, 10)**2 / 4
+q42_V1 = Q(5, 100) / (pi * Q(15, 100)**2 / 4)
+q42_V2 = Q(5, 100) / (pi * Q(1, 10)**2 / 4)
+q42_hb = 320000 / gama_agua + (q42_V2**2 - q42_V1**2) / (2 * g) + Q(1, 2)
+
 contas = [
     ("01-o-que-e-um-fluido", tau_ex, 225, "= 225\\ \\text{Pa}"),
     ("01-o-que-e-um-fluido", tau_ex * Q(4, 10), 90, "= 90\\ \\text{N}"),
@@ -144,6 +152,30 @@ contas = [
     ("q30", Q_tubo.subs(q30) * 1000, 0.314, "0{,}314\\ \\text{L/s}"),
     ("q30", 1000 * M_tubo.subs(q30), 0.105, "0{,}105\\ \\text{N}"),
     ("q30", (1000 * (um / 2)**2 * pi * R**2).subs(q30), 0.0785, "0{,}0785\\ \\text{N}"),
+    # tópico 5: volume de controle
+    ("11-transporte-de-reynolds-e-massa", Q(15, 10) / (1000 * Q(1, 2)), 0.003, "0{,}003\\ \\text{m/s}"),
+    ("12-quantidade-de-movimento", jato_m, 39.3, "39{,}3\\ \\text{kg/s}"),
+    ("12-quantidade-de-movimento", jato_m * 20, 785, "785\\ \\text{N}"),
+    ("q36", q36_V, 3.82, "3{,}82\\ \\text{m/s}"),
+    ("q36", 30 * q36_V, 114.6, "114{,}6\\ \\text{N}"),
+    ("q36", q36_pA, 1570.8, "1570{,}8\\ \\text{N}"),
+    ("q36", 30 * q36_V + q36_pA, 1685, "F_y \\approx +1685\\ \\text{N}"),
+    ("q36", sqrt(2) * (30 * q36_V + q36_pA), 2383, "2383\\ \\text{N}"),
+    ("13-volume-de-controle-movel", jato_m * Q(15, 20), 29.5, "29{,}5\\ \\text{kg/s}"),
+    ("13-volume-de-controle-movel", jato_m * Q(15, 20) * 15, 442, "442\\ \\text{N}"),
+    ("13-volume-de-controle-movel", jato_m * Q(15, 20) * 15 * 5, 2210, "2{,}21\\ \\text{kW}"),
+    ("13-volume-de-controle-movel", Q(20000, 1000) - g, 10.19, "10{,}19\\ \\text{m/s}^2"),
+    ("q38", 1000 * Q(2, 1000) * 25 * 2 * 15, 1500, "1500\\ \\text{N}"),
+    ("q39", Q(7500, 500) - g, 5.19, "5{,}19\\ \\text{m/s}^2"),
+    ("q39", Q(7500, 400) - g, 8.94, "8{,}94\\ \\text{m/s}^2"),
+    ("14-equacao-da-energia", gama_agua * Q(2, 100) * 35, 6867, "6867\\ \\text{W}"),
+    ("14-equacao-da-energia", gama_agua * Q(2, 100) * 35 / Q(3, 4), 9156, "9156\\ \\text{W}"),
+    ("q42", q42_V1, 2.83, "2{,}83\\ \\text{m/s}"),
+    ("q42", q42_V2, 6.37, "6{,}37\\ \\text{m/s}"),
+    ("q42", 320000 / gama_agua, 32.62, "32{,}62"),
+    ("q42", (q42_V2**2 - q42_V1**2) / (2 * g), 1.66, "1{,}66"),
+    ("q42", q42_hb, 34.8, "34{,}8\\ \\text{m}"),
+    ("q42", gama_agua * Q(5, 100) * q42_hb / Q(8, 10), 21323, "21\\,323\\ \\text{W}"),
 ]
 
 
@@ -177,6 +209,11 @@ respostas = {
     "q26": Q(3, 3),
     "q27": log(5) / 2,
     "q29": sqrt(ax_c.subs(x, 2)**2 + ay_c.subs(y, 1)**2),
+    "q32": (Q(3, 1000) - Q(1, 1000)) / (pi / 4) * 1000,
+    "q33": 10 * Q(2, 100) - integrate(10 * y / Q(2, 100), (y, 0, Q(2, 100))),
+    "q35": 1000 * pi * Q(3, 100)**2 / 4 * 15**2,
+    "q38": 1000 * Q(2, 1000) * 25 * 2 * (25 - 10) * 10 / 1000,
+    "q41": Q(9, 10) * gama_agua * 2 * 50 / 1000,
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

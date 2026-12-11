@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Jato horizontal contra uma placa vertical fixa, com o volume de controle em volta</title>
+ <path d="M 20 88 L 200 88 C 214 80 218 60 218 20 L 232 20 L 232 180 L 218 180 C 218 140 214 120 200 112 L 20 112 Z" fill="var(--area-eesc-suave)"/>
+ <rect x="232" y="10" width="12" height="180" fill="currentColor"/>
+ <g stroke="var(--area-eesc)" stroke-width="2" fill="none">
+  <line x1="40" y1="100" x2="90" y2="100"/><polyline points="82,95 90,100 82,105"/>
+  <line x1="225" y1="60" x2="225" y2="30"/><polyline points="220,38 225,30 230,38"/>
+  <line x1="225" y1="140" x2="225" y2="170"/><polyline points="220,162 225,170 230,162"/>
+ </g>
+ <rect x="120" y="14" width="106" height="172" fill="none" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="6 4"/>
+ <g stroke="currentColor" stroke-width="2.5" fill="none">
+  <line x1="200" y1="150" x2="150" y2="150"/><polyline points="158,144 150,150 158,156"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="44" y="80">V, A</text>
+  <text x="150" y="170">F</text>
+  <text x="126" y="30">VC</text>
+ </g>
+</svg>

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q40",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Como o rendimento $\\eta$ entra na potência de eixo de uma bomba e na de uma turbina?",
+  "alternativas": [
+   "Multiplica nas duas.",
+   "Divide nas duas.",
+   "Divide na bomba e multiplica na turbina.",
+   "Multiplica na bomba e divide na turbina."
+  ],
+  "resposta": 2,
+  "resolucao": "Em qualquer máquina real, parte da energia vira calor. Na bomba, o motor precisa entregar mais do que o fluido recebe: $\\dot W = \\gamma Q h_b/\\eta$. Na turbina, o eixo recebe menos do que o fluido entrega: $\\dot W = \\eta\\, \\gamma Q h_t$."
+ },
+ {
+  "id": "q41",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Uma turbina hidráulica recebe $2\\ \\text{m}^3/\\text{s}$ de água com uma carga de $50\\ \\text{m}$ disponível para ela, e tem rendimento de $90\\%$. Qual é a potência no eixo, em kW?",
+  "resposta": {
+   "valor": 882.9,
+   "unidade": "kW",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A potência que a água entrega é $\\gamma Q h_t = 9810 \\cdot 2 \\cdot 50 = 981\\ \\text{kW}$. No eixo, $\\dot W = \\eta \\gamma Q h_t = 0{,}9 \\cdot 981 = 882{,}9\\ \\text{kW}$."
+ },
+ {
+  "id": "q42",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "enunciado": "Uma bomba recebe $0{,}05\\ \\text{m}^3/\\text{s}$ de água por uma sucção de $15\\ \\text{cm}$, onde a pressão manométrica é $-20\\ \\text{kPa}$, e descarrega num tubo de $10\\ \\text{cm}$, $0{,}5\\ \\text{m}$ acima, a $300\\ \\text{kPa}$ manométricos. O rendimento é $80\\%$. (a) Escreva as hipóteses e a equação de partida. (b) Ache a carga da bomba. (c) Ache a potência de eixo.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, incompressível, perdas entre os manômetros já dentro do rendimento.",
+   "Partiu da equação da energia em cargas, entre a sucção e a descarga.",
+   "Achou as velocidades pela continuidade, $V_1 \\approx 2{,}83\\ \\text{m/s}$ e $V_2 \\approx 6{,}37\\ \\text{m/s}$, e incluiu a carga de velocidade.",
+   "Chegou a $h_b \\approx 34{,}8\\ \\text{m}$ e $\\dot W \\approx 21{,}3\\ \\text{kW}$, dividindo pelo rendimento."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente, água incompressível, velocidade uniforme nas seções; as perdas dentro da bomba estão no rendimento. **Equação:** $p_1/\\gamma + V_1^2/2g + z_1 + h_b = p_2/\\gamma + V_2^2/2g + z_2$. **Velocidades:** $V_1 = 0{,}05/(\\pi \\cdot 0{,}15^2/4) \\approx 2{,}83\\ \\text{m/s}$ e $V_2 = 0{,}05/(\\pi \\cdot 0{,}1^2/4) \\approx 6{,}37\\ \\text{m/s}$. **Carga:** $h_b = 320\\,000/9810 + (6{,}37^2 - 2{,}83^2)/19{,}62 + 0{,}5 \\approx 32{,}62 + 1{,}66 + 0{,}5 \\approx 34{,}8\\ \\text{m}$. Note que a diferença de pressão é $300 - (-20) = 320\\ \\text{kPa}$. **Potência:** $\\dot W = \\gamma Q h_b/\\eta = 9810 \\cdot 0{,}05 \\cdot 34{,}8/0{,}8 \\approx 21\\,323\\ \\text{W} \\approx 21{,}3\\ \\text{kW}$."
+ }
+]

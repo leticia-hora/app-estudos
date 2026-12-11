@@ -35,7 +35,15 @@
     { "id": "10-aceleracao-e-vazao", "titulo": "Aceleração, vazão e continuidade", "minutos": 9 }
    ]
   },
-  { "titulo": "Análise integral com volume de controle", "unidades": [] },
+  {
+   "titulo": "Análise integral com volume de controle",
+   "unidades": [
+    { "id": "11-transporte-de-reynolds-e-massa", "titulo": "Teorema de transporte de Reynolds e conservação da massa", "minutos": 8 },
+    { "id": "12-quantidade-de-movimento", "titulo": "Quantidade de movimento: jatos, curvas e bocais", "minutos": 9 },
+    { "id": "13-volume-de-controle-movel", "titulo": "Volume de controle em movimento: pás e foguetes", "minutos": 8 },
+    { "id": "14-equacao-da-energia", "titulo": "A equação da energia: bombas, turbinas e perdas", "minutos": 9 }
+   ]
+  },
   { "titulo": "Escoamento viscoso em tubulações", "unidades": [] },
   { "titulo": "Análise diferencial e as equações de Navier-Stokes", "unidades": [] },
   { "titulo": "Semelhança dinâmica", "unidades": [] },

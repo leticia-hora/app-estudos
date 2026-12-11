@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Bomba que leva água de um reservatório baixo a um reservatório alto</title>
+ <rect x="10" y="140" width="90" height="55" fill="var(--area-eesc-suave)"/>
+ <rect x="220" y="40" width="90" height="50" fill="var(--area-eesc-suave)"/>
+ <g stroke="var(--area-eesc)" stroke-width="2">
+  <line x1="10" y1="140" x2="100" y2="140"/><line x1="220" y1="40" x2="310" y2="40"/>
+ </g>
+ <g stroke="currentColor" stroke-width="2.5" fill="none">
+  <polyline points="10,120 10,195 100,195 100,120"/>
+  <polyline points="220,20 220,90 310,90 310,20"/>
+  <polyline points="70,180 140,180 140,170"/>
+  <polyline points="160,160 190,160 190,75 220,75"/>
+ </g>
+ <circle cx="150" cy="168" r="14" fill="var(--area-eesc)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="4 3">
+  <line x1="100" y1="140" x2="260" y2="140"/>
+ </g>
+ <g stroke="currentColor" stroke-width="1.3" fill="none">
+  <line x1="260" y1="140" x2="260" y2="40"/><polyline points="256,48 260,40 264,48"/><polyline points="256,132 260,140 264,132"/>
+ </g>
+ <circle cx="55" cy="140" r="4" fill="currentColor"/>
+ <circle cx="265" cy="40" r="4" fill="currentColor"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="50" y="132">1</text>
+  <text x="272" y="34">2</text>
+  <text x="266" y="104">Δz</text>
+  <text x="120" y="205">h<tspan baseline-shift="sub" font-size="10">b</tspan></text>
+  <text x="140" y="110">h<tspan baseline-shift="sub" font-size="10">L</tspan></text>
+ </g>
+</svg>
