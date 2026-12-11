@@ -16,7 +16,7 @@ const rotas = [
   ['hoje', '#hoje'], ['estudar', '#estudar'], ['disciplina', '#estudar/SEM0169'], ['desconhecida', '#estudar/XYZ9999'],
   ['catalogo', '#catalogo'], ['cronometro', '#cronometro'], ['sessao-nova', '#sessao/nova'], ['sessao-editar', '#sessao/s1'],
   ['pacote', '#estudar/SEM0403'], ['unidade', '#unidade/SEM0403/04-manometros'], ['unidade-figura', '#unidade/SEM0403/01-o-que-e-um-fluido'],
-  ['progresso', '#progresso'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['componentes', '#componentes'],
+  ['progresso', '#progresso'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['pratica', '#pratica'], ['erros', '#erros'], ['componentes', '#componentes'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
 ];
 const alvos = [
