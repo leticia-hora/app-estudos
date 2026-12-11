@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.4 Revisões de hoje (#39) em revisão
+Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.5 Prática intercalada e caderno de erros (#40) em revisão
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -15,7 +15,7 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.4 Revisões de hoje 
 - Tela Hoje, versão 1 (2.7): "Continue de onde parou" a partir da última sessão, a semana, "Para hoje" com as matriculadas menos estudadas em 7 dias e o lembrete semanal de backup.
 - Leitor de unidades (3.2): na página da disciplina com pacote, a seção Teoria lista os tópicos e as unidades; cada unidade (`#unidade/<código>/<id>`) mostra a área, os segmentos, "Unidade k de n", o texto, as figuras no tema e as fórmulas no KaTeX. "Marquei como lida" grava na loja `leitura` (banco na versão 2), que vai junto em "Levar meus dados"; a tela Hoje continua pela próxima unidade. O pacote abre offline depois da primeira visita à disciplina.
 - Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados". Desde a D38, a questão discursiva (o N4 das provas dissertativas): a pessoa resolve no papel, vê a resolução-modelo e marca os critérios que cumpriu.
-- Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida.
+- Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida. Na mesma aba (3.5): a prática intercalada (`#pratica`, 6 questões das unidades já estudadas, os erros primeiro, sem a mesma unidade em seguida) e o caderno de erros (`#erros`, por disciplina, com a resolução e as datas).
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
@@ -30,7 +30,7 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.4 Revisões de hoje 
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #40 3.5 Prática intercalada e caderno de erros · #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. #41 3.6 Resumo de fim de sessão · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -50,6 +50,34 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.4 Revisões de hoje 
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 11/12/2026 · Colega, com o Claude Code (3.5)
+- Feito: Bloco 3.5, a prática intercalada e o caderno de erros (issue #40).
+  - **`app/features/revisoes/pratica.js`**, só lógica pura:
+    - `sessao` escolhe 6 questões das unidades já lidas ou respondidas, na prioridade: errada da última vez, nunca respondida, acertada há mais tempo;
+    - ela intercala, evitando a mesma unidade em seguida e trocando de disciplina quando dá;
+    - `caderno` agrupa por disciplina as questões já erradas, com o último erro e o acerto depois dele.
+  - **`app/features/revisoes/pratica-tela.js`:**
+    - `#pratica`: com o `montarQuestoes` da 3.4; "Mais 6 questões" não repete as da visita; com menos de duas unidades estudadas, a tela explica o motivo;
+    - `#erros`: cada questão numa linha que abre o enunciado, a resposta certa e a resolução, com "Só as pendentes" ligado no início.
+    - As duas entram no fim da aba Revisões, em "Praticar mais".
+  - As tentativas da prática vão para a loja `tentativas` com `origem: "pratica"`, e a escada da 3.4 as conta.
+  - **Testes:** `pratica.test.mjs` (15 casos). A varredura ganhou as duas telas.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 88 verificações:
+    - os estados vazios;
+    - a sessão mista com a errada primeiro e as unidades alternadas;
+    - "Mais 6";
+    - as tentativas da prática;
+    - o caderno com uma pendente e uma corrigida;
+    - offline, alvos de 44 px e nenhuma rolagem lateral.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R01, R19 e o `docs/DESIGN.md` §1: sem divergências.
+- Decisões:
+  - A prática usa as unidades já estudadas de qualquer pacote, e não as disciplinas matriculadas, para a SEM0403 entrar antes do semestre.
+  - Uma sessão tem 6 questões, sem configuração.
+  - Esta branch saiu da `feat/revisoes` (#86).
+- Próximo passo: a Letícia revisa os PRs na ordem #84, #85, #86 e este. O colega segue com a 3.6 (#41), começando pelo plano curto.
 
 ### 11/12/2026 · Colega, com o Claude Code (3.4)
 - Feito: Bloco 3.4, as Revisões de hoje (issue #39).
@@ -235,8 +263,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - As figuras não têm cor escrita: o leitor coloca o SVG na página.
   - Os tópicos 3 a 9 esperam o leitor (3.2) e o Teste-se (3.3), para o formato ser provado na tela antes de escrever muito conteúdo.
 - Próximo passo: a Letícia revisa o PR #14 e o da 3.1 e faz o passo 2 dela, no iPhone. O colega segue com a 2.6 (a validação dos pacotes no formato novo, no `validar.py`) e depois a 3.2.
-
-### 10/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 2)
-- Feito: ponto de controle do Bloco 2, com os PRs #8 a #12 na `main`. Regressão do bloco inteiro, no site no ar e na branch, num WebKit com perfil de iPhone e num Chromium de 1280 px, só com dados sintéticos e com o relógio da página fixo em 29/11/2026, para as contas da tela baterem com as contas à mão do `dados16.mjs`. Os fluxos que os testes do Bloco 1 (t12 a t16) conferiam foram refeitos no app novo, em 119 verificações: importar a v0.5 e de novo, sem duplicar; semana, mês, Estudar e Hoje; o cronômetro com pausa, interrupção, recarregar no meio, foco obrigatório, duração até o medido, sessão encerrada que volta, faixa e descartar; sessão à mão, editada e apagada; meta nova; o catálogo com as 63, busca sem acento, período, matrícula que persiste, adicionar e remover pelo código; a cópia e a ida e volta para um aparelho limpo, com as lápides; offline. A varredura das telas, como a do antigo `visual.mjs` (15 telas × 360, 390, 430 e 1280 px × claro e escuro, também com os `<details>` abertos), não achou rolagem lateral nem erro no console. Também conferido: uma versão publicada aparece na abertura seguinte. Consertos: três links sozinhos no parágrafo tinham 19 px de altura, e a classe `.link` dá os 44 px do `docs/DESIGN.md`; os ícones de 192 e 512 px do manifest entraram na `CASCA`, e o `casca.test.mjs` passou a cobrar. O formato do backup da v0.5 foi para o comentário do `deV05`, em `app/core/backup.js`, e o `legado/bloco1/` saiu; o `docs/PLANO.md` diz como consultar o código antigo no histórico do Git. A D27 registra a divergência da 2.3, aprovada no PR #9. A comparação com o texto original da Letícia e com os requisitos do bloco (R03, R05, R07, R11, R13, R14, R19 e C02) está no PR: sem divergências.
-- Decisões: os scripts da regressão ficaram fora do repositório, porque o Playwright não é dependência do projeto. O iOS mínimo é o 17.5: todas as cores do `tokens.css` usam `light-dark()`, e o catálogo usa `Map.groupBy` (17.4); isso está no README e no passo 2 da Letícia. O WebKit do Playwright no Windows não recarrega offline, então o offline no iPhone fica com o teste do modo avião.
-- Próximo passo: a Letícia revisa este PR e faz o passo 2 dela, no iPhone. O colega atende ao retorno dela e segue para a 3.1 quando souber as disciplinas em curso e as datas de prova.
