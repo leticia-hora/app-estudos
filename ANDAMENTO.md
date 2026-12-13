@@ -36,7 +36,7 @@ Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.8 Ár
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. Revisar e aprovar os PRs #91 (3.8 Árvore da constância, issue #90) e #94 (decisões D40 e D41), nesta ordem, feitos pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
+1. Revisar e aprovar os PRs #91 (3.8 Árvore da constância, issue #90) e #94 (decisões D40 a D44), nesta ordem, feitos pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
