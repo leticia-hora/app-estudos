@@ -143,6 +143,16 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 - **Por quê:** pedido da Letícia em 13/12. A prova cobre um bloco inteiro: o resumo junta o que está espalhado nas unidades, e a lista treina a troca de assunto que a prova exige.
 - **Consequência:** o formato do pacote (3.1) ganha os blocos e um resumo por bloco, e a validação passa a conferir os dois. As fórmulas dos resumos entram no `verificacao.py`. A etapa 4.3 continua sendo o resumo do que foi estudado no dia, na semana e no mês (R10).
 
+## D42 · 13/12/2026 · Raio-X numa pasta privada do Drive, para o colega
+- **Decisão:** os Raio-X ficam também numa pasta do Drive da Letícia, "Raio-X da Letícia · app de estudos", com um índice. Lá estão os seis do semestre seguinte, em PDF e num arquivo de texto, com as notas do acervo, e os materiais de estudo das conversas anteriores do Projeto, que a Letícia salva ali. A pasta é privada e compartilhada só com o colega; o `CLAUDE.md` traz o link, para o Claude dele saber o que são os Raio-X da Letícia e onde estão.
+- **Por quê:** pedido da Letícia em 13/12. A issue do pacote traz só a versão pública; assim o Claude do colega lê a análise completa sem que nada dela vá para o repositório público.
+- **Consequência:** a D37 continua valendo para o repositório e as issues: nada da pasta é copiado para eles, nem nome de professor, nem data de prova. As provas e as listas continuam só com o Claude do Projeto. Cada edição nova de um Raio-X vai para a pasta e, na versão pública, para a issue do pacote.
+
+## D43 · 13/12/2026 · Figura em toda questão e explicação que precisar
+- **Decisão:** toda questão cujo enunciado dependa de uma geometria, de um sistema ou de um gráfico (tanque, comporta, manômetro, tubulação, volume de controle, circuito, mecanismo, diagrama de corpo livre, curva) traz uma figura, e toda unidade tem a figura ao lado de cada conceito-chave, como o plano já pedia. O resumo do bloco também pode ter figuras. As issues de tela ou de fluxo trazem uma maquete ou um diagrama.
+- **Por quê:** pedido da Letícia em 13/12: a figura faz ver o problema e entender a teoria. Nas provas de Fluidos, quase toda questão vem com figura (Raio-X da #38), e hoje nenhuma das 75 questões da SEM0403 tem figura, e 5 das 25 unidades estão sem.
+- **Consequência:** o formato da questão ganha o campo da figura, e a validação confere que ela existe e tem descrição (3.9, #92). A SEM0403 recebe as figuras que faltam (#93), e os pacotes #50 a #54 já nascem com elas. As figuras seguem as regras de sempre: desenhadas por nós em SVG, sem cor escrita e com descrição para o leitor de tela.
+
 ## Herdadas do Projeto (continuam valendo)
 - **D05** Playlists só com links conferidos; quando não houver uma boa em português, o app avisa.
 - **D06 e D08** Cada sub-etapa é conferida com o plano; a Letícia só é avisada quando algo diverge, e aí recebe opções.
