@@ -75,6 +75,7 @@ Os componentes prontos ficam em `app/ui/componentes.css`; os que pedem marcaçã
 - **Teste-se:** pergunta, campo da resposta da Letícia, retorno (acerto em `--cor-sucesso` com o porquê; "ainda não" em `--cor-atencao` com a dica da próxima ação) e "Quão seguro você estava?" com Chutei, Em dúvida e Sabia, todos com o mesmo peso visual (nenhum pré-selecionado).
 - **Navegação:** quatro abas (Hoje, Estudar, Revisões, Progresso), ícone em traço e rótulo; a ativa com pílula suave atrás do ícone.
 - **Resumo de fim de sessão:** duas ou três linhas positivas e concretas (tempo, unidades, próxima revisão). Sem confete.
+- **Árvore da constância (D39):** desenho em SVG (`app/ui/arvore.js`) com tronco e galhos em `--area-idiomas-texto`, chão em `--area-idiomas-suave`, copa em `--area-softwares-suave`, folhas em `--area-softwares`, flores em `--area-eesc` e frutos em `--area-idiomas`. Oito estágios; o enquadramento abre conforme ela cresce, com o chão sempre no mesmo lugar. Card com a árvore, o nome do estágio em Fraunces, os quatro números e quanto falta para o próximo estágio. Na página, cada eixo tem uma barra na cor da parte que faz crescer. Nunca murcha; o crescimento é um movimento suave, sem confete.
 
 ## 6. Escrita
 Português do Brasil, frases curtas, tom calmo e sem culpa. Rótulos em caixa normal (não em maiúsculas). Erro e aviso dizem o que fazer a seguir.

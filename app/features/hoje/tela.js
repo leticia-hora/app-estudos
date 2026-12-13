@@ -1,5 +1,5 @@
-/* tela.js — Hoje, versão 1: de onde continuar, as revisões de hoje (3.4), a semana, o que estudar hoje e o lembrete
-   semanal de backup (D17).
+/* tela.js — Hoje, versão 1: de onde continuar, as revisões de hoje (3.4), a linha da árvore quando ela cresceu (3.8), a
+   semana, o que estudar hoje e o lembrete semanal de backup (D17).
    "Continue de onde parou" parte da próxima unidade a ler (3.2) ou, se a última sessão é mais recente, da sessão. */
 import { H, dur, diaKey, diaLongo, quandoFoi, esperar } from "../../core/util.js";
 import { listar } from "../../core/dados.js";
@@ -13,6 +13,7 @@ import { cartaoSemana } from "../constancia/tela.js";
 import { lerUltimo } from "../dados/tela.js";
 import { ultimaSessao, ultimaLeitura, paraHoje, lembreteBackup } from "./sugestoes.js";
 import { linhaRevisoes } from "../revisoes/tela.js";
+import { linhaArvore, medidasDe } from "../arvore/tela.js";
 
 const area = (x, cod) => x.trilhas.find(t => t.codigo === cod)?.area || "eesc";
 const nome = (x, cod) => x.nomes.get(cod) || cod;
@@ -44,6 +45,7 @@ export async function montarHoje(tela) {
     <p class="nota">Hoje: ${dur(total(x.sessoes, hoje, hoje))} de estudo; a meta é ${metaDoDia(x.metas, hoje)} min.</p>
     ${continuar(x, lerAtiva(), ultimaSessao(x.sessoes), x.p)}
     ${linhaRevisoes(x.tentativas, hoje)}
+    ${linhaArvore(medidasDe(x, x.tentativas, hoje))}
     <h2>Semana</h2>
     ${cartaoSemana(x, hoje)}
     <h2>Para hoje</h2>

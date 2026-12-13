@@ -220,3 +220,44 @@ summary.linha::-webkit-details-marker { display: none; }
 .retorno[data-res="ainda"] .retorno-titulo { color: var(--cor-atencao); }
 .retorno:focus { outline: none; }
 .retorno:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+
+/* Árvore da constância (3.8, D39): cresce com os dias de estudo, o foco, os acertos e as revisões. Só tokens; o
+   movimento de crescimento é suave e some com prefers-reduced-motion (base.css); nada de confete */
+.arvore { display: grid; justify-items: center; gap: var(--esp-3); text-align: center; }
+.arvore-svg { display: block; width: min(100%, 12rem); height: auto; }
+.arvore-grande .arvore-svg { width: min(100%, 20rem); }
+.arvore-texto { display: flex; flex-direction: column; align-items: center; gap: var(--esp-2); }
+.arvore-nome { font-family: var(--fonte-titulo); font-size: var(--titulo-sm); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
+@media (min-width: 560px) {
+  .arvore { grid-template-columns: 12rem 1fr; align-items: center; justify-items: start; gap: var(--esp-3) var(--esp-6); text-align: left; }
+  .arvore-grande { grid-template-columns: 20rem 1fr; }
+  .arvore-texto { align-items: flex-start; }
+}
+.arv-chao { fill: var(--area-idiomas-suave); }
+.arv-semente, .arv-tronco { fill: var(--area-idiomas-texto); }
+.arv-galho, .arv-caule { fill: none; stroke: var(--area-idiomas-texto); stroke-linecap: round; }
+.arv-copa { fill: var(--area-softwares-suave); }
+.arv-folha { fill: var(--area-softwares); }
+.arv-flor { fill: var(--area-eesc); }
+.arv-fruto { fill: var(--area-idiomas); }
+.arv-miolo { fill: light-dark(var(--cor-superficie), var(--area-idiomas-texto)); }  /* miolo da flor e brilho do fruto: claro nos dois temas */
+.arvore-cresceu { animation: arvore-cresce 900ms var(--curva) both; transform-origin: 50% 100%; }
+@keyframes arvore-cresce { from { transform: scale(.94); opacity: .7; } }
+.linha-icone.arvore-mini .arvore-svg { width: 100%; height: 100%; }
+.arvores { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+.arvores li { display: grid; justify-items: center; gap: var(--esp-1); color: var(--cor-texto-2); font-size: var(--texto-sm); text-align: center; }
+
+/* Os eixos da árvore: cada barra na cor da parte que ela faz crescer */
+.eixos { display: grid; gap: var(--esp-5); margin: 0; padding: 0; list-style: none; }
+.eixo { display: grid; gap: var(--esp-2); }
+.eixo-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2); font-weight: var(--peso-medio); }
+.eixo-valor { font-family: var(--fonte-titulo); }
+.eixo[data-eixo="dias"] { --area: var(--area-idiomas-texto); }
+.eixo[data-eixo="foco"] { --area: var(--area-softwares); }
+.eixo[data-eixo="acertos"] { --area: var(--area-eesc); }
+.eixo[data-eixo="frutos"] { --area: var(--area-idiomas); }
+.barra { display: block; height: var(--esp-2); overflow: hidden; border-radius: var(--raio-pilula); background: var(--cor-superficie-2); }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--area, var(--cor-primaria)); }
+.historia { display: grid; margin: 0; padding: 0; list-style: none; }
+.historia li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-1) var(--esp-3); padding: var(--esp-3) 0; border-bottom: 1px solid var(--cor-linha); }
+.historia time { color: var(--cor-texto-2); font-size: var(--texto-sm); white-space: nowrap; }

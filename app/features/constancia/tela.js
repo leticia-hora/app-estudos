@@ -1,9 +1,11 @@
-/* tela.js — Progresso: a semana e o mês de estudo, sem punição (D12, D22), a meta diária e as sessões recentes */
+/* tela.js — Progresso: a árvore da constância (3.8), a semana e o mês de estudo, sem punição (D12, D22), a meta diária
+   e as sessões recentes */
 import { H, plural, dur, hora, dataCurta, diaKey, deDia, esperar } from "../../core/util.js";
-import { ler, gravar } from "../../core/dados.js";
+import { ler, gravar, listar } from "../../core/dados.js";
 import { semana, mes, metaDoDia, novaMeta } from "../../core/calc.js";
 import { anel, semana as dias } from "../../ui/componentes.js";
 import { dadosDoEstudo } from "../cronometro/tela.js";
+import { cartaoArvore, medidasDe } from "../arvore/tela.js";
 
 const NOMES = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 const fMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
@@ -17,12 +19,14 @@ export function cartaoSemana(x, hoje = diaKey()) {
 }
 
 export async function montarProgresso(tela) {
-  const x = await esperar(tela, H`<h1>Progresso</h1>`, dadosDoEstudo());
+  const x = await esperar(tela, H`<h1>Progresso</h1>`, Promise.all([dadosDoEstudo(), listar("tentativas")]).then(([d, tentativas]) => ({ ...d, tentativas })));
   if (!x) return;
   const hoje = diaKey(), m = mes(x.sessoes, x.metas, hoje), meta = metaDoDia(x.metas, hoje);
   const titulo = fMes.format(deDia(hoje)), recentes = [...x.sessoes].sort((p, q) => q.inicio - p.inicio).slice(0, 20);
   tela.innerHTML = H`
     <h1>Progresso</h1>
+    <h2>Sua árvore</h2>
+    ${cartaoArvore(medidasDe(x, x.tentativas, hoje))}
     <h2>Semana</h2>
     ${cartaoSemana(x, hoje)}
     <h2>${titulo[0].toUpperCase() + titulo.slice(1)}</h2>
