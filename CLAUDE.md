@@ -96,15 +96,19 @@ data-driven so it can be added in 5.7.
 - No secrets, tokens or API keys anywhere in the repo. No paid services.
 - No AI calls inside the app: use the "Copiar prompt" button pattern (D20).
 
-## Letícia's Raio-X (D37, D42)
-- A Raio-X is the reverse engineering of a discipline's past exams and problem lists, made by the Claude do Projeto
-  from material only Letícia has: exam format, what each exam covers, level, traps and the professor's bibliography.
+## Letícia's Raio-X (D37, D42, D44)
+- A Raio-X is the reverse engineering of a discipline's past exams and problem lists: exam format, what each exam
+  covers, level, traps and the professor's bibliography. The six already made by the Claude do Projeto (#38, #50 to
+  #54) are the base. Since D44 the Colega makes the new ones: Letícia gives him access to the past exams and problem
+  lists, which he attaches to his Claude together with the professor's book (D40), all kept in a folder outside the
+  project. Never commit them: the validator does not block images, so exam photos must stay outside the project.
 - Public version (no professor names, exam dates or exam text): a comment on each pack's issue. Full version, with
   the notes on the archive: Letícia's private Drive folder "Raio-X da Letícia · app de estudos", shared only with the
   Colega: https://drive.google.com/drive/folders/1fpZTVHA3Pl20eCh7fEI4m9-LkU9swkYO. Start at "00 · Índice dos Raio-X"; "Raio-X 2027-1 · texto completo para o Claude.md" has all six
   analyses of the next semester in one text file.
 - Read the discipline's Raio-X before writing or revising a pack. For Claude Code to read it, download or sync the
-  folder to a path outside the project.
+  folder to a path outside the project. A new Raio-X or edition goes to that folder, and its public version to the
+  pack's issue.
 - Never copy anything from that folder into the repo, issues or PRs: the repo is public.
 
 ## Other docs (read when needed; not imported)

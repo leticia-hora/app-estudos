@@ -27,6 +27,8 @@ dados-pessoais/
 *.djvu
 *.mobi
 livros/
+provas/
+listas/
 
 # Sistema
 .DS_Store
