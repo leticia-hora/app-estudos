@@ -52,6 +52,6 @@ O `verificacao.py` de cada pacote cuida só das contas.
 
 ## Regras
 - Toda fórmula e resposta numérica tem um assert no `verificacao.py` do pacote (SymPy). A validação roda esse arquivo em todo pull request.
-- Escrito por nós, com as fontes citadas no `fontes.md`. Nada copiado de livros, apostilas, slides ou provas.
+- Escrito por nós, a partir do livro do professor da disciplina (D40), com as fontes citadas no `fontes.md`: a edição usada e o capítulo e a seção de cada unidade. O livro fica fora do repositório. Nada copiado de livros (nem trecho, figura ou exercício), apostilas, slides ou provas.
 - Nada da Embraer. A trilha CATIA usa exemplos públicos ou acadêmicos; o que depender de documentos da Embraer vira prompt para o Copilot da empresa.
 - `indice.json` é gerado na publicação: não crie nem edite.

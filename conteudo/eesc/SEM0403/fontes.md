@@ -3,13 +3,15 @@
 Texto, exemplos, questões e figuras escritos por nós. Nenhum trecho, figura ou exercício foi copiado de livro, apostila, slide ou prova. Os números de todas as contas estão conferidos no `verificacao.py`.
 
 ## Programa da disciplina
-- Júpiter Web, USP: SEM0403, Fundamentos da Mecânica dos Fluidos, versão ativada em 15/07/2024 (ementa e conteúdo programático). Consultado em 10/12/2026: https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=SEM0403
+- Júpiter Web, USP: SEM0403, Fundamentos da Mecânica dos Fluidos, versão ativada em 15/07/2024 (ementa e conteúdo programático). Consultado em 10/12/2026 e de novo em 13/12/2026, quando entraram nesta lista o Potter e Wiggert e o Brunetti, complementares no programa: https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=SEM0403
 
 ## Bibliografia de referência (a da disciplina)
 - HIBBELER, R. C. *Mecânica dos Fluidos*. Pearson, 2017. (bibliografia principal)
 - FOX, R. W.; McDONALD, A. T.; PRITCHARD, P. J. *Introdução à Mecânica dos Fluidos*. 6. ed. LTC, 2006.
 - MUNSON, B. R.; YOUNG, D. F.; OKIISHI, T. H. *Fundamentos da Mecânica dos Fluidos*. Blucher, 2002.
 - ÇENGEL, Y. A.; CIMBALA, J. M. *Mecânica dos Fluidos: Fundamentos e Aplicações*. McGraw-Hill, 2007.
+- POTTER, M. C.; WIGGERT, D. C. *Mecânica dos Fluidos*. Tradução da 3. ed. norte-americana. Thomson Pioneira, 2004.
+- BRUNETTI, F. *Mecânica dos Fluidos*. Pearson Education do Brasil, 2005.
 
 ## Onde cada tópico está na bibliografia
 | Tópico do pacote | Hibbeler | Fox, McDonald e Pritchard |

@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); 3.8 Árvore da constância (#90, PR #91) em revisão
+Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.8 Árvore da constância (#90, PR #91) e as decisões D40 e D41 (PR #94)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -18,11 +18,12 @@ Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); 3.8 Árvore da constâ
 - Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida. Na mesma aba (3.5): a prática intercalada (`#pratica`, 6 questões das unidades já estudadas, os erros primeiro, sem a mesma unidade em seguida) e o caderno de erros (`#erros`, por disciplina, com a resolução e as datas).
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
 - Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
+- **D40 e D41 (13/12):** a teoria, os resumos e as questões de cada pacote saem do livro do professor, que o colega anexa no Claude dele, numa pasta fora do projeto; a engenharia reversa das provas continua no Raio-X (D37). Cada pacote ganha blocos de prova, com um resumo em lista e uma lista de questões no fim de cada bloco (3.9, #92). A SEM0403 é revista com o Hibbeler antes dos próximos pacotes (#93).
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D39. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D41. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
@@ -30,13 +31,14 @@ Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); 3.8 Árvore da constâ
 2. Mandar ao Claude do Projeto, no claude.ai, as datas de prova do semestre seguinte, quando saírem, e o material que ainda faltar (D37). O Raio-X das seis disciplinas já está nas issues dos pacotes (11/12). Nada disso vai para o GitHub: o Claude publica só o Raio-X, em palavras nossas, na issue de cada pacote, e a ordem dos pacotes na #31.
 3. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
 4. Depois do merge do PR #91 (árvore, issue #90), abrir **Progresso** no iPhone, no claro e no escuro, tocar em **Como ela cresce** e dizer se prefere outro símbolo (um bichinho, por exemplo): a troca é só no desenho.
+5. Confirmar no Moodle o livro que o professor usa quando a issue do pacote pedir (por ora, a SEL0404, #52: o Chapman das aulas ou o Fitzgerald do programa) e contar ao Claude do Projeto quem é o professor da sua turma em cada disciplina do semestre seguinte, porque várias têm duas linhas de provas.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. Revisar e aprovar o PR #91 (3.8 Árvore da constância, issue #90), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore.
+1. Revisar e aprovar os PRs #91 (3.8 Árvore da constância, issue #90) e #94 (decisões D40 e D41), nesta ordem, feitos pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
-2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
+2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Antes de escrever o N4, ler o Raio-X nos comentários da issue (D37).
 
 **Bloco 4 · Desempenho e notas**
 3. #44 4.1 Notas e média · #45 4.2 Desempenho · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
@@ -53,6 +55,20 @@ Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); 3.8 Árvore da constâ
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros e blocos de prova)
+- Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
+  - **De onde veio a teoria da SEM0403:** do conhecimento geral do modelo, na ordem do programa do Júpiter, com o livro só como referência de capítulo no `fontes.md`; o N4 calibrado pelo Raio-X.
+  - **D40:** o conteúdo passa a sair do livro do professor, que o colega anexa no Claude dele, guardado fora do projeto. O `.gitignore` ignora `livros/` e os formatos de e-book, e o `validar.py` barra os e-books, como já barrava PDF.
+  - **D41:** blocos de prova, com o resumo em lista e a lista do bloco no fim de cada um. Etapa nova: 3.9 (#92).
+  - **Issues:** a #92 (3.9) e a #93 (a SEM0403 revista com o Hibbeler, em blocos). As #50 a #54 ganharam o livro do professor e os blocos de cada disciplina, pelo Raio-X, sem link para arquivo de livro.
+  - **Correção:** o Raio-X da #38 dizia que o Potter e Wiggert não estava no programa. Está, como complementar, junto com o Brunetti; o comentário foi corrigido, e os dois entraram no `fontes.md` da SEM0403.
+  - **Conferido:** a validação e o teste do validador passam. Comparado com o `docs/PLANO.md` e os requisitos: a 4.3 continua sendo o resumo de atividade (R10); o resumo do bloco é novo, por isso a D41.
+- Decisões:
+  - D40 e D41.
+  - A engenharia reversa das provas continua com o Claude do Projeto (D37): as provas e as listas não vão para o colega, só o Raio-X.
+  - Este PR saiu da branch do #91, por causa do `ANDAMENTO.md` e do `docs/DECISOES.md`: o #91 entra primeiro.
+- Próximo passo: o colega revisa e aprova o #91 e este PR; depois segue com a #42, a #92 e a #93. A Letícia confirma no Moodle o livro da SEL0404 e diz o professor da turma em cada disciplina (passo 5 dela).
 
 ### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
 - Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
@@ -254,24 +270,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   3. traz a cópia de volta em **Progresso → Seus dados**.
   
   O colega segue com a 3.3 (#37), começando pelo plano curto.
-
-### 10/12/2026 · Colega, com o Claude Code (3.2)
-- Feito: Bloco 3.2, o leitor de unidades (issue #36).
-  - **`app/features/leitor/pacote.js`**, só lógica pura: o Markdown das unidades (o pedaço do `conteudo/LEIAME.md`) vira HTML com escape; a pontuação logo depois de uma fórmula fica presa a ela, para não começar a linha seguinte. Também a ordem das unidades, "Unidade k de n" dentro do tópico e a próxima não lida.
-  - **`app/features/leitor/tela.js`:** a unidade em `#unidade/<código>/<id>`, com voltar, pílula da área, segmentos, o texto em tamanho de leitura, as figuras (o SVG entra na página e herda o tema; a descrição fica na `<figure>`) e as fórmulas. "Marquei como lida" grava e abre a seguinte; na última, volta para a disciplina. A página da disciplina ganhou a seção Teoria, com cada unidade a um toque, e baixa o pacote inteiro em segundo plano (unidades, figuras, o KaTeX e as fontes dele), para o service worker guardar.
-  - **`app/core/formulas.js`:** o `math.js` antigo, agora com o KaTeX de `app/vendor/katex/`, carregado só nas telas com fórmula. A fórmula destacada larga rola dentro dela, sem rolagem lateral na página.
-  - **Progresso:** a loja `leitura` (`{ id: "SEM0403:01-…", pacote, unidade, lidaEm }`), com o banco na versão 2; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a leitura vazia.
-  - **Hoje:** "Continue de onde parou" aponta para a próxima unidade, com os segmentos e "Unidade k de n", quando a última leitura é mais recente que a última sessão; senão, fica como antes.
-  - **Testes:** `leitor.test.mjs` (15 casos, com as 4 unidades reais da SEM0403) e a loja nova no `backup.test.mjs`. A varredura ganhou as telas do pacote e das unidades. A regressão e a varredura ignoram o 404 do `pacote.json`, que é a disciplina ainda sem pacote.
-  - **Conferido:**
-    - no Chromium (360 px) e no WebKit com perfil de iPhone, no claro e no escuro, as 4 unidades, com as 75 fórmulas desenhadas, sem erro do KaTeX, e as 3 figuras;
-    - sem rolagem lateral, com o botão de 48 px;
-    - marcar as quatro como lidas, a tela Hoje apontando para a próxima, "Levar meus dados" com a leitura e a unidade 4 abrindo offline;
-    - a regressão passou nas 119 verificações, e a varredura (360 e 1280 px) achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com o `docs/PLANO.md`, R15, R16, D13 e D27: sem divergências. O bloco Teste-se dentro da unidade é da 3.3.
-- Decisões:
-  - Um pacote é achado pelo `conteudo/eesc/<código>/pacote.json`; a resposta 404 quer dizer "ainda sem pacote", e o `conteudo/indice.json` continua só na publicação.
-  - Os segmentos e "Unidade k de n" contam as unidades do tópico.
-  - O card Hoje escolhe entre a leitura e a sessão pela mais recente.
-  - Este PR saiu da branch do #78, por causa do `ANDAMENTO.md`. Depois do merge do #78, o colega refaz a base na `main`.
-- Próximo passo: a Letícia revisa o #78 e depois este PR; no iPhone, abre a SEM0403 em **Estudar → Catálogo → SEM0403**, lê uma unidade no claro e no escuro e confere com o modo avião. O colega segue com o ícone novo (#80) e depois a 3.3 (#37).

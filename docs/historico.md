@@ -2,6 +2,27 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 10/12/2026 · Colega, com o Claude Code (3.2)
+- Feito: Bloco 3.2, o leitor de unidades (issue #36).
+  - **`app/features/leitor/pacote.js`**, só lógica pura: o Markdown das unidades (o pedaço do `conteudo/LEIAME.md`) vira HTML com escape; a pontuação logo depois de uma fórmula fica presa a ela, para não começar a linha seguinte. Também a ordem das unidades, "Unidade k de n" dentro do tópico e a próxima não lida.
+  - **`app/features/leitor/tela.js`:** a unidade em `#unidade/<código>/<id>`, com voltar, pílula da área, segmentos, o texto em tamanho de leitura, as figuras (o SVG entra na página e herda o tema; a descrição fica na `<figure>`) e as fórmulas. "Marquei como lida" grava e abre a seguinte; na última, volta para a disciplina. A página da disciplina ganhou a seção Teoria, com cada unidade a um toque, e baixa o pacote inteiro em segundo plano (unidades, figuras, o KaTeX e as fontes dele), para o service worker guardar.
+  - **`app/core/formulas.js`:** o `math.js` antigo, agora com o KaTeX de `app/vendor/katex/`, carregado só nas telas com fórmula. A fórmula destacada larga rola dentro dela, sem rolagem lateral na página.
+  - **Progresso:** a loja `leitura` (`{ id: "SEM0403:01-…", pacote, unidade, lidaEm }`), com o banco na versão 2; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a leitura vazia.
+  - **Hoje:** "Continue de onde parou" aponta para a próxima unidade, com os segmentos e "Unidade k de n", quando a última leitura é mais recente que a última sessão; senão, fica como antes.
+  - **Testes:** `leitor.test.mjs` (15 casos, com as 4 unidades reais da SEM0403) e a loja nova no `backup.test.mjs`. A varredura ganhou as telas do pacote e das unidades. A regressão e a varredura ignoram o 404 do `pacote.json`, que é a disciplina ainda sem pacote.
+  - **Conferido:**
+    - no Chromium (360 px) e no WebKit com perfil de iPhone, no claro e no escuro, as 4 unidades, com as 75 fórmulas desenhadas, sem erro do KaTeX, e as 3 figuras;
+    - sem rolagem lateral, com o botão de 48 px;
+    - marcar as quatro como lidas, a tela Hoje apontando para a próxima, "Levar meus dados" com a leitura e a unidade 4 abrindo offline;
+    - a regressão passou nas 119 verificações, e a varredura (360 e 1280 px) achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com o `docs/PLANO.md`, R15, R16, D13 e D27: sem divergências. O bloco Teste-se dentro da unidade é da 3.3.
+- Decisões:
+  - Um pacote é achado pelo `conteudo/eesc/<código>/pacote.json`; a resposta 404 quer dizer "ainda sem pacote", e o `conteudo/indice.json` continua só na publicação.
+  - Os segmentos e "Unidade k de n" contam as unidades do tópico.
+  - O card Hoje escolhe entre a leitura e a sessão pela mais recente.
+  - Este PR saiu da branch do #78, por causa do `ANDAMENTO.md`. Depois do merge do #78, o colega refaz a base na `main`.
+- Próximo passo: a Letícia revisa o #78 e depois este PR; no iPhone, abre a SEM0403 em **Estudar → Catálogo → SEM0403**, lê uma unidade no claro e no escuro e confere com o modo avião. O colega segue com o ícone novo (#80) e depois a 3.3 (#37).
+
 ### 10/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
 - Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 63 issues (#17 a #77, #79 e #80) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 44 do colega (Blocos 3 a 5 e pacotes, com a AER-8 e o ícone novo); 9 de decisão ou insumo da Letícia, 7 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
 - Decisões: D29, cada etapa em uma issue, e o PR traz `Resolve #` com o número dela. Respostas da Letícia: D30 (prova de inglês: Duolingo English Test, meta 115), D31 (Aeronáutica: as 7 disciplinas mais a AER-8 Regulamentação e certificação, com o critério de conclusão proposto) e D32 (licenças: versões de estudante ou da universidade). Depois: D33 (mandarim: HSK 2 em 2027, com prova), D34 (ícone novo, issue #80; contraste da EESC e meta da semana mantidos), D35 (app configurável: a 5.7 entra) e D36 (sincronização automática: a 5.6 entra) e D37 (provas antigas, listas, bibliografia e datas de prova vão só para o Claude do Projeto, que publica o Raio-X em palavras nossas nas issues dos pacotes e só a ordem dos pacotes na #31). No Raio-X, haverá material de algumas disciplinas. Ordem proposta depois do Bloco 3: os cinco pacotes EESC antes do Bloco 4, para o conteúdo estar pronto antes das aulas.

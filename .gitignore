@@ -23,6 +23,10 @@ dados-pessoais/
 *.docx
 *.mp4
 *.mov
+*.epub
+*.djvu
+*.mobi
+livros/
 
 # Sistema
 .DS_Store
