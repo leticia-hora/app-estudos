@@ -6,6 +6,7 @@ import { escolhaFoco } from "../../ui/componentes.js";
 import { carregar, carregarTrilhas, juntar } from "../disciplinas/catalogo.js";
 import { nova, pausar, retomar, fechar, concluir, registroManual } from "./sessao.js";
 import { lerAtiva, gravarAtiva, limparAtiva } from "./ativa.js";
+import { resumo, linhas } from "./resumo.js";
 
 // disciplinas (catálogo e registros), trilhas, sessões e metas; Progresso usa também
 export async function dadosDoEstudo() {
@@ -132,13 +133,29 @@ function encerrada(tela, x, a) {
     catch (err) { erro.textContent = `${falhou(err)} A sessão continua guardada neste aparelho; toque em Salvar de novo.`; return; }
     limparAtiva();
     x.sessoes.push(r.registro);
-    comecar(tela, x, null, `Sessão salva: ${dur(r.registro.duracaoSeg)} de ${nomeDe(x, r.registro.disciplina)}.`);
+    await salva(tela, x, r.registro);
   };
   tela.querySelector("[data-voltar]").onclick = () => {
     const { fim, ...continua } = a;  // o tempo entre Encerrar e Voltar conta: a sessão nunca parou
     try { gravarAtiva(continua); } catch (err) { erro.textContent = falhou(err); return; }
     rodando(tela, x, continua);
   };
+}
+
+// o resumo de fim de sessão (3.6): até três linhas, e a próxima ação
+async function salva(tela, x, s) {
+  const hoje = diaKey();
+  const [leituras, tentativas] = await Promise.all([listar("leitura"), listar("tentativas")]).catch(() => [[], []]);
+  const r = resumo(s, { leituras, tentativas, sessoes: x.sessoes, metas: x.metas }, hoje);
+  tela.innerHTML = H`
+    <h1 tabindex="-1">Sessão salva</h1>
+    <section class="card resumo" role="status">${linhas(r, nomeDe(x, s.disciplina), hoje).map(l => H`<p>${l}</p>`)}</section>
+    <div class="acoes">
+      ${r.revisoes?.hoje ? H`<a class="botao" href="#revisoes">Ver as Revisões</a>` : H`<a class="botao" href="#hoje">Ir para Hoje</a>`}
+      <button type="button" class="botao-2" data-nova>Nova sessão</button>
+    </div>`.s;
+  tela.querySelector("[data-nova]").onclick = () => comecar(tela, x);
+  tela.querySelector("h1").focus();
 }
 
 // registrar à mão (#sessao/nova) ou editar (#sessao/<id>), no mesmo formulário

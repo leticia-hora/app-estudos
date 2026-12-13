@@ -1,7 +1,7 @@
 /* escada.js — Revisões de hoje (3.4, D21): a escada de 1, 3, 7, 14 e 30 dias, calculada a partir da loja
    "tentativas". O cartão é a questão; o histórico é a lista de tentativas dela, guardada inteira, então trocar pelo
    FSRS no futuro é trocar só esta conta. Lógica pura, sem DOM e sem rede, testada no Node. */
-import { diaKey, somaDias } from "../../core/util.js";
+import { diaKey, somaDias, difDias, dia } from "../../core/util.js";
 
 export const ESCADA = [1, 3, 7, 14, 30];
 
@@ -36,3 +36,6 @@ export const paraHoje = (cs, hoje = diaKey()) => cs.filter(c => c.proxima <= hoj
 
 // a data da próxima revisão depois de hoje, ou null
 export const proximaData = (cs, hoje = diaKey()) => cs.map(c => c.proxima).filter(d => d > hoje).sort()[0] ?? null;
+
+// "amanhã (sáb, 12 de dez)" ou "em 3 dias (seg, 14 de dez)", para a próxima revisão
+export const quando = (d, hoje = diaKey()) => { const n = difDias(hoje, d); return n === 1 ? `amanhã (${dia(d)})` : `em ${n} dias (${dia(d)})`; };
