@@ -9,6 +9,7 @@ import { montarHoje } from "../features/hoje/tela.js";
 import { montarUnidade } from "../features/leitor/tela.js";
 import { montarRevisoes } from "../features/revisoes/tela.js";
 import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js";
+import { montarArvore } from "../features/arvore/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
@@ -21,6 +22,7 @@ export const rotas = {
   progresso: { titulo: "Progresso", montar: montarProgresso },
   cronometro: { titulo: "Cronômetro", aba: "hoje", montar: montarCronometro },  // #cronometro/<CÓDIGO> já escolhe a disciplina
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
+  arvore: { titulo: "Sua árvore", aba: "progresso", montar: montarArvore },  // a árvore da constância (3.8)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>

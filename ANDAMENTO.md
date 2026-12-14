@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.6 Resumo de fim de sessão (#41) em revisão
+Atualizado em 13/12/2026 · Fase: Bloco 3 (estudo ativo); 3.8 Árvore da constância (#90, PR #91) em revisão
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -17,21 +17,23 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.6 Resumo de fim de s
 - Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados". Desde a D38, a questão discursiva (o N4 das provas dissertativas): a pessoa resolve no papel, vê a resolução-modelo e marca os critérios que cumpriu.
 - Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida. Na mesma aba (3.5): a prática intercalada (`#pratica`, 6 questões das unidades já estudadas, os erros primeiro, sem a mesma unidade em seguida) e o caderno de erros (`#erros`, por disciplina, com a resolução e as datas).
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
+- Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D38. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D39. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
 2. Mandar ao Claude do Projeto, no claude.ai, as datas de prova do semestre seguinte, quando saírem, e o material que ainda faltar (D37). O Raio-X das seis disciplinas já está nas issues dos pacotes (11/12). Nada disso vai para o GitHub: o Claude publica só o Raio-X, em palavras nossas, na issue de cada pacote, e a ordem dos pacotes na #31.
 3. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue.
+4. Depois do merge do PR #91 (árvore, issue #90), abrir **Progresso** no iPhone, no claro e no escuro, tocar em **Como ela cresce** e dizer se prefere outro símbolo (um bichinho, por exemplo): a troca é só no desenho.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3.
+1. Revisar e aprovar o PR #91 (3.8 Árvore da constância, issue #90), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Antes de escrever o N4 de cada pacote, inclusive o da SEM0403 (#38), ler os comentários da issue: o Raio-X da disciplina chega ali (D37).
@@ -51,6 +53,28 @@ Atualizado em 11/12/2026 · Fase: Bloco 3 (estudo ativo); 3.6 Resumo de fim de s
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
+- Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
+  - **`app/features/arvore/crescimento.js`**, só lógica pura:
+    - os dias de estudo (D12, com a meta da época), somados, sem exigir sequência, decidem o estágio: semente, broto (1), muda (3), arvoreta (7), árvore jovem (14), árvore (30), árvore adulta (66) e árvore frondosa (100);
+    - as horas de foco (o tempo do cronômetro) dão folhas, com marcos em 1, 5, 10, 25, 50, 100 e 200 h;
+    - os acertos, no máximo um por questão por dia, dão flores (marcos em 10, 50, 100, 250, 500 e 1000);
+    - cada questão que a escada de revisões já levou ao degrau de 14 dias dá um fruto (marcos em 1, 5, 10, 25, 50 e 100);
+    - os marcos com o dia em que chegaram, o próximo marco de cada eixo, o texto do que falta e os marcos ainda não vistos.
+  - **`app/ui/arvore.js`:** o desenho em SVG, com os oito estágios. As folhas, flores e frutos ficam em posições sorteadas com semente fixa, então ganhar uma folha não move as outras. Só classes `.arv-*` com tokens; rótulo para o leitor de tela.
+  - **`app/features/arvore/tela.js`:** o card no topo de Progresso; a página `#arvore`, com a árvore, os quatro eixos com a barra até o próximo marco, as regras e a história; e a linha "Sua árvore cresceu", em Hoje e na tela "Sessão salva" da 3.6, que some quando a página é aberta.
+  - **`app/features/revisoes/escada.js`:** cada cartão passa a dizer quando chegou pela primeira vez a cada degrau (`alcancou`), para o fruto ficar mesmo depois de um erro.
+  - **Também:** a rota `#arvore` (e na varredura), os três módulos na `CASCA` do `sw.js`, os oito estágios na vitrine `#componentes`, dois pares novos no `contraste.py` (o tronco sobre o card e as folhas sobre a copa), a D39 e a 3.8 no `docs/PLANO.md` e no `docs/DESIGN.md`.
+  - **Testes:** `arvore.test.mjs`, com 42 verificações e contas à mão.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro, com dados sintéticos: a vitrine, Progresso, `#arvore` e a linha em Hoje, sem rolagem lateral e sem erro no console. Num aparelho limpo, uma sessão de 40 min com a meta de 30 mostra "1 dia de estudo: virou broto" na tela "Sessão salva"; a linha continua até abrir `#arvore` e depois some, ali e em Hoje. A validação, o contraste e todos os testes passam. A regressão passou no Chromium a 1280 px (61 verificações), e a varredura, que ganhou a página `#arvore`, achou no Chrome a 360 e a 1280 px só o link "Júpiter Web", que já era permitido. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o R05, a D12, a D21, a D22 e o `docs/DESIGN.md` §1: sem divergências. A árvore nunca murcha, não cobra sequência e não usa confete nem medalhas avulsas.
+- Decisões:
+  - D39.
+  - Nada novo é gravado, além da lista dos marcos já mostrados neste aparelho, que serve só à linha de Hoje.
+  - Na primeira vez num aparelho, os marcos que já existem ficam como vistos, para não chegar uma enxurrada de avisos.
+  - O enquadramento abre conforme a árvore cresce, para ela encher o card desde a semente.
+- Próximo passo: o colega revisa e aprova o PR #91. A Letícia confere no iPhone (passo 4 dela). O colega segue com a 3.7 (#42).
 
 ### 11/12/2026 · Colega, com o Claude Code (3.6)
 - Feito: Bloco 3.6, o resumo de fim de sessão (issue #41).
@@ -251,8 +275,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O card Hoje escolhe entre a leitura e a sessão pela mais recente.
   - Este PR saiu da branch do #78, por causa do `ANDAMENTO.md`. Depois do merge do #78, o colega refaz a base na `main`.
 - Próximo passo: a Letícia revisa o #78 e depois este PR; no iPhone, abre a SEM0403 em **Estudar → Catálogo → SEM0403**, lê uma unidade no claro e no escuro e confere com o modo avião. O colega segue com o ícone novo (#80) e depois a 3.3 (#37).
-
-### 10/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
-- Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 63 issues (#17 a #77, #79 e #80) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 44 do colega (Blocos 3 a 5 e pacotes, com a AER-8 e o ícone novo); 9 de decisão ou insumo da Letícia, 7 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
-- Decisões: D29, cada etapa em uma issue, e o PR traz `Resolve #` com o número dela. Respostas da Letícia: D30 (prova de inglês: Duolingo English Test, meta 115), D31 (Aeronáutica: as 7 disciplinas mais a AER-8 Regulamentação e certificação, com o critério de conclusão proposto) e D32 (licenças: versões de estudante ou da universidade). Depois: D33 (mandarim: HSK 2 em 2027, com prova), D34 (ícone novo, issue #80; contraste da EESC e meta da semana mantidos), D35 (app configurável: a 5.7 entra) e D36 (sincronização automática: a 5.6 entra) e D37 (provas antigas, listas, bibliografia e datas de prova vão só para o Claude do Projeto, que publica o Raio-X em palavras nossas nas issues dos pacotes e só a ordem dos pacotes na #31). No Raio-X, haverá material de algumas disciplinas. Ordem proposta depois do Bloco 3: os cinco pacotes EESC antes do Bloco 4, para o conteúdo estar pronto antes das aulas.
-- Próximo passo: o colega segue com a #36 (3.2) e o ícone novo (#80). A Letícia reúne as datas de prova (#31) e o material do Raio-X (#32) e manda ao Claude do Projeto.

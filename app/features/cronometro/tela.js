@@ -7,6 +7,7 @@ import { carregar, carregarTrilhas, juntar } from "../disciplinas/catalogo.js";
 import { nova, pausar, retomar, fechar, concluir, registroManual } from "./sessao.js";
 import { lerAtiva, gravarAtiva, limparAtiva } from "./ativa.js";
 import { resumo, linhas } from "./resumo.js";
+import { linhaArvore, medidasDe } from "../arvore/tela.js";
 
 // disciplinas (catálogo e registros), trilhas, sessões e metas; Progresso usa também
 export async function dadosDoEstudo() {
@@ -142,7 +143,7 @@ function encerrada(tela, x, a) {
   };
 }
 
-// o resumo de fim de sessão (3.6): até três linhas, e a próxima ação
+// o resumo de fim de sessão (3.6): até três linhas, a linha da árvore quando ela cresceu (3.8) e a próxima ação
 async function salva(tela, x, s) {
   const hoje = diaKey();
   const [leituras, tentativas] = await Promise.all([listar("leitura"), listar("tentativas")]).catch(() => [[], []]);
@@ -150,6 +151,7 @@ async function salva(tela, x, s) {
   tela.innerHTML = H`
     <h1 tabindex="-1">Sessão salva</h1>
     <section class="card resumo" role="status">${linhas(r, nomeDe(x, s.disciplina), hoje).map(l => H`<p>${l}</p>`)}</section>
+    ${linhaArvore(medidasDe(x, tentativas, hoje))}
     <div class="acoes">
       ${r.revisoes?.hoje ? H`<a class="botao" href="#revisoes">Ver as Revisões</a>` : H`<a class="botao" href="#hoje">Ir para Hoje</a>`}
       <button type="button" class="botao-2" data-nova>Nova sessão</button>

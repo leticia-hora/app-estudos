@@ -2,6 +2,11 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 10/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia
+- Feito: registrado o teste da Letícia no iPhone, que funcionou perfeitamente, no PR #13 e na issue #24; com ele, o ponto de controle do Bloco 2 está concluído. Criadas 63 issues (#17 a #77, #79 e #80) em 6 marcos: 10 fechadas com as etapas já feitas, ligadas aos PRs #1 a #16; 44 do colega (Blocos 3 a 5 e pacotes, com a AER-8 e o ícone novo); 9 de decisão ou insumo da Letícia, 7 delas já respondidas. Rótulos por tipo e área, e "aguardando decisão" nas que ainda esperam resposta. A fila deste arquivo passa a citar as issues; o `CLAUDE.md`, o `docs/PLANO.md`, o modelo de PR e o prompt de início do colega dizem como usá-las.
+- Decisões: D29, cada etapa em uma issue, e o PR traz `Resolve #` com o número dela. Respostas da Letícia: D30 (prova de inglês: Duolingo English Test, meta 115), D31 (Aeronáutica: as 7 disciplinas mais a AER-8 Regulamentação e certificação, com o critério de conclusão proposto) e D32 (licenças: versões de estudante ou da universidade). Depois: D33 (mandarim: HSK 2 em 2027, com prova), D34 (ícone novo, issue #80; contraste da EESC e meta da semana mantidos), D35 (app configurável: a 5.7 entra) e D36 (sincronização automática: a 5.6 entra) e D37 (provas antigas, listas, bibliografia e datas de prova vão só para o Claude do Projeto, que publica o Raio-X em palavras nossas nas issues dos pacotes e só a ordem dos pacotes na #31). No Raio-X, haverá material de algumas disciplinas. Ordem proposta depois do Bloco 3: os cinco pacotes EESC antes do Bloco 4, para o conteúdo estar pronto antes das aulas.
+- Próximo passo: o colega segue com a #36 (3.2) e o ícone novo (#80). A Letícia reúne as datas de prova (#31) e o material do Raio-X (#32) e manda ao Claude do Projeto.
+
 ### 10/12/2026 · Colega, com o Claude Code (2.6)
 - Feito: Bloco 2.6, a validação dos pacotes no formato da 3.1.
   - **`ferramentas/pacote.py`:** a função `conferir_pacote`, chamada pelo `validar.py` para todo pacote. Ela confere:

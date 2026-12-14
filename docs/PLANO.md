@@ -46,6 +46,7 @@ Desde 05/12/2026 (D26), o Colega executa todas as linhas da tabela, inclusive as
 | Componentes de interface a partir do DESIGN.md | Letícia | M |
 | Catálogo, matrícula e página da disciplina | Letícia | P |
 | Cronômetro e constância sem punição | Letícia | P |
+| Árvore da constância (D39) | Claude do Projeto | P |
 | Tela Hoje | Letícia | M |
 | Formato do pacote e pacote-piloto | Letícia | M |
 | Leitor de unidades com fórmulas e figuras | Letícia | M |
@@ -66,7 +67,7 @@ Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6
 
 **Bloco 2 · Fundação.** 2.1 casca PWA e rotas (C) · 2.2 armazenamento, backup com mesclagem e importador da v0.5 (C) · 2.3 componentes de interface (L) · 2.4 catálogo, matrícula e página da disciplina (L) · 2.5 cronômetro e constância sem punição (L) · 2.6 validação dos pacotes (C) · 2.7 tela Hoje, versão 1 (L). Ponto de controle: app no ar, instalado no iPhone, com os dados da v0.5 importados.
 
-**Bloco 3 · Estudo ativo.** 3.1 formato do pacote e pacote-piloto (L) · 3.2 leitor de unidades de 5 a 10 min com figura ao lado do conceito (L) · 3.3 Teste-se com retorno e confiança (C) · 3.4 Revisões de hoje (C) · 3.5 prática intercalada e caderno de erros (C) · 3.6 resumo de fim de sessão (L) · 3.7 "Copiar prompt" (L).
+**Bloco 3 · Estudo ativo.** 3.1 formato do pacote e pacote-piloto (L) · 3.2 leitor de unidades de 5 a 10 min com figura ao lado do conceito (L) · 3.3 Teste-se com retorno e confiança (C) · 3.4 Revisões de hoje (C) · 3.5 prática intercalada e caderno de erros (C) · 3.6 resumo de fim de sessão (L) · 3.7 "Copiar prompt" (L) · 3.8 árvore da constância (Claude do Projeto, a pedido da Letícia, D39).
 
 **Bloco 4 · Desempenho e notas.** 4.1 notas e média com a nota necessária (C) · 4.2 desempenho por conteúdo, matéria e nível (C) · 4.3 resumos do dia, da semana e do mês (C) · 4.4 estudo × nota (L) · 4.5 tempo de foco ideal (C).
 
