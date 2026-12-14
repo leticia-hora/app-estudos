@@ -14,7 +14,7 @@ from pacote import conferir_pacote
 
 RAIZ = Path(__file__).resolve().parent.parent
 IGNORAR = {".git", "node_modules", "_site"}
-PROIBIDOS = {".pdf", ".ppt", ".pptx", ".doc", ".docx", ".key", ".pem", ".p12", ".pfx", ".mp4", ".mov", ".avi", ".mkv"}
+PROIBIDOS = {".pdf", ".epub", ".djvu", ".mobi", ".ppt", ".pptx", ".doc", ".docx", ".key", ".pem", ".p12", ".pfx", ".mp4", ".mov", ".avi", ".mkv"}
 BINARIOS = {".woff2", ".woff", ".ttf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 SEGREDOS = [r"ghp_[A-Za-z0-9]{36}", r"github_pat_[A-Za-z0-9_]{22,}", r"sk-ant-[A-Za-z0-9_-]{20,}",
             r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
@@ -35,7 +35,7 @@ def arquivos():
 # 1. Arquivos proibidos e segredos
 for p in arquivos():
     if p.suffix.lower() in PROIBIDOS or p.name == ".env":
-        erros.append(f"{rel(p)}: tipo de arquivo proibido no repositório (PDF, slides, vídeo, chave ou .env)")
+        erros.append(f"{rel(p)}: tipo de arquivo proibido no repositório (PDF, e-book, slides, vídeo, chave ou .env)")
     if p.suffix.lower() in BINARIOS:
         continue
     try:

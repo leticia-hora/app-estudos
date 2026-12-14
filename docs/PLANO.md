@@ -47,6 +47,7 @@ Desde 05/12/2026 (D26), o Colega executa todas as linhas da tabela, inclusive as
 | Catálogo, matrícula e página da disciplina | Letícia | P |
 | Cronômetro e constância sem punição | Letícia | P |
 | Árvore da constância (D39) | Claude do Projeto | P |
+| Blocos de prova, com resumo e lista (D41) | Colega | P |
 | Tela Hoje | Letícia | M |
 | Formato do pacote e pacote-piloto | Letícia | M |
 | Leitor de unidades com fórmulas e figuras | Letícia | M |
@@ -67,13 +68,13 @@ Desde a D26, uma fila só, executada pelo Colega na ordem do ANDAMENTO.md. A 2.6
 
 **Bloco 2 · Fundação.** 2.1 casca PWA e rotas (C) · 2.2 armazenamento, backup com mesclagem e importador da v0.5 (C) · 2.3 componentes de interface (L) · 2.4 catálogo, matrícula e página da disciplina (L) · 2.5 cronômetro e constância sem punição (L) · 2.6 validação dos pacotes (C) · 2.7 tela Hoje, versão 1 (L). Ponto de controle: app no ar, instalado no iPhone, com os dados da v0.5 importados.
 
-**Bloco 3 · Estudo ativo.** 3.1 formato do pacote e pacote-piloto (L) · 3.2 leitor de unidades de 5 a 10 min com figura ao lado do conceito (L) · 3.3 Teste-se com retorno e confiança (C) · 3.4 Revisões de hoje (C) · 3.5 prática intercalada e caderno de erros (C) · 3.6 resumo de fim de sessão (L) · 3.7 "Copiar prompt" (L) · 3.8 árvore da constância (Claude do Projeto, a pedido da Letícia, D39).
+**Bloco 3 · Estudo ativo.** 3.1 formato do pacote e pacote-piloto (L) · 3.2 leitor de unidades de 5 a 10 min com figura ao lado do conceito (L) · 3.3 Teste-se com retorno e confiança (C) · 3.4 Revisões de hoje (C) · 3.5 prática intercalada e caderno de erros (C) · 3.6 resumo de fim de sessão (L) · 3.7 "Copiar prompt" (L) · 3.8 árvore da constância (Claude do Projeto, a pedido da Letícia, D39) · 3.9 blocos de prova, com resumo e lista no fim de cada bloco (C, D41).
 
 **Bloco 4 · Desempenho e notas.** 4.1 notas e média com a nota necessária (C) · 4.2 desempenho por conteúdo, matéria e nível (C) · 4.3 resumos do dia, da semana e do mês (C) · 4.4 estudo × nota (L) · 4.5 tempo de foco ideal (C).
 
 **Bloco 5 · Trilhas e extras.** 5.1 vídeos com playlists conferidas (L) · 5.2 Aeronáutica e certificação, AD02 (L) · 5.3 Softwares e prompts do Copilot, AD03 (L) · 5.4 Idiomas com nivelamento (C) · 5.5 mapa de competências, AD01 (C) · 5.6 sincronização opcional (C) · 5.7 "Minhas trilhas" (C; no escopo desde a D35).
 
-**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-8, D31), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`.
+**Pacotes de conteúdo**, em paralelo a partir do Bloco 3: disciplinas em curso pela prova mais próxima e, entre um semestre e outro, as do semestre seguinte (D28); depois Aeronáutica (AER-1 a AER-8, D31), Softwares (SW-1 a SW-5) e Idiomas (ID-1 a ID-3). Lista completa em `conteudo/trilhas.json`. Desde a D40, cada pacote é escrito a partir do livro do professor, anexado no Claude do colega e fora do repositório, e organizado em blocos de prova, com resumo e lista (D41). A SEM0403 é revista com o Hibbeler antes dos próximos (#93).
 
 ## 7. Formato do pacote (fechado na 3.1)
 Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
@@ -84,7 +85,7 @@ Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
 - `fontes.md`;
 - `verificacao.py`: no SymPy, as fórmulas, os exemplos dos textos e toda resposta numérica; a validação roda esse arquivo.
 
-Os detalhes estão no `conteudo/LEIAME.md`.
+A 3.9 (#92) acrescenta os blocos de prova, um resumo por bloco (D41) e a figura nas questões (D43). Os detalhes estão no `conteudo/LEIAME.md`.
 
 ## 8. Verificação de cada etapa
 1. Entregar funcionando.
