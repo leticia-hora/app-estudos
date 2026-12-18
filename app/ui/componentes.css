@@ -189,6 +189,36 @@ summary.linha::-webkit-details-marker { display: none; }
 .tex[data-bloco] { overflow-x: auto; overflow-y: hidden; }
 .tex[data-bloco] .katex-display { margin: 0; padding: var(--esp-1) 0; }
 
+/* Blocos de prova (3.9, D41): na Teoria, cada bloco com a sigla (P1) em pílula, os tópicos e, no fim, o resumo e a
+   lista num destaque leve; o resumo com as seções e o "Sei fazer?"; e o fim do bloco, no leitor */
+.bloco-prova { display: flex; flex-direction: column; gap: var(--esp-3); }
+.bloco-prova + .bloco-prova { margin-top: var(--esp-6); }
+.bloco-prova h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-3); font-family: var(--fonte-titulo); font-size: var(--titulo-sm); line-height: var(--altura-linha-titulo); }
+.bloco-prova-sigla { padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula); background: var(--cor-primaria-suave); color: var(--cor-primaria); font-family: var(--fonte-texto); font-size: var(--texto-sm); font-weight: var(--peso-forte); line-height: var(--altura-linha); }
+.bloco-prova h4 { margin-top: var(--esp-2); font-size: var(--texto-base); }
+.bloco-prova-fim { margin-top: var(--esp-2); }
+.bloco-prova-fim .linha { background: var(--cor-primaria-suave); box-shadow: none; }
+.bloco-prova-fim .linha:hover { background: var(--cor-superficie-2); }
+.resumo-bloco { display: flex; flex-direction: column; gap: var(--esp-4); font-size: var(--texto-leitura); }
+.resumo-secao { display: flex; flex-direction: column; gap: var(--esp-3); }
+.resumo-secao h2 { margin-top: var(--esp-4); font-size: var(--titulo-sm); }
+.resumo-secao ul:not(.lista) { display: flex; flex-direction: column; gap: var(--esp-2); margin: 0; padding-left: var(--esp-6); }
+:is(.resumo-secao, .unidade, .questao-enunciado) li > ul { margin-top: var(--esp-2); }  /* o item dentro de outro (um nível) */
+.sei-contagem { color: var(--cor-primaria); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.sei-fazer { gap: var(--esp-3); font-size: var(--texto-base); }
+.sei-item { display: flex; flex-direction: column; gap: var(--esp-1); padding: var(--esp-2) var(--esp-4); border-radius: var(--raio-md); background: var(--cor-superficie); box-shadow: var(--sombra-card); }
+.sei-item .marcar { align-items: flex-start; padding-top: var(--esp-2); }
+.sei-item .marcar input { margin-top: var(--esp-1); }
+.sei-item:has(input:checked) { background: var(--cor-sucesso-suave); }
+.sei-link { display: inline-flex; align-items: center; min-height: var(--alvo-min); padding-left: calc(var(--esp-5) + var(--esp-3)); font-size: var(--texto-sm); }
+.fim-bloco { display: flex; flex-direction: column; gap: var(--esp-3); margin-top: var(--esp-6); padding: var(--esp-4); border-radius: var(--raio-lg); background: var(--cor-primaria-suave); }
+.fim-bloco h2 { font-size: var(--titulo-sm); }
+.fim-bloco .bloco-prova-fim .linha { background: var(--cor-superficie); }
+.fim-bloco .bloco-prova-fim .linha:hover { background: var(--cor-superficie-2); }
+/* a figura da questão (D43), antes do enunciado, no card do Teste-se, das Revisões, da prática, da lista e do caderno */
+.questao-figura { padding: 0; background: none; }
+.questao-figura svg { max-height: min(40vh, calc(7 * var(--esp-10))); }
+
 /* Teste-se (3.3): a questão num card, as alternativas como linhas tocáveis, a confiança e o retorno (nunca vermelho) */
 .teste-se { display: flex; flex-direction: column; gap: var(--esp-4); }
 .teste-se:not(:empty) { margin-top: var(--esp-6); }

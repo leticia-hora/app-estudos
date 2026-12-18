@@ -2,6 +2,31 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 10/12/2026 · Colega, com o Claude Code (3.3)
+- Feito: Bloco 3.3, o Teste-se (issue #37).
+  - **`app/features/questoes/teste.js`**, só lógica pura: lê o número digitado (vírgula, ponto e milhar), corrige a escolha pelo índice e o número pela tolerância relativa do pacote, e monta o registro da tentativa.
+  - **`app/features/questoes/tela.js`:** o bloco Teste-se no fim da unidade, no lugar da nota "chega na próxima etapa".
+    - cada questão num card, com "Questão k de n", o nível (N1 conceito a N4 nível de prova) e o selo "verificada" nas numéricas, que o `verificacao.py` confere no SymPy (C05);
+    - escolha com as alternativas em linhas de 44 px ou mais; número num campo que aceita vírgula, com a unidade no rótulo;
+    - "Quão seguro você está?", com Chutei, Em dúvida e Sabia, nenhuma marcada, antes do resultado;
+    - "Conferir" sem resposta ou sem confiança pede o que falta e não grava;
+    - o retorno vem na hora: "Certo!" em `--cor-sucesso` ou "Ainda não." em `--cor-atencao`, nunca vermelho, com a resposta certa, a resolução e a próxima ação; o foco vai para o retorno.
+  - **Dados:** a loja `tentativas` (`{ id: "SEM0403:q09:<fim>", pacote, unidade, questao, nivel, acertou, resposta, confianca, tempoMs, em }`), com o banco na versão 3; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a lista vazia. O tempo conta do primeiro toque na questão até "Conferir". O importador da v0.5 não mudou.
+  - **Também:** a página da disciplina baixa as questões junto do pacote, para o Teste-se abrir offline; a fórmula longa dentro de uma frase quebra linha depois do = e do + (antes, presa à pontuação, passava da tela no WebKit); exemplo em `#componentes`; dois pares novos no `contraste.py` (texto sobre o fundo do retorno).
+  - **Testes:** `teste-se.test.mjs` (14 casos, com as 12 questões reais da SEM0403) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, no claro e no escuro, com `prefers-reduced-motion`, as 12 questões, dos dois tipos e dos quatro níveis, respondidas certas e erradas:
+    - o aviso sem resposta, o retorno, o foco, os alvos de 44 px e nenhuma rolagem lateral;
+    - as 12 tentativas gravadas e de volta num aparelho limpo por "Trazer dados";
+    - a unidade 4 com o Teste-se offline;
+    - a regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com o `docs/PLANO.md`, R09, R17, C05, D27 e o `docs/DESIGN.md` §5: duas divergências, no PR para a Letícia decidir (a escala de confiança e as questões discursivas).
+- Decisões:
+  - A confiança tem três opções, Chutei, Em dúvida e Sabia (gravadas como 1, 2 e 3), como no `docs/DESIGN.md` §5; a issue pedia de 1 a 5. É a divergência 1 do PR.
+  - O selo "verificada" vai só nas questões numéricas, as que têm conta no SymPy; as de escolha são conceituais.
+  - Sem discursivas: o formato da 3.1 tem só escolha e número. É a divergência 2 do PR.
+  - Cada tentativa é um registro novo; a fila de revisão (3.4) e o caderno de erros (3.5) vão ler a loja `tentativas`.
+- Próximo passo: a Letícia revisa o PR e decide as duas divergências; no iPhone, responde o Teste-se de uma unidade da SEM0403, no claro e no escuro. O colega segue com a #38 (SEM0403, tópicos 3 a 9), lendo antes os comentários da issue (Raio-X, D37).
+
 ### 10/12/2026 · Colega, com o Claude Code (ícone novo)
 - Feito: o ícone novo (issue #80, D34). No PR #82 saíram três propostas, com prévia numa tela de início com papel de parede claro e escuro; a Letícia escolheu a **B · Capelo**:
   - um capelo de formatura em branco, com a borla em pêssego, sobre a cor primária;

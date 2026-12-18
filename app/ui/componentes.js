@@ -37,6 +37,18 @@ const PARA_HOJE = [
   ["softwares", "Softwares", "CATIA V5: esboço com restrições", "30 min"],
   ["idiomas", "Idiomas", "Inglês técnico: fraseologia de controle de tráfego aéreo", "20 min"],
 ];
+// a figura de exemplo da questão com figura: um tanque com uma comporta, só com currentColor e as cores da área
+const FIG_EXEMPLO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" aria-hidden="true"><title>Tanque com comporta</title>
+  <rect x="40" y="30" width="160" height="100" fill="var(--area-eesc-suave)"/>
+  <path d="M40 10 V130 H200 V10" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M40 30 H200" stroke="var(--area-eesc)" stroke-width="2"/>
+  <rect x="36" y="60" width="8" height="55" fill="var(--area-eesc)"/>
+  <path d="M20 30 V60 M14 30 H26 M14 60 H26" stroke="currentColor" stroke-width="1.5"/>
+  <text x="8" y="49" font-size="12" fill="currentColor">1 m</text>
+  <path d="M215 30 V130 M209 30 H221 M209 130 H221" stroke="currentColor" stroke-width="1.5"/>
+  <text x="222" y="84" font-size="12" fill="currentColor">3 m</text>
+</svg>`;
+
 export function vitrine(tela) {
   tela.innerHTML = H`
     <p class="nota">Página de conferência do docs/DESIGN.md, seção 5. Os dados são de exemplo.</p>
@@ -81,6 +93,31 @@ export function vitrine(tela) {
       <div class="retorno" data-res="ainda"><p class="retorno-titulo">Ainda não.</p><p><strong>Resposta certa:</strong> 100,55 kPa</p><p>Com a água do mar, ρ = 1025 kg/m³, e não 1000.</p></div>
     </div>
     <div class="retorno" data-res="certo"><p class="retorno-titulo">Certo!</p><p>A pressão depende só da profundidade e do fluido.</p></div>
+    <h2>Questão com figura (D43)</h2>
+    <div class="card questao">
+      <p class="questao-meta"><span>Lista da P1 · N4, nível de prova</span><span class="selo">verificada</span></p>
+      <figure class="figura questao-figura" role="img" aria-label="Tanque com água até 3 m e uma comporta retangular na parede lateral, com a borda de cima a 1 m da superfície.">${raw(FIG_EXEMPLO)}</figure>
+      <div class="questao-enunciado"><p>A comporta tem 2 m de altura e 1 m de largura. Qual é a força da água sobre ela, em kN?</p></div>
+    </div>
+    <h2>Blocos de prova (3.9)</h2>
+    <div class="teoria">
+      <section class="bloco-prova" aria-labelledby="ex-bloco">
+        <h3 id="ex-bloco"><span class="bloco-prova-sigla">P1</span> Propriedades, estática e Bernoulli</h3>
+        <h4>Estática dos fluidos</h4>
+        <ul class="lista"><li><a class="linha" href="#componentes"><span class="linha-texto"><span class="linha-titulo">Força em superfícies planas submersas</span><span class="linha-sub">cerca de 9 min · lida</span></span></a></li></ul>
+        <ul class="lista bloco-prova-fim">
+          <li><a class="linha" href="#componentes"><span class="linha-texto"><span class="linha-titulo">Resumo da P1</span><span class="linha-sub">O que cai, fórmulas, armadilhas e o "Sei fazer?"</span></span></a></li>
+          <li><a class="linha" href="#componentes"><span class="linha-texto"><span class="linha-titulo">Lista da P1</span><span class="linha-sub">As questões do bloco misturadas, como na prova</span></span></a></li>
+        </ul>
+      </section>
+    </div>
+    <h2>Resumo do bloco: "Sei fazer?"</h2>
+    <p class="sei-contagem">1 de 2 itens que você já sabe fazer</p>
+    <ul class="lista sei-fazer">
+      <li class="sei-item"><label class="marcar"><input type="checkbox" checked><span>Achar a viscosidade de um pistão que cai dentro de um cilindro.</span></label><a class="sei-link" href="#componentes">Rever: O que é um fluido</a></li>
+      <li class="sei-item"><label class="marcar"><input type="checkbox"><span>Calcular a força e o centro de pressão numa comporta inclinada.</span></label><a class="sei-link" href="#componentes">Rever: Força em superfícies planas submersas</a></li>
+    </ul>
+    <section class="fim-bloco" aria-labelledby="ex-fim"><h2 id="ex-fim">Fim da P1</h2><p>Antes de seguir, junte o bloco no resumo e treine com a lista, que mistura os assuntos como a prova.</p></section>
     <h2>Resumo de fim de sessão</h2>
     <section class="card resumo"><p><strong>42 min</strong> de Fundamentos da Mecânica dos Fluidos. Hoje são 1 h 10, e a meta de 30 min está cumprida.</p><p>Você leu 2 unidades e respondeu 6 questões, 4 certas.</p><p>Próxima revisão: amanhã (sáb, 12 de dez).</p></section>
     <h2>Semana</h2>

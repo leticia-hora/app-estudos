@@ -13,6 +13,8 @@ const dados = {
   cantinho: [{ id: 'vitor:EDPOO:mooc-java:p01', tipo: 'marco', cantinho: 'vitor', disciplina: 'EDPOO', recurso: 'mooc-java', marco: 'p01', feitoEm: 9, updatedAt: 9 },
     { id: 'vitor:s:abc12', tipo: 'sessao', cantinho: 'vitor', disciplina: 'EDPOO', etapa: 1, recurso: 'mooc-java', duracaoSeg: 1500, updatedAt: 12 },
     { id: 'vitor:EDPOO:mooc-java:p02', apagado: true, updatedAt: 13 }],
+  checklist: [{ id: 'XYZ0001:p1:1x2y3z', pacote: 'XYZ0001', bloco: 'p1', chave: '1x2y3z', unidade: '01-um', marcadoEm: 14, updatedAt: 14 },
+    { id: 'XYZ0001:p1:9w8v7u', apagado: true, updatedAt: 15 }],
 };
 const volta = lerBackup(JSON.stringify(montarBackup(dados, 0)));
 ok(JSON.stringify(volta.dados) === JSON.stringify(dados), 'ida e volta: o arquivo traz de volta os mesmos registros, com a lápide');
@@ -20,6 +22,7 @@ const semLeitura = lerBackup(JSON.stringify(montarBackup({ sessoes: [], discipli
 ok(Array.isArray(semLeitura.dados.leitura) && !semLeitura.dados.leitura.length, 'arquivo de antes da 3.2, sem a loja leitura: entra com a leitura vazia');
 ok(Array.isArray(volta.dados.tentativas) && Array.isArray(semLeitura.dados.tentativas) && !semLeitura.dados.tentativas.length, 'arquivo de antes da 3.3, sem a loja tentativas: entra com as tentativas vazias');
 ok(volta.dados.cantinho.length === 3 && Array.isArray(semLeitura.dados.cantinho) && !semLeitura.dados.cantinho.length, 'a loja cantinho (D45) vai e volta, com a lápide do marco desmarcado; um arquivo de antes dela entra com o cantinho vazio');
+ok(volta.dados.checklist.length === 2 && Array.isArray(semLeitura.dados.checklist) && !semLeitura.dados.checklist.length, 'a loja checklist (3.9) vai e volta, com a lápide do item desmarcado; um arquivo de antes dela entra com a lista vazia');
 ok(volta.resumo.sessoes === 1 && volta.resumo.disciplinas === 1 && volta.resumo.config, 'resumo conta só o que não está apagado');
 
 // mesclagem registro a registro (D17)

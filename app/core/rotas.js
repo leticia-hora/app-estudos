@@ -7,6 +7,7 @@ import { montarCronometro, montarSessao } from "../features/cronometro/tela.js";
 import { montarProgresso } from "../features/constancia/tela.js";
 import { montarHoje } from "../features/hoje/tela.js";
 import { montarUnidade } from "../features/leitor/tela.js";
+import { montarResumo, montarLista } from "../features/blocos/tela.js";
 import { montarRevisoes } from "../features/revisoes/tela.js";
 import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js";
 import { montarArvore } from "../features/arvore/tela.js";
@@ -27,6 +28,8 @@ export const rotas = {
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
+  resumo: { titulo: "Resumo do bloco", aba: "estudar", montar: montarResumo },  // #resumo/<CÓDIGO>/<bloco> (3.9)
+  lista: { titulo: "Lista do bloco", aba: "estudar", montar: montarLista },  // #lista/<CÓDIGO>/<bloco> (3.9)
   componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
   // o Cantinho do Vitor (D45): um portal para outro mundo, com a paleta própria e sem as abas (data-mundo no <body>)
   vitor: { titulo: "Cantinho do Vitor", mundo: "vitor", montar: montarCantinho },  // #vitor/estudar e #vitor/trilha

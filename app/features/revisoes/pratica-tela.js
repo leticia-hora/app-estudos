@@ -6,12 +6,16 @@ import { listar } from "../../core/dados.js";
 import { desenharFormulas } from "../../core/formulas.js";
 import { carregarPacote, pastaPacote } from "../leitor/tela.js";
 import { markdown, linha } from "../leitor/pacote.js";
-import { carregarQuestoes, montarQuestoes } from "../questoes/tela.js";
+import { carregarQuestoes, montarQuestoes, figuraDaQuestao } from "../questoes/tela.js";
+import { desenharFiguras } from "../leitor/figuras.js";
+import { blocosDe, unidadeDoBloco } from "../blocos/blocos.js";
 import { respostaCerta } from "../questoes/teste.js";
 import { sessao, caderno } from "./pratica.js";
 
 const voltar = H`<a class="botao-icone" href="#revisoes" aria-label="Voltar para as Revisões">${raw(ic.voltar)}</a>`;
-const titulos = pac => new Map(pac?.topicos.flatMap(t => t.unidades).map(u => [u.id, u.titulo]) ?? []);
+// o título de cada unidade e, das questões só de um bloco (3.9), "Lista da P1"
+const titulos = pac => new Map([...(pac?.topicos.flatMap(t => t.unidades).map(u => [u.id, u.titulo]) ?? []),
+  ...(blocosDe(pac) ?? []).map(b => [unidadeDoBloco(b.id), `Lista da ${b.titulo}`])]);
 
 // as questões das unidades já lidas ou respondidas, de todos os pacotes
 async function estudadas() {
@@ -71,6 +75,7 @@ async function dadosDoCaderno() {
 const erro = e => H`<li><details class="erro"${e.acertouEm ? raw(" data-corrigida") : ""}>
   <summary class="linha"><span class="linha-texto"><span class="linha-titulo">${e.unidadeTitulo} · ${e.q.nivel}</span><span class="linha-sub">Errou em ${dia(diaKey(e.errouEm))}${e.acertouEm ? `; acertou em ${dia(diaKey(e.acertouEm))}` : " · pendente"}</span></span></summary>
   <div class="erro-corpo">
+    ${figuraDaQuestao(e.q)}
     <div class="questao-enunciado">${raw(markdown(e.q.enunciado))}</div>
     ${e.q.tipo !== "discursiva" && H`<p><strong>Resposta certa:</strong> ${raw(linha(respostaCerta(e.q)))}</p>`}
     <div class="questao-enunciado"><p><strong>Resolução</strong></p>${raw(markdown(e.q.resolucao))}</div>
@@ -89,7 +94,7 @@ export async function montarErros(tela) {
   tela.innerHTML = H`${titulo}
     <p class="nota">Cada questão que você já errou, com a resolução. As corrigidas são as que você acertou depois do último erro.</p>
     <label class="marcar"><input type="checkbox" data-pendentes checked>Só as pendentes</label>
-    ${com.map(g => { const pend = g.itens.filter(e => !e.acertouEm).length; return H`<section class="grupo">
+    ${com.map(g => { const pend = g.itens.filter(e => !e.acertouEm).length; return H`<section class="grupo" data-pacote="${g.pacote}">
       <h2>${g.titulo}</h2>
       <p class="nota">${plural(pend, "pendente", "pendentes")}, ${plural(g.itens.length - pend, "corrigida", "corrigidas")}</p>
       <ul class="lista">${g.itens.map(erro)}</ul>
@@ -98,5 +103,5 @@ export async function montarErros(tela) {
   const aplicar = () => { for (const d of tela.querySelectorAll(".erro[data-corrigida]")) d.parentElement.hidden = filtro.checked; };
   filtro.onchange = aplicar;
   aplicar();
-  await desenharFormulas(tela);
+  await Promise.all([desenharFormulas(tela), ...[...tela.querySelectorAll(".grupo[data-pacote]")].map(s => desenharFiguras(s, pastaPacote(s.dataset.pacote)))]);
 }

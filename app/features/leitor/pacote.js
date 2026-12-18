@@ -2,6 +2,9 @@
    próxima a ler. Lógica pura, sem DOM e sem rede, testada no Node. Formato em conteudo/LEIAME.md. */
 import { esc } from "../../core/util.js";
 
+// ponytail: só a área EESC tem pacotes por enquanto; as outras trilhas chegam no Bloco 5
+export const pastaPacote = codigo => `conteudo/eesc/${codigo}/`;
+
 export const FIGURA = /^!\[([^\]]*)\]\(\.\.\/figuras\/([\w-]+\.svg)\)$/;
 
 // texto de uma linha: $…$ vira fórmula (o código TeX fica como texto até o KaTeX desenhar); **…** vira negrito.
@@ -13,17 +16,20 @@ export const linha = s => s.split(/(\$[^$]+\$[,.;:)]*)/).map((p, i) => {
   return pont ? `<span class="tex-junto">${f}${esc(pont)}</span>` : f;
 }).join("");
 
-// só o pedaço de Markdown do conteudo/LEIAME.md: parágrafo, ## subtítulo, lista com "- ", **negrito**, $…$, $$…$$ e figura
+// só o pedaço de Markdown do conteudo/LEIAME.md: parágrafo, ## subtítulo, lista com "- " (e um nível dentro dela, com
+// "  - "), **negrito**, $…$, $$…$$ e figura
 export function markdown(texto) {
   const saida = [];
-  let par = [], lista = [];
+  let par = [], lista = [];  // lista: [{ texto, filhos: [texto] }]
   const fecharPar = () => { if (par.length) saida.push(`<p>${linha(par.join(" "))}</p>`); par = []; };
-  const fecharLista = () => { if (lista.length) saida.push(`<ul>${lista.map(x => `<li>${linha(x)}</li>`).join("")}</ul>`); lista = []; };
+  const item = x => `<li>${linha(x.texto)}${x.filhos.length ? `<ul>${x.filhos.map(f => `<li>${linha(f)}</li>`).join("")}</ul>` : ""}</li>`;
+  const fecharLista = () => { if (lista.length) saida.push(`<ul>${lista.map(item).join("")}</ul>`); lista = []; };
   const fechar = () => { fecharPar(); fecharLista(); };
   const linhas = texto.replace(/\r/g, "").split("\n");
   for (let i = 0; i < linhas.length; i++) {
     const l = linhas[i].trim();
     let m;
+    if (lista.length && /^\s{2,}- /.test(linhas[i])) { lista.at(-1).filhos.push(l.slice(2)); continue; }  // item dentro do anterior
     if (!l) fechar();
     else if (l.startsWith("$$")) {  // fórmula destacada, numa linha ou em várias
       fechar();
@@ -33,7 +39,7 @@ export function markdown(texto) {
       saida.push(`<div class="tex" data-tex="${esc(tex)}" data-bloco>${esc("$$" + tex + "$$")}</div>`);
     } else if (l.startsWith("## ")) { fechar(); saida.push(`<h2>${linha(l.slice(3))}</h2>`); }
     else if ((m = l.match(FIGURA))) { fechar(); saida.push(`<figure class="figura" role="img" aria-label="${esc(m[1])}" data-fig="${esc(m[2])}"></figure>`); }
-    else if (l.startsWith("- ")) { fecharPar(); lista.push(l.slice(2)); }
+    else if (l.startsWith("- ")) { fecharPar(); lista.push({ texto: l.slice(2), filhos: [] }); }
     else { fecharLista(); par.push(l); }
   }
   fechar();

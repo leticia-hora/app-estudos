@@ -5,14 +5,19 @@
 import { H, raw } from "../../core/util.js";
 import { gravar } from "../../core/dados.js";
 import { desenharFormulas } from "../../core/formulas.js";
-import { markdown, linha } from "../leitor/pacote.js";
+import { markdown, linha, pastaPacote } from "../leitor/pacote.js";
+import { desenharFiguras } from "../leitor/figuras.js";
+import { ehDoBloco, blocoDa } from "../blocos/blocos.js";
 import { CONFIANCA, NIVEIS, verificada, lerNumero, corrigir, respostaCerta, tentativa } from "./teste.js";
 
-// as questões da unidade, ou [] se ela não tem
+// as questões da unidade, ou [] se ela não tem; as questões só de um bloco (3.9) vêm de blocos/<id>.json
 export async function carregarQuestoes(pasta, unidade) {
-  const r = await fetch(`${pasta}questoes/${unidade}.json`);
+  const r = await fetch(ehDoBloco(unidade) ? `${pasta}blocos/${blocoDa(unidade)}.json` : `${pasta}questoes/${unidade}.json`);
   return r.ok ? r.json() : [];
 }
+
+// a figura da questão (D43), antes do enunciado; o SVG entra depois, com desenharFiguras
+export const figuraDaQuestao = q => q.figura && H`<figure class="figura questao-figura" role="img" aria-label="${q.figura.descricao}" data-fig="${q.figura.arquivo}"></figure>`;
 
 const confianca = id => H`<fieldset class="escolha"><legend>Quão seguro você está?</legend><div class="escolha-opcoes">${CONFIANCA.map((c, i) => H`<label><input type="radio" name="${id}-conf" value="${i + 1}"><span>${c}</span></label>`)}</div></fieldset>`;
 
@@ -20,6 +25,7 @@ const confianca = id => H`<fieldset class="escolha"><legend>Quão seguro você e
 const questao = ({ q, pacote, cabeca }, k) => H`
   <form class="card questao" data-q="${q.id}" data-pacote="${pacote}" novalidate>
     <p class="questao-meta"><span>${cabeca} · ${q.nivel}, ${NIVEIS[q.nivel]}</span>${verificada(q) && H`<span class="selo" title="Resposta conferida no SymPy">verificada</span>`}</p>
+    ${figuraDaQuestao(q)}
     <div class="questao-enunciado" id="${k}-enun">${raw(markdown(q.enunciado))}</div>
     <fieldset class="questao-resposta" aria-labelledby="${k}-enun">
       ${q.tipo === "escolha"
@@ -100,5 +106,5 @@ export async function montarQuestoes(raiz, itens, { origem, aoGravar } = {}) {
       await desenharFormulas(retorno);
     };
   }
-  await desenharFormulas(raiz);
+  await Promise.all([desenharFormulas(raiz), ...[...raiz.querySelectorAll(".questao")].map((f, n) => desenharFiguras(f, pastaPacote(itens[n].pacote)))]);
 }

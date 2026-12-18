@@ -27,7 +27,7 @@ data-driven so it can be added in 5.7.
 - `app/core/`: router, storage, backup, sync, pure logic.
 - `app/ui/`: `tokens.css` (design tokens), `fontes.css`, `base.css`, components.
 - `app/features/<feature>/`: one folder per feature (hoje, cronometro, constancia, disciplinas, leitor, areas,
-  questoes, revisoes, notas, desempenho, idiomas, competencias, dados, arvore, cantinho).
+  questoes, revisoes, blocos, notas, desempenho, idiomas, competencias, dados, arvore, cantinho).
 - `conteudo/`: `catalogos/`, `trilhas.json`, `cantinhos/` (the Cantinho do Vitor, D45: one folder per person, with the
   corner and one file per discipline track), and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.

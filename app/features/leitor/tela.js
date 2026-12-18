@@ -4,11 +4,12 @@ import { H, raw, ic, esperar } from "../../core/util.js";
 import { listar, gravar } from "../../core/dados.js";
 import { desenharFormulas, KATEX } from "../../core/formulas.js";
 import { segmentos } from "../../ui/componentes.js";
-import { markdown, figuras, unidades, idLeitura } from "./pacote.js";
+import { markdown, figuras, unidades, idLeitura, pastaPacote } from "./pacote.js";
+import { desenharFiguras } from "./figuras.js";
 import { testeSe } from "../questoes/tela.js";
+import { blocosDe, blocoDaUnidade, figurasDasQuestoes, lerResumo, secaoDoBloco } from "../blocos/blocos.js";
 
-// ponytail: só a área EESC tem pacotes por enquanto; as outras trilhas chegam no Bloco 5
-export const pastaPacote = codigo => `conteudo/eesc/${codigo}/`;
+export { pastaPacote };
 const valido = codigo => /^[A-Z0-9-]{3,12}$/.test(codigo);
 const texto = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} em ${url}`); return r.text(); };
 
@@ -27,20 +28,17 @@ export async function baixarPacote(codigo, pacote) {
   const base = pastaPacote(codigo);
   const css = await texto(KATEX + "katex.min.css");
   const fontes = [...css.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)].map(m => KATEX + m[1]);
-  const textos = await Promise.all(unidades(pacote).map(u => texto(`${base}unidades/${u.id}.md`)));
-  await Promise.all(unidades(pacote).map(u => fetch(`${base}questoes/${u.id}.json`)));  // unidade sem questões dá 404, e tudo bem
-  const figs = new Set(textos.flatMap(figuras).map(f => `${base}figuras/${f}`));
+  const json = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);  // unidade sem questões dá 404, e tudo bem
+  const blocos = blocosDe(pacote) ?? [];
+  const [textos, questoes, resumos, doBloco] = await Promise.all([
+    Promise.all(unidades(pacote).map(u => texto(`${base}unidades/${u.id}.md`))),
+    Promise.all(unidades(pacote).map(u => json(`${base}questoes/${u.id}.json`))),
+    Promise.all(blocos.map(b => texto(`${base}blocos/${b.id}.md`).catch(() => ""))),
+    Promise.all(blocos.map(b => json(`${base}blocos/${b.id}.json`))),
+  ]);
+  const resumoFigs = resumos.flatMap(r => lerResumo(r).secoes.flatMap(s => figuras(s.md)));
+  const figs = new Set([...textos.flatMap(figuras), ...resumoFigs, ...[...questoes, ...doBloco].flatMap(figurasDasQuestoes)].map(f => `${base}figuras/${f}`));
   await Promise.all([KATEX + "katex.min.js", ...fontes, ...figs].map(u => fetch(u)));
-}
-
-// o SVG de cada figura entra na página, para herdar as cores do tema; a descrição fica na <figure> (role="img")
-async function desenharFiguras(raiz, base) {
-  await Promise.all([...raiz.querySelectorAll("[data-fig]")].map(async f => {
-    try {
-      f.innerHTML = await texto(base + "figuras/" + f.dataset.fig);
-      f.querySelector("svg")?.setAttribute("aria-hidden", "true");
-    } catch { f.textContent = f.getAttribute("aria-label"); }
-  }));
 }
 
 export async function montarUnidade(tela, [codigo = "", id = ""] = []) {
@@ -58,6 +56,7 @@ export async function montarUnidade(tela, [codigo = "", id = ""] = []) {
     return;
   }
   const u = x.lista[x.i], seguinte = x.lista[x.i + 1];
+  const bloco = blocoDaUnidade(x.pacote, u.id), fimDoBloco = bloco?.unidades.at(-1) === u.id;
   document.title = `${u.titulo} · App de Estudos`;
   tela.innerHTML = H`
     ${voltar}
@@ -71,6 +70,14 @@ export async function montarUnidade(tela, [codigo = "", id = ""] = []) {
       ${raw(markdown(x.md))}
     </article>
     <section class="teste-se" data-teste-se></section>
+    ${fimDoBloco && H`<section class="fim-bloco" aria-labelledby="fim-bloco">
+      <h2 id="fim-bloco">Fim da ${bloco.titulo}</h2>
+      <p>Antes de seguir, junte o bloco no resumo e treine com a lista, que mistura os assuntos como a prova.</p>
+      <ul class="lista bloco-prova-fim">
+        <li><a class="linha" href="#resumo/${codigo}/${bloco.id}"><span class="linha-texto"><span class="linha-titulo">Resumo da ${bloco.titulo}</span><span class="linha-sub">O que cai, fórmulas, armadilhas e o "Sei fazer?"</span></span></a></li>
+        <li><a class="linha" href="#lista/${codigo}/${bloco.id}"><span class="linha-texto"><span class="linha-titulo">Lista da ${bloco.titulo}</span><span class="linha-sub">As questões do bloco misturadas, como na prova</span></span></a></li>
+      </ul>
+    </section>`}
     <button type="button" class="botao" data-lida>${seguinte ? "Marquei como lida, próxima unidade" : "Marquei como lida, voltar à disciplina"}</button>
     <p class="nota" role="status" data-status></p>`.s;
   tela.querySelector("[data-lida]").onclick = async () => {
@@ -92,8 +99,15 @@ export async function teoria(codigo) {
   if (!pacote) return null;
   baixarPacote(codigo, pacote).catch(() => {});
   const lidas = lidasDe(leituras, codigo);
-  return H`<h2>Teoria</h2>${pacote.topicos.filter(t => t.unidades.length).map(t => H`
-    <h3>${t.titulo}</h3>
-    <ul class="lista">${t.unidades.map(u => H`<li><a class="linha" href="#unidade/${codigo}/${u.id}"><span class="linha-texto"><span class="linha-titulo">${u.titulo}</span><span class="linha-sub">cerca de ${u.minutos} min${lidas.has(u.id) ? " · lida" : ""}</span></span></a></li>`)}</ul>`)}
-    ${pacote.topicos.some(t => !t.unidades.length) && H`<p class="nota">Os outros tópicos da ementa chegam aos poucos: ${pacote.topicos.filter(t => !t.unidades.length).map(t => t.titulo).join("; ")}.</p>`}`;
+  const topico = (t, nivel = "h3") => H`
+    ${nivel === "h3" ? H`<h3>${t.titulo}</h3>` : H`<h4>${t.titulo}</h4>`}
+    <ul class="lista">${t.unidades.map(u => H`<li><a class="linha" href="#unidade/${codigo}/${u.id}"><span class="linha-texto"><span class="linha-titulo">${u.titulo}</span><span class="linha-sub">cerca de ${u.minutos} min${lidas.has(u.id) ? " · lida" : ""}</span></span></a></li>`)}</ul>`;
+  const faltam = pacote.topicos.filter(t => !t.unidades.length);
+  const blocos = blocosDe(pacote);
+  // com blocos de prova (3.9): os tópicos de cada bloco e, no fim dele, o resumo e a lista do bloco
+  const corpo = blocos
+    ? blocos.map(b => secaoDoBloco(codigo, b, b.topicos.filter(t => t.unidades.length).map(t => topico(t, "h4"))))
+    : pacote.topicos.filter(t => t.unidades.length).map(t => topico(t));
+  return H`<h2>Teoria</h2>${corpo}
+    ${faltam.length > 0 && H`<p class="nota">Os outros tópicos da ementa chegam aos poucos: ${faltam.map(t => t.titulo).join("; ")}.</p>`}`;
 }

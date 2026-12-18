@@ -12,6 +12,10 @@ ID_QUESTAO = re.compile(r"^q\d{2,}$")
 FIGURA = re.compile(r"!\[([^\]]*)\]\(\.\./figuras/([^)]+)\)")
 COR_ATRIBUTO = re.compile(r"\b(fill|stroke|stop-color|color)\s*[=:]\s*[\"']?([^\"';>]+)")
 COR_ESCRITA = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
+# blocos de prova (3.9, D41): o id do bloco, as seções do resumo, nesta ordem, e o item do "Sei fazer?"
+ID_BLOCO = re.compile(r"^[a-z][a-z0-9]{0,7}$")
+SECOES = ["O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas", "Sei fazer?"]
+ITEM = re.compile(r"^- \[(\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)\]\s+\S")
 
 
 def _texto(v):
@@ -65,6 +69,44 @@ def conferir_pacote(pasta, area):
             if not isinstance(u.get("minutos"), int) or not 5 <= u["minutos"] <= 10:
                 err(f"pacote.json: unidade {uid} com 'minutos' fora de 5 a 10")
 
+    # blocos: cada tópico em um bloco só; a lista de unidades de cada bloco serve ao "Sei fazer?" do resumo
+    blocos = info.get("blocos")
+    bloco_ids, unidades_do_bloco, usados = [], {}, {}
+    if blocos is not None:
+        if not isinstance(blocos, list) or not blocos:
+            err("pacote.json: 'blocos' tem de ser uma lista com pelo menos um bloco")
+            blocos = []
+        for i, b in enumerate(blocos):
+            bid = b.get("id") if isinstance(b, dict) else None
+            if not isinstance(bid, str) or not ID_BLOCO.match(bid):
+                err(f"pacote.json: bloco {i + 1} com id inválido ({bid!r}); use letras minúsculas e números, como p1")
+                continue
+            if bid in bloco_ids:
+                err(f"pacote.json: bloco repetido ({bid})")
+            bloco_ids.append(bid)
+            for campo in ("titulo", "nome"):
+                if not _texto(b.get(campo)):
+                    err(f"pacote.json: bloco {bid} sem '{campo}'")
+            ts = b.get("topicos")
+            if not isinstance(ts, list) or not ts or not all(isinstance(n, int) and not isinstance(n, bool) for n in ts):
+                err(f"pacote.json: bloco {bid} sem a lista 'topicos', com os números dos tópicos a partir de 1")
+                continue
+            uns = []
+            for n in ts:
+                if not 1 <= n <= len(topicos):
+                    err(f"pacote.json: bloco {bid} com o tópico {n}, que não existe (há {len(topicos)})")
+                    continue
+                if n in usados:
+                    err(f"pacote.json: o tópico {n} está em dois blocos ({usados[n]} e {bid})")
+                usados[n] = bid
+                t = topicos[n - 1]
+                if isinstance(t, dict) and isinstance(t.get("unidades"), list):
+                    uns += [u.get("id") for u in t["unidades"] if isinstance(u, dict)]
+            unidades_do_bloco[bid] = uns
+        for n in range(1, len(topicos) + 1):
+            if blocos and n not in usados:
+                err(f"pacote.json: o tópico {n} não está em nenhum bloco")
+
     # unidades/
     pasta_un = pasta / "unidades"
     soltas = {p.stem for p in pasta_un.glob("*.md")} - set(unidades) if pasta_un.exists() else set()
@@ -92,54 +134,29 @@ def conferir_pacote(pasta, area):
         onde = f"questoes/{arq.name}"
         if arq.stem not in unidades:
             err(f"{onde}: não há unidade {arq.stem} no pacote.json")
-        try:
-            lista = json.loads(arq.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
-            err(f"{onde}: JSON inválido ({e})")
-            continue
-        if not isinstance(lista, list) or not lista:
-            err(f"{onde}: tem de ser uma lista de questões")
-            continue
-        for i, q in enumerate(lista):
-            qid = q.get("id") if isinstance(q, dict) else None
-            if not isinstance(qid, str) or not ID_QUESTAO.match(qid):
-                err(f"{onde}: questão {i + 1} com id inválido ({qid!r}); use q01, q02…")
-                continue
-            if qid in ids:
-                err(f"{onde}: id repetido no pacote ({qid})")
-            ids.add(qid)
-            if q.get("nivel") not in ("N1", "N2", "N3", "N4"):
-                err(f"{onde}: {qid} com nível inválido ({q.get('nivel')!r}); use N1 a N4")
-            for campo in ("enunciado", "resolucao"):
-                if not _texto(q.get(campo)):
-                    err(f"{onde}: {qid} sem '{campo}'")
-            r = q.get("resposta")
-            if q.get("tipo") == "escolha":
-                alt = q.get("alternativas")
-                if not isinstance(alt, list) or len(alt) < 2 or not all(_texto(a) for a in alt):
-                    err(f"{onde}: {qid} precisa de 2 ou mais alternativas")
-                elif not isinstance(r, int) or isinstance(r, bool) or not 0 <= r < len(alt):
-                    err(f"{onde}: {qid} com resposta fora das alternativas ({r!r}; vai de 0 a {len(alt) - 1})")
-            elif q.get("tipo") == "numero":
-                if not isinstance(r, dict) or not _numero(r.get("valor")) or not _texto(r.get("unidade")):
-                    err(f"{onde}: {qid} precisa de resposta {{valor, unidade, tolerancia}}")
-                elif not _numero(r.get("tolerancia")) or not 0 < r["tolerancia"] <= 0.1:
-                    err(f"{onde}: {qid} com tolerância fora de (0; 0,1]")
-            elif q.get("tipo") == "discursiva":
-                crit = q.get("criterios")
-                if not isinstance(crit, list) or not 2 <= len(crit) <= 6 or not all(_texto(c) for c in crit):
-                    err(f"{onde}: {qid} precisa de 2 a 6 critérios")
-                if r is not None:
-                    err(f"{onde}: {qid} é discursiva e não leva 'resposta'; a resposta-modelo vai na 'resolucao'")
-            else:
-                err(f"{onde}: {qid} com tipo inválido ({q.get('tipo')!r}); use escolha, numero ou discursiva")
+        _conferir_questoes(arq, onde, ids, pasta, usadas, err)
+
+    # blocos de prova (3.9): pacote.json "blocos", o resumo blocos/<id>.md e as questões só do bloco, blocos/<id>.json
+    pasta_bl = pasta / "blocos"
+    for bid in bloco_ids:
+        md = pasta_bl / f"{bid}.md"
+        if not md.exists():
+            err(f"blocos/{bid}.md: falta o resumo do bloco")
+        else:
+            _conferir_resumo(md, f"blocos/{bid}.md", unidades_do_bloco.get(bid, []), pasta, usadas, err)
+        if (pasta_bl / f"{bid}.json").exists():
+            _conferir_questoes(pasta_bl / f"{bid}.json", f"blocos/{bid}.json", ids, pasta, usadas, err)
+    if pasta_bl.exists():
+        for arq in sorted(pasta_bl.iterdir()):
+            if arq.stem not in bloco_ids or arq.suffix not in (".md", ".json"):
+                err(f"blocos/{arq.name}: não há bloco {arq.stem} no pacote.json")
 
     # figuras/
     for svg in sorted((pasta / "figuras").glob("*.svg")):
         onde = f"figuras/{svg.name}"
         texto = svg.read_text(encoding="utf-8")
         if svg.name not in usadas:
-            err(f"{onde}: nenhuma unidade usa esta figura")
+            err(f"{onde}: nenhuma unidade, questão ou resumo usa esta figura")
         if 'role="img"' not in texto or "<title" not in texto:
             err(f"{onde}: falta role=\"img\" ou <title>")
         if COR_ESCRITA.search(texto):
@@ -152,3 +169,87 @@ def conferir_pacote(pasta, area):
     if not (pasta / "fontes.md").exists():
         err("fontes.md: falta o arquivo")
     return erros
+
+
+def _conferir_questoes(arq, onde, ids, pasta, usadas, err):
+    """Confere uma lista de questões (questoes/<unidade>.json ou blocos/<bloco>.json); `ids` junta os ids do pacote."""
+    try:
+        lista = json.loads(arq.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        err(f"{onde}: JSON inválido ({e})")
+        return
+    if not isinstance(lista, list) or not lista:
+        err(f"{onde}: tem de ser uma lista de questões")
+        return
+    for i, q in enumerate(lista):
+        qid = q.get("id") if isinstance(q, dict) else None
+        if not isinstance(qid, str) or not ID_QUESTAO.match(qid):
+            err(f"{onde}: questão {i + 1} com id inválido ({qid!r}); use q01, q02…")
+            continue
+        if qid in ids:
+            err(f"{onde}: id repetido no pacote ({qid})")
+        ids.add(qid)
+        if q.get("nivel") not in ("N1", "N2", "N3", "N4"):
+            err(f"{onde}: {qid} com nível inválido ({q.get('nivel')!r}); use N1 a N4")
+        for campo in ("enunciado", "resolucao"):
+            if not _texto(q.get(campo)):
+                err(f"{onde}: {qid} sem '{campo}'")
+        fig = q.get("figura")
+        if fig is not None:  # D43: a figura da questão, na pasta figuras/, com a descrição para o leitor de tela
+            if not isinstance(fig, dict) or not _texto(fig.get("arquivo")) or not _texto(fig.get("descricao")):
+                err(f"{onde}: {qid} com figura sem 'arquivo' ou sem 'descricao'")
+            elif not (pasta / "figuras" / fig["arquivo"]).exists():
+                err(f"{onde}: {qid} usa a figura {fig['arquivo']}, que não existe em figuras/")
+            else:
+                usadas.add(fig["arquivo"])
+        r = q.get("resposta")
+        if q.get("tipo") == "escolha":
+            alt = q.get("alternativas")
+            if not isinstance(alt, list) or len(alt) < 2 or not all(_texto(a) for a in alt):
+                err(f"{onde}: {qid} precisa de 2 ou mais alternativas")
+            elif not isinstance(r, int) or isinstance(r, bool) or not 0 <= r < len(alt):
+                err(f"{onde}: {qid} com resposta fora das alternativas ({r!r}; vai de 0 a {len(alt) - 1})")
+        elif q.get("tipo") == "numero":
+            if not isinstance(r, dict) or not _numero(r.get("valor")) or not _texto(r.get("unidade")):
+                err(f"{onde}: {qid} precisa de resposta {{valor, unidade, tolerancia}}")
+            elif not _numero(r.get("tolerancia")) or not 0 < r["tolerancia"] <= 0.1:
+                err(f"{onde}: {qid} com tolerância fora de (0; 0,1]")
+        elif q.get("tipo") == "discursiva":
+            crit = q.get("criterios")
+            if not isinstance(crit, list) or not 2 <= len(crit) <= 6 or not all(_texto(c) for c in crit):
+                err(f"{onde}: {qid} precisa de 2 a 6 critérios")
+            if r is not None:
+                err(f"{onde}: {qid} é discursiva e não leva 'resposta'; a resposta-modelo vai na 'resolucao'")
+        else:
+            err(f"{onde}: {qid} com tipo inválido ({q.get('tipo')!r}); use escolha, numero ou discursiva")
+
+
+def _conferir_resumo(md, onde, unidades_do_bloco, pasta, usadas, err):
+    """Confere o resumo de um bloco: as cinco seções na ordem, as figuras e os itens do "Sei fazer?"."""
+    texto = md.read_text(encoding="utf-8")
+    if re.search(r"^# ", texto, flags=re.M):
+        err(f"{onde}: tem '# título'; o título do resumo vem do bloco")
+    titulos = [l[3:].strip() for l in texto.split("\n") if l.startswith("## ")]
+    if titulos != SECOES:
+        err(f"{onde}: as seções têm de ser, nesta ordem: " + "; ".join(SECOES) + f" (veio: {'; '.join(titulos) or 'nenhuma'})")
+    for desc, fig in FIGURA.findall(texto):
+        usadas.add(fig)
+        if not desc.strip():
+            err(f"{onde}: a figura {fig} não tem descrição")
+        if not (pasta / "figuras" / fig).exists():
+            err(f"{onde}: a figura {fig} não existe em figuras/")
+    sei = texto.split("## Sei fazer?", 1)[1] if "## Sei fazer?" in texto else ""
+    itens = 0
+    for l in sei.split("\n"):
+        l = l.strip()
+        if not l:
+            continue
+        m = ITEM.match(l)
+        if not m:
+            err(f"{onde}: item do 'Sei fazer?' fora do formato '- [NN-unidade] texto': {l[:60]}")
+            continue
+        itens += 1
+        if m.group(1) not in unidades_do_bloco:
+            err(f"{onde}: o item do 'Sei fazer?' aponta para {m.group(1)}, que não é unidade deste bloco")
+    if "## Sei fazer?" in texto and not itens:
+        err(f"{onde}: o 'Sei fazer?' precisa de pelo menos um item")
