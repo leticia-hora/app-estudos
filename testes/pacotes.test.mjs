@@ -1,4 +1,5 @@
-// compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades e das questões de todos os pacotes
+// compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades, das questões e dos blocos (resumos e
+// questões só do bloco, 3.9) de todos os pacotes
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) process.exitCode = 1; };
@@ -18,9 +19,11 @@ for (const area of ['eesc', 'aeronautica', 'softwares', 'idiomas']) {
     if (!fs.existsSync(new URL(base + 'pacote.json', raiz))) continue;
     pacotes++;
     const textos = lista(base + 'unidades/').filter(f => f.endsWith('.md')).map(f => [f, ler(base + 'unidades/' + f)]);
-    for (const f of lista(base + 'questoes/').filter(f => f.endsWith('.json')))
-      for (const q of JSON.parse(ler(base + 'questoes/' + f)))
-        textos.push([`${f} ${q.id}`, [q.enunciado, q.resolucao, ...(q.alternativas ?? []), ...(q.criterios ?? [])].join('\n')]);
+    for (const pasta of ['questoes/', 'blocos/'])
+      for (const f of lista(base + pasta).filter(f => f.endsWith('.json')))
+        for (const q of JSON.parse(ler(base + pasta + f)))
+          textos.push([`${pasta}${f} ${q.id}`, [q.enunciado, q.resolucao, ...(q.alternativas ?? []), ...(q.criterios ?? [])].join('\n')]);
+    for (const f of lista(base + 'blocos/').filter(f => f.endsWith('.md'))) textos.push([`blocos/${f}`, ler(base + 'blocos/' + f)]);
     let n = 0;
     const ruins = [];
     for (const [onde, texto] of textos) {
