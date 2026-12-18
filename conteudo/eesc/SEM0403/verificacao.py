@@ -14,7 +14,7 @@ R_ar = 287                    # J/(kg·K)
 patm = 101325                 # Pa, atmosfera padrão
 graus = pi / 180
 
-QUESTOES = {q["id"]: q for arq in sorted((AQUI / "questoes").glob("*.json"))
+QUESTOES = {q["id"]: q for arq in [*sorted((AQUI / "questoes").glob("*.json")), *sorted((AQUI / "blocos").glob("*.json"))]
             for q in json.loads(arq.read_text(encoding="utf-8"))}
 
 
@@ -40,9 +40,9 @@ b, a, y1, th = symbols("b a y1 theta_p", positive=True)
 yy = symbols("yy", positive=True)
 F = integrate(gama * yy * sin(th) * b, (yy, y1, y1 + a))
 yc = y1 + a / 2
-assert simplify(F - gama * yc * sin(th) * b * a) == 0, "F_R = γ h_c A"
+assert simplify(F - gama * yc * sin(th) * b * a) == 0, "F_R = γ \\bar h A"
 yR = integrate(gama * yy * sin(th) * b * yy, (yy, y1, y1 + a)) / F
-assert simplify(yR - (yc + (b * a**3 / 12) / (yc * b * a))) == 0, "y_R = y_c + I_xc/(y_c A)"
+assert simplify(yR - (yc + (b * a**3 / 12) / (yc * b * a))) == 0, "y_P = \\bar y + I_xc/(\\bar y A)"
 
 # 06 e 07: Torricelli e o Venturi saem de Bernoulli com a continuidade
 V, V1, V2, A1, A2, dp = symbols("V V1 V2 A1 A2 dp", positive=True)
@@ -111,6 +111,50 @@ assert 5 - dim.rank() == 2, "5 grandezas e 3 dimensões: 2 grupos"
 for grupo in ([-1, 2, 2, 1, 0], [0, 1, 1, 1, -1]):     # F/(ρV²D²) e ρVD/μ
     assert dim * Matrix(grupo) == Matrix([0, 0, 0]), f"grupo não adimensional: {grupo}"
 assert Matrix([[1, 1, 0, 0, 1, 1, 0], [-1, 1, 1, 1, -3, -1, 1], [-2, -1, 0, 0, 0, -1, 0]]).rank() == 3, "q62: 7 − 3 = 4"
+
+# 26: viscosidade em folgas finas (#93)
+W_, Dp_, Rp_, Rc_, L_, V_, h_, w_, R_, th_ = symbols("W D_p R_p R_c L V h omega R theta_c", positive=True)
+mu_lin = solve(Eq(W_, mu * V_ / h_ * pi * Dp_ * L_), mu)[0]
+assert simplify(mu_lin - W_ * h_ / (pi * Dp_ * L_ * V_)) == 0, "pistão, perfil linear: μ = W h/(π D_p L V)"
+rr = symbols("rr", positive=True)
+A_, B_ = symbols("A_ B_")
+u_an = A_ * log(rr) + B_                                  # (1/r) d/dr (r du/dr) = 0 na coroa
+assert simplify(diff(rr * diff(u_an, rr), rr)) == 0
+cte = solve([Eq(u_an.subs(rr, Rp_), V_), Eq(u_an.subs(rr, Rc_), 0)], [A_, B_])
+tau_p = mu * diff(u_an.subs(cte), rr).subs(rr, Rp_)
+mu_coroa = solve(Eq(W_, -tau_p * 2 * pi * Rp_ * L_), mu)[0]
+assert simplify(mu_coroa - W_ * log(Rc_ / Rp_) / (2 * pi * L_ * V_)) == 0, "pistão na coroa: μ = W ln(R_c/R_p)/(2π L V)"
+eps_ = symbols("epsilon", positive=True)                  # folga fina: as duas coincidem quando h/R_p → 0
+assert simplify((mu_coroa.subs(Rc_, Rp_ * (1 + eps_)) / mu_lin.subs({Dp_: 2 * Rp_, h_: eps_ * Rp_})).series(eps_, 0, 1).removeO()) == 1
+assert simplify(mu * w_ * R_ / h_ * 2 * pi * R_ * L_ * R_ - 2 * pi * mu * w_ * R_**3 * L_ / h_) == 0, "mancal: M = 2πμωR³L/h"
+M_disco = integrate(mu * w_ * rr / h_ * rr * 2 * pi * rr, (rr, 0, R_))
+assert simplify(M_disco - pi * mu * w_ * R_**4 / (2 * h_)) == 0, "disco: M = πμωR⁴/(2h)"
+M_cone = integrate(mu * w_ * rr / (rr * sin(th_) / cos(th_)) * rr * 2 * pi * rr, (rr, 0, R_))
+assert simplify(M_cone - 2 * pi * mu * w_ * R_**3 / (3 * sin(th_) / cos(th_))) == 0, "cone e placa: M = 2πμωR³/(3 tg θ)"
+
+# 13 e P2: pás, foguete e os discos que espremem
+rho_, Aj, Vj, uu, tt = symbols("rho A_j V_j u t", positive=True)
+P_serie = rho_ * Aj * Vj * (Vj - uu) * uu * (1 - cos(th_))
+assert solve(diff(P_serie, uu), uu) == [Vj / 2], "série de pás: potência máxima com u = V/2"
+P_uma = rho_ * Aj * (Vj - uu)**2 * uu * (1 - cos(th_))
+assert Vj / 3 in solve(diff(P_uma, uu), uu), "pá só: potência máxima com u = V/3"
+m0_, md_, Ve_ = symbols("m_0 mdot V_e", positive=True)
+V_fog = Ve_ * log(m0_ / (m0_ - md_ * tt)) - g * tt
+assert simplify((m0_ - md_ * tt) * diff(V_fog, tt) - (md_ * Ve_ - (m0_ - md_ * tt) * g)) == 0, "foguete: V = V_e ln(m0/m) − g t"
+h_fog = Ve_ * ((m0_ - md_ * tt) / md_ * log((m0_ - md_ * tt) / m0_) + tt) - g * tt**2 / 2
+amostra = {Ve_: 2000, m0_: 2000, md_: 40, tt: 17}            # log de m/m0 com m < m0: confere num ponto qualquer
+assert abs(float((diff(h_fog, tt) - V_fog).subs(amostra))) < 1e-9 and simplify(h_fog.subs(tt, 0)) == 0, "foguete: a altura integra a velocidade"
+V0_ = symbols("V_0", positive=True)
+assert simplify(solve(Eq(pi * rr**2 * V0_, 2 * pi * rr * h_ * symbols("Vr")), symbols("Vr"))[0] - V0_ * rr / (2 * h_)) == 0, "discos: V_r = V0 r/(2h)"
+
+# P3: Couette entre cilindros coaxiais (viscosímetro)
+Ri_, Re_c = symbols("R_i R_e", positive=True)
+v_th = A_ * rr + B_ / rr
+assert simplify(diff(diff(rr * v_th, rr) / rr, rr)) == 0, "v_θ = A r + B/r resolve Navier-Stokes em θ"
+cte_c = solve([Eq(v_th.subs(rr, Ri_), w_ * Ri_), Eq(v_th.subs(rr, Re_c), 0)], [A_, B_])
+tau_c = (mu * rr * diff(v_th.subs(cte_c) / rr, rr)).subs(rr, Ri_)
+M_coax = simplify(-tau_c * 2 * pi * Ri_ * L_ * Ri_)
+assert simplify(M_coax - 4 * pi * mu * w_ * L_ * Ri_**2 * Re_c**2 / (Re_c**2 - Ri_**2)) == 0, "M = 4πμωL R_i² R_e²/(R_e² − R_i²)"
 
 # 2. Contas escritas: (onde, valor calculado, valor escrito, trecho que tem de estar no texto).
 # "onde" é o id de uma unidade (o trecho fica no texto dela) ou de uma questão (no enunciado, nos critérios ou na
@@ -288,7 +332,7 @@ contas = [
     ("q51", q51_Re, 158500, "158\\,500"),
     ("q51", q51_f, 0.0193, "f \\approx 0{,}0193"),
     ("q51", perda(q51_f, 200, Q(8, 100), q51_V), 9.76, "9{,}76\\ \\text{m}"),
-    ("q51", q51_hb, 35.6, "h_b \\approx 35{,}6\\ \\text{m}"),
+    ("q51", q51_hb, 35.6, "h_{\\text{bomba}} \\approx 35{,}6\\ \\text{m}"),
     ("q51", gama_agua * Q(1, 100) * q51_hb / Q(7, 10), 4984, "4984\\ \\text{W}"),
     # tópico 7: Navier-Stokes
     ("q57", poise.subs(y, hh / 2).subs(q57), 0.05, "= 0{,}05\\ \\text{m/s}"),
@@ -309,7 +353,7 @@ contas = [
     ("q69", (rho * U**2 * dl / 6).subs(q69), 0.1, "= 0{,}1\\ \\text{N/m}"),
     ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 30, 2), 324, "= 324\\ \\text{N}"),
     ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 30, 2) * 30, 9720, "= 9720\\ \\text{W}"),
-    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 40, 2), 576, "F_D = 576\\ \\text{N}"),
+    ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 40, 2), 576, "F_A = 576\\ \\text{N}"),
     ("24-arrasto", arrasto(Q(3, 10), Q(12, 10), 40, 2) * 30, 17280, "17\\,280\\ \\text{W}"),
     ("q72", q72_F, 380.2, "380{,}2\\ \\text{N}"),
     ("q72", q72_F * 25, 9504, "9504\\ \\text{W}"),
@@ -322,6 +366,84 @@ contas = [
     ("q75", v_estol(1200, 18, Q(15, 10)) * Q(36, 10), 96, "cerca de $96\\ \\text{km/h}$"),
 ]
 
+
+# unidade 26, unidade 13 e as questões dos blocos (#93)
+mu26_lin = 3 * Q(2, 10000) / (pi * Q(6, 100) * Q(8, 100) * Q(8, 10))
+mu26_ex = 3 * log(Q(302, 300)) / (2 * pi * Q(8, 100) * Q(8, 10))
+dw26 = 200 * 2 * pi / 60
+q78_lin = 5 * Q(5, 1000) / (pi * Q(9, 100) * Q(6, 100) * Q(3, 2))
+q78_cor = 5 * log(Q(50, 45)) / (2 * pi * Q(6, 100) * Q(3, 2))
+q79_F = gama_agua * Q(11, 4) * Q(3, 2)
+q79_yP = Q(11, 4) + Q(9, 32) / (Q(11, 4) * Q(3, 2))
+q79_P = (q79_F * (q79_yP - 2) + 20000 * Q(3, 2) * Q(3, 4)) / Q(3, 2)
+q84_F = gama_agua * Q(13, 2) * Q(9, 10)
+q84_yP = Q(13, 2) + Q(3, 40) / (Q(13, 2) * Q(9, 10))
+q85_p1 = gama_agua * (Q(136, 10) * Q(14, 100) - Q(6, 100))
+q85_V2 = sqrt(2 * q85_p1 / (1000 * Q(15, 16)))
+q85_Q = pi / 4 * Q(4, 100)**2 * q85_V2
+q85_F = 1000 * q85_Q * q85_V2 * (1 - cos(60 * graus))
+q88_Vb = 2000 * log(Q(5, 2)) - g * 30
+q88_h = 2000 * (20 * log(Q(2, 5)) + 30) - g * 30**2 / 2
+
+
+def iterar_vazao(dz, L, D, e, nu, K=0):
+    """vazão entre reservatórios com a perda distribuída (Colebrook), por ponto fixo."""
+    f = Q(2, 100)
+    for _ in range(40):
+        V = sqrt(2 * g * dz / (f * L / D + K))
+        f = colebrook(e / D, V * D / nu)
+    return V, f
+
+
+q92_V, q92_f = iterar_vazao(10, 200, Q(1, 10), Q(45, 10**6), Q(1, 10**6))
+q94_w = 120 * 2 * pi / 60
+q94_mu = Q(5, 100) * (Q(33, 1000)**2 - Q(30, 1000)**2) / (4 * pi * q94_w * Q(1, 10) * Q(30, 1000)**2 * Q(33, 1000)**2)
+q94_lin = Q(5, 100) * Q(3, 1000) / (2 * pi * Q(30, 1000)**3 * q94_w * Q(1, 10))
+contas += [
+    ("26-viscosidade-em-folgas-finas", mu26_lin, 0.0497, "0{,}0497\\ \\text{Pa}\\cdot\\text{s}"),
+    ("26-viscosidade-em-folgas-finas", mu26_ex, 0.0496, "0{,}0496\\ \\text{Pa}\\cdot\\text{s}"),
+    ("26-viscosidade-em-folgas-finas", round(float((mu26_lin - mu26_ex) / mu26_ex * 100), 2), 0.33, "o erro é de 0,33%"),
+    ("26-viscosidade-em-folgas-finas", dw26, 20.9, "20{,}9\\ \\text{rad/s}"),
+    ("26-viscosidade-em-folgas-finas", pi * Q(3, 10) * dw26 * Q(1, 10)**4 / (2 * Q(2, 1000)), 0.493, "0{,}493\\ \\text{N}\\cdot\\text{m}"),
+    ("13-volume-de-controle-movel", 2000 * log(2) - g * 50, 896, "896\\ \\text{m/s}"),
+    ("q78", q78_lin, 0.982, "0{,}982\\ \\text{Pa}\\cdot\\text{s}"),
+    ("q78", q78_cor, 0.932, "0{,}932\\ \\text{Pa}\\cdot\\text{s}"),
+    ("q78", round(float((q78_lin - q78_cor) / q78_cor * 100), 1), 5.5, "cerca de 5,5%"),
+    ("q79", q79_F / 1000, 40.5, "40{,}5\\ \\text{kN}"),
+    ("q79", q79_yP, 2.818, "2{,}818\\ \\text{m}"),
+    ("q79", q79_P / 1000, 37.1, "37{,}1\\ \\text{kN}"),
+    ("q84", q84_F / 1000, 57.4, "57{,}4\\ \\text{kN}"),
+    ("q84", q84_yP, 6.513, "6{,}513\\ \\text{m}"),
+    ("q84", q84_F * Q(45, 100) / Q(8, 10) / 1000, 32.3, "32{,}3\\ \\text{kN}"),
+    ("q85", q85_p1 / 1000, 18.1, "18{,}1\\ \\text{kPa}"),
+    ("q85", q85_V2, 6.21, "6{,}21\\ \\text{m/s}"),
+    ("q85", q85_Q * 1000, 7.81, "7{,}81\\ \\text{L/s}"),
+    ("q85", q85_F, 24.2, "24{,}2\\ \\text{N}"),
+    ("q88", Q(40 * 2000, 2000) - g, 30.2, "30{,}2\\ \\text{m/s}^2"),
+    ("q88", q88_Vb, 1538, "1538\\ \\text{m/s}"),
+    ("q88", q88_h / 1000, 18.9, "18{,}9\\ \\text{km}"),
+    ("q92", q92_f, 0.0183, "0{,}0183"),
+    ("q92", q92_V, 2.31, "2{,}31\\ \\text{m/s}"),
+    ("q92", pi / 4 * Q(1, 10)**2 * q92_V * 1000, 18.2, "18{,}2\\ \\text{L/s}"),
+    ("q94", q94_mu, 0.611, "0{,}611\\ \\text{Pa}\\cdot\\text{s}"),
+    ("q94", q94_lin, 0.704, "0{,}704\\ \\text{Pa}\\cdot\\text{s}"),
+]
+
+# as fórmulas dos resumos (conferidas acima, na seção 1, ou nas unidades) têm de estar escritas neles
+FORMULAS_RESUMO = {
+    "p1": ["\\mu = \\dfrac{W h}{\\pi D_p L V}", "\\mu = \\dfrac{W \\ln(R_c/R_p)}{2\\pi L V}", "M = \\dfrac{2\\pi\\mu\\omega R^3 L}{h}",
+           "M = \\dfrac{\\pi\\mu\\omega R^4}{2h}", "F_R = \\gamma\\,\\bar h\\,A", "y_P = \\bar y + \\dfrac{\\bar I_x}{\\bar y\\,A}",
+           "V = \\sqrt{2gh}", "V_s = 2U\\,\\operatorname{sen}\\,\\theta"],
+    "p2": ["F = \\dot m V (1 - \\cos\\theta)", "máxima com $u = V/2$", "V = V_e \\ln\\dfrac{m_0}{m} - g t",
+           "h_{\\text{bomba}} = \\dfrac{p_2}{\\gamma}"],
+    "p3": ["h_L = f\\,\\dfrac{L}{D}\\,\\dfrac{V^2}{2g}", "f = \\dfrac{64}{Re}", "Q = \\dfrac{\\pi D^4\\, \\Delta p}{128\\, \\mu L}",
+           "M = \\dfrac{4\\pi\\mu\\omega L R_i^2 R_e^2}{R_e^2 - R_i^2}", "\\delta = \\dfrac{5{,}00\\, x}{\\sqrt{Re_x}}",
+           "C_{Af} = \\dfrac{1{,}328}{\\sqrt{Re_L}}", "C_{Af} = \\dfrac{0{,}074}{Re_L^{1/5}}", "F_A = C_A A_p \\dfrac{\\rho V^2}{2}"],
+}
+for bloco, formulas in FORMULAS_RESUMO.items():
+    texto = (AQUI / "blocos" / f"{bloco}.md").read_text(encoding="utf-8")
+    for formula in formulas:
+        assert formula in texto, f"resumo {bloco}: falta a fórmula '{formula}'"
 
 def texto_de(onde):
     if onde in QUESTOES:
@@ -372,6 +494,30 @@ respostas = {
     "q74": arrasto(Q(1, 2), Q(1225, 1000), 60, 20) / 1000,
     "q75": v_estol(1200, 18, Q(15, 10)),
 }
+q93_V = Q(3, 100) / (pi / 4 * Q(15, 100)**2)
+q93_f = colebrook(Q(45, 10**6) / Q(15, 100), q93_V * Q(15, 100) / Q(1, 10**6))
+q93_h = 25 + (q93_f * 150 / Q(15, 100) + 5) * q93_V**2 / (2 * g)
+q97_C = Q(74, 1000) / (4 * 2 / Q(1, 10**6))**Q(1, 5)
+respostas.update({
+    "q76": pi * Q(1, 10) * (500 * 2 * pi / 60) * Q(1, 10)**4 / (2 * Q(5, 10000)),
+    "q77": pi * Q(1, 4) * (150 * 2 * pi / 60) * Q(15, 100)**4 / (2 * Q(15, 10000)),
+    "q80": 3 * Q(8, 100) * sin(graus) / cos(graus) / (2 * pi * 20 * Q(5, 100)**3),
+    "q81": pi / 4 * Q(1, 10)**2 * sqrt(2 * g * Q(1, 4) * (Q(136, 10) - 1) / (1 - Q(1, 16))) * 1000,
+    "q82": sqrt(2 * g * 3 * (Q(12, 10) - Q(7, 10)) / Q(7, 10)),
+    "q83": 120 + 20**2 / (2 * g) + 35,
+    "q86": 1000 * Q(5, 1000) * 30 * 15 * 15 * (1 - cos(165 * graus)) / 1000,
+    "q87": (1000 * ((Q(2, 100) / (pi / 4 * Q(4, 100)**2))**2 - (Q(2, 100) / (pi / 4 * Q(1, 10)**2))**2) / 2 * pi / 4 * Q(1, 10)**2
+            - 20 * (Q(2, 100) / (pi / 4 * Q(4, 100)**2) - Q(2, 100) / (pi / 4 * Q(1, 10)**2))),
+    "q89": Q(85, 100) * gama_agua * Q(5, 100) * (30 - 4) / 1000,
+    "q90": gama_agua * (-2 - 2 * Q(5, 4)) / 1000,
+    "q91": Q(1, 100) * Q(5, 100) / (2 * Q(5, 1000)),
+    "q93": gama_agua * Q(3, 100) * q93_h / Q(3, 4) / 1000,
+    "q95": (128 * Q(1, 10) * 10 * Q(2, 10**5) / (pi * Q(1, 100)**4) + 900 * g * 10 * sin(30 * graus)) / 1000,
+    "q96": Q(32, 1000) * 16 * Q(1, 2) * 1 * 60**2 * 60 / 1000,
+    "q97": 2 * q97_C * Q(1, 2) * 1000 * 4**2 * 2 * 2 * 4,
+    "q98": 2 * 10 * Q(554, 1000) / Q(131, 100),
+    "q99": 20 + Q(5, 100) * 2 / 2 / Q(1, 2),
+})
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as
 # contas: toda numérica tem resposta conferida, e toda discursiva tem ao menos uma conta da resolução conferida
