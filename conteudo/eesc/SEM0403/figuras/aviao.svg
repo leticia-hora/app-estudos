@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Avião em voo nivelado com velocidade V: a sustentação F_S aponta para cima, o peso W para baixo, o arrasto F_A para trás e a tração T para a frente</title>
+ <path d="M60 112 Q62 98 90 96 H232 Q262 98 270 108 Q262 118 232 120 H90 Q62 120 60 112 Z" fill="currentColor" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.14"/>
+ <path d="M60 112 Q62 98 90 96 H232 Q262 98 270 108 Q262 118 232 120 H90 Q62 120 60 112 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M70 100 L54 66 H70 L96 98" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.14"/>
+ <path d="M140 108 L188 108 L170 128 H150 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.14"/>
+ <path d="M246 101 Q256 100 262 105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="165" cy="108" r="3" fill="currentColor"/>
+ <line x1="165" y1="108" x2="165" y2="40" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="168.5,47.2 165,40 161.5,47.2" fill="none" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="174" y="50" font-size="14" font-family="inherit" fill="var(--area-eesc)">F<tspan baseline-shift="sub" font-size="10">S</tspan></text>
+ <line x1="165" y1="108" x2="165" y2="178" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="161.5,170.8 165,178 168.5,170.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="174" y="176" font-size="14" font-family="inherit" fill="currentColor">W</text>
+ <line x1="58" y1="112" x2="20" y2="112" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="27.2,108.5 20,112 27.2,115.5" fill="none" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="18" y="102" font-size="14" font-family="inherit" fill="var(--area-eesc)">F<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+ <line x1="272" y1="108" x2="310" y2="108" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="302.8,111.5 310,108 302.8,104.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="298" y="98" font-size="14" font-family="inherit" fill="currentColor">T</text>
+ <line x1="200" y1="190" x2="260" y2="190" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round"/>
+ <polyline points="252.8,193.5 260,190 252.8,186.5" fill="none" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="268" y="195" font-size="14" font-family="inherit" fill="var(--area-eesc)">V</text>
+</svg>

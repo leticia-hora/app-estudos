@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Viscosímetro de cone e placa: um cone raso de raio R gira com velocidade angular ω, com o vértice encostado numa placa fixa; entre os dois, um ângulo θ pequeno e o líquido em forma de cunha</title>
+ <line x1="30" y1="170" x2="290" y2="170" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+ <line x1="34" y1="170" x2="28" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="43" y1="170" x2="37" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="52" y1="170" x2="46" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="61" y1="170" x2="55" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="70" y1="170" x2="64" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="79" y1="170" x2="73" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="88" y1="170" x2="82" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="97" y1="170" x2="91" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="106" y1="170" x2="100" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="115" y1="170" x2="109" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="124" y1="170" x2="118" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="133" y1="170" x2="127" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="142" y1="170" x2="136" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="151" y1="170" x2="145" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="160" y1="170" x2="154" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="169" y1="170" x2="163" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="178" y1="170" x2="172" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="187" y1="170" x2="181" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="196" y1="170" x2="190" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="205" y1="170" x2="199" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="214" y1="170" x2="208" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="223" y1="170" x2="217" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="232" y1="170" x2="226" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="241" y1="170" x2="235" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="250" y1="170" x2="244" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="259" y1="170" x2="253" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="268" y1="170" x2="262" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="277" y1="170" x2="271" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="286" y1="170" x2="280" y2="177" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <polygon points="60,156 160,170 260,156 260,170 60,170" fill="var(--area-eesc-suave)" stroke-linejoin="round"/>
+ <polygon points="60,156 160,170 260,156 260,146 170,120 150,120 60,146" fill="currentColor" stroke-linejoin="round" fill-opacity="0.14"/>
+ <polygon points="60,156 160,170 260,156 260,146 170,120 150,120 60,146" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+ <rect x="152" y="34" width="16" height="86" fill="currentColor" fill-opacity="0.14"/>
+ <rect x="152" y="34" width="16" height="86" fill="none" stroke="currentColor" stroke-width="2"/>
+ <path d="M 131.8 62.9 L 130.4 64.6 L 130.0 66.3 L 130.8 68.0 L 132.6 69.7 L 135.4 71.2 L 139.2 72.5 L 143.7 73.5 L 148.8 74.3 L 154.3 74.8 L 160.0 75.0 L 165.7 74.8 L 171.2 74.3 L 176.3 73.5 L 180.8 72.5 L 184.6 71.2 L 187.4 69.7 L 189.2 68.0 L 190.0 66.3 L 189.6 64.6 L 188.2 62.9" fill="none" stroke="var(--area-eesc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ <line x1="189.631" y1="64.5921" x2="188.191" y2="62.9218" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round"/>
+ <polyline points="195.5,66.1 188.191,62.9218 190.3,70.6" fill="none" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="196" y="64" font-size="14" font-family="inherit" fill="var(--area-eesc)">ω</text>
+ <line x1="160" y1="170" x2="286" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <path d="M232 170 A 72 72 0 0 0 231.5 160" fill="none" stroke="var(--area-eesc)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+ <text x="240" y="166" font-size="13" font-family="inherit" fill="var(--area-eesc)">θ</text>
+ <line x1="160" y1="192" x2="260" y2="192" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="160" y1="187" x2="160" y2="197" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="260" y1="187" x2="260" y2="197" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="210" y="186" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">R</text>
+ <line x1="110" y1="166" x2="92" y2="186" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <text x="40" y="198" font-size="13" font-family="inherit" fill="currentColor">líquido</text>
+</svg>
