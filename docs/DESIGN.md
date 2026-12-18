@@ -85,3 +85,13 @@ Português do Brasil, frases curtas, tom calmo e sem culpa. Rótulos em caixa no
 - Botões, links e campos de verdade (`<button>`, `<a href>`, `<input>` com `<label>`); `aria-label` em botão só com ícone; figura com descrição.
 - Nada estoura a largura de 360 px; testar claro e escuro.
 - Foco visível (`--cor-foco`).
+
+## 8. Cantinho do Vitor (D45): direção "Biblioteca aconchegante"
+Um outro mundo dentro do app: uma biblioteca em pixel art, à noite, de madeira escura e luz amarela, com o Nego Nei dormindo sobre o livro aberto. Dentro do portal (`data-mundo="vitor"` no `<body>`), os tokens do app apontam para a paleta do cantinho, então botões, linhas e campos ficam de madeira e dourado, e a barra das abas some. Fora dele, só o card do portal, em Estudar, usa essas cores.
+
+- **Cores:** as `--vit-*` de `tokens.css`, com um valor só, a mesma noite nos dois temas. Nas telas: fundo #140E0B, superfícies #24170F e #33231A, texto #F3E9D8 e #CDB99A, dourado #E5B65C com texto #24170F e borda #8C6B42. Na cena: parede e madeira, luz, vidro e chuva, o preto e o branco do gato, a coleira, a prata dos instrumentos e oito cores de lombada, uma por referência da trilha. O `contraste.py` confere o texto, o botão, a borda, o foco, o nome bordado, o pelo e a coleira.
+- **A cena** (`app/features/cantinho/cena.js`): SVG de 180 × 232 pixels, só retângulos, com `shape-rendering="crispEdges"`, de ponta a ponta no celular e com cantos no computador. A estante tem uma prateleira por etapa, com a plaquinha dourada do número; cada marco feito vira um livro, e a largura dos livros divide a prateleira pelos marcos da etapa, então a etapa completa enche a prateleira. Um enfeite no canto de cada prateleira some quando os livros chegam até ele. O nome do gato vem dos dados e é bordado com uma fonte de 5 linhas.
+- **Tipografia:** a do app, com os títulos em Fraunces dourado.
+- **Componentes:** o selo de livros e o crachá com as horas sobre a cena; o card "Agora", com a etapa, o próximo marco e o botão; folhas (diálogos) com cabeçalho e fechar; linhas com a barra da cor da referência; a lista de músicas com ícone e a marca dourada.
+- **Movimento:** a chuva desce, o vapor da caneca sobe, o gato respira, os "z" flutuam e o disco gira quando a música toca; a entrada pelo portal clareia a tela em 500 ms. Tudo desliga com `prefers-reduced-motion`. É a exceção ao "uma animação por tela" do §4, porque o cantinho é um ambiente.
+- **Som:** a música é gerada no Web Audio, só depois de um toque; nada toca ao abrir, e sair do portal desliga o som.

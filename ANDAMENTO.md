@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 14/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, as decisões D40 a D44 (PR #94)
+Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, o Cantinho do Vitor (#95, D45)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -19,11 +19,12 @@ Atualizado em 14/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, as decis�
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
 - Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
 - **D40 a D44 (13/12):** a teoria, os resumos e as questões de cada pacote saem do livro do professor, que o colega anexa no Claude dele, numa pasta fora do projeto. Ele anexa também as provas antigas e as listas e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base (D44). Cada pacote ganha blocos de prova, com um resumo em lista e uma lista de questões no fim de cada bloco (3.9, #92). A SEM0403 é revista com o Hibbeler antes dos próximos pacotes (#93). Os Raio-X completos ficam numa pasta privada do Drive da Letícia, compartilhada com o colega, com o link no `CLAUDE.md` (D42). Toda questão que dependa de uma geometria, de um sistema ou de um gráfico ganha figura (D43).
+- **Cantinho do Vitor (D45, #95, em revisão):** a área do Vitor, em que se entra pelo card "Cantinho do Vitor" em **Estudar**, como por um portal: a paleta muda e as abas somem. É uma biblioteca em pixel art, à noite, com o Nego Nei, preto e branco, dormindo sobre um livro aberto, com a coleira de plaquinha dourada e o nome bordado no pano da mesa; atrás dele, a estante, com uma prateleira por etapa e um livro por marco feito. A trilha de Estruturas de Dados e POO tem quatro etapas, com as referências do roteiro da Letícia e 91 marcos; o cronômetro do cantinho guarda as sessões como volumes; a música é gerada pelo app (lo-fi, Bach, noturno para flauta, bossa, chuva, lareira e ruído marrom). Os dados ficam na loja `cantinho` (banco na versão 4), fora da constância, da árvore e do Progresso.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D44. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
@@ -33,10 +34,11 @@ Atualizado em 14/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, as decis�
 4. A árvore (issue #90) está no ar desde 14/12: abrir **Progresso** no iPhone, no claro e no escuro, tocar em **Como ela cresce** e dizer se prefere outro símbolo (um bichinho, por exemplo): a troca é só no desenho. Se ela não aparecer, fechar o app e abrir de novo, que a versão nova entra.
 5. Confirmar no Moodle o livro que o professor usa quando a issue do pacote pedir (por ora, a SEL0404, #52: o Chapman das aulas ou o Fitzgerald do programa) e contar ao Claude do Projeto quem é o professor da sua turma em cada disciplina do semestre seguinte, porque várias têm duas linhas de provas.
 6. Salvar na pasta "2026-2 · semestre atual" do Drive (Raio-X da Letícia) os PDFs das conversas anteriores do Projeto, que o índice da pasta lista com o link de cada conversa (D42).
+7. Depois do merge do Cantinho do Vitor (#95), abrir **Estudar → Cantinho do Vitor** no iPhone e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. Revisar e aprovar o PR #94 (decisões D40 a D44), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
+1. Revisar e aprovar o PR do Cantinho do Vitor (#95, D45), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR. O cantinho é seu: diga o que mudar no Nego Nei, nas músicas ou na trilha · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -56,6 +58,26 @@ Atualizado em 14/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, as decis�
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
+- Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
+  - **Portal:** o card "Cantinho do Vitor" em **Estudar** leva a `#vitor`. Uma rota com `mundo` põe `data-mundo` no `<body>`: os tokens do app apontam para a paleta do cantinho e a barra das abas some (`app/core/rotas.js`). "Abrir o app no cantinho, neste aparelho" faz o app abrir ali quando não há hash.
+  - **`app/features/cantinho/cena.js`:** a biblioteca em pixel art, um SVG de 180 × 232 pixels só de retângulos. Madeira, a luminária pendente com o cone de luz amarela, a janela em arco com a chuva, a hera, o globo e a trompa, a flauta na parede, a partitura, o clarinete, a luminária verde, os livros deitados, a caneca com vapor e a vitrola. O Nego Nei (frajola) dorme sobre o livro aberto, com a coleira vermelha, a plaquinha dourada e o nome bordado no pano da mesa, a partir dos dados. A estante atrás dele tem uma prateleira por etapa, com a plaquinha do número, e um livro por marco feito; a largura dos livros divide a prateleira pelos marcos da etapa.
+  - **`app/features/cantinho/trilha.js`**, só lógica pura: o progresso (a etapa atual e o próximo marco), a estante, as sessões do cronômetro do cantinho (começar, pausar, encerrar e guardar, com a duração que só diminui) e a conferência do formato.
+  - **`app/features/cantinho/musica.js`:** a música gerada no Web Audio, sem arquivo nem internet: lo-fi (piano elétrico FM, chiado e batida), o Prelúdio em Dó maior, BWV 846, de Bach (compassos 1 a 19, domínio público), um noturno para flauta e uma bossa de violão de nylon (Karplus-Strong), compostos para o app, mais chuva, lareira e ruído marrom; troca suave, volume e `navigator.audioSession.type = "playback"` para o iPhone tocar mesmo no silencioso. Nada toca sozinho, e sair do portal desliga o som.
+  - **`app/features/cantinho/tela.js`:** `#vitor` (a cena com o selo de livros e o crachá com as horas, áreas tocáveis na estante, no gato e na vitrola, o card "Agora" e os atalhos), as folhas da estante, da prateleira (marcos e volumes), do volume e da música; `#vitor/trilha` (as quatro etapas, com as referências, os links e os marcos) e `#vitor/estudar` (o cronômetro do cantinho, que pergunta no fim se algum marco terminou).
+  - **Conteúdo:** `conteudo/cantinhos/vitor/` com o `cantinho.json`, a trilha `EDPOO.json` (4 etapas, 12 referências e 91 marcos, com os links e as edições conferidos em 17/12) e o `fontes.md`.
+  - **Dados:** a loja `cantinho` (banco na versão 4), no "Levar meus dados", separada da constância, da árvore e do Progresso.
+  - **Visual:** a direção "Biblioteca aconchegante" (`docs/DESIGN.md` §8), com os tokens `--vit-*` em `tokens.css` e os estilos em `app/ui/cantinho.css`. O `contraste.py` passou a ler as cores de um valor só e ganhou 18 pares do cantinho (120 combinações).
+  - **Testes:** `cantinho.test.mjs` (34 verificações, com a harmonia do prelúdio conferida compasso a compasso) e a loja nova no `backup.test.mjs`; a casca do `sw.js` ganhou os 7 arquivos, e a varredura, as três telas.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro: o fluxo inteiro (portal, estante, três marcos, música, trilha, sessão de 25 min com um marco, crachá e saída do portal) passou, e o Progresso continua sem a sessão do cantinho. Cada música e cada som de fundo, renderizados offline por 10 s: picos de 0,10 a 0,51, sem silêncio no meio e sem valor inválido. A regressão passou (61 verificações), e a varredura achou nas telas novas só alvos de 44 px medidos durante a animação de entrada, que agora não muda mais o tamanho. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o pedido da Letícia, o `docs/PLANO.md` e o `docs/DESIGN.md`: a área nova, a paleta própria e o movimento contínuo são decisões dela, registradas na D45.
+- Decisões:
+  - D45.
+  - O estudo do cantinho fica no mundo dele: não entra na constância, na árvore nem no Progresso.
+  - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
+  - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
+- Próximo passo: o Vitor revisa e aprova o PR. A Letícia confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
 
 ### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
 - Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
@@ -259,17 +281,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Sem discursivas: o formato da 3.1 tem só escolha e número. É a divergência 2 do PR.
   - Cada tentativa é um registro novo; a fila de revisão (3.4) e o caderno de erros (3.5) vão ler a loja `tentativas`.
 - Próximo passo: a Letícia revisa o PR e decide as duas divergências; no iPhone, responde o Teste-se de uma unidade da SEM0403, no claro e no escuro. O colega segue com a #38 (SEM0403, tópicos 3 a 9), lendo antes os comentários da issue (Raio-X, D37).
-
-### 10/12/2026 · Colega, com o Claude Code (ícone novo)
-- Feito: o ícone novo (issue #80, D34). No PR #82 saíram três propostas, com prévia numa tela de início com papel de parede claro e escuro; a Letícia escolheu a **B · Capelo**:
-  - um capelo de formatura em branco, com a borla em pêssego, sobre a cor primária;
-  - contraste do símbolo com o fundo de 5,2:1 a 6,1:1.
-  
-  O `app/ui/icones/icone.svg` mudou, e os PNG de 180, 192 e 512 px foram gerados de novo, no Chromium do Playwright. Entrou o `icone-maskable-512.png`, com o símbolo menor para caber na zona segura do Android; o `manifest` e a `CASCA` do `sw.js` apontam para ele. A pasta das propostas saiu.
-- Decisões: o PNG maskable fica num arquivo próprio, e não é mais o mesmo de 512 px.
-- Próximo passo: a Letícia confere no iPhone, nesta ordem:
-  1. toca em **Levar meus dados**;
-  2. remove o app da tela de início e adiciona de novo pelo Safari, porque o iPhone pode apagar os dados do app que sai da tela de início;
-  3. traz a cópia de volta em **Progresso → Seus dados**.
-  
-  O colega segue com a 3.3 (#37), começando pelo plano curto.

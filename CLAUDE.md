@@ -27,8 +27,9 @@ data-driven so it can be added in 5.7.
 - `app/core/`: router, storage, backup, sync, pure logic.
 - `app/ui/`: `tokens.css` (design tokens), `fontes.css`, `base.css`, components.
 - `app/features/<feature>/`: one folder per feature (hoje, cronometro, constancia, disciplinas, leitor, areas,
-  questoes, revisoes, notas, desempenho, idiomas, competencias, dados).
-- `conteudo/`: `catalogos/`, `trilhas.json`, and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
+  questoes, revisoes, notas, desempenho, idiomas, competencias, dados, arvore, cantinho).
+- `conteudo/`: `catalogos/`, `trilhas.json`, `cantinhos/` (the Cantinho do Vitor, D45: one folder per person, with the
+  corner and one file per discipline track), and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.
 - `ferramentas/`: `validar.py` (with `pacote.py`, the pack-format check, and its test `validar_teste.py`), `contraste.py`,
   `gerar_indice.py`, `catalogo/` (catalog scripts from Block 1).
@@ -74,7 +75,8 @@ data-driven so it can be added in 5.7.
 - Verify every formula and numeric answer with SymPy before it enters content: each pack has a
   `verificacao.py` that asserts its results; CI runs it.
 - Mobile-first: test at 360 px and on desktop, light and dark; 44 px tap targets; `prefers-reduced-motion`.
-- Use only tokens from `app/ui/tokens.css` (spec in docs/DESIGN.md); no hard-coded colors or fonts.
+- Use only tokens from `app/ui/tokens.css` (spec in docs/DESIGN.md); no hard-coded colors or fonts. The Cantinho do Vitor
+  (D45) has its own palette, the `--vit-*` tokens, and its own direction (docs/DESIGN.md §8).
   Run `python3 ferramentas/contraste.py` after any color change (WCAG AA).
 - Learning features follow docs/PLANO.md: "Teste-se" before the answer, immediate feedback, confidence rating,
   "Revisões de hoje" (1, 3, 7, 14, 30 days; a miss resets to 1), interleaved sets, a figure next to each key

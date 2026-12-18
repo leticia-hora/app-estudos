@@ -16,3 +16,5 @@ Uma pasta por função, criada quando a sub-etapa começar. Dono e sub-etapa (do
 | `areas/` | Aeronáutica (certificação) e Softwares | Letícia | 5.2 e 5.3 |
 | `idiomas/` | inglês e mandarim | Colega | 5.4 |
 | `competencias/` | mapa de competências | Colega | 5.5 |
+| `arvore/` | árvore da constância | Claude do Projeto | 3.8 |
+| `cantinho/` | Cantinho do Vitor: o portal, a biblioteca, a trilha, o cronômetro e a música | Claude do Projeto | D45 |
