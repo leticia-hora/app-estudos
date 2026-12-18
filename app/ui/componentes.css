@@ -250,6 +250,12 @@ summary.linha::-webkit-details-marker { display: none; }
 .retorno[data-res="ainda"] .retorno-titulo { color: var(--cor-atencao); }
 .retorno:focus { outline: none; }
 .retorno:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+/* "Levar ao Claude" (3.7, D20): recolhido no fim da questão; o campo só aparece quando a cópia falha */
+.levar { display: flex; flex-direction: column; gap: var(--esp-3); }
+.levar-texto {
+  min-height: calc(6 * var(--alvo-min)); padding: var(--esp-2) var(--esp-3); border: 1.5px solid var(--cor-primaria); border-radius: var(--raio-sm);
+  background: var(--cor-superficie-2); font-size: var(--texto-base); resize: vertical;
+}
 
 /* Árvore da constância (3.8, D39): cresce com os dias de estudo, o foco, os acertos e as revisões. Só tokens; o
    movimento de crescimento é suave e some com prefers-reduced-motion (base.css); nada de confete */

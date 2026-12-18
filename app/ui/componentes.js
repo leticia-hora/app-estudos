@@ -93,6 +93,12 @@ export function vitrine(tela) {
       <div class="retorno" data-res="ainda"><p class="retorno-titulo">Ainda não.</p><p><strong>Resposta certa:</strong> 100,55 kPa</p><p>Com a água do mar, ρ = 1025 kg/m³, e não 1000.</p></div>
     </div>
     <div class="retorno" data-res="certo"><p class="retorno-titulo">Certo!</p><p>A pressão depende só da profundidade e do fluido.</p></div>
+    <h2>Levar ao Claude (3.7)</h2>
+    <details class="levar" open><summary class="botao-2">Levar ao Claude</summary>
+      <p class="nota">Copia a questão, a sua resposta e um pedido, para colar numa conversa com o Claude.</p>
+      <div class="acoes"><button type="button" class="botao-2">Explicar de outro jeito</button><button type="button" class="botao-2">Mais questões parecidas</button><button type="button" class="botao-2">Corrigir o raciocínio</button></div>
+      <p class="nota">Copiado: "Explicar de outro jeito". Cole numa conversa com o Claude.</p>
+    </details>
     <h2>Questão com figura (D43)</h2>
     <div class="card questao">
       <p class="questao-meta"><span>Lista da P1 · N4, nível de prova</span><span class="selo">verificada</span></p>

@@ -38,6 +38,7 @@ const CASCA = [
   "app/features/blocos/tela.js",
   "app/features/questoes/teste.js",
   "app/features/questoes/tela.js",
+  "app/features/questoes/prompt.js",
   "app/features/revisoes/escada.js",
   "app/features/revisoes/tela.js",
   "app/features/revisoes/pratica.js",
