@@ -10,6 +10,7 @@ import { montarUnidade } from "../features/leitor/tela.js";
 import { montarRevisoes } from "../features/revisoes/tela.js";
 import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js";
 import { montarArvore } from "../features/arvore/tela.js";
+import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
@@ -27,6 +28,8 @@ export const rotas = {
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
   componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
+  // o Cantinho do Vitor (D45): um portal para outro mundo, com a paleta própria e sem as abas (data-mundo no <body>)
+  vitor: { titulo: "Cantinho do Vitor", mundo: "vitor", montar: montarCantinho },  // #vitor/estudar e #vitor/trilha
 };
 
 // "#nome/a/b" → { nome, params: ["a", "b"] }; vazio, desconhecido ou malformado → Hoje
@@ -38,10 +41,13 @@ export function lerRota(hash) {
   return { nome: "hoje", params: [] };
 }
 
-// mostra a rota atual em `tela`, marca a aba ativa em `abas` e acompanha as trocas de hash
+// mostra a rota atual em `tela`, marca a aba ativa em `abas` e acompanha as trocas de hash. Uma rota com `mundo` troca
+// a paleta e esconde as abas (data-mundo no <body>). Sem hash, abre onde este aparelho pediu ("Abrir o app no cantinho")
 export function iniciarRotas(tela, abas) {
+  try { const inicio = localStorage.getItem(INICIO); if (!location.hash && inicio && lerRota("#" + inicio).nome !== "hoje") history.replaceState(null, "", "#" + inicio); } catch { /* sem armazenamento local */ }
   const mostrar = () => {
-    const { nome, params } = lerRota(location.hash), { titulo, texto, link, aba = nome, montar } = rotas[nome];
+    const { nome, params } = lerRota(location.hash), { titulo, texto, link, aba = nome, montar, mundo = "" } = rotas[nome];
+    if (document.body.dataset.mundo !== mundo) { if (mundo) document.body.dataset.mundo = mundo; else delete document.body.dataset.mundo; }
     if (montar) montar(tela, params);
     else tela.innerHTML = H`<p class="nota">Em construção</p><h1>${titulo}</h1><p>${texto}</p>${link && H`<p><a class="link" href="${link[0]}">${link[1]}</a></p>`}`.s;
     for (const a of abas.querySelectorAll("a")) {

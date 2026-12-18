@@ -3,6 +3,7 @@
 - `catalogos/eesc-18063.json`: as 63 disciplinas obrigatórias do currículo 18063 da Mecânica EESC, conferidas item por item com o Júpiter Web no Bloco 1 (D11).
 - `trilhas.json`: as trilhas de Aeronáutica, Softwares e Idiomas. Arquivo compartilhado: só a dona muda (Letícia).
 - Pacotes: uma pasta por disciplina ou trilha, dentro da área: `eesc/`, `aeronautica/`, `softwares/`, `idiomas/`. O nome da área é o mesmo dos dados e das cores do design.
+- `cantinhos/`: o Cantinho do Vitor (D45), uma pasta por pessoa. O formato está no fim deste arquivo.
 
 ## Formato de um pacote (fechado na 3.1; o piloto é `eesc/SEM0403/`)
 Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conteudo/<área>/<código>/`.
@@ -57,3 +58,16 @@ O `verificacao.py` de cada pacote cuida só das contas.
 - Antes de escrever um pacote: o livro do professor (D40), as provas antigas e as listas (D44), guardados numa pasta fora do projeto, e o Raio-X da disciplina, o público na issue do pacote e o completo na pasta privada do Drive (D42, link no `CLAUDE.md`). Disciplina sem Raio-X: o colega faz um (D44). Nada desse material entra no repositório.
 - Nada da Embraer. A trilha CATIA usa exemplos públicos ou acadêmicos; o que depender de documentos da Embraer vira prompt para o Copilot da empresa.
 - `indice.json` é gerado na publicação: não crie nem edite.
+
+## Formato de um cantinho (D45; o primeiro é `cantinhos/vitor/`)
+Uma pasta por pessoa, com o id dela em minúsculas como nome: `conteudo/cantinhos/<id>/`.
+
+- `cantinho.json`: `id`, `nome` ("Cantinho do Vitor"), `dono`, `frase` (a frase da biblioteca), `gato` (`nome`, que é bordado no pano da mesa, e `frases`, que aparecem quando alguém toca no gato) e `disciplinas`, uma lista de `{ codigo, arquivo }`. Por enquanto, o app abre a primeira.
+- `<CÓDIGO>.json`, uma trilha por disciplina: `codigo`, `titulo`, `curto`, `resumo`, `principio`, `consultado` (a data em que os links foram conferidos), `etapas` e `apoio`.
+  - Cada etapa tem `id`, `numero` (de 1 em diante, na ordem), `titulo`, `objetivo`, `como` (como combinar as referências) e `recursos`. Cada etapa é uma prateleira da estante.
+  - Cada recurso tem `id` (minúsculas e hífen), `tipo` (`curso`, `livro`, `site`, `pratica` ou `referencia`), `cor` (de 1 a 8, a cor da lombada: `--vit-livro-<cor>`), `titulo`, `autoria`, `url` (https; a prática pode não ter), `links` extras (`{ rotulo, url }`), `gratis`, `idioma`, `porque`, `nota` e `marcos`, cada um com `id` e `titulo`. Cada marco feito vira um livro na prateleira da etapa.
+  - O `apoio` tem recursos sem marcos, para praticar em paralelo ou consultar.
+- `fontes.md`: de onde veio cada referência, com a data, e a origem da música.
+
+Livros pagos ficam de fora: a trilha só cita o título, a edição, o link e o tema de cada capítulo ou parte, nas nossas palavras. O `testes/cantinho.test.mjs` confere o formato (ids únicos e curtos, links https, cores, etapas em ordem e os ids de registro no padrão do backup).
+

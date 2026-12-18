@@ -2,6 +2,20 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 10/12/2026 · Colega, com o Claude Code (ícone novo)
+- Feito: o ícone novo (issue #80, D34). No PR #82 saíram três propostas, com prévia numa tela de início com papel de parede claro e escuro; a Letícia escolheu a **B · Capelo**:
+  - um capelo de formatura em branco, com a borla em pêssego, sobre a cor primária;
+  - contraste do símbolo com o fundo de 5,2:1 a 6,1:1.
+  
+  O `app/ui/icones/icone.svg` mudou, e os PNG de 180, 192 e 512 px foram gerados de novo, no Chromium do Playwright. Entrou o `icone-maskable-512.png`, com o símbolo menor para caber na zona segura do Android; o `manifest` e a `CASCA` do `sw.js` apontam para ele. A pasta das propostas saiu.
+- Decisões: o PNG maskable fica num arquivo próprio, e não é mais o mesmo de 512 px.
+- Próximo passo: a Letícia confere no iPhone, nesta ordem:
+  1. toca em **Levar meus dados**;
+  2. remove o app da tela de início e adiciona de novo pelo Safari, porque o iPhone pode apagar os dados do app que sai da tela de início;
+  3. traz a cópia de volta em **Progresso → Seus dados**.
+  
+  O colega segue com a 3.3 (#37), começando pelo plano curto.
+
 ### 10/12/2026 · Colega, com o Claude Code (3.2)
 - Feito: Bloco 3.2, o leitor de unidades (issue #36).
   - **`app/features/leitor/pacote.js`**, só lógica pura: o Markdown das unidades (o pedaço do `conteudo/LEIAME.md`) vira HTML com escape; a pontuação logo depois de uma fórmula fica presa a ela, para não começar a linha seguinte. Também a ordem das unidades, "Unidade k de n" dentro do tópico e a próxima não lida.

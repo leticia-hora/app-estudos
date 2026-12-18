@@ -11,6 +11,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 CSS = (RAIZ / "app" / "ui" / "tokens.css").read_text(encoding="utf-8")
 TOK = {nome: (claro, escuro) for nome, claro, escuro in
        re.findall(r"--([\w-]+):\s*light-dark\((#[0-9A-Fa-f]{6}),\s*(#[0-9A-Fa-f]{6})\)", CSS)}
+# as cores do Cantinho do Vitor (D45) têm um valor só, o mesmo nos dois temas
+TOK.update({nome: (cor, cor) for nome, cor in re.findall(r"--(vit-[\w-]+):\s*(#[0-9A-Fa-f]{6});", CSS)})
 
 
 def luminancia(hexa):
@@ -36,6 +38,15 @@ PARES = [
     ("cor-foco", "cor-fundo", 3.0),
     # a árvore da constância (3.8): o tronco sobre o card e as folhas sobre a copa
     ("area-idiomas-texto", "cor-superficie", 3.0), ("area-softwares", "area-softwares-suave", 3.0),
+    # o Cantinho do Vitor (D45): o texto e o botão dourado sobre as superfícies de madeira escura, o foco e a borda dos campos
+    ("vit-texto", "vit-fundo", 4.5), ("vit-texto", "vit-superficie", 4.5), ("vit-texto", "vit-superficie-2", 4.5),
+    ("vit-texto", "vit-primaria-suave", 4.5), ("vit-texto-2", "vit-fundo", 4.5), ("vit-texto-2", "vit-superficie", 4.5),
+    ("vit-texto-2", "vit-superficie-2", 4.5), ("vit-texto-2", "vit-primaria-suave", 4.5), ("vit-primaria-texto", "vit-primaria", 4.5),
+    ("vit-primaria", "vit-fundo", 4.5), ("vit-primaria", "vit-superficie", 4.5), ("vit-primaria", "vit-superficie-2", 4.5),
+    ("vit-foco", "vit-fundo", 3.0), ("vit-borda", "vit-superficie", 3.0),
+    # e a cena: o nome do Nego Nei bordado no pano, o pelo branco e a coleira sobre o preto, a luz sobre a parede
+    ("vit-ouro", "vit-verde-escuro", 3.0), ("vit-gato-branco", "vit-gato", 3.0), ("vit-coleira", "vit-gato", 3.0),
+    ("vit-luz", "vit-parede", 3.0),
 ]
 for area in ("eesc", "aeronautica", "softwares", "idiomas"):
     PARES += [
