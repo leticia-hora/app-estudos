@@ -203,6 +203,7 @@ summary.linha::-webkit-details-marker { display: none; }
 .resumo-secao { display: flex; flex-direction: column; gap: var(--esp-3); }
 .resumo-secao h2 { margin-top: var(--esp-4); font-size: var(--titulo-sm); }
 .resumo-secao ul:not(.lista) { display: flex; flex-direction: column; gap: var(--esp-2); margin: 0; padding-left: var(--esp-6); }
+:is(.resumo-secao, .unidade, .questao-enunciado) li > ul { margin-top: var(--esp-2); }  /* o item dentro de outro (um nível) */
 .sei-contagem { color: var(--cor-primaria); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
 .sei-fazer { gap: var(--esp-3); font-size: var(--texto-base); }
 .sei-item { display: flex; flex-direction: column; gap: var(--esp-1); padding: var(--esp-2) var(--esp-4); border-radius: var(--raio-md); background: var(--cor-superficie); box-shadow: var(--sombra-card); }

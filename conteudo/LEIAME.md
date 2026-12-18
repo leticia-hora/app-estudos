@@ -22,7 +22,7 @@ Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conte
 - `unidades/<id>.md`: o texto da unidade. O título fica no `pacote.json`, não no arquivo. Só este pedaço de Markdown, que o leitor (`app/features/leitor/pacote.js`) entende:
   - parágrafos;
   - `## subtítulo`;
-  - listas com `- `;
+  - listas com `- `, e um nível de itens dentro de um item, com dois espaços antes: `  - `;
   - `**negrito**`;
   - fórmula na linha com `$...$` e destacada com `$$...$$`, para o KaTeX, usando a vírgula decimal `0{,}30`;
   - figura com `![descrição completa](../figuras/<nome>.svg)`, logo antes do conceito que ela mostra. A descrição é o que o leitor de tela lê.

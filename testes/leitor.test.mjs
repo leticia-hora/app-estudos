@@ -22,6 +22,9 @@ const md = markdown([
   'a < b',
   '$$',
 ].join('\r\n'));
+// um nível de lista dentro de um item (os resumos dos blocos usam)
+const aninhada = markdown(['- Fórmula $x$:', '  - **quando** a folga é fina;', '  - hipóteses.', '- Outra.', '', 'Depois.'].join('\n'));
+ok(aninhada === '<ul><li>Fórmula <span class="tex-junto"><span class="tex" data-tex="x">$x$</span>:</span><ul><li><strong>quando</strong> a folga é fina;</li><li>hipóteses.</li></ul></li><li>Outra.</li></ul>\n<p>Depois.</p>', 'markdown: um nível de itens dentro de um item, com dois espaços antes');
 ok(md.includes('<p>Um <strong>fluido</strong> escoa, com <span class="tex" data-tex="\\tau = \\mu\\,du/dy">') && md.includes('continua no mesmo parágrafo:</p>'), 'markdown: parágrafo em várias linhas, negrito e fórmula na linha');
 ok(md.includes('&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;') && !md.includes('<b>'), 'markdown: HTML do texto vira texto (escape)');
 ok(md.includes('<ul><li><strong>descendo</strong>, some <span class="tex-junto"><span class="tex" data-tex="\\gamma h">') && md.includes('<li>subindo, subtraia.</li></ul>'), 'markdown: lista logo depois do parágrafo, sem linha em branco');
