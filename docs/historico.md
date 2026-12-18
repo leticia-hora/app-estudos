@@ -2,6 +2,27 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 11/12/2026 · Colega, com o Claude Code (questão discursiva, D38)
+- Feito: o tipo de questão `discursiva`, que prepara a #38.
+  - **Por quê:** o Raio-X das seis disciplinas chegou em 11/12, nos comentários das issues dos pacotes (#38 e #50 a #54). O da SEM0403 e o da SEL0404 mostram provas dissertativas, em que parte da nota vem do método.
+  - **Formato** (`conteudo/LEIAME.md`): `tipo: "discursiva"`, sem `resposta`, com a `resolucao` como resolução-modelo e `criterios`, de 2 a 6 frases. O `ferramentas/pacote.py` confere, e o `validar_teste.py` barra os dois erros novos (27 ao todo); o `pacotes.test.mjs` compila as fórmulas dos critérios.
+  - **Teste-se:** a discursiva vai em duas fases. Primeiro, "Resolva no papel", a confiança e "Ver a resolução"; depois, a resolução-modelo e "O que a sua resolução tem?", com os critérios em caixas de marcar, e "Registrar". O retorno é "Completa!" ou "Ainda não.", com o que faltou. A tentativa grava os critérios marcados; o tempo conta até "Ver a resolução".
+  - **Testes:** a correção da discursiva (todos os critérios, sem contar repetido ou inexistente) e o selo no `teste-se.test.mjs`.
+  - **Conferido:** com uma discursiva sintética injetada na resposta do servidor, no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 78 verificações:
+    - o aviso sem confiança;
+    - o modelo escondido até "Ver a resolução", com o foco no primeiro critério;
+    - os alvos de 44 px e a largura;
+    - a tentativa completa e a incompleta gravadas.
+    
+    As 212 verificações da 3.3 continuam passando.
+- Decisões: D38. O selo "verificada" vale também para a discursiva, cujas contas da resolução-modelo o `verificacao.py` do pacote confere (C05). Sem issue própria, a pedido do colega; a Letícia confirma no merge.
+- Próximo passo: a Letícia revisa este PR. O colega segue com a #38, pelo plano revisado com o Raio-X:
+  - a força em superfície submersa no tópico 2;
+  - o escoamento potencial no cilindro;
+  - a energia com bomba e turbina no tópico 5;
+  - mais unidades em tubulações, Navier-Stokes e arrasto;
+  - N4 discursivas, que cobram as hipóteses e a equação de partida.
+
 ### 10/12/2026 · Colega, com o Claude Code (3.3)
 - Feito: Bloco 3.3, o Teste-se (issue #37).
   - **`app/features/questoes/teste.js`**, só lógica pura: lê o número digitado (vírgula, ponto e milhar), corrige a escolha pelo índice e o número pela tolerância relativa do pacote, e monta o registro da tentativa.
