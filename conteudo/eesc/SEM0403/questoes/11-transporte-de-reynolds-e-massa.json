@@ -17,6 +17,10 @@
   "id": "q32",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "vc-tanque.svg",
+   "descricao": "Tanque como volume de controle, com uma entrada em cima e uma saída embaixo"
+  },
   "enunciado": "Um tanque cilíndrico de $1\\ \\text{m}$ de diâmetro recebe $3\\ \\text{L/s}$ de água e perde $1\\ \\text{L/s}$ por um dreno. Com que rapidez o nível sobe, em mm/s?",
   "resposta": {
    "valor": 2.546,
@@ -29,6 +33,10 @@
   "id": "q33",
   "nivel": "N3",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "vc-placa.svg",
+   "descricao": "Volume de controle retangular de altura δ junto a uma placa: o ar entra com velocidade uniforme U; na saída, o perfil é linear, de zero na placa até U na altura δ; o resto sai pela fronteira de cima"
+  },
   "enunciado": "Ar entra num volume de controle retangular junto a uma placa com velocidade uniforme $U = 10\\ \\text{m/s}$ numa altura $\\delta = 2\\ \\text{cm}$. Na saída, à mesma altura, o perfil é linear, $u = U y/\\delta$, nulo na placa. O ar tem massa específica constante. Que vazão, por metro de largura, sai pela fronteira de cima do volume de controle, em m²/s?",
   "resposta": {
    "valor": 0.1,

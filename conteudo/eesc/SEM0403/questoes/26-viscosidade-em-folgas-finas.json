@@ -1,0 +1,52 @@
+[
+ {
+  "id": "q76",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "disco-filme.svg",
+   "descricao": "Disco de raio R girando com velocidade angular ω sobre um filme de óleo de espessura h, em cima de uma parede fixa."
+  },
+  "enunciado": "Um disco de $200\\ \\text{mm}$ de diâmetro gira a $500\\ \\text{rpm}$ sobre um filme de óleo de $0{,}5\\ \\text{mm}$, com $\\mu = 0{,}10\\ \\text{Pa}\\cdot\\text{s}$, apoiado numa superfície fixa. Supondo o perfil linear no filme, qual é o torque necessário para girar o disco, em $\\text{N}\\cdot\\text{m}$?",
+  "resposta": {
+   "valor": 1.645,
+   "unidade": "N·m",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A velocidade muda com o raio, $u = \\omega r$, e a tensão também: $\\tau = \\mu\\omega r/h$. Somando $dM = r\\,\\tau\\,2\\pi r\\,dr$ de $0$ a $R$, $M = \\pi\\mu\\omega R^4/(2h)$. Com $\\omega = 500 \\cdot 2\\pi/60 \\approx 52{,}36\\ \\text{rad/s}$ e $R = 0{,}1\\ \\text{m}$: $M = \\pi \\cdot 0{,}10 \\cdot 52{,}36 \\cdot 0{,}1^4/(2 \\cdot 0{,}0005) \\approx 1{,}645\\ \\text{N}\\cdot\\text{m}$."
+ },
+ {
+  "id": "q77",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "embreagem.svg",
+   "descricao": "Embreagem de dois discos iguais, de raio R, separados por um filme de óleo de espessura h. O eixo de acionamento gira com ω1, e o eixo acionado, com ω2."
+  },
+  "enunciado": "Numa embreagem, dois discos iguais de $30\\ \\text{cm}$ de diâmetro ficam separados por um filme de óleo de $1{,}5\\ \\text{mm}$, com $\\mu = 0{,}25\\ \\text{Pa}\\cdot\\text{s}$. O eixo de acionamento gira a $1800\\ \\text{rpm}$, e o eixo acionado, a $1650\\ \\text{rpm}$, no mesmo sentido. Qual é o torque transmitido, em $\\text{N}\\cdot\\text{m}$?",
+  "resposta": {
+   "valor": 2.082,
+   "unidade": "N·m",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Só a rotação relativa cisalha o óleo: $\\Delta\\omega = (1800 - 1650) \\cdot 2\\pi/60 \\approx 15{,}71\\ \\text{rad/s}$. O torque é o do disco sobre um filme, com $\\Delta\\omega$ no lugar de $\\omega$: $M = \\pi\\mu\\,\\Delta\\omega\\,R^4/(2h) = \\pi \\cdot 0{,}25 \\cdot 15{,}71 \\cdot 0{,}15^4/(2 \\cdot 0{,}0015) \\approx 2{,}08\\ \\text{N}\\cdot\\text{m}$. Usar os $1800\\ \\text{rpm}$ inteiros daria um torque 12 vezes maior."
+ },
+ {
+  "id": "q78",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "figura": {
+   "arquivo": "pistao-cilindro.svg",
+   "descricao": "Pistão de diâmetro D_p e comprimento L descendo com velocidade V dentro de um cilindro de diâmetro D_c, com a folga cheia de óleo."
+  },
+  "enunciado": "Um pistão de $5\\ \\text{N}$, com $90\\ \\text{mm}$ de diâmetro e $60\\ \\text{mm}$ de comprimento, desce com velocidade constante de $1{,}5\\ \\text{m/s}$ dentro de um cilindro de $100\\ \\text{mm}$, com óleo na folga.\n\n(a) Ache a viscosidade do óleo supondo o perfil de velocidade linear na folga.\n\n(b) Ache a viscosidade com o perfil exato da coroa, sem a hipótese linear.\n\n(c) Qual é o erro da hipótese linear? Ela é aceitável aqui?",
+  "criterios": [
+   "Escreveu as hipóteses: velocidade constante (a força do óleo equilibra o peso), regime permanente, fluido newtoniano e escoamento laminar.",
+   "Usou a folga certa, metade da diferença entre os diâmetros: $h = 5\\ \\text{mm}$.",
+   "Com o perfil linear, chegou a $\\mu = W h/(\\pi D_p L V) \\approx 0{,}982\\ \\text{Pa}\\cdot\\text{s}$.",
+   "Com o perfil da coroa, chegou a $\\mu = W\\ln(R_c/R_p)/(2\\pi L V) \\approx 0{,}932\\ \\text{Pa}\\cdot\\text{s}$.",
+   "Achou um erro de cerca de 5,5% e o explicou pela folga, que não é tão fina perto do raio."
+  ],
+  "resolucao": "**Hipóteses:** velocidade constante, então a força do óleo na lateral equilibra o peso; regime permanente; fluido newtoniano; escoamento laminar.\n\n**(a)** A folga é $h = (100 - 90)/2 = 5\\ \\text{mm}$. Com o perfil linear, $\\tau = \\mu V/h$ age na área $\\pi D_p L$: $W = \\mu\\,(V/h)\\,\\pi D_p L$, e $\\mu = W h/(\\pi D_p L V) = 5 \\cdot 0{,}005/(\\pi \\cdot 0{,}09 \\cdot 0{,}06 \\cdot 1{,}5) \\approx 0{,}982\\ \\text{Pa}\\cdot\\text{s}$.\n\n**(b)** Na coroa, $u(r) = V\\,\\ln(r/R_c)/\\ln(R_p/R_c)$, que vale $V$ no pistão e zero no cilindro. A tensão no pistão é $\\tau = \\mu V/(R_p\\ln(R_c/R_p))$, e o equilíbrio dá $\\mu = W\\ln(R_c/R_p)/(2\\pi L V) = 5\\ln(50/45)/(2\\pi \\cdot 0{,}06 \\cdot 1{,}5) \\approx 0{,}932\\ \\text{Pa}\\cdot\\text{s}$.\n\n**(c)** O erro é de cerca de 5,5%. A folga de $5\\ \\text{mm}$ é mais de um décimo do raio, e o perfil deixa de ser reta. Para estimar a viscosidade, o linear ainda serve; numa medição de laboratório, use o da coroa."
+ }
+]

@@ -17,6 +17,10 @@
   "id": "q38",
   "nivel": "N3",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "pas-movel.svg",
+   "descricao": "Jato de velocidade V e área A batendo em pás que se movem com velocidade u no sentido do jato; cada pá desvia a água de um ângulo θ em relação à direção de chegada"
+  },
   "enunciado": "Um jato de água com área $A = 0{,}002\\ \\text{m}^2$ e velocidade $25\\ \\text{m/s}$ atinge pás que se movem a $10\\ \\text{m/s}$ no mesmo sentido e devolvem o jato a $180^\\circ$, sem perdas. Considere que todo o jato é aproveitado, como numa roda com várias pás. Qual é a potência entregue às pás, em kW?",
   "resposta": {
    "valor": 15.0,
@@ -29,6 +33,10 @@
   "id": "q39",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": {
+   "arquivo": "foguete.svg",
+   "descricao": "Foguete subindo na vertical com velocidade V; os gases saem por baixo com velocidade V_e em relação a ele, o peso W aponta para baixo, e o volume de controle envolve o foguete"
+  },
   "enunciado": "Um foguete de $500\\ \\text{kg}$ parte na vertical, queimando $5\\ \\text{kg/s}$ de propelente, com os gases saindo a $1500\\ \\text{m/s}$ em relação a ele, na pressão do ambiente. Despreze o arrasto. (a) Escolha o volume de controle e escreva as hipóteses. (b) Escreva a equação do movimento. (c) Ache a aceleração na partida e depois de $20\\ \\text{s}$ de queima.",
   "criterios": [
    "Escolheu um volume de controle preso ao foguete e usou a velocidade dos gases em relação a ele.",

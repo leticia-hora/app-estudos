@@ -22,9 +22,17 @@ Menos de um centímetro, depois de um metro de placa.
 
 O atrito na placa freia o fluido da camada limite. Por quantidade de movimento num volume de controle em volta da placa, o arrasto por unidade de largura é o **déficit de quantidade de movimento** que sai:
 
-$$D = \rho \int_0^\delta u\,(U - u)\, dy$$
+$$\frac{F_{Af}}{b} = \rho \int_0^\delta u\,(U - u)\, dy$$
 
-Com o perfil de Blasius, o coeficiente de arrasto de uma placa laminar de comprimento $L$ é $C_D = 1{,}328/\sqrt{Re_L}$.
+com $b$ a largura da placa. O arrasto de atrito se escreve com um coeficiente, $F_{Af} = C_{Af}\,\dfrac{\rho U^2}{2}\, b L$ em cada face. Com o perfil de Blasius, numa placa laminar de comprimento $L$:
+
+$$C_{Af} = \frac{1{,}328}{\sqrt{Re_L}}$$
+
+Se a camada limite é turbulenta desde a borda de ataque (uma tira áspera na frente faz isso), o atrito é bem maior:
+
+$$C_{Af} = \frac{0{,}074}{Re_L^{1/5}} \qquad \text{para } Re_L \text{ até } 10^7$$
+
+Numa placa real, os primeiros centímetros são laminares e o resto é turbulento; o Hibbeler junta os dois trechos numa fórmula só, para $Re_L$ de $5 \times 10^5$ a $10^9$, e a prova costuma dar a fórmula quando é preciso.
 
 A continuidade no mesmo volume de controle mostra outra coisa: como o fluido junto à placa anda mais devagar, parte da massa que entra sai pela fronteira de cima. A camada limite empurra o escoamento para fora.
 

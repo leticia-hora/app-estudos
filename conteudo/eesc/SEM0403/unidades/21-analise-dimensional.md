@@ -21,6 +21,8 @@ O roteiro:
 - escolha $k$ **variáveis repetidas**, que juntas tenham todas as dimensões e não formem um grupo adimensional entre si (em geral, $\rho$, $V$ e um comprimento);
 - combine cada uma das outras com as repetidas, com expoentes que zerem $M$, $L$ e $T$.
 
+![Esfera de diâmetro D num escoamento uniforme de velocidade V, de um fluido com massa específica ρ e viscosidade μ. A força de arrasto F depende dessas quatro variáveis.](../figuras/esfera-variaveis.svg)
+
 **Exemplo.** O arrasto $F$ numa esfera depende do diâmetro $D$, da velocidade $V$, de $\rho$ e de $\mu$. São $n = 5$ grandezas e $k = 3$ dimensões, então $5 - 3 = 2$ grupos. Com $\rho$, $V$ e $D$ repetidas:
 
 $$\Pi_1 = \frac{F}{\rho V^2 D^2} \qquad \Pi_2 = \frac{\rho V D}{\mu} = Re$$

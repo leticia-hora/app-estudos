@@ -2,6 +2,10 @@ A segunda lei de Newton num elemento infinitesimal de fluido newtoniano, incompr
 
 ## As equações
 
+![Elemento de fluido de lados dx e dy. A pressão p age na face da esquerda, e p mais a sua variação, na da direita; a tensão de cisalhamento age nas faces de baixo e de cima, e o peso, no centro.](../figuras/elemento-tensoes.svg)
+
+No elemento, a força líquida na direção $x$ vem da diferença de pressão entre as faces, da diferença das tensões viscosas e do peso. Dividindo pelo volume do elemento e trocando as tensões pela lei de Newton da viscosidade, chega-se à equação.
+
 Na direção $x$ (as de $y$ e $z$ são iguais, trocando $u$, $\partial p/\partial x$ e $g_x$):
 
 $$\rho\left(\frac{\partial u}{\partial t} + u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} + w \frac{\partial u}{\partial z}\right) = -\frac{\partial p}{\partial x} + \rho g_x + \mu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}\right)$$

@@ -11,24 +11,24 @@ Afilar a traseira adia a separação, estreita a esteira e corta o arrasto de pr
 
 ## O coeficiente de arrasto
 
-$$F_D = C_D \frac{1}{2} \rho V^2 A$$
+$$F_A = C_A A_p \frac{\rho V^2}{2}$$
 
-com $A$ a área frontal (a projetada na direção do escoamento) e $C_D$ de tabela ou de ensaio, função de $Re$ e da forma. Valores típicos, em $Re$ de $10^4$ a $10^5$:
-- esfera: $C_D \approx 0{,}47$;
-- cilindro longo, transversal ao escoamento: $C_D \approx 1{,}2$;
-- carro de passeio: $C_D \approx 0{,}3$;
-- perfil aerodinâmico alinhado: $C_D$ abaixo de $0{,}05$.
+com $A_p$ a área projetada na direção do escoamento (a frontal) e $C_A$, o coeficiente de arrasto, de tabela ou de ensaio, função de $Re$ e da forma. Valores típicos, em $Re$ de $10^4$ a $10^5$:
+- esfera: $C_A \approx 0{,}47$;
+- cilindro longo, transversal ao escoamento: $C_A \approx 1{,}2$;
+- carro de passeio: $C_A \approx 0{,}3$;
+- perfil aerodinâmico alinhado: $C_A$ abaixo de $0{,}05$.
 
-Na esfera e no cilindro, perto de $Re \approx 3 \times 10^5$ a camada limite vira turbulenta antes de separar, a esteira encolhe e o $C_D$ cai de repente: é a **crise do arrasto**.
+Na esfera e no cilindro, perto de $Re \approx 3 \times 10^5$ a camada limite vira turbulenta antes de separar, a esteira encolhe e o $C_A$ cai de repente: é a **crise do arrasto**.
 
 ## Potência
 
-A potência para vencer o arrasto é a força vezes a velocidade do corpo: $P = F_D V$. Como $F_D$ cresce com $V^2$, a potência cresce com $V^3$.
+A potência para vencer o arrasto é a força vezes a velocidade do corpo: $P = F_A V$. Como $F_A$ cresce com $V^2$, a potência cresce com $V^3$.
 
-**Exemplo.** Um carro com $C_D = 0{,}3$ e $A = 2\ \text{m}^2$ a $30\ \text{m/s}$ no ar parado ($\rho = 1{,}2\ \text{kg/m}^3$):
+**Exemplo.** Um carro com $C_A = 0{,}3$ e $A_p = 2\ \text{m}^2$ a $30\ \text{m/s}$ no ar parado ($\rho = 1{,}2\ \text{kg/m}^3$):
 
-$$F_D = 0{,}3 \cdot 0{,}5 \cdot 1{,}2 \cdot 30^2 \cdot 2 = 324\ \text{N} \qquad P = 324 \cdot 30 = 9720\ \text{W}$$
+$$F_A = 0{,}3 \cdot 0{,}5 \cdot 1{,}2 \cdot 30^2 \cdot 2 = 324\ \text{N} \qquad P = 324 \cdot 30 = 9720\ \text{W}$$
 
 ## A armadilha do vento
 
-Com vento contra, a **força** usa a velocidade do carro **em relação ao ar**; a **potência** usa a velocidade **em relação ao chão**, porque é nela que o motor empurra. Com $10\ \text{m/s}$ de vento contra, o mesmo carro sente o ar a $40\ \text{m/s}$: $F_D = 576\ \text{N}$, e a potência vai a $576 \cdot 30 = 17\,280\ \text{W}$.
+Com vento contra, a **força** usa a velocidade do carro **em relação ao ar**; a **potência** usa a velocidade **em relação ao chão**, porque é nela que o motor empurra. Com $10\ \text{m/s}$ de vento contra, o mesmo carro sente o ar a $40\ \text{m/s}$: $F_A = 576\ \text{N}$, e a potência vai a $576 \cdot 30 = 17\,280\ \text{W}$.

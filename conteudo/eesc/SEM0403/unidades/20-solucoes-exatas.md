@@ -34,8 +34,8 @@ A vazão cresce com a quarta potência do raio: dobrar o diâmetro multiplica a 
 
 ![Um filme de líquido de espessura h escorre por um plano inclinado de um ângulo theta. O eixo x segue o plano, para baixo, e o eixo y é perpendicular a ele. O perfil de velocidade é zero na parede e máximo na superfície livre, onde a tensão é nula.](../figuras/filme.svg)
 
-Num plano inclinado de $\theta$, com o eixo $x$ ao longo do plano, quem empurra é o peso: $\mu\, d^2u/dy^2 = -\rho g \sin\theta$. As condições são $u(0) = 0$ na parede e $du/dy = 0$ na superfície livre, $y = h$:
+Num plano inclinado de $\theta$, com o eixo $x$ ao longo do plano, quem empurra é o peso: $\mu\, d^2u/dy^2 = -\rho g \operatorname{sen}\theta$. As condições são $u(0) = 0$ na parede e $du/dy = 0$ na superfície livre, $y = h$:
 
-$$u = \frac{\rho g \sin\theta}{\mu}\left(h y - \frac{y^2}{2}\right)$$
+$$u = \frac{\rho g \operatorname{sen}\theta}{\mu}\left(h y - \frac{y^2}{2}\right)$$
 
-A velocidade máxima fica na superfície, $\rho g \sin\theta\, h^2/2\mu$, e a vazão por unidade de largura é $\rho g \sin\theta\, h^3/3\mu$.
+A velocidade máxima fica na superfície, $\rho g \operatorname{sen}\theta\, h^2/2\mu$, e a vazão por unidade de largura é $\rho g \operatorname{sen}\theta\, h^3/3\mu$.

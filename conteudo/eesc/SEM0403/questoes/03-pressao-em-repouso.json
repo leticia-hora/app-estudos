@@ -3,6 +3,7 @@
   "id": "q08",
   "nivel": "N1",
   "tipo": "escolha",
+  "figura": { "arquivo": "recipientes.svg", "descricao": "Três recipientes abertos, um largo, um estreito e um em funil, com água até a mesma altura h; os pontos do fundo estão marcados" },
   "enunciado": "Três recipientes abertos têm formatos diferentes (um largo, um estreito e um em funil), e os três têm água até a mesma altura. Como se comparam as pressões no fundo?",
   "alternativas": [
    "É maior no recipiente largo, que tem mais água.",
@@ -25,7 +26,8 @@
   "id": "q10",
   "nivel": "N3",
   "tipo": "numero",
-  "enunciado": "Um tanque aberto tem $3\\ \\text{m}$ de água e, por cima dela, uma camada de $2\\ \\text{m}$ de óleo com $SG = 0{,}8$. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, qual é a pressão manométrica no fundo, em kPa?",
+  "figura": { "arquivo": "tanque-camadas.svg", "descricao": "Tanque aberto com 3 m de água no fundo e, por cima, 2 m de óleo de densidade relativa 0,8; a pressão é pedida no fundo" },
+  "enunciado": "Um tanque aberto tem $3\\ \\text{m}$ de água e, por cima dela, uma camada de $2\\ \\text{m}$ de óleo com $S = 0{,}8$. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, qual é a pressão manométrica no fundo, em kPa?",
   "resposta": { "valor": 45.126, "unidade": "kPa", "tolerancia": 0.02 },
   "resolucao": "Desça camada por camada, somando $\\gamma h$ de cada fluido: $p = 0{,}8 \\cdot 9810 \\cdot 2 + 9810 \\cdot 3 = 15\\,696 + 29\\,430 = 45\\,126\\ \\text{Pa} \\approx 45{,}1\\ \\text{kPa}$. Usar $5\\ \\text{m}$ de água daria $49{,}1\\ \\text{kPa}$, um erro comum."
  }
