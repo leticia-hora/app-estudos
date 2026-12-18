@@ -29,7 +29,11 @@
   "id": "q21",
   "nivel": "N4",
   "tipo": "discursiva",
-  "enunciado": "Um Venturi com entrada de $150\\ \\text{mm}$ e garganta de $75\\ \\text{mm}$ mede a vazão de água. Um manômetro em U com mercúrio ($SG = 13{,}6$) liga a entrada à garganta e mostra um desnível de $0{,}2\\ \\text{m}$; acima do mercúrio, os dois ramos estão cheios de água. (a) Escreva as hipóteses e as equações de partida. (b) Ache a diferença de pressão entre a entrada e a garganta. (c) Ache a vazão, em L/s. Use $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$.",
+  "figura": {
+   "arquivo": "venturi.svg",
+   "descricao": "Medidor Venturi com um manômetro em U entre a entrada larga e a garganta estreita"
+  },
+  "enunciado": "Um Venturi com entrada de $150\\ \\text{mm}$ e garganta de $75\\ \\text{mm}$ mede a vazão de água. Um manômetro em U com mercúrio ($S = 13{,}6$) liga a entrada à garganta e mostra um desnível de $0{,}2\\ \\text{m}$; acima do mercúrio, os dois ramos estão cheios de água. (a) Escreva as hipóteses e as equações de partida. (b) Ache a diferença de pressão entre a entrada e a garganta. (c) Ache a vazão, em L/s. Use $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$.",
   "criterios": [
    "Escreveu as hipóteses de Bernoulli: regime permanente, incompressível, sem atrito, ao longo de uma linha de corrente.",
    "Partiu de Bernoulli entre a entrada e a garganta, com a continuidade $V_1 A_1 = V_2 A_2$.",

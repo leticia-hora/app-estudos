@@ -17,6 +17,10 @@
   "id": "q68",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "camada-limite.svg",
+   "descricao": "Camada limite numa placa plana: laminar, transição e turbulenta"
+  },
   "enunciado": "Ar a $3\\ \\text{m/s}$ ($\\nu = 1{,}5 \\times 10^{-5}\\ \\text{m}^2/\\text{s}$) passa por uma placa plana alinhada. Qual é a espessura da camada limite a $0{,}5\\ \\text{m}$ da borda de ataque, em mm?",
   "resposta": {
    "valor": 7.906,
@@ -29,6 +33,10 @@
   "id": "q69",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": {
+   "arquivo": "vc-placa.svg",
+   "descricao": "Volume de controle retangular de altura δ junto a uma placa: o ar entra com velocidade uniforme U; na saída, o perfil é linear, de zero na placa até U na altura δ; o resto sai pela fronteira de cima"
+  },
   "enunciado": "Ar ($\\rho = 1{,}2\\ \\text{kg/m}^3$) chega a uma placa plana com velocidade uniforme $U = 10\\ \\text{m/s}$. No fim da placa, a camada limite tem $\\delta = 5\\ \\text{mm}$, e o perfil é aproximado por $u = U y/\\delta$. Use um volume de controle retangular de altura $\\delta$ em volta da placa. (a) Escreva as hipóteses. (b) Pela continuidade, ache a vazão mássica que sai pela fronteira de cima, por metro de largura. (c) Pela quantidade de movimento, ache o arrasto na placa (um lado), por metro de largura.",
   "criterios": [
    "Escreveu as hipóteses: permanente, incompressível, pressão uniforme no volume de controle (fora da camada limite vale $U$ constante).",

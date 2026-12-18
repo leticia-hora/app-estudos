@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" role="img" aria-labelledby="t">
+ <title id="t">Placa lisa de comprimento L rebocada com velocidade U na água, com a camada limite turbulenta desde a borda de ataque nas duas faces</title>
+ <line x1="14" y1="40" x2="52" y2="40" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round"/>
+ <polyline points="46.6,42.6 52,40 46.6,37.4" fill="none" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <line x1="14" y1="70" x2="52" y2="70" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round"/>
+ <polyline points="46.6,72.6 52,70 46.6,67.4" fill="none" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <line x1="14" y1="120" x2="52" y2="120" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round"/>
+ <polyline points="46.6,122.6 52,120 46.6,117.4" fill="none" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <line x1="14" y1="150" x2="52" y2="150" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round"/>
+ <polyline points="46.6,152.6 52,150 46.6,147.4" fill="none" stroke="var(--area-eesc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="20" y="104" font-size="14" font-family="inherit" fill="var(--area-eesc)">U</text>
+ <path d="M70 95 Q160 74 290 64" fill="none" stroke="var(--area-eesc)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+ <path d="M70 99 Q160 120 290 130" fill="none" stroke="var(--area-eesc)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+ <polygon points="70,95 290,64 290,94" fill="var(--area-eesc-suave)" stroke-linejoin="round"/>
+ <polygon points="70,99 290,130 290,100" fill="var(--area-eesc-suave)" stroke-linejoin="round"/>
+ <rect x="70" y="94" width="220" height="6" fill="currentColor" fill-opacity="0.14"/>
+ <rect x="70" y="94" width="220" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <text x="214" y="60" font-size="11" font-family="inherit" fill="currentColor" text-anchor="middle">camada limite turbulenta</text>
+ <line x1="70" y1="172" x2="290" y2="172" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="70" y1="167" x2="70" y2="177" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="290" y1="167" x2="290" y2="177" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="180" y="166" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">L</text>
+</svg>

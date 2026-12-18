@@ -10,26 +10,26 @@ com $h$ a entalpia, $\dot Q$ o calor que entra e $\dot W_{\text{eixo}}$ o trabal
 
 ## A forma em cargas
 
-![Uma bomba leva água de um reservatório baixo, ponto 1 na superfície, para um reservatório alto, ponto 2 na superfície, uma altura Delta z acima. A tubulação tem perdas h_L. A bomba fornece a carga h_b.](../figuras/bomba.svg)
+![Uma bomba leva água de um reservatório baixo, ponto 1 na superfície, para um reservatório alto, ponto 2 na superfície, uma altura Delta z acima. A tubulação tem perdas h_L. A bomba fornece a carga h_{\text{bomba}}.](../figuras/bomba.svg)
 
 Para um líquido, dividindo tudo por $\dot m g$:
 
-$$\frac{p_1}{\gamma} + \frac{V_1^2}{2g} + z_1 + h_b = \frac{p_2}{\gamma} + \frac{V_2^2}{2g} + z_2 + h_t + h_L$$
+$$\frac{p_1}{\gamma} + \frac{V_1^2}{2g} + z_1 + h_{\text{bomba}} = \frac{p_2}{\gamma} + \frac{V_2^2}{2g} + z_2 + h_{\text{turb}} + h_L$$
 
-- $h_b$: a carga que a bomba entrega ao fluido;
-- $h_t$: a carga que a turbina tira do fluido;
+- $h_{\text{bomba}}$: a carga que a bomba entrega ao fluido;
+- $h_{\text{turb}}$: a carga que a turbina tira do fluido;
 - $h_L$: a **perda de carga**, a energia mecânica que o atrito vira calor (tópico 6).
 
 Sem bomba, turbina e perdas, sobra Bernoulli.
 
 ## Potência e rendimento
 
-A potência que o fluido recebe ou entrega é $\gamma Q h$. O rendimento $\eta$ entra de um jeito na bomba e de outro na turbina:
-- **bomba:** o motor entrega mais do que o fluido recebe, $\dot W_{\text{eixo}} = \gamma Q h_b/\eta$;
-- **turbina:** o eixo recebe menos do que o fluido entrega, $\dot W_{\text{eixo}} = \eta\, \gamma Q h_t$.
+A potência que o fluido recebe ou entrega é $\gamma Q h$. O rendimento $\eta$ entra de um jeito na bomba e de outro na turbina (o Hibbeler escreve o rendimento como $\varepsilon$; aqui fica $\eta$, porque $\varepsilon$ é a rugosidade nos tubos):
+- **bomba:** o motor entrega mais do que o fluido recebe, $\dot W_{\text{eixo}} = \gamma Q h_{\text{bomba}}/\eta$;
+- **turbina:** o eixo recebe menos do que o fluido entrega, $\dot W_{\text{eixo}} = \eta\, \gamma Q h_{\text{turb}}$.
 
 Trocar os dois é uma armadilha clássica de prova.
 
-**Exemplo.** Uma bomba leva $0{,}02\ \text{m}^3/\text{s}$ de água a um reservatório $30\ \text{m}$ acima, com $5\ \text{m}$ de perdas. Entre as duas superfícies livres, a pressão e a velocidade se cancelam, e $h_b = 30 + 5 = 35\ \text{m}$. A potência entregue ao fluido é $9810 \cdot 0{,}02 \cdot 35 = 6867\ \text{W}$; com $\eta = 0{,}75$, o motor precisa de
+**Exemplo.** Uma bomba leva $0{,}02\ \text{m}^3/\text{s}$ de água a um reservatório $30\ \text{m}$ acima, com $5\ \text{m}$ de perdas. Entre as duas superfícies livres, a pressão e a velocidade se cancelam, e $h_{\text{bomba}} = 30 + 5 = 35\ \text{m}$. A potência entregue ao fluido é $9810 \cdot 0{,}02 \cdot 35 = 6867\ \text{W}$; com $\eta = 0{,}75$, o motor precisa de
 
 $$\dot W_{\text{eixo}} = \frac{6867}{0{,}75} = 9156\ \text{W} \approx 9{,}16\ \text{kW}$$

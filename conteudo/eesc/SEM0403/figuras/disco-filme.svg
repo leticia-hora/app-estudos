@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Disco de raio R girando com velocidade angular ω sobre um filme de óleo de espessura h, em cima de uma parede fixa; um anel de raio r e largura dr mostra onde a tensão é calculada</title>
+ <line x1="30" y1="172" x2="290" y2="172" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+ <line x1="34" y1="172" x2="28" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="43" y1="172" x2="37" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="52" y1="172" x2="46" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="61" y1="172" x2="55" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="70" y1="172" x2="64" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="79" y1="172" x2="73" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="88" y1="172" x2="82" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="97" y1="172" x2="91" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="106" y1="172" x2="100" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="115" y1="172" x2="109" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="124" y1="172" x2="118" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="133" y1="172" x2="127" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="142" y1="172" x2="136" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="151" y1="172" x2="145" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="160" y1="172" x2="154" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="169" y1="172" x2="163" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="178" y1="172" x2="172" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="187" y1="172" x2="181" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="196" y1="172" x2="190" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="205" y1="172" x2="199" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="214" y1="172" x2="208" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="223" y1="172" x2="217" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="232" y1="172" x2="226" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="241" y1="172" x2="235" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="250" y1="172" x2="244" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="259" y1="172" x2="253" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="268" y1="172" x2="262" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="277" y1="172" x2="271" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="286" y1="172" x2="280" y2="179" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <rect x="60" y="157" width="200" height="15" fill="var(--area-eesc-suave)"/>
+ <rect x="60" y="143" width="200" height="14" fill="currentColor" fill-opacity="0.14"/>
+ <rect x="60" y="143" width="200" height="14" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="152" y="40" width="16" height="103" fill="currentColor" fill-opacity="0.14"/>
+ <rect x="152" y="40" width="16" height="103" fill="none" stroke="currentColor" stroke-width="2"/>
+ <path d="M 131.8 68.9 L 130.4 70.6 L 130.0 72.3 L 130.8 74.0 L 132.6 75.7 L 135.4 77.2 L 139.2 78.5 L 143.7 79.5 L 148.8 80.3 L 154.3 80.8 L 160.0 81.0 L 165.7 80.8 L 171.2 80.3 L 176.3 79.5 L 180.8 78.5 L 184.6 77.2 L 187.4 75.7 L 189.2 74.0 L 190.0 72.3 L 189.6 70.6 L 188.2 68.9" fill="none" stroke="var(--area-eesc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ <line x1="189.631" y1="70.5921" x2="188.191" y2="68.9218" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round"/>
+ <polyline points="195.5,72.1 188.191,68.9218 190.3,76.6" fill="none" stroke="var(--area-eesc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="196" y="70" font-size="14" font-family="inherit" fill="var(--area-eesc)">ω</text>
+ <line x1="206" y1="143" x2="206" y2="172" stroke="var(--area-eesc)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <line x1="218" y1="143" x2="218" y2="172" stroke="var(--area-eesc)" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <text x="212" y="136" font-size="12" font-family="inherit" fill="var(--area-eesc)" text-anchor="middle">dr</text>
+ <line x1="160" y1="125" x2="260" y2="125" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="160" y1="120" x2="160" y2="130" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="260" y1="120" x2="260" y2="130" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="210" y="119" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">R</text>
+ <line x1="160" y1="192" x2="206" y2="192" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="160" y1="187" x2="160" y2="197" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="206" y1="187" x2="206" y2="197" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="183" y="186" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">r</text>
+ <line x1="278" y1="157" x2="278" y2="172" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="283" y1="157" x2="273" y2="157" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="283" y1="172" x2="273" y2="172" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="290" y="169.5" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">h</text>
+ <text x="36" y="166" font-size="12" font-family="inherit" fill="currentColor">óleo</text>
+</svg>

@@ -14,6 +14,10 @@ Ela vale com quatro **hipóteses**, que a prova pede por escrito:
 
 Dividindo tudo por $\rho g$, cada termo vira uma altura (a **carga**, em metros): carga de pressão $p/\gamma$, carga de velocidade $V^2/2g$ e carga de elevação $z$. A soma, a carga total, é constante.
 
+![Água sai de um reservatório por um tubo horizontal que se estreita. A linha de energia fica no nível da superfície. Nos tubos piezométricos, a água sobe até a linha piezométrica, que desce onde o tubo estreita e a velocidade cresce. No ponto 2, a carga total se divide em V²/2g, p/γ e z.](../figuras/linha-de-energia.svg)
+
+Desenhada, a carga total é a **linha de energia**: sem atrito, ela fica na altura da superfície do reservatório. Um tubo piezométrico mostra só $p/\gamma + z$, a **linha piezométrica**. A distância entre as duas é $V^2/2g$: onde o tubo estreita e a velocidade cresce, a pressão cai.
+
 ## Pressões estática, dinâmica e de estagnação
 
 - **Estática**, $p$: a que um sensor sente andando junto com o fluido.

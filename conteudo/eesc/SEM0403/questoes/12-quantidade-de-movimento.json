@@ -17,6 +17,10 @@
   "id": "q35",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "jato-placa.svg",
+   "descricao": "Jato horizontal contra uma placa vertical fixa, com o volume de controle em volta"
+  },
   "enunciado": "Um jato de água de $3\\ \\text{cm}$ de diâmetro, a $15\\ \\text{m/s}$, bate numa placa vertical fixa e se espalha na vertical. Qual é a força do jato sobre a placa, em N?",
   "resposta": {
    "valor": 159.04,
@@ -29,6 +33,10 @@
   "id": "q36",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": {
+   "arquivo": "curva-90.svg",
+   "descricao": "Curva de 90 graus num plano horizontal, vista de cima: a água entra na seção 1 no sentido +x e sai na seção 2 no sentido +y; as pressões agem nas seções, e o suporte faz as forças R_x e R_y"
+  },
   "enunciado": "Uma curva de $90^\\circ$ num plano horizontal liga dois tubos de $10\\ \\text{cm}$ de diâmetro e leva $0{,}03\\ \\text{m}^3/\\text{s}$ de água. A água entra no sentido $+x$ e sai no sentido $+y$, com pressão manométrica de $200\\ \\text{kPa}$ na entrada e na saída (despreze as perdas). (a) Escreva as hipóteses e desenhe o volume de controle. (b) Ache as componentes da força que o suporte faz sobre a curva. (c) Ache o módulo.",
   "criterios": [
    "Escreveu as hipóteses: regime permanente, incompressível, velocidade uniforme nas seções, peso fora do plano horizontal.",

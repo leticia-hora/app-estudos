@@ -11,7 +11,8 @@
   "id": "q12",
   "nivel": "N4",
   "tipo": "numero",
-  "enunciado": "Um manômetro diferencial liga o tubo A, com água, ao tubo B, com óleo de $SG = 0{,}9$. Saindo de A, desce-se $0{,}30\\ \\text{m}$ em água até o mercúrio ($SG = 13{,}6$). Do outro lado, o mercúrio sobe $0{,}20\\ \\text{m}$, e depois o óleo sobe mais $0{,}40\\ \\text{m}$ até B. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, quanto vale $p_A - p_B$, em kPa?",
+  "figura": { "arquivo": "manometro-diferencial.svg", "descricao": "Manômetro diferencial: do tubo A, com água, desce-se 0,30 m em água até o mercúrio; do outro lado, o mercúrio sobe 0,20 m e o óleo sobe mais 0,40 m até o tubo B" },
+  "enunciado": "Um manômetro diferencial liga o tubo A, com água, ao tubo B, com óleo de $S = 0{,}9$. Saindo de A, desce-se $0{,}30\\ \\text{m}$ em água até o mercúrio ($S = 13{,}6$). Do outro lado, o mercúrio sobe $0{,}20\\ \\text{m}$, e depois o óleo sobe mais $0{,}40\\ \\text{m}$ até B. Com $\\gamma_{\\text{água}} = 9810\\ \\text{N/m}^3$, quanto vale $p_A - p_B$, em kPa?",
   "resposta": { "valor": 27.27, "unidade": "kPa", "tolerancia": 0.02 },
   "resolucao": "Pela regra de caminhada, de A até B: $p_A + \\gamma_{\\text{água}}(0{,}30) - \\gamma_{\\text{Hg}}(0{,}20) - \\gamma_{\\text{óleo}}(0{,}40) = p_B$. Então $p_A - p_B = 9810\\,(13{,}6 \\cdot 0{,}20 + 0{,}9 \\cdot 0{,}40 - 0{,}30) = 9810 \\cdot 2{,}78 \\approx 27\\,272\\ \\text{Pa} \\approx 27{,}3\\ \\text{kPa}$. O sinal positivo diz que A está a uma pressão maior que B."
  }

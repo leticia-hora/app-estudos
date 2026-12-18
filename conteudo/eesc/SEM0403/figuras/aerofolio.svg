@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
- <title id="t">Aerofólio com ângulo de ataque, sustentação e arrasto</title>
+ <title id="t">Aerofólio de corda c com ângulo de ataque α: a sustentação F_S é perpendicular à velocidade V, e o arrasto F_A é paralelo a ela</title>
  <g transform="rotate(-10 150 120)">
   <path d="M 70 120 C 70 104 95 96 130 98 C 180 101 225 112 250 120 C 225 124 180 128 130 128 C 95 128 70 130 70 120 Z" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
   <line x1="70" y1="120" x2="250" y2="120" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
@@ -13,8 +13,8 @@
  <path d="M 110 134 A 50 50 0 0 1 112 125" fill="none" stroke="currentColor" stroke-width="1.2"/>
  <g fill="currentColor" font-size="14" font-family="inherit">
   <text x="14" y="152">V</text>
-  <text x="162" y="46">L</text>
-  <text x="290" y="80">D</text>
+  <text x="162" y="46">F<tspan baseline-shift="sub" font-size="10">S</tspan></text>
+  <text x="284" y="80">F<tspan baseline-shift="sub" font-size="10">A</tspan></text>
   <text x="116" y="150">α</text>
   <text x="196" y="78">c</text>
  </g>

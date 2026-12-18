@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.9, os blocos de prova (#92), e em seguida a SEM0403 em blocos (#93)
+Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.9, os blocos de prova (#92), e a SEM0403 em blocos, revista com o Hibbeler (#93), entraram no app em 18/12
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -19,10 +19,11 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.9, os
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
 - Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
 - **D40 a D44 (13/12):** a teoria, os resumos e as questões de cada pacote saem do livro do professor, que o colega anexa no Claude dele, numa pasta fora do projeto. Ele anexa também as provas antigas e as listas e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base (D44). Cada pacote ganha blocos de prova, com um resumo em lista e uma lista de questões no fim de cada bloco (3.9, #92). A SEM0403 é revista com o Hibbeler antes dos próximos pacotes (#93). Os Raio-X completos ficam numa pasta privada do Drive da Letícia, compartilhada com o colega, com o link no `CLAUDE.md` (D42). Toda questão que dependa de uma geometria, de um sistema ou de um gráfico ganha figura (D43).
-- **Blocos de prova (3.9, #92, D41 e D43, em revisão):** o pacote ganha os blocos (P1, P2, P3) no `pacote.json`, e cada bloco, um resumo (`blocos/<id>.md`) e questões só dele (`blocos/<id>.json`), que juntam assuntos como a prova. Na página da disciplina, a Teoria vem agrupada por bloco, com "Resumo da P1" e "Lista da P1" no fim de cada um; a última unidade de um bloco termina com o card "Fim da P1". O resumo (`#resumo/<CÓDIGO>/<bloco>`) traz o que cai na prova, os conceitos-chave, as fórmulas com quando usar e as hipóteses, as armadilhas e o "Sei fazer?", cujas marcas ficam na loja `checklist` (banco na versão 5), que vai junto em "Levar meus dados". A lista (`#lista/<CÓDIGO>/<bloco>`) mistura as questões N3 e N4 das unidades e as do bloco, 6 de cada vez, e as tentativas entram na escada das Revisões. Toda questão pode ter figura (D43), que aparece no Teste-se, nas Revisões, na prática, na lista e no caderno de erros. A validação confere os blocos, os resumos e as figuras. Um pacote sem blocos abre como antes.
+- **Blocos de prova (3.9, #92, D41 e D43, PR #97, no ar desde 18/12):** o pacote ganha os blocos (P1, P2, P3) no `pacote.json`, e cada bloco, um resumo (`blocos/<id>.md`) e questões só dele (`blocos/<id>.json`), que juntam assuntos como a prova. Na página da disciplina, a Teoria vem agrupada por bloco, com "Resumo da P1" e "Lista da P1" no fim de cada um; a última unidade de um bloco termina com o card "Fim da P1". O resumo (`#resumo/<CÓDIGO>/<bloco>`) traz o que cai na prova, os conceitos-chave, as fórmulas com quando usar e as hipóteses, as armadilhas e o "Sei fazer?", cujas marcas ficam na loja `checklist` (banco na versão 5), que vai junto em "Levar meus dados". A lista (`#lista/<CÓDIGO>/<bloco>`) mistura as questões N3 e N4 das unidades e as do bloco, 6 de cada vez, e as tentativas entram na escada das Revisões. Toda questão pode ter figura (D43), que aparece no Teste-se, nas Revisões, na prática, na lista e no caderno de erros. A validação confere os blocos, os resumos e as figuras. Um pacote sem blocos abre como antes.
+- **SEM0403 em blocos (#93, PR #98, no ar desde 18/12):** a SEM0403 revista com o Hibbeler e organizada em blocos, a partir do acervo da disciplina que a Letícia trouxe: P1 (tópicos 1 a 3), P2 (4 e 5) e P3 (6 a 9), cada um com resumo e lista. Ganhou a unidade 26, de viscosidade em folgas finas, e 24 questões (q76 a q99, 21 delas só dos blocos), e passou a ter 26 unidades, 99 questões (21 discursivas) e 56 figuras, com figura em toda questão que depende de uma geometria, de um sistema ou de um gráfico (D43). A notação, as definições e as convenções seguem o livro, menos o rendimento, que continua $\eta$. O Raio-X da disciplina ganhou a edição 2, feita sobre o acervo maior: o completo na pasta do Drive (D42) e o público na #38.
 - **Cantinho do Vitor (D45, #95, PR #96, aprovado pelo Vitor em 17/12):** a área do Vitor, em que se entra pelo card "Cantinho do Vitor" em **Estudar**, como por um portal: a paleta muda e as abas somem. É uma biblioteca em pixel art, à noite, com o Nego Nei, preto e branco, dormindo sobre um livro aberto, com a coleira de plaquinha dourada e o nome bordado no pano da mesa; atrás dele, a estante, com uma prateleira por etapa e um livro por marco feito. A trilha de Estruturas de Dados e POO tem quatro etapas, com as referências do roteiro da Letícia e 91 marcos; o cronômetro do cantinho guarda as sessões como volumes; a música é gerada pelo app (lo-fi, Bach, noturno para flauta, bossa, chuva, lareira e ruído marrom). Os dados ficam na loja `cantinho` (banco na versão 4), fora da constância, da árvore e do Progresso. O cantinho é do Vitor: mudanças no Nego Nei, nas músicas ou na trilha entram por PR, como o resto do app.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
-- Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
+- Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38 e revisto com o Hibbeler na #93: os 9 tópicos da ementa em 26 unidades, organizadas em três blocos de prova, 99 questões de N1 a N4 (21 discursivas, calibradas pelo Raio-X), 56 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -36,10 +37,11 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.9, os
 5. Confirmar no Moodle o livro que o professor usa quando a issue do pacote pedir (por ora, a SEL0404, #52: o Chapman das aulas ou o Fitzgerald do programa) e contar ao Claude do Projeto quem é o professor da sua turma em cada disciplina do semestre seguinte, porque várias têm duas linhas de provas.
 6. Salvar na pasta "2026-2 · semestre atual" do Drive (Raio-X da Letícia) os PDFs das conversas anteriores do Projeto, que o índice da pasta lista com o link de cada conversa (D42).
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
+8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore e os blocos. A 3.9 (#92) e a SEM0403 em blocos (#93) foram feitas pelo Claude do Projeto, a pedido da Letícia, com o acervo do professor; os PRs chegam para a sua revisão.
+1. #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore e os blocos. A 3.9 (#92) e a SEM0403 em blocos (#93) foram feitas pelo Claude do Projeto, a pedido da Letícia, com o acervo do professor, e estão no ar desde 18/12 (você aprovou os PRs #97 e #98). Os próximos pacotes (#50 a #54) usam o mesmo formato de blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -59,6 +61,43 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.9, os
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (SEM0403 em blocos, #93)
+- Feito: a #93, a SEM0403 revista com o Hibbeler e organizada em blocos de prova, a partir do acervo da disciplina que a Letícia trouxe (provas, listas e testes antigos, o livro e a playlist das aulas).
+  - **Raio-X, edição 2:** feito sobre o acervo maior; o completo na pasta do Drive (D42), com o índice e o texto para o Claude atualizados, e o público na #38.
+  - **Blocos** no `pacote.json`: P1 (tópicos 1 a 3), P2 (4 e 5) e P3 (6 a 9). Os resumos `blocos/p1.md` a `p3.md` seguem o Raio-X; as listas `blocos/p1.json` a `p3.json` têm 21 questões novas (q79 a q99), que juntam assuntos como a prova, 6 delas discursivas.
+  - **Unidade 26**, viscosidade em folgas finas (pistão, mancal, disco, embreagem e cone e placa), no tópico 1, com as questões q76 a q78: o Raio-X mostra esse assunto em todas as P1.
+  - **Notação do livro:**
+    - $S$ para a densidade relativa;
+    - $\bar h$, $\bar y$, $\bar I_x$ e o centro de pressão $P$;
+    - $h_{\text{bomba}}$ e $h_{\text{turb}}$, e $V_{f/sc}$ no volume de controle móvel;
+    - $F_A$ e $C_A$ de arrasto, $F_S$ e $C_S$ de sustentação, $A_p$ e $C_{Af}$;
+    - $M$ para o torque, e sen e tg.
+
+    O rendimento continua $\eta$ (o livro escreve $\varepsilon$, que no pacote é a rugosidade); a unidade 14 e o resumo da P2 avisam.
+  - **Unidades revistas:**
+    - 13: a série de pás, a potência máxima e a velocidade no fim da queima do foguete;
+    - 23: o atrito numa placa com a camada limite turbulenta;
+    - 02, 06 e 19: os nomes no livro, as linhas de energia e piezométrica e o elemento de fluido;
+    - 24 e 25: a notação do arrasto e da sustentação.
+  - **Figuras (D43):** 38 novas, 56 ao todo. Ganharam figura as 32 questões das unidades que dependiam de uma geometria, de um sistema ou de um gráfico, as questões dos blocos que pedem figura e as 5 unidades que estavam sem. Os rótulos das figuras antigas seguem a notação nova.
+  - **Leitor:** um nível de lista dentro de um item, para o resumo mostrar, em cada fórmula, quando usar e as hipóteses. Entrou no #97, que é a base desta branch.
+  - **`verificacao.py`:** lê também as questões dos blocos. Confere no SymPy as fórmulas da unidade 26 (com o perfil da coroa resolvido), das pás, do foguete e do viscosímetro de cilindros, as fórmulas escritas nos resumos e as respostas novas: 140 contas escritas, 52 respostas numéricas e 21 discursivas.
+  - **`fontes.md`:** a edição do Hibbeler, a seção de cada unidade, a notação e os blocos.
+  - **Varredura:** ganhou a unidade 26, os resumos da P1 e da P3 e a lista da P2.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px:
+    - as 26 unidades e as 51 questões das listas com as figuras desenhadas, as fórmulas sem erro e nenhuma rolagem lateral (nos resumos e nas listas, também a 320 px);
+    - uma questão da P1 respondida, gravada como `bloco-p1` com origem `lista`;
+    - offline, depois da primeira visita à disciplina, os resumos, as listas e a unidade 26 abrem com as figuras.
+
+    A validação, o contraste, o teste do validador e todos os testes passam. A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+- Decisões:
+  - A ordem dos tópicos segue o programa e as provas (Bernoulli na P1), e não a do livro (Bernoulli no cap. 5).
+  - O rendimento continua $\eta$.
+  - Couette entre cilindros e as duas camadas entre placas, que o Raio-X mostra na P3, entram por enquanto numa questão (q94) e no resumo. Uma unidade própria fica para a Letícia decidir, no PR.
+  - A playlist das aulas ficou na #55 (5.1, vídeos).
+  - Esta branch saiu da `feat/blocos-de-prova` (#97). Depois do merge do #97 (squash, em 18/12), foi refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: o Vitor aprovou o #97 e este PR em 18/12, e o Claude do Projeto fez o merge dos dois, a pedido da Letícia. A Letícia confere no iPhone e decide as quatro escolhas do PR #98 (passo 8 dela). O colega segue com a 3.7 (#42).
 
 ### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
 - Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
@@ -86,7 +125,7 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O resumo é um arquivo por bloco, `blocos/<id>.md`, com as seções fixas, para o colega escrever no mesmo Markdown das unidades e a validação conferir a ordem.
   - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
   - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
-- Próximo passo: o Vitor revisa e aprova este PR. Logo depois vem a #93, a SEM0403 em blocos, numa branch que sai desta.
+- Próximo passo: o Vitor aprovou este PR em 18/12, e o merge entrou junto com o da #93.
 
 ### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
 - Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
@@ -264,24 +303,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Comparado com a ementa e com o Raio-X: os 9 tópicos cobertos.
 - Decisões: a unidade da força em comportas entrou no tópico 2, fora da faixa "tópicos 3 a 9" da issue, porque o Raio-X a põe em todas as P1. Os ids seguem a ordem de leitura (`05-…` a `25-…`), e os do piloto não mudaram, para não perder leituras e tentativas já gravadas. Esta branch saiu da `feat/discursiva` (PR #84), porque os N4 usam o tipo novo.
 - Próximo passo: a Letícia revisa o #84 e depois este PR; no iPhone, faz o Teste-se de uma unidade com discursiva. O colega segue com a 3.4 (#39), começando pelo plano curto.
-
-### 11/12/2026 · Colega, com o Claude Code (questão discursiva, D38)
-- Feito: o tipo de questão `discursiva`, que prepara a #38.
-  - **Por quê:** o Raio-X das seis disciplinas chegou em 11/12, nos comentários das issues dos pacotes (#38 e #50 a #54). O da SEM0403 e o da SEL0404 mostram provas dissertativas, em que parte da nota vem do método.
-  - **Formato** (`conteudo/LEIAME.md`): `tipo: "discursiva"`, sem `resposta`, com a `resolucao` como resolução-modelo e `criterios`, de 2 a 6 frases. O `ferramentas/pacote.py` confere, e o `validar_teste.py` barra os dois erros novos (27 ao todo); o `pacotes.test.mjs` compila as fórmulas dos critérios.
-  - **Teste-se:** a discursiva vai em duas fases. Primeiro, "Resolva no papel", a confiança e "Ver a resolução"; depois, a resolução-modelo e "O que a sua resolução tem?", com os critérios em caixas de marcar, e "Registrar". O retorno é "Completa!" ou "Ainda não.", com o que faltou. A tentativa grava os critérios marcados; o tempo conta até "Ver a resolução".
-  - **Testes:** a correção da discursiva (todos os critérios, sem contar repetido ou inexistente) e o selo no `teste-se.test.mjs`.
-  - **Conferido:** com uma discursiva sintética injetada na resposta do servidor, no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 78 verificações:
-    - o aviso sem confiança;
-    - o modelo escondido até "Ver a resolução", com o foco no primeiro critério;
-    - os alvos de 44 px e a largura;
-    - a tentativa completa e a incompleta gravadas.
-    
-    As 212 verificações da 3.3 continuam passando.
-- Decisões: D38. O selo "verificada" vale também para a discursiva, cujas contas da resolução-modelo o `verificacao.py` do pacote confere (C05). Sem issue própria, a pedido do colega; a Letícia confirma no merge.
-- Próximo passo: a Letícia revisa este PR. O colega segue com a #38, pelo plano revisado com o Raio-X:
-  - a força em superfície submersa no tópico 2;
-  - o escoamento potencial no cilindro;
-  - a energia com bomba e turbina no tópico 5;
-  - mais unidades em tubulações, Navier-Stokes e arrasto;
-  - N4 discursivas, que cobram as hipóteses e a equação de partida.

@@ -17,6 +17,10 @@
   "id": "q59",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "perfil-tubo.svg",
+   "descricao": "Perfil parabólico de velocidade num tubo, com um anel de raio r e espessura dr"
+  },
   "enunciado": "Óleo com $\\mu = 0{,}1\\ \\text{Pa}\\cdot\\text{s}$ escoa em regime laminar num tubo de raio $5\\ \\text{mm}$, com $dp/dx = -8000\\ \\text{Pa/m}$. Qual é a vazão, em mL/s?",
   "resposta": {
    "valor": 19.635,
@@ -29,13 +33,17 @@
   "id": "q60",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": {
+   "arquivo": "filme.svg",
+   "descricao": "Filme de líquido escorrendo num plano inclinado, com o perfil de velocidade"
+  },
   "enunciado": "Um filme de óleo ($\\rho = 900\\ \\text{kg/m}^3$, $\\mu = 0{,}09\\ \\text{Pa}\\cdot\\text{s}$) de espessura constante $h = 2\\ \\text{mm}$ escorre por um plano inclinado a $30^\\circ$, com o ar parado em cima. (a) Escolha os eixos, escreva as hipóteses e simplifique Navier-Stokes. (b) Escreva as condições de contorno e ache o perfil de velocidade. (c) Ache a velocidade na superfície e a vazão por metro de largura.",
   "criterios": [
    "Pôs o eixo $x$ ao longo do plano e o $y$ perpendicular, e escreveu as hipóteses: permanente, incompressível, plano, totalmente desenvolvido, pressão constante ao longo de $x$.",
-   "Chegou a $\\mu\\, d^2u/dy^2 = -\\rho g \\sin\\theta$, com o peso como a força que move o filme.",
+   "Chegou a $\\mu\\, d^2u/dy^2 = -\\rho g \\operatorname{sen}\\theta$, com o peso como a força que move o filme.",
    "Usou $u(0) = 0$ na parede e $du/dy = 0$ na superfície livre.",
    "Achou $u_s \\approx 0{,}0981\\ \\text{m/s}$ e $q \\approx 1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$."
   ],
-  "resolucao": "**Eixos e hipóteses:** $x$ ao longo do plano, para baixo; $y$ perpendicular a ele. Regime permanente, incompressível, plano, totalmente desenvolvido; a superfície livre está na pressão atmosférica, então $\\partial p/\\partial x = 0$. **Navier-Stokes em $x$:** sobram o peso e a viscosidade, $0 = \\rho g \\sin\\theta + \\mu\\, d^2u/dy^2$. **Condições:** $u(0) = 0$ (não escorregamento) e $\\mu\\, du/dy = 0$ em $y = h$ (tensão nula sob o ar parado). **Perfil:** $u = \\frac{\\rho g \\sin\\theta}{\\mu}\\left(hy - y^2/2\\right)$. **Superfície:** $u_s = \\rho g \\sin\\theta\\, h^2/2\\mu = 900 \\cdot 9{,}81 \\cdot 0{,}5 \\cdot 0{,}002^2/(2 \\cdot 0{,}09) \\approx 0{,}0981\\ \\text{m/s}$. **Vazão:** $q = \\rho g \\sin\\theta\\, h^3/3\\mu \\approx 1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$, ou $0{,}131\\ \\text{L/s}$ por metro de largura."
+  "resolucao": "**Eixos e hipóteses:** $x$ ao longo do plano, para baixo; $y$ perpendicular a ele. Regime permanente, incompressível, plano, totalmente desenvolvido; a superfície livre está na pressão atmosférica, então $\\partial p/\\partial x = 0$. **Navier-Stokes em $x$:** sobram o peso e a viscosidade, $0 = \\rho g \\operatorname{sen}\\theta + \\mu\\, d^2u/dy^2$. **Condições:** $u(0) = 0$ (não escorregamento) e $\\mu\\, du/dy = 0$ em $y = h$ (tensão nula sob o ar parado). **Perfil:** $u = \\frac{\\rho g \\operatorname{sen}\\theta}{\\mu}\\left(hy - y^2/2\\right)$. **Superfície:** $u_s = \\rho g \\operatorname{sen}\\theta\\, h^2/2\\mu = 900 \\cdot 9{,}81 \\cdot 0{,}5 \\cdot 0{,}002^2/(2 \\cdot 0{,}09) \\approx 0{,}0981\\ \\text{m/s}$. **Vazão:** $q = \\rho g \\operatorname{sen}\\theta\\, h^3/3\\mu \\approx 1{,}31 \\times 10^{-4}\\ \\text{m}^2/\\text{s}$, ou $0{,}131\\ \\text{L/s}$ por metro de largura."
  }
 ]

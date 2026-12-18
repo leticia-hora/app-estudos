@@ -2,7 +2,11 @@ Três propriedades dizem "quanto fluido" há num volume, e elas aparecem em quas
 
 - **Massa específica:** $\rho = m/V$, em $\text{kg/m}^3$. A água a 20 °C tem $\rho \approx 998\ \text{kg/m}^3$; nas contas, é comum usar $1000$.
 - **Peso específico:** $\gamma = \rho g$, em $\text{N/m}^3$. É o peso por unidade de volume. Com $\rho = 1000$ e $g = 9{,}81\ \text{m/s}^2$, a água tem $\gamma = 9810\ \text{N/m}^3$.
-- **Densidade relativa:** $SG = \rho/\rho_{\text{água}}$, sem unidade, com a água de referência a 4 °C ($1000\ \text{kg/m}^3$). O mercúrio tem $SG \approx 13{,}6$; um óleo leve, cerca de $0{,}85$.
+- **Densidade relativa:** $S = \rho/\rho_{\text{água}}$, sem unidade, com a água de referência a 4 °C ($1000\ \text{kg/m}^3$). O mercúrio tem $S \approx 13{,}6$; um óleo leve, cerca de $0{,}85$.
+
+![Três cubos com o mesmo volume, 1 litro: o de água tem 1,00 kg, o de óleo, 0,85 kg, e o de mercúrio, 13,6 kg. A densidade relativa de cada um é a razão entre as massas específicas, com a água como referência.](../figuras/massa-volume.svg)
+
+Os nomes mudam de livro para livro. O Hibbeler chama $\rho$ de **densidade** e usa $S$ para a densidade relativa; outros livros escrevem $SG$ (*specific gravity*). Aqui, $\rho$ é a massa específica, como na maior parte dos livros brasileiros.
 
 ## Gases: a lei dos gases ideais
 

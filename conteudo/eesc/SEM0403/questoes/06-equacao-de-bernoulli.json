@@ -29,6 +29,10 @@
   "id": "q18",
   "nivel": "N3",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "reservatorio-bocal.svg",
+   "descricao": "Reservatório grande e aberto que esvazia por um tubo vertical de 4 cm terminado num bocal de 2 cm; o jato livre sai 4 m abaixo da superfície, e o ponto P fica no tubo, 1 m acima da saída"
+  },
   "enunciado": "Um reservatório grande, aberto, esvazia por um tubo de $4\\ \\text{cm}$ de diâmetro que termina num bocal de $2\\ \\text{cm}$, onde sai um jato livre $4\\ \\text{m}$ abaixo da superfície. Despreze as perdas. Qual é a pressão manométrica no tubo de $4\\ \\text{cm}$, num ponto $1\\ \\text{m}$ acima da saída do bocal, em kPa?",
   "resposta": {
    "valor": 26.978,

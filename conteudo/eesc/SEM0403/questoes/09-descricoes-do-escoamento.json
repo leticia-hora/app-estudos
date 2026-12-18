@@ -17,6 +17,10 @@
   "id": "q26",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "canto.svg",
+   "descricao": "Escoamento num canto: as linhas de corrente são hipérboles x vezes y constante"
+  },
   "enunciado": "No escoamento $u = 2x$, $v = -2y$ (em m/s, com $x$ e $y$ em m), a linha de corrente que passa por $(1, 3)$ cruza a reta $x = 3$ em que valor de $y$, em m?",
   "resposta": {
    "valor": 1,
@@ -29,6 +33,10 @@
   "id": "q27",
   "nivel": "N3",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "canto.svg",
+   "descricao": "Escoamento num canto: as linhas de corrente são hipérboles x vezes y constante"
+  },
   "enunciado": "No mesmo escoamento, $u = 2x$, $v = -2y$, quanto tempo leva uma partícula para ir de $x = 1\\ \\text{m}$ até $x = 5\\ \\text{m}$, em s?",
   "resposta": {
    "valor": 0.8047,

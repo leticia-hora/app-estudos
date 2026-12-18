@@ -17,9 +17,9 @@
   "id": "q06",
   "nivel": "N2",
   "tipo": "numero",
-  "enunciado": "Um óleo tem densidade relativa $SG = 0{,}85$. Com $g = 9{,}81\\ \\text{m/s}^2$, qual é o peso específico dele?",
+  "enunciado": "Um óleo tem densidade relativa $S = 0{,}85$. Com $g = 9{,}81\\ \\text{m/s}^2$, qual é o peso específico dele?",
   "resposta": { "valor": 8338.5, "unidade": "N/m³", "tolerancia": 0.02 },
-  "resolucao": "$\\rho = SG \\cdot 1000 = 850\\ \\text{kg/m}^3$ e $\\gamma = \\rho g = 850 \\cdot 9{,}81 \\approx 8339\\ \\text{N/m}^3$, ou cerca de $8{,}34\\ \\text{kN/m}^3$."
+  "resolucao": "$\\rho = S \\cdot 1000 = 850\\ \\text{kg/m}^3$ e $\\gamma = \\rho g = 850 \\cdot 9{,}81 \\approx 8339\\ \\text{N/m}^3$, ou cerca de $8{,}34\\ \\text{kN/m}^3$."
  },
  {
   "id": "q07",

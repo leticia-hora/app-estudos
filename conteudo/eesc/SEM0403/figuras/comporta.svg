@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
- <title id="t">Comporta plana inclinada: a força resultante atua no centro de pressão, abaixo do centroide</title>
+ <title id="t">Comporta plana inclinada: o centroide C fica à profundidade h barra, e a força resultante atua no centro de pressão P, abaixo do centroide</title>
  <polygon points="20,40 300,40 300,200 20,200" fill="var(--area-eesc-suave)"/>
  <line x1="20" y1="40" x2="300" y2="40" stroke="var(--area-eesc)" stroke-width="2"/>
  <line x1="90" y1="40" x2="200" y2="190" stroke="currentColor" stroke-width="4"/>
@@ -17,10 +17,11 @@
   <line x1="238" y1="88" x2="168" y2="135"/><polyline points="176,124 168,135 181,134"/>
  </g>
  <g fill="currentColor" font-size="14" font-family="inherit">
-  <text x="46" y="85">h<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+  <text x="47" y="85">h</text>
+  <line x1="47" y1="71" x2="55" y2="71" stroke="currentColor" stroke-width="1.4"/>
   <text x="118" y="62">θ</text>
   <text x="122" y="112">C</text>
-  <text x="182" y="146">CP</text>
+  <text x="184" y="146">P</text>
   <text x="240" y="84">F<tspan baseline-shift="sub" font-size="10">R</tspan></text>
   <text x="200" y="33">superfície livre</text>
  </g>

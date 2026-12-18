@@ -17,6 +17,10 @@
   "id": "q29",
   "nivel": "N2",
   "tipo": "numero",
+  "figura": {
+   "arquivo": "canto.svg",
+   "descricao": "Escoamento num canto: as linhas de corrente são hipérboles x vezes y constante"
+  },
   "enunciado": "No escoamento $u = 2x$, $v = -2y$ (em m/s, com $x$ e $y$ em m), qual é o módulo da aceleração de uma partícula no ponto $(2, 1)$, em m/s²?",
   "resposta": {
    "valor": 8.944,
@@ -29,6 +33,10 @@
   "id": "q30",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": {
+   "arquivo": "perfil-tubo.svg",
+   "descricao": "Perfil parabólico de velocidade num tubo, com um anel de raio r e espessura dr"
+  },
   "enunciado": "Água ($\\rho = 1000\\ \\text{kg/m}^3$) escoa em regime laminar num tubo de raio $R = 2\\ \\text{cm}$, com o perfil $u = u_{\\max}(1 - r^2/R^2)$ e $u_{\\max} = 0{,}5\\ \\text{m/s}$. (a) Ache a vazão por integração. (b) Ache a velocidade média. (c) Ache o fluxo de quantidade de movimento $\\int \\rho u^2\\, dA$ e compare com $\\rho \\bar V^2 A$.",
   "criterios": [
    "Montou a integral em anéis, com $dA = 2\\pi r\\, dr$.",

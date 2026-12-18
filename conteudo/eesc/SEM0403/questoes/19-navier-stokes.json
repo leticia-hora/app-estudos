@@ -31,6 +31,7 @@
   "id": "q57",
   "nivel": "N4",
   "tipo": "discursiva",
+  "figura": { "arquivo": "placas-fixas.svg", "descricao": "Duas placas fixas, horizontais e paralelas, separadas por h, com um gradiente de pressão dp/dx negativo empurrando o óleo; o perfil de velocidade é uma parábola, máxima no meio" },
   "enunciado": "Óleo ($\\mu = 0{,}5\\ \\text{Pa}\\cdot\\text{s}$) escoa entre duas placas fixas, horizontais e paralelas, separadas por $h = 1\\ \\text{cm}$, empurrado por um gradiente de pressão $dp/dx = -2000\\ \\text{Pa/m}$. (a) Escreva as hipóteses e simplifique as equações de Navier-Stokes e da continuidade, termo a termo. (b) Escreva as condições de contorno e ache o perfil $u(y)$. (c) Ache a velocidade máxima e a vazão por metro de largura.",
   "criterios": [
    "Escreveu as hipóteses: permanente, incompressível, plano, totalmente desenvolvido, e usou a continuidade para concluir $v = 0$.",

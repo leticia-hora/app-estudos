@@ -32,6 +32,6 @@ No paralelo, o ramo mais curto ou mais largo leva mais vazão, até as perdas se
 
 Com uma bomba, a equação entre as superfícies livres dá a carga que ela precisa entregar:
 
-$$h_b = (z_2 - z_1) + \left(f \frac{L}{D} + \sum K\right) \frac{V^2}{2g}$$
+$$h_{\text{bomba}} = (z_2 - z_1) + \left(f \frac{L}{D} + \sum K\right) \frac{V^2}{2g}$$
 
-A potência do motor é $\gamma Q h_b/\eta$. Se a vazão é dada, o problema é direto; se é a bomba que é dada, por uma curva, a vazão sai do cruzamento dessa curva com a do sistema.
+A potência do motor é $\gamma Q h_{\text{bomba}}/\eta$. Se a vazão é dada, o problema é direto; se é a bomba que é dada, por uma curva, a vazão sai do cruzamento dessa curva com a do sistema.

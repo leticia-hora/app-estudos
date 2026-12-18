@@ -1,0 +1,116 @@
+[
+ {
+  "id": "q85",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "figura": {
+   "arquivo": "protecao-hg.svg",
+   "descricao": "Tubo horizontal de 80 mm que termina num bocal de 40 mm. Na seção 1, antes do bocal, um manômetro de mercúrio aberto de um lado: a interface fica 60 mm abaixo do eixo, e o mercúrio sobe 140 mm acima dela no lado aberto. O jato livre sai na seção 2 e bate num defletor cônico, que o desvia em 60° em relação ao eixo."
+  },
+  "enunciado": "Água escoa num tubo horizontal de $80\\ \\text{mm}$ que termina num bocal de $40\\ \\text{mm}$, de onde sai um jato livre. Na seção 1, antes do bocal, há um manômetro de mercúrio ($S = 13{,}6$) aberto de um lado: a interface com a água fica $60\\ \\text{mm}$ abaixo do eixo do tubo, e o mercúrio sobe $140\\ \\text{mm}$ acima dela no lado aberto. O jato bate num defletor cônico, que o desvia em $60^\\circ$ em relação ao eixo, por igual em toda a volta. Despreze as perdas, o atrito no defletor e o peso da água.\n\n(a) Ache a pressão manométrica na seção 1.\n\n(b) Ache a velocidade do jato e a vazão.\n\n(c) Ache a força horizontal da água sobre o defletor.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, fluido incompressível, sem perdas, jato livre na pressão atmosférica e a velocidade do jato mantida no defletor.",
+   "Resolveu o manômetro: $p_1 = \\gamma_{\\text{Hg}} \\cdot 0{,}14 - \\gamma \\cdot 0{,}06 \\approx 18{,}1\\ \\text{kPa}$.",
+   "Usou Bernoulli com a continuidade, $V_1 = V_2/4$, e chegou a $V_2 \\approx 6{,}21\\ \\text{m/s}$ e $Q \\approx 7{,}81\\ \\text{L/s}$.",
+   "Aplicou a quantidade de movimento num volume de controle em volta do defletor e chegou a $F = \\dot m V_2 (1 - \\cos 60^\\circ) \\approx 24{,}2\\ \\text{N}$, no sentido do jato."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente; água incompressível, $\\gamma = 9810\\ \\text{N/m}^3$; sem perdas entre 1 e 2; o jato livre está na pressão atmosférica; sem atrito, o jato sai do defletor com a mesma velocidade; o peso da água é desprezado.\n\n**(a)** Do eixo do tubo, desce-se $0{,}06\\ \\text{m}$ de água até a interface e sobe-se $0{,}14\\ \\text{m}$ de mercúrio até a superfície aberta: $p_1 + \\gamma \\cdot 0{,}06 - 13{,}6\\,\\gamma \\cdot 0{,}14 = 0$. Então $p_1 = 9810\\,(13{,}6 \\cdot 0{,}14 - 0{,}06) \\approx 18{,}1\\ \\text{kPa}$.\n\n**(b)** Pela continuidade, $V_1 = V_2\\,(40/80)^2 = V_2/4$. Bernoulli de 1 a 2, na mesma altura: $p_1/\\rho = (V_2^2 - V_1^2)/2$, e $V_2 = \\sqrt{2 p_1/(\\rho\\,(1 - 1/16))} \\approx 6{,}21\\ \\text{m/s}$. A vazão é $Q = (\\pi/4)\\,0{,}04^2 \\cdot 6{,}21 \\approx 7{,}81 \\times 10^{-3}\\ \\text{m}^3/\\text{s}$, e $\\dot m = \\rho Q \\approx 7{,}81\\ \\text{kg/s}$.\n\n**(c)** No volume de controle em volta do defletor, a pressão é a atmosférica em toda a superfície. Na direção do jato, a água entra com $V_2$ e sai com $V_2 \\cos 60^\\circ$. A força do defletor sobre a água é $\\dot m\\,(V_2 \\cos 60^\\circ - V_2)$, então a da água sobre o defletor é $F = \\dot m V_2 (1 - \\cos 60^\\circ) = 7{,}81 \\cdot 6{,}21 \\cdot 0{,}5 \\approx 24{,}2\\ \\text{N}$, no sentido do jato. Na direção radial, a simetria cancela as forças."
+ },
+ {
+  "id": "q86",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "pas-movel.svg",
+   "descricao": "Jato de velocidade V e área A batendo em pás que se movem com velocidade u no mesmo sentido do jato. Cada pá desvia o jato de um ângulo θ em relação à direção de chegada."
+  },
+  "enunciado": "Uma roda com muitas pás é movida por um jato de água de $30\\ \\text{m/s}$, com área de $0{,}005\\ \\text{m}^2$. Cada pá desvia a água de $165^\\circ$ em relação ao jato, sem atrito. Qual é a maior potência que a roda pode tirar do jato, em kW?",
+  "resposta": {
+   "valor": 66.35,
+   "unidade": "kW",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Numa série de pás, toda a água do jato chega a alguma pá: $\\dot m = \\rho A V = 1000 \\cdot 0{,}005 \\cdot 30 = 150\\ \\text{kg/s}$. Em relação à pá, a água chega com $V - u$ e sai com a mesma velocidade, desviada de $165^\\circ$: $F = \\dot m\\,(V - u)(1 - \\cos 165^\\circ)$. A potência $P = F u$ é máxima com $u = V/2 = 15\\ \\text{m/s}$: $P = 150 \\cdot 15 \\cdot (1 - \\cos 165^\\circ) \\cdot 15 \\approx 66{,}3\\ \\text{kW}$. Numa pá só, a vazão que chega seria $\\rho A (V - u)$, e o máximo viria com $u = V/3$."
+ },
+ {
+  "id": "q87",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "bocal-ancorado.svg",
+   "descricao": "Bocal horizontal preso por um apoio: a água entra na seção 1, de 100 mm, e sai num jato livre na seção 2, de 40 mm. A força do apoio sobre o bocal aparece como F."
+  },
+  "enunciado": "Um bocal horizontal reduz o diâmetro de $100\\ \\text{mm}$ para $40\\ \\text{mm}$ e solta um jato livre de água com vazão de $0{,}02\\ \\text{m}^3/\\text{s}$. Desprezando as perdas, que força horizontal o apoio precisa fazer para segurar o bocal, em N?",
+  "resposta": {
+   "valor": 701.9,
+   "unidade": "N",
+   "tolerancia": 0.02
+  },
+  "resolucao": "As velocidades são $V_1 = Q/A_1 \\approx 2{,}55\\ \\text{m/s}$ e $V_2 = Q/A_2 \\approx 15{,}92\\ \\text{m/s}$. Bernoulli de 1 ao jato livre: $p_1 = \\rho\\,(V_2^2 - V_1^2)/2 \\approx 123{,}4\\ \\text{kPa}$ (manométrica). No volume de controle com o bocal e a água, na direção do escoamento: $p_1 A_1 + F_x = \\dot m\\,(V_2 - V_1)$, com $\\dot m = 20\\ \\text{kg/s}$. Então $F_x = 20 \\cdot 13{,}37 - 123\\,400 \\cdot 0{,}00785 \\approx 267 - 969 = -702\\ \\text{N}$: o apoio puxa o bocal contra o escoamento com cerca de $702\\ \\text{N}$. Sem o apoio, a pressão na entrada arrancaria o bocal no sentido do escoamento."
+ },
+ {
+  "id": "q88",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "figura": {
+   "arquivo": "foguete.svg",
+   "descricao": "Foguete subindo na vertical com velocidade V. Os gases saem por baixo com velocidade V_e em relação a ele; o peso W aponta para baixo, e o volume de controle envolve o foguete."
+  },
+  "enunciado": "Um foguete de $2000\\ \\text{kg}$, dos quais $1200\\ \\text{kg}$ são de propelente, parte do repouso e sobe na vertical. Ele queima $40\\ \\text{kg/s}$, com os gases saindo a $2000\\ \\text{m/s}$ em relação a ele, na pressão do ambiente. Despreze o arrasto e considere $g$ constante.\n\n(a) Quanto tempo dura a queima, e qual é a aceleração na partida?\n\n(b) Qual é a velocidade no fim da queima?\n\n(c) A que altura ele está nesse instante?",
+  "criterios": [
+   "Escreveu as hipóteses: sem arrasto, $g$ constante, gases na pressão do ambiente e velocidade de saída constante em relação ao foguete.",
+   "Montou a equação do volume de controle acelerado, $m\\,dV/dt = \\dot m V_e - m g$, e achou a queima de $30\\ \\text{s}$ e a aceleração inicial de cerca de $30{,}2\\ \\text{m/s}^2$.",
+   "Integrou com $m = m_0 - \\dot m t$ e chegou a $V = V_e \\ln(m_0/m) - g t \\approx 1538\\ \\text{m/s}$.",
+   "Integrou a velocidade no tempo e chegou a cerca de $18{,}9\\ \\text{km}$ no fim da queima."
+  ],
+  "resolucao": "**Hipóteses:** sem arrasto; $g$ constante; os gases saem na pressão do ambiente, então a pressão não dá força líquida; $V_e$ e $\\dot m$ constantes.\n\n**(a)** A queima dura $1200/40 = 30\\ \\text{s}$. No volume de controle que acompanha o foguete, $m\\,dV/dt = \\dot m V_e - m g$. Na partida, $dV/dt = 40 \\cdot 2000/2000 - 9{,}81 \\approx 30{,}2\\ \\text{m/s}^2$.\n\n**(b)** Com $m = m_0 - \\dot m t$, $dV = \\dot m V_e\\,dt/(m_0 - \\dot m t) - g\\,dt$, e integrando de $0$ a $t$: $V = V_e \\ln(m_0/m) - g t$. No fim, $m = 800\\ \\text{kg}$: $V = 2000 \\ln 2{,}5 - 9{,}81 \\cdot 30 \\approx 1832{,}6 - 294{,}3 \\approx 1538\\ \\text{m/s}$.\n\n**(c)** Integrando $V(t)$ de $0$ a $t_q$: $h = V_e \\left[\\dfrac{m}{\\dot m} \\ln\\dfrac{m}{m_0} + t_q\\right] - \\dfrac{g t_q^2}{2} = 2000\\,[20 \\ln 0{,}4 + 30] - 4414{,}5 \\approx 18{,}9\\ \\text{km}$. Depois da queima, ele ainda sobe por inércia."
+ },
+ {
+  "id": "q89",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "turbina.svg",
+   "descricao": "Dois reservatórios abertos: a água sai do de cima, passa por uma turbina e descarrega no de baixo, 30 m abaixo. A tubulação tem uma perda de carga h_L."
+  },
+  "enunciado": "A água sai de um reservatório, passa por uma turbina e descarrega em outro reservatório, cuja superfície fica $30\\ \\text{m}$ abaixo da do primeiro. A vazão é de $0{,}05\\ \\text{m}^3/\\text{s}$, a perda de carga na tubulação é de $4\\ \\text{m}$ e o rendimento da turbina é de $85\\%$. Qual é a potência no eixo da turbina, em kW?",
+  "resposta": {
+   "valor": 10.84,
+   "unidade": "kW",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Equação da energia entre as superfícies, com $p = 0$ e $V \\approx 0$ nas duas: $z_1 = z_2 + h_{\\text{turb}} + h_L$, então $h_{\\text{turb}} = 30 - 4 = 26\\ \\text{m}$. A água entrega $\\gamma Q h_{\\text{turb}} = 9810 \\cdot 0{,}05 \\cdot 26 \\approx 12{,}75\\ \\text{kW}$, e o eixo recebe $\\eta$ disso: $0{,}85 \\cdot 12{,}75 \\approx 10{,}8\\ \\text{kW}$. Na turbina, o rendimento diminui a potência; na bomba, aumenta a potência pedida."
+ },
+ {
+  "id": "q90",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "sifao.svg",
+   "descricao": "Sifão que tira água de um reservatório aberto (ponto 1, na superfície), passa por um ponto alto 2, 2 m acima da superfície, e descarrega num jato livre no ponto 3, 5 m abaixo da superfície."
+  },
+  "enunciado": "Um sifão de diâmetro constante tira água de um reservatório aberto e a solta num jato livre $5\\ \\text{m}$ abaixo da superfície. O ponto mais alto do sifão fica $2\\ \\text{m}$ acima da superfície. As perdas somam $K = 3$, com a carga de velocidade no tubo, das quais $K = 1$ estão antes do ponto mais alto. Qual é a pressão manométrica no ponto mais alto, em kPa?",
+  "resposta": {
+   "valor": -44.14,
+   "unidade": "kPa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Equação da energia da superfície (1: $p = 0$, $V \\approx 0$, $z = 0$) ao jato (3: $p = 0$, $z = -5$): $0 = V^2/2g - 5 + 3\\,V^2/2g$, então $V^2/2g = 1{,}25\\ \\text{m}$ e $V \\approx 4{,}95\\ \\text{m/s}$. Da superfície ao ponto mais alto (2: $z = 2$): $0 = p_2/\\gamma + 1{,}25 + 2 + 1 \\cdot 1{,}25$, e $p_2/\\gamma = -4{,}5\\ \\text{m}$, ou $p_2 \\approx -44{,}1\\ \\text{kPa}$. A pressão absoluta fica em cerca de $57\\ \\text{kPa}$, bem acima da pressão de vapor da água fria: o sifão funciona."
+ },
+ {
+  "id": "q91",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "discos-espremendo.svg",
+   "descricao": "Um disco desce com velocidade V0 sobre uma placa fixa, espremendo o líquido da folga h, que sai pela borda. Um volume de controle cilíndrico de raio r mostra a velocidade média radial V_r na sua superfície lateral."
+  },
+  "enunciado": "Um disco de $100\\ \\text{mm}$ de raio desce a $0{,}01\\ \\text{m/s}$ sobre uma placa fixa e espreme o líquido que está entre os dois. Quando a folga é de $5\\ \\text{mm}$, qual é a velocidade média radial do líquido a $50\\ \\text{mm}$ do centro, em m/s?",
+  "resposta": {
+   "valor": 0.05,
+   "unidade": "m/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Tome um volume de controle cilíndrico de raio $r$, entre o disco e a placa. O disco descendo tira volume dele a uma taxa $\\pi r^2 V_0$, e o líquido sai pela lateral, de área $2\\pi r h$. Pela conservação da massa, $\\pi r^2 V_0 = 2\\pi r h\\, \\bar V_r$, então $\\bar V_r = V_0 r/(2h) = 0{,}01 \\cdot 0{,}05/(2 \\cdot 0{,}005) = 0{,}05\\ \\text{m/s}$. A velocidade cresce com o raio e, conforme a folga diminui, fica cada vez maior."
+ }
+]

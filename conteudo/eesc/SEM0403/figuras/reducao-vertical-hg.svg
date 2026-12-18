@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250" role="img" aria-labelledby="t">
+ <title id="t">Tubo vertical com água subindo: a seção 1, embaixo, tem diâmetro D1 = 200 mm, e a seção 2, em cima, D2 = 100 mm. Um manômetro em U com mercúrio liga as duas seções, e os níveis do mercúrio diferem de h</title>
+ <polygon points="70,240 70,132 85,110 85,12 115,12 115,110 130,132 130,240" fill="var(--area-eesc-suave)" stroke-linejoin="round"/>
+ <path d="M70 240 V132 L85 110 V12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M130 240 V132 L115 110 V12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <line x1="100" y1="210" x2="100" y2="150" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="103.5,157.2 100,150 96.5,157.2" fill="none" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <line x1="100" y1="90" x2="100" y2="40" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round"/>
+ <polyline points="103.5,47.2 100,40 96.5,47.2" fill="none" stroke="var(--area-eesc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="56" y="200" font-size="14" font-family="inherit" fill="currentColor" font-weight="600">1</text>
+ <text x="66" y="64" font-size="14" font-family="inherit" fill="currentColor" font-weight="600">2</text>
+ <path d="M130 200 H200 V232 H250 V60 H115" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+ <path d="M130 200 H200 V232 H250 V60 H115" fill="none" stroke="var(--area-eesc-suave)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M200 214 V232 H250 V174" fill="none" stroke="var(--area-eesc)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+ <line x1="70" y1="200" x2="130" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <line x1="85" y1="60" x2="115" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <line x1="186" y1="214" x2="284" y2="214" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <line x1="250" y1="174" x2="284" y2="174" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+ <line x1="278" y1="214" x2="278" y2="174" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="273" y1="214" x2="283" y2="214" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="273" y1="174" x2="283" y2="174" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+ <text x="288" y="198" font-size="13" font-family="inherit" fill="currentColor" text-anchor="middle">h</text>
+ <text x="214" y="249" font-size="12" font-family="inherit" fill="currentColor">mercúrio</text>
+ <text x="140" y="178" font-size="12" font-family="inherit" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan> = 200 mm</text>
+ <text x="140" y="30" font-size="12" font-family="inherit" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan> = 100 mm</text>
+ <line x1="118" y1="26" x2="138" y2="26" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+ <line x1="131" y1="174" x2="138" y2="174" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+</svg>
