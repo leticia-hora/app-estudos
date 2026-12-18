@@ -2,6 +2,9 @@
    próxima a ler. Lógica pura, sem DOM e sem rede, testada no Node. Formato em conteudo/LEIAME.md. */
 import { esc } from "../../core/util.js";
 
+// ponytail: só a área EESC tem pacotes por enquanto; as outras trilhas chegam no Bloco 5
+export const pastaPacote = codigo => `conteudo/eesc/${codigo}/`;
+
 export const FIGURA = /^!\[([^\]]*)\]\(\.\.\/figuras\/([\w-]+\.svg)\)$/;
 
 // texto de uma linha: $…$ vira fórmula (o código TeX fica como texto até o KaTeX desenhar); **…** vira negrito.

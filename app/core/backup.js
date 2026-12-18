@@ -8,7 +8,9 @@
 // As Revisões de hoje (3.4) calculam a escada a partir delas: a loja é o histórico completo das revisões (D21)
 // cantinho: o Cantinho do Vitor (D45), com os marcos feitos e as sessões do cronômetro de lá (formato em
 // app/features/cantinho/trilha.js), separados das sessões e da constância do resto do app
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho"];
+// checklist: os itens do "Sei fazer?" que a pessoa marcou nos resumos dos blocos de prova (3.9), um registro por item
+// ({ id: "<pacote>:<bloco>:<chave>", pacote, bloco, chave, unidade, marcadoEm }); desmarcar grava a lápide
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);

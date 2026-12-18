@@ -17,4 +17,5 @@ Uma pasta por função, criada quando a sub-etapa começar. Dono e sub-etapa (do
 | `idiomas/` | inglês e mandarim | Colega | 5.4 |
 | `competencias/` | mapa de competências | Colega | 5.5 |
 | `arvore/` | árvore da constância | Claude do Projeto | 3.8 |
+| `blocos/` | blocos de prova: o resumo do bloco, com o "Sei fazer?", e a lista do bloco | Claude do Projeto | 3.9 |
 | `cantinho/` | Cantinho do Vitor: o portal, a biblioteca, a trilha, o cronômetro e a música | Claude do Projeto | D45 |

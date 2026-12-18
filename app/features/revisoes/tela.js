@@ -6,6 +6,7 @@ import { listar } from "../../core/dados.js";
 import { carregarPacote, pastaPacote } from "../leitor/tela.js";
 import { carregarQuestoes, montarQuestoes } from "../questoes/tela.js";
 import { cartoes, paraHoje, proximaData, quando } from "./escada.js";
+import { nomeDaUnidade } from "../blocos/blocos.js";
 
 const disciplinas = cs => new Set(cs.map(c => c.pacote)).size;
 
@@ -28,8 +29,7 @@ async function itens(vencidos) {
   const lista = await Promise.all(vencidos.map(async c => {
     const [pacote, qs] = await Promise.all([de(pacotes, c.pacote, () => carregarPacote(c.pacote)), de(arquivos, `${c.pacote}/${c.unidade}`, () => carregarQuestoes(pastaPacote(c.pacote), c.unidade))]);
     const q = qs?.find(x => x.id === c.questao);
-    const u = pacote?.topicos.flatMap(t => t.unidades).find(x => x.id === c.unidade);
-    return q && { q, pacote: c.pacote, unidade: c.unidade, cabeca: `${c.pacote} · ${u?.titulo ?? c.unidade}` };
+    return q && { q, pacote: c.pacote, unidade: c.unidade, cabeca: `${c.pacote} · ${nomeDaUnidade(pacote, c.unidade)}` };
   }));
   return lista.filter(Boolean);
 }
