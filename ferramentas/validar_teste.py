@@ -12,22 +12,49 @@ from pacote import conferir_pacote
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" role="img"><title>t</title><rect fill="var(--area-eesc)" stroke="currentColor"/></svg>'
 
 
+RESUMO = """## O que cai na prova
+- Algo.
+
+## Conceitos-chave
+- Algo.
+
+## Fórmulas
+- $x = 1$, quando for o caso.
+
+## Armadilhas
+- Algo.
+
+## Sei fazer?
+- [01-um] Fazer algo.
+"""
+
+
 def montar(raiz):
     p = Path(raiz) / "XYZ0001"
-    for d in ("unidades", "questoes", "figuras"):
+    for d in ("unidades", "questoes", "figuras", "blocos"):
         (p / d).mkdir(parents=True)
     pacote = {"id": "XYZ0001", "titulo": "Teste", "area": "eesc", "codigo": "XYZ0001", "ementa": "Algo.",
               "topicos": [{"titulo": "Um", "unidades": [{"id": "01-um", "titulo": "Um", "minutos": 6}]},
-                          {"titulo": "Dois", "unidades": []}]}
+                          {"titulo": "Dois", "unidades": []}],
+              "blocos": [{"id": "p1", "titulo": "P1", "nome": "Um e dois", "topicos": [1, 2]}]}
+    figura = {"arquivo": "f.svg", "descricao": "Uma figura."}
     questoes = [{"id": "q01", "nivel": "N1", "tipo": "escolha", "enunciado": "E?", "alternativas": ["a", "b"], "resposta": 1, "resolucao": "R."},
-                {"id": "q02", "nivel": "N2", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 2.5, "unidade": "Pa", "tolerancia": 0.02}, "resolucao": "R."},
+                {"id": "q02", "nivel": "N2", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 2.5, "unidade": "Pa", "tolerancia": 0.02}, "resolucao": "R.", "figura": figura},
                 {"id": "q03", "nivel": "N4", "tipo": "discursiva", "enunciado": "E?", "criterios": ["Hipóteses.", "Resultado."], "resolucao": "R."}]
+    do_bloco = [{"id": "q04", "nivel": "N4", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 1, "unidade": "N", "tolerancia": 0.02}, "resolucao": "R.", "figura": figura}]
     (p / "pacote.json").write_text(json.dumps(pacote), encoding="utf-8")
     (p / "unidades" / "01-um.md").write_text("Texto $x$.\n\n![Uma figura](../figuras/f.svg)\n", encoding="utf-8")
     (p / "questoes" / "01-um.json").write_text(json.dumps(questoes), encoding="utf-8")
+    (p / "blocos" / "p1.md").write_text(RESUMO, encoding="utf-8")
+    (p / "blocos" / "p1.json").write_text(json.dumps(do_bloco), encoding="utf-8")
     (p / "figuras" / "f.svg").write_text(SVG, encoding="utf-8")
     (p / "fontes.md").write_text("# Fontes\n", encoding="utf-8")
     return p
+
+
+def sem_blocos(p):
+    editar_json(p / "pacote.json", lambda d: d.pop("blocos"))
+    shutil.rmtree(p / "blocos")
 
 
 def editar_json(arq, mudar):
@@ -62,9 +89,23 @@ casos = [
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace("currentColor", "#8B7BE8"), encoding="utf-8"), "tem cor escrita"),
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace("currentColor", "black"), encoding="utf-8"), 'stroke="black"'),
     (lambda p: (p / "figuras" / "f.svg").write_text(SVG.replace(' role="img"', ""), encoding="utf-8"), 'falta role="img"'),
-    (lambda p: (p / "figuras" / "g.svg").write_text(SVG, encoding="utf-8"), "g.svg: nenhuma unidade usa"),
+    (lambda p: (p / "figuras" / "g.svg").write_text(SVG, encoding="utf-8"), "g.svg: nenhuma unidade, questão ou resumo usa"),
     (lambda p: (p / "fontes.md").unlink(), "fontes.md: falta"),
     (lambda p: (p / "pacote.json").unlink(), "falta pacote.json"),
+    # blocos de prova (3.9) e figura na questão (D43)
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["blocos"][0].update(topicos=[1, 2, 3])), "com o tópico 3, que não existe"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["blocos"][0].update(topicos=[1])), "o tópico 2 não está em nenhum bloco"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["blocos"].append({"id": "p2", "titulo": "P2", "nome": "Dois", "topicos": [2]})), "o tópico 2 está em dois blocos"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["blocos"][0].update(id="P1")), "bloco 1 com id inválido"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["blocos"][0].pop("nome")), "bloco p1 sem 'nome'"),
+    (lambda p: (p / "blocos" / "p1.md").unlink(), "blocos/p1.md: falta o resumo do bloco"),
+    (lambda p: (p / "blocos" / "p1.md").write_text(RESUMO.replace("## Armadilhas", "## Pegadinhas"), encoding="utf-8"), "as seções têm de ser"),
+    (lambda p: (p / "blocos" / "p1.md").write_text(RESUMO.replace("[01-um]", "[09-nada]"), encoding="utf-8"), "aponta para 09-nada"),
+    (lambda p: (p / "blocos" / "p1.md").write_text(RESUMO.replace("- [01-um] Fazer algo.", "- Fazer algo."), encoding="utf-8"), "fora do formato"),
+    (lambda p: (p / "blocos" / "p9.md").write_text(RESUMO, encoding="utf-8"), "blocos/p9.md: não há bloco p9"),
+    (lambda p: editar_json(p / "blocos" / "p1.json", lambda d: d[0].update(id="q01")), "blocos/p1.json: id repetido no pacote (q01)"),
+    (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[1]["figura"].update(arquivo="g.svg")), "usa a figura g.svg, que não existe"),
+    (lambda p: editar_json(p / "blocos" / "p1.json", lambda d: d[0]["figura"].pop("descricao")), "figura sem 'arquivo' ou sem 'descricao'"),
 ]
 
 falhas = 0
@@ -73,6 +114,11 @@ with tempfile.TemporaryDirectory() as tmp:
     if certo:
         falhas += 1
         print("❌ o pacote certo deu erro:", certo)
+    p0 = montar(Path(tmp) / "sem")
+    sem_blocos(p0)
+    if conferir_pacote(p0, "eesc"):
+        falhas += 1
+        print("❌ o pacote sem blocos deu erro:", conferir_pacote(p0, "eesc"))
     for i, (mudar, esperado) in enumerate(casos):
         raiz = Path(tmp) / f"c{i}"
         p = montar(raiz)
@@ -85,4 +131,4 @@ with tempfile.TemporaryDirectory() as tmp:
 
 if falhas:
     sys.exit(1)
-print(f"✅ Validador de pacotes: o certo passa e os {len(casos)} erros são barrados.")
+print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, e os {len(casos)} erros são barrados.")

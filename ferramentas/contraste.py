@@ -36,6 +36,8 @@ PARES = [
     ("cor-sucesso", "cor-sucesso-suave", 4.5), ("cor-atencao", "cor-atencao-suave", 4.5),
     ("cor-texto", "cor-sucesso-suave", 4.5), ("cor-texto", "cor-atencao-suave", 4.5), ("cor-texto-2", "cor-sucesso-suave", 4.5), ("cor-texto-2", "cor-atencao-suave", 4.5),  # o texto do retorno do Teste-se
     ("cor-foco", "cor-fundo", 3.0),
+    # os blocos de prova (3.9): o link "Rever" no item marcado do "Sei fazer?", sobre o fundo de sucesso
+    ("cor-primaria", "cor-sucesso-suave", 4.5),
     # a árvore da constância (3.8): o tronco sobre o card e as folhas sobre a copa
     ("area-idiomas-texto", "cor-superficie", 3.0), ("area-softwares", "area-softwares-suave", 3.0),
     # o Cantinho do Vitor (D45): o texto e o botão dourado sobre as superfícies de madeira escura, o foco e a borda dos campos

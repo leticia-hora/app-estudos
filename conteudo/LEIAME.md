@@ -9,6 +9,16 @@
 Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conteudo/<área>/<código>/`.
 
 - `pacote.json`: `id` (o código), `titulo`, `area` (`eesc`, `aeronautica`, `softwares` ou `idiomas`), `codigo`, `ementa` (em palavras nossas) e `topicos`, na ordem de estudo. Cada tópico tem `titulo` e `unidades`, e cada unidade tem `id` (o nome do arquivo, sem extensão, como `01-o-que-e-um-fluido`), `titulo` e `minutos` (de 5 a 10). Um tópico ainda sem unidades fica com `"unidades": []`, para a ementa inteira aparecer desde o começo.
+- `blocos` no `pacote.json` (3.9, D41), opcional: os blocos de prova, tirados do Raio-X, na ordem das provas. Cada bloco tem `id` (minúsculas e números, como `p1`), `titulo` (`P1`), `nome` (o que ele cobre, como "Propriedades, estática e Bernoulli") e `topicos`, os números dos tópicos, a partir de 1 (`[1, 2, 3]`). Todo tópico fica em um bloco só. Disciplina sem prova, como a SME0320, usa blocos por tema. Sem `blocos`, a Teoria mostra os tópicos em sequência, como antes.
+- `blocos/<id do bloco>.md`: o resumo do bloco, no mesmo Markdown das unidades, com estas seções `## `, nesta ordem:
+  - `## O que cai na prova`: do Raio-X, com a frequência;
+  - `## Conceitos-chave`;
+  - `## Fórmulas`: cada uma com quando usar e as hipóteses;
+  - `## Armadilhas`;
+  - `## Sei fazer?`: um item por linha, `- [<id da unidade>] o que a pessoa precisa saber fazer`, com uma unidade do bloco. O app mostra cada item com uma caixa de marcar e o link "Rever" para a unidade, e guarda as marcas na loja `checklist`.
+
+  Pode ter figuras, como as unidades.
+- `blocos/<id do bloco>.json`, opcional: as questões só do bloco, que juntam assuntos como a prova, no mesmo formato das `questoes/`. A lista do bloco mistura essas com as N3 e N4 das unidades do bloco. Os ids continuam a numeração do pacote (`q76`…), e as tentativas gravam a unidade `bloco-<id>`.
 - `unidades/<id>.md`: o texto da unidade. O título fica no `pacote.json`, não no arquivo. Só este pedaço de Markdown, que o leitor (`app/features/leitor/pacote.js`) entende:
   - parágrafos;
   - `## subtítulo`;
@@ -27,7 +37,8 @@ Uma pasta por pacote, com o código da disciplina ou da trilha como nome: `conte
     - em `escolha`, `alternativas` e a `resposta` como o índice da certa, a partir de 0;
     - em `numero`, a `resposta` como `{ "valor", "unidade", "tolerancia" }`, com a tolerância relativa (0.02 = 2%);
     - em `discursiva`, sem `resposta`: a `resolucao` é a resolução-modelo, e `criterios` é uma lista de 2 a 6 frases curtas do que a resolução precisa ter (as hipóteses, a equação de partida, o volume de controle, o resultado). A pessoa resolve no papel, vê o modelo e marca os critérios que cumpriu; acerta quem cumpriu todos. É o N4 das disciplinas com prova dissertativa, em que parte da nota vem do método;
-  - `enunciado` e `resolucao`, no mesmo Markdown das unidades.
+  - `enunciado` e `resolucao`, no mesmo Markdown das unidades;
+  - `figura` (D43), opcional: `{ "arquivo": "<nome>.svg", "descricao": "…" }`, uma figura da pasta `figuras/`, que aparece antes do enunciado no Teste-se, nas Revisões, na prática, na lista do bloco e no caderno de erros. Toda questão cujo enunciado dependa de uma geometria, de um sistema ou de um gráfico tem figura. A descrição é o que o leitor de tela lê.
   - as `alternativas` e os `criterios` são de uma linha só: fórmula com `$...$` e `**negrito**`.
 - `figuras/*.svg`: desenhadas por nós, com `role="img"` e `<title>`. Sem cor escrita: só `currentColor` e as variáveis da área (`var(--area-eesc)`, `var(--area-eesc-suave)`…), porque o leitor coloca o SVG dentro da página e ele herda o tema claro ou escuro.
 - `fontes.md`: o programa da disciplina e a bibliografia consultados, com data, e os valores de tabela usados.
@@ -42,12 +53,13 @@ Em todo pull request:
   - confere o formato acima, com a função de `ferramentas/pacote.py`:
     - os campos do `pacote.json`, com o `id` igual ao da pasta e a `area` igual à da área;
     - as unidades, sem `.md` sobrando ou faltando;
-    - as figuras citadas, que precisam existir e ter descrição;
+    - as figuras citadas nas unidades, nos resumos e nas questões, que precisam existir e ter descrição;
+    - os blocos: todo tópico em um bloco só, o resumo de cada bloco com as cinco seções na ordem e os itens do "Sei fazer?" apontando para unidades do bloco, e as questões só do bloco;
     - as questões: o `id` único, o nível, o tipo, as alternativas, a resposta e a tolerância;
     - as figuras sem cor escrita e com `role="img"` e `<title>`;
     - o `fontes.md`;
   - roda o `verificacao.py`.
-- **`testes/pacotes.test.mjs`:** compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades e das questões, e acusa um `$` sem par.
+- **`testes/pacotes.test.mjs`:** compila no KaTeX do repositório, no modo estrito, toda fórmula das unidades, das questões e dos blocos, e acusa um `$` sem par.
 
 O `verificacao.py` de cada pacote cuida só das contas.
 
