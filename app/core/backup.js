@@ -6,7 +6,9 @@
 // tentativas: o Teste-se (3.3), { id: "<pacote>:<questão>:<fim em base 36>", pacote, unidade, questao, nivel, acertou,
 // resposta, confianca (1 Chutei, 2 Em dúvida, 3 Sabia), tempoMs, em, origem ("teste" ou "revisao", 3.4) }.
 // As Revisões de hoje (3.4) calculam a escada a partir delas: a loja é o histórico completo das revisões (D21)
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas"];
+// cantinho: o Cantinho do Vitor (D45), com os marcos feitos e as sessões do cronômetro de lá (formato em
+// app/features/cantinho/trilha.js), separados das sessões e da constância do resto do app
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);

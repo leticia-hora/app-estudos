@@ -1,0 +1,295 @@
+{
+  "codigo": "EDPOO",
+  "titulo": "Estruturas de Dados e Programação Orientada a Objetos",
+  "curto": "Estruturas de Dados e POO",
+  "resumo": "Para virar especialista em POO e em estruturas de dados, não existe um site mágico: o segredo é juntar a melhor didática teórica com muita prática deliberada. Tudo aqui é referência mundial, e quase tudo é gratuito.",
+  "principio": "Ler teoria sem resolver problemas dá uma falsa sensação de domínio. Em cada etapa, estude e pratique ao mesmo tempo.",
+  "consultado": "2026-12-17",
+  "etapas": [
+    {
+      "id": "base-poo",
+      "numero": 1,
+      "titulo": "Base de POO",
+      "objetivo": "POO é mais um jeito de pensar e modelar problemas (encapsulamento, polimorfismo, coesão e acoplamento) do que saber a sintaxe de uma classe.",
+      "como": "Faça o MOOC.fi (Java I e II) consultando o Refactoring.Guru. O Head First OOA&D ensina por que um design é bom ou ruim.",
+      "recursos": [
+        {
+          "id": "mooc-java",
+          "tipo": "curso",
+          "cor": 1,
+          "titulo": "Java Programming I e II",
+          "autoria": "Universidade de Helsinque (MOOC.fi)",
+          "url": "https://java-programming.mooc.fi/",
+          "gratis": true,
+          "idioma": "inglês",
+          "porque": "Considerado por muitos o melhor curso introdutório de POO do mundo: texto direto ao ponto e centenas de exercícios corrigidos automaticamente no seu editor (VS Code ou IntelliJ). Os conceitos valem para qualquer linguagem.",
+          "nota": "Não precisa de inscrição: comece pela Parte 1. O curso I são as partes 1 a 7, e o II, as partes 8 a 14.",
+          "marcos": [
+            { "id": "p01", "titulo": "Parte 1 · saída, entrada, variáveis e condicionais" },
+            { "id": "p02", "titulo": "Parte 2 · repetições e métodos" },
+            { "id": "p03", "titulo": "Parte 3 · listas, vetores e textos" },
+            { "id": "p04", "titulo": "Parte 4 · primeiros objetos e arquivos" },
+            { "id": "p05", "titulo": "Parte 5 · sobrecarga, tipos primitivos e referências" },
+            { "id": "p06", "titulo": "Parte 6 · objetos dentro de objetos e primeiros testes" },
+            { "id": "p07", "titulo": "Parte 7 · paradigmas, algoritmos e exercícios maiores" },
+            { "id": "p08", "titulo": "Parte 8 · HashMap e igualdade de objetos" },
+            { "id": "p09", "titulo": "Parte 9 · herança, interfaces e polimorfismo" },
+            { "id": "p10", "titulo": "Parte 10 · streams e a interface Comparable" },
+            { "id": "p11", "titulo": "Parte 11 · diagramas de classe, pacotes e exceções" },
+            { "id": "p12", "titulo": "Parte 12 · tipos genéricos, ArrayList e tabela hash por dentro" },
+            { "id": "p13", "titulo": "Parte 13 · interfaces gráficas" },
+            { "id": "p14", "titulo": "Parte 14 · visualização, multimídia e o projeto Asteroids" }
+          ]
+        },
+        {
+          "id": "refactoring-guru",
+          "tipo": "site",
+          "cor": 2,
+          "titulo": "Refactoring.Guru",
+          "autoria": "Alexander Shvets",
+          "url": "https://refactoring.guru/pt-br",
+          "gratis": true,
+          "idioma": "português",
+          "porque": "Uma das melhores didáticas da internet para padrões de projeto e refatoração: diagramas limpos, analogias do mundo real e código em várias linguagens.",
+          "nota": "O site é gratuito; o livro dele é pago e não é preciso.",
+          "marcos": [
+            { "id": "cheiros", "titulo": "Cheiros de código" },
+            { "id": "tecnicas", "titulo": "Técnicas de refatoração" },
+            { "id": "criacao", "titulo": "Os 5 padrões de criação" },
+            { "id": "estruturais", "titulo": "Os 7 padrões estruturais" },
+            { "id": "comportamentais", "titulo": "Os 10 padrões comportamentais" }
+          ]
+        },
+        {
+          "id": "hf-ooad",
+          "tipo": "livro",
+          "cor": 3,
+          "titulo": "Head First Object-Oriented Analysis and Design",
+          "autoria": "Brett McLaughlin, Gary Pollice e David West (O'Reilly, 2006)",
+          "url": "https://www.oreilly.com/library/view/head-first-object-oriented/0596008678/",
+          "gratis": false,
+          "idioma": "inglês",
+          "porque": "A série Head First tem uma didática visual excelente, cheia de analogias e problemas reais. Em vez de só mostrar código, ensina por que um design é bom ou ruim.",
+          "nota": "Em português: Use a Cabeça! Análise e Projeto Orientado ao Objeto (Alta Books).",
+          "marcos": [
+            { "id": "c01", "titulo": "Cap. 1 · software bem projetado" },
+            { "id": "c02", "titulo": "Cap. 2 · levantar os requisitos" },
+            { "id": "c03", "titulo": "Cap. 3 · quando os requisitos mudam" },
+            { "id": "c04", "titulo": "Cap. 4 · análise" },
+            { "id": "c05", "titulo": "Cap. 5 · bom design é software flexível" },
+            { "id": "c06", "titulo": "Cap. 6 · resolver problemas grandes" },
+            { "id": "c07", "titulo": "Cap. 7 · arquitetura" },
+            { "id": "c08", "titulo": "Cap. 8 · princípios de design" },
+            { "id": "c09", "titulo": "Cap. 9 · iteração e testes" },
+            { "id": "c10", "titulo": "Cap. 10 · o ciclo completo" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intuicao",
+      "numero": 2,
+      "titulo": "Intuição de estruturas de dados",
+      "objetivo": "Ir da intuição visual ao rigor: ver com desenhos como funcionam Big-O, busca binária, recursão, tabelas hash, grafos e programação dinâmica antes dos livros densos.",
+      "como": "Leia o Grokking Algorithms: é rápido e dá uma visão clara do todo.",
+      "recursos": [
+        {
+          "id": "grokking",
+          "tipo": "livro",
+          "cor": 4,
+          "titulo": "Grokking Algorithms, 2ª edição",
+          "autoria": "Aditya Bhargava (Manning, 2024)",
+          "url": "https://www.manning.com/books/grokking-algorithms-second-edition",
+          "gratis": false,
+          "idioma": "inglês",
+          "porque": "O livro mais amigável já escrito sobre o assunto: ilustrações simples, leitura rápida e exercícios em todo capítulo.",
+          "nota": "Em português: Entendendo Algoritmos, 2ª edição (Novatec, 2026).",
+          "marcos": [
+            { "id": "c01", "titulo": "Cap. 1 · busca binária e Big-O" },
+            { "id": "c02", "titulo": "Cap. 2 · ordenação por seleção, vetores e listas ligadas" },
+            { "id": "c03", "titulo": "Cap. 3 · recursão e a pilha de chamadas" },
+            { "id": "c04", "titulo": "Cap. 4 · quicksort e dividir para conquistar" },
+            { "id": "c05", "titulo": "Cap. 5 · tabelas hash" },
+            { "id": "c06", "titulo": "Cap. 6 · busca em largura e grafos" },
+            { "id": "c07", "titulo": "Cap. 7 · árvores e busca em profundidade" },
+            { "id": "c08", "titulo": "Cap. 8 · árvores balanceadas" },
+            { "id": "c09", "titulo": "Cap. 9 · algoritmo de Dijkstra" },
+            { "id": "c10", "titulo": "Cap. 10 · algoritmos gulosos" },
+            { "id": "c11", "titulo": "Cap. 11 · programação dinâmica" },
+            { "id": "c12", "titulo": "Cap. 12 · k vizinhos mais próximos" },
+            { "id": "c13", "titulo": "Cap. 13 · para onde ir agora" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dominio-tecnico",
+      "numero": 3,
+      "titulo": "Domínio técnico",
+      "objetivo": "Implementar as estruturas do zero, à mão: é o que transforma a teoria em domínio.",
+      "como": "Faça o CS 61B (Berkeley) ou o Algorithms I e II (Princeton), implementando cada estrutura à mão.",
+      "recursos": [
+        {
+          "id": "cs61b",
+          "tipo": "curso",
+          "cor": 5,
+          "titulo": "CS 61B · Data Structures",
+          "autoria": "UC Berkeley, com Josh Hug",
+          "url": "https://sp25.datastructur.es/",
+          "gratis": true,
+          "idioma": "inglês",
+          "porque": "As aulas do professor Josh Hug têm uma didática extraordinária. Os laboratórios e os projetos obrigam a construir listas, árvores, grafos e tabelas hash do zero.",
+          "nota": "O site da primavera de 2025 reúne as aulas gravadas, os slides, os laboratórios e os projetos."
+        },
+        {
+          "id": "princeton",
+          "tipo": "curso",
+          "cor": 5,
+          "titulo": "Algorithms, Part I e Part II",
+          "autoria": "Princeton, com Robert Sedgewick e Kevin Wayne (Coursera)",
+          "url": "https://www.coursera.org/learn/algorithms-part1",
+          "links": [
+            { "rotulo": "Part II", "url": "https://www.coursera.org/learn/algorithms-part2" },
+            { "rotulo": "Site do livro", "url": "https://algs4.cs.princeton.edu/" }
+          ],
+          "gratis": true,
+          "idioma": "inglês",
+          "porque": "Alternativa acadêmica impecável, dos autores do livro Algorithms (4ª edição): equilíbrio entre teoria, análise de desempenho e implementações elegantes.",
+          "nota": "Gratuito na Coursera, sem certificado. O Part I cobre estruturas, ordenação e busca; o Part II, grafos e textos."
+        },
+        {
+          "id": "a-mao",
+          "tipo": "pratica",
+          "cor": 5,
+          "titulo": "Estruturas feitas à mão",
+          "autoria": "nos laboratórios e projetos do CS 61B ou do Princeton",
+          "gratis": true,
+          "porque": "Cada marco é uma estrutura implementada do zero e testada por você, no curso que escolheu.",
+          "marcos": [
+            { "id": "lista-ligada", "titulo": "Lista ligada com sentinela" },
+            { "id": "vetor", "titulo": "Lista em vetor que cresce sozinho" },
+            { "id": "pilha-fila", "titulo": "Pilha, fila e deque" },
+            { "id": "analise", "titulo": "Análise assintótica na prática" },
+            { "id": "union-find", "titulo": "Conjuntos disjuntos (union-find)" },
+            { "id": "abb", "titulo": "Árvore binária de busca" },
+            { "id": "balanceada", "titulo": "Árvore balanceada (2-3 ou rubro-negra)" },
+            { "id": "hash", "titulo": "Tabela hash" },
+            { "id": "heap", "titulo": "Heap e fila de prioridade" },
+            { "id": "grafos", "titulo": "Grafos: busca em profundidade e em largura" },
+            { "id": "caminho", "titulo": "Caminho mínimo (Dijkstra)" },
+            { "id": "agm", "titulo": "Árvore geradora mínima" },
+            { "id": "trie", "titulo": "Trie" },
+            { "id": "ordenacao", "titulo": "Ordenação: mergesort e quicksort" },
+            { "id": "projeto", "titulo": "Um projeto grande do curso, do começo ao fim" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dominio-pratico",
+      "numero": 4,
+      "titulo": "Domínio prático",
+      "objetivo": "Resolver problemas por tema até a estrutura certa aparecer sozinha, e subir o nível do design de software.",
+      "como": "Siga o roteiro do NeetCode resolvendo os problemas no LeetCode, e leia o Head First Design Patterns.",
+      "recursos": [
+        {
+          "id": "neetcode",
+          "tipo": "pratica",
+          "cor": 6,
+          "titulo": "Roteiro do NeetCode",
+          "autoria": "NeetCode.io",
+          "url": "https://neetcode.io/roadmap",
+          "gratis": true,
+          "idioma": "inglês",
+          "porque": "Organiza os problemas do LeetCode num mapa visual por tema, com explicações em vídeo muito claras. Rende muito mais que resolver problemas soltos.",
+          "marcos": [
+            { "id": "vetores-hash", "titulo": "Vetores e hashing (Arrays & Hashing)" },
+            { "id": "dois-ponteiros", "titulo": "Dois ponteiros (Two Pointers)" },
+            { "id": "pilha", "titulo": "Pilha (Stack)" },
+            { "id": "busca-binaria", "titulo": "Busca binária (Binary Search)" },
+            { "id": "janela", "titulo": "Janela deslizante (Sliding Window)" },
+            { "id": "lista-ligada", "titulo": "Lista ligada (Linked List)" },
+            { "id": "arvores", "titulo": "Árvores (Trees)" },
+            { "id": "tries", "titulo": "Tries" },
+            { "id": "heap", "titulo": "Heap e fila de prioridade (Heap / Priority Queue)" },
+            { "id": "backtracking", "titulo": "Backtracking" },
+            { "id": "intervalos", "titulo": "Intervalos (Intervals)" },
+            { "id": "guloso", "titulo": "Algoritmos gulosos (Greedy)" },
+            { "id": "grafos", "titulo": "Grafos (Graphs)" },
+            { "id": "grafos-avancados", "titulo": "Grafos avançados (Advanced Graphs)" },
+            { "id": "pd-1d", "titulo": "Programação dinâmica 1-D (1-D Dynamic Programming)" },
+            { "id": "pd-2d", "titulo": "Programação dinâmica 2-D (2-D Dynamic Programming)" },
+            { "id": "bits", "titulo": "Manipulação de bits (Bit Manipulation)" },
+            { "id": "matematica", "titulo": "Matemática e geometria (Math & Geometry)" }
+          ]
+        },
+        {
+          "id": "leetcode",
+          "tipo": "pratica",
+          "cor": 7,
+          "titulo": "LeetCode",
+          "autoria": "LeetCode",
+          "url": "https://leetcode.com/",
+          "gratis": true,
+          "idioma": "inglês",
+          "porque": "A plataforma padrão da indústria para treinar volume e entrevista técnica. Foque nos fáceis e médios para fixar cada estrutura que acabou de estudar.",
+          "marcos": [
+            { "id": "n25", "titulo": "25 problemas fáceis e médios" },
+            { "id": "n50", "titulo": "50 problemas" },
+            { "id": "n100", "titulo": "100 problemas" },
+            { "id": "n150", "titulo": "150 problemas" }
+          ]
+        },
+        {
+          "id": "hf-dp",
+          "tipo": "livro",
+          "cor": 8,
+          "titulo": "Head First Design Patterns, 2ª edição",
+          "autoria": "Eric Freeman e Elisabeth Robson (O'Reilly, 2020)",
+          "url": "https://www.oreilly.com/library/view/head-first-design/9781492077992/",
+          "gratis": false,
+          "idioma": "inglês",
+          "porque": "O passo natural depois do Head First OOA&D: os padrões clássicos, quando usar cada um e por quê.",
+          "marcos": [
+            { "id": "strategy", "titulo": "Strategy" },
+            { "id": "observer", "titulo": "Observer" },
+            { "id": "decorator", "titulo": "Decorator" },
+            { "id": "factory", "titulo": "Factory" },
+            { "id": "singleton", "titulo": "Singleton" },
+            { "id": "command", "titulo": "Command" },
+            { "id": "adapter-facade", "titulo": "Adapter e Facade" },
+            { "id": "template", "titulo": "Template Method" },
+            { "id": "iterator-composite", "titulo": "Iterator e Composite" },
+            { "id": "state", "titulo": "State" },
+            { "id": "proxy", "titulo": "Proxy" },
+            { "id": "compostos", "titulo": "Padrões compostos (MVC)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "apoio": [
+    {
+      "id": "exercism",
+      "tipo": "pratica",
+      "cor": 2,
+      "titulo": "Exercism · trilha de Java",
+      "autoria": "Exercism",
+      "url": "https://exercism.org/tracks/java",
+      "gratis": true,
+      "idioma": "inglês",
+      "porque": "Gratuito, com trilhas bem estruturadas e mentoria da comunidade. Ótimo para treinar lógica, código limpo e design orientado a objetos, em qualquer linguagem."
+    },
+    {
+      "id": "clrs",
+      "tipo": "referencia",
+      "cor": 4,
+      "titulo": "Introduction to Algorithms (CLRS), 4ª edição",
+      "autoria": "Cormen, Leiserson, Rivest e Stein (MIT Press, 2022)",
+      "url": "https://mitpressbookstore.mit.edu/book/9780262046305",
+      "gratis": false,
+      "idioma": "inglês",
+      "porque": "O livro mais completo e rigoroso da área. Não é para ler de capa a capa: consulte quando quiser a prova matemática e cada detalhe formal de uma estrutura ou algoritmo."
+    }
+  ]
+}

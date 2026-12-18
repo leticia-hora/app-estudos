@@ -1,0 +1,19 @@
+{
+  "id": "vitor",
+  "nome": "Cantinho do Vitor",
+  "dono": "Vitor",
+  "frase": "Um canto quieto para ler, ouvir música e estudar com o Nego Nei.",
+  "gato": {
+    "nome": "Nego Nei",
+    "frases": [
+      "O Nego Nei ronrona baixinho, sem abrir os olhos.",
+      "O Nego Nei espreguiça as patas brancas e volta a dormir no livro.",
+      "O Nego Nei abre um olho, confere se você está estudando e volta a cochilar.",
+      "O Nego Nei mexe a orelha no ritmo da chuva.",
+      "A plaquinha da coleira do Nego Nei brilha na luz da luminária."
+    ]
+  },
+  "disciplinas": [
+    { "codigo": "EDPOO", "arquivo": "EDPOO.json" }
+  ]
+}
