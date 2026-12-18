@@ -88,7 +88,7 @@ Uma pasta por pacote, por exemplo `conteudo/eesc/SEM0403/`, o piloto:
 - `fontes.md`;
 - `verificacao.py`: no SymPy, as fórmulas, os exemplos dos textos e toda resposta numérica; a validação roda esse arquivo.
 
-A 3.9 (#92) acrescenta os blocos de prova, um resumo por bloco (D41) e a figura nas questões (D43). Os detalhes estão no `conteudo/LEIAME.md`.
+A 3.9 (#92) acrescentou os blocos de prova, com um resumo e uma lista por bloco (D41), e a figura nas questões (D43). Os detalhes estão no `conteudo/LEIAME.md`.
 
 ## 8. Verificação de cada etapa
 1. Entregar funcionando.

@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); o Cantinho do Vitor (#95, D45) entrou no app
+Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, a 3.9, os blocos de prova (#92), e em seguida a SEM0403 em blocos (#93)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -19,6 +19,7 @@ Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); o Cantinho do Vitor (#
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
 - Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
 - **D40 a D44 (13/12):** a teoria, os resumos e as questões de cada pacote saem do livro do professor, que o colega anexa no Claude dele, numa pasta fora do projeto. Ele anexa também as provas antigas e as listas e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base (D44). Cada pacote ganha blocos de prova, com um resumo em lista e uma lista de questões no fim de cada bloco (3.9, #92). A SEM0403 é revista com o Hibbeler antes dos próximos pacotes (#93). Os Raio-X completos ficam numa pasta privada do Drive da Letícia, compartilhada com o colega, com o link no `CLAUDE.md` (D42). Toda questão que dependa de uma geometria, de um sistema ou de um gráfico ganha figura (D43).
+- **Blocos de prova (3.9, #92, D41 e D43, em revisão):** o pacote ganha os blocos (P1, P2, P3) no `pacote.json`, e cada bloco, um resumo (`blocos/<id>.md`) e questões só dele (`blocos/<id>.json`), que juntam assuntos como a prova. Na página da disciplina, a Teoria vem agrupada por bloco, com "Resumo da P1" e "Lista da P1" no fim de cada um; a última unidade de um bloco termina com o card "Fim da P1". O resumo (`#resumo/<CÓDIGO>/<bloco>`) traz o que cai na prova, os conceitos-chave, as fórmulas com quando usar e as hipóteses, as armadilhas e o "Sei fazer?", cujas marcas ficam na loja `checklist` (banco na versão 5), que vai junto em "Levar meus dados". A lista (`#lista/<CÓDIGO>/<bloco>`) mistura as questões N3 e N4 das unidades e as do bloco, 6 de cada vez, e as tentativas entram na escada das Revisões. Toda questão pode ter figura (D43), que aparece no Teste-se, nas Revisões, na prática, na lista e no caderno de erros. A validação confere os blocos, os resumos e as figuras. Um pacote sem blocos abre como antes.
 - **Cantinho do Vitor (D45, #95, PR #96, aprovado pelo Vitor em 17/12):** a área do Vitor, em que se entra pelo card "Cantinho do Vitor" em **Estudar**, como por um portal: a paleta muda e as abas somem. É uma biblioteca em pixel art, à noite, com o Nego Nei, preto e branco, dormindo sobre um livro aberto, com a coleira de plaquinha dourada e o nome bordado no pano da mesa; atrás dele, a estante, com uma prateleira por etapa e um livro por marco feito. A trilha de Estruturas de Dados e POO tem quatro etapas, com as referências do roteiro da Letícia e 91 marcos; o cronômetro do cantinho guarda as sessões como volumes; a música é gerada pelo app (lo-fi, Bach, noturno para flauta, bossa, chuva, lareira e ruído marrom). Os dados ficam na loja `cantinho` (banco na versão 4), fora da constância, da árvore e do Progresso. O cantinho é do Vitor: mudanças no Nego Nei, nas músicas ou na trilha entram por PR, como o resto do app.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38: os 9 tópicos da ementa em 25 unidades, 75 questões de N1 a N4 (14 discursivas, calibradas pelo Raio-X), 18 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
@@ -38,7 +39,7 @@ Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); o Cantinho do Vitor (#
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
+1. #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore e os blocos. A 3.9 (#92) e a SEM0403 em blocos (#93) foram feitas pelo Claude do Projeto, a pedido da Letícia, com o acervo do professor; os PRs chegam para a sua revisão.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -58,6 +59,34 @@ Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); o Cantinho do Vitor (#
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
+- Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
+  - **Formato** (`conteudo/LEIAME.md`): `blocos` no `pacote.json` (`id`, `titulo`, `nome` e os números dos `topicos`); o resumo em `blocos/<id>.md`, com as seções "O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas" e "Sei fazer?", nesta ordem, e os itens `- [<unidade>] texto`; as questões só do bloco em `blocos/<id>.json`; e o campo `figura` (`arquivo` e `descricao`) em qualquer questão.
+  - **`app/features/blocos/blocos.js`**, só lógica pura: os blocos do pacote, o bloco de cada unidade, o resumo em seções e os itens do "Sei fazer?" (com uma chave estável, FNV-1a do texto), a marca na loja `checklist`, as candidatas da lista e a seção do bloco na Teoria. As questões só do bloco gravam a unidade `bloco-<id>` e aparecem como "Lista da P1" nas Revisões, na prática e no caderno.
+  - **`app/features/blocos/tela.js`:** `#resumo/<CÓDIGO>/<bloco>` e `#lista/<CÓDIGO>/<bloco>`. A lista usa a `sessao` da 3.5 (primeiro as erradas da última vez, sem a mesma unidade em seguida), 6 de cada vez, com origem `"lista"`.
+  - **Também:**
+    - a Teoria agrupada por bloco e o card "Fim da P1" no leitor (`leitor/tela.js`);
+    - o `pastaPacote` passou para `leitor/pacote.js`, e o desenho das figuras, para `leitor/figuras.js`, que as questões também usam;
+    - o `baixarPacote` baixa os resumos, as questões dos blocos e as figuras das questões, para abrir offline;
+    - a loja `checklist` (banco na versão 5) no backup;
+    - os três módulos na `CASCA` do `sw.js`; um par novo no `contraste.py` (122 combinações);
+    - exemplos na vitrine `#componentes`; o `docs/DESIGN.md` §5.
+  - **Validação** (`ferramentas/pacote.py`): os blocos (todo tópico em um bloco só), o resumo (as cinco seções na ordem, as figuras e os itens apontando para unidades do bloco), as questões só do bloco e as figuras das questões. O `validar_teste.py` passou de 27 para 40 erros barrados e confere também o pacote sem blocos.
+  - **Testes:** `blocos.test.mjs` (16 verificações); a loja nova no `backup.test.mjs`; o `pacotes.test.mjs` compila também as fórmulas dos blocos.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px, com um pacote sintético (a SEM0403 com blocos só na resposta do servidor):
+    - a Teoria em três blocos com os links;
+    - o resumo com as cinco seções, as fórmulas e a figura;
+    - o "Sei fazer?" marcando, voltando marcado e desmarcando;
+    - a lista com 10 questões, a do bloco com figura, a resposta gravada como `bloco-p1` com origem `lista` e "Mais 4";
+    - o "Fim da P1" na última unidade da P1;
+    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console.
+  - Comparado com a D21, a D22, a D27, a D41, a D43 e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O resumo é um arquivo por bloco, `blocos/<id>.md`, com as seções fixas, para o colega escrever no mesmo Markdown das unidades e a validação conferir a ordem.
+  - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
+  - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
+- Próximo passo: o Vitor revisa e aprova este PR. Logo depois vem a #93, a SEM0403 em blocos, numa branch que sai desta.
 
 ### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
 - Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
@@ -256,28 +285,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - a energia com bomba e turbina no tópico 5;
   - mais unidades em tubulações, Navier-Stokes e arrasto;
   - N4 discursivas, que cobram as hipóteses e a equação de partida.
-
-### 10/12/2026 · Colega, com o Claude Code (3.3)
-- Feito: Bloco 3.3, o Teste-se (issue #37).
-  - **`app/features/questoes/teste.js`**, só lógica pura: lê o número digitado (vírgula, ponto e milhar), corrige a escolha pelo índice e o número pela tolerância relativa do pacote, e monta o registro da tentativa.
-  - **`app/features/questoes/tela.js`:** o bloco Teste-se no fim da unidade, no lugar da nota "chega na próxima etapa".
-    - cada questão num card, com "Questão k de n", o nível (N1 conceito a N4 nível de prova) e o selo "verificada" nas numéricas, que o `verificacao.py` confere no SymPy (C05);
-    - escolha com as alternativas em linhas de 44 px ou mais; número num campo que aceita vírgula, com a unidade no rótulo;
-    - "Quão seguro você está?", com Chutei, Em dúvida e Sabia, nenhuma marcada, antes do resultado;
-    - "Conferir" sem resposta ou sem confiança pede o que falta e não grava;
-    - o retorno vem na hora: "Certo!" em `--cor-sucesso` ou "Ainda não." em `--cor-atencao`, nunca vermelho, com a resposta certa, a resolução e a próxima ação; o foco vai para o retorno.
-  - **Dados:** a loja `tentativas` (`{ id: "SEM0403:q09:<fim>", pacote, unidade, questao, nivel, acertou, resposta, confianca, tempoMs, em }`), com o banco na versão 3; vai junto em "Levar meus dados", e um arquivo de antes dela entra com a lista vazia. O tempo conta do primeiro toque na questão até "Conferir". O importador da v0.5 não mudou.
-  - **Também:** a página da disciplina baixa as questões junto do pacote, para o Teste-se abrir offline; a fórmula longa dentro de uma frase quebra linha depois do = e do + (antes, presa à pontuação, passava da tela no WebKit); exemplo em `#componentes`; dois pares novos no `contraste.py` (texto sobre o fundo do retorno).
-  - **Testes:** `teste-se.test.mjs` (14 casos, com as 12 questões reais da SEM0403) e a loja nova no `backup.test.mjs`.
-  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, no claro e no escuro, com `prefers-reduced-motion`, as 12 questões, dos dois tipos e dos quatro níveis, respondidas certas e erradas:
-    - o aviso sem resposta, o retorno, o foco, os alvos de 44 px e nenhuma rolagem lateral;
-    - as 12 tentativas gravadas e de volta num aparelho limpo por "Trazer dados";
-    - a unidade 4 com o Teste-se offline;
-    - a regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com o `docs/PLANO.md`, R09, R17, C05, D27 e o `docs/DESIGN.md` §5: duas divergências, no PR para a Letícia decidir (a escala de confiança e as questões discursivas).
-- Decisões:
-  - A confiança tem três opções, Chutei, Em dúvida e Sabia (gravadas como 1, 2 e 3), como no `docs/DESIGN.md` §5; a issue pedia de 1 a 5. É a divergência 1 do PR.
-  - O selo "verificada" vai só nas questões numéricas, as que têm conta no SymPy; as de escolha são conceituais.
-  - Sem discursivas: o formato da 3.1 tem só escolha e número. É a divergência 2 do PR.
-  - Cada tentativa é um registro novo; a fila de revisão (3.4) e o caderno de erros (3.5) vão ler a loja `tentativas`.
-- Próximo passo: a Letícia revisa o PR e decide as duas divergências; no iPhone, responde o Teste-se de uma unidade da SEM0403, no claro e no escuro. O colega segue com a #38 (SEM0403, tópicos 3 a 9), lendo antes os comentários da issue (Raio-X, D37).
