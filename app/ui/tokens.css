@@ -87,3 +87,83 @@
 
 :root[data-tema="claro"] { color-scheme: light; }
 :root[data-tema="escuro"] { color-scheme: dark; }
+
+/* Cantinho do Vitor (D45, docs/DESIGN.md §8): uma biblioteca à noite, de madeira e luz amarela, a mesma nos dois
+   temas, por isso cada cor tem um valor só. As --vit-* desenham a cena em pixel art e as telas do cantinho. */
+:root {
+  /* Telas do cantinho */
+  --vit-fundo: #140E0B;
+  --vit-superficie: #24170F;
+  --vit-superficie-2: #33231A;
+  --vit-linha: #4A3526;
+  --vit-borda: #8C6B42;
+  --vit-texto: #F3E9D8;
+  --vit-texto-2: #CDB99A;
+  --vit-primaria: #E5B65C;
+  --vit-primaria-texto: #24170F;
+  --vit-primaria-suave: #3E2C17;
+  --vit-foco: #FFD27A;
+
+  /* A cena: parede, madeira, luz, vidro e chuva */
+  --vit-noite: #0E0907;
+  --vit-parede: #2B1B12;
+  --vit-parede-2: #23150E;
+  --vit-madeira-escura: #3B2416;
+  --vit-madeira: #5A3720;
+  --vit-madeira-clara: #7A4E2D;
+  --vit-madeira-brilho: #A06C3F;
+  --vit-estante-fundo: #1B100A;
+  --vit-mesa: #6E4428;
+  --vit-mesa-escura: #4B2D1A;
+  --vit-luz: #FFD27A;
+  --vit-luz-forte: #FFF0C2;
+  --vit-ouro: #D9A441;
+  --vit-ouro-escuro: #9E6F25;
+  --vit-verde: #2F6B45;
+  --vit-verde-escuro: #1F4A30;
+  --vit-verde-claro: #58A06E;
+  --vit-folha: #3B7A45;
+  --vit-folha-clara: #6FB25F;
+  --vit-vidro: #16285A;
+  --vit-vidro-claro: #2A4A8E;
+  --vit-chuva: #9DBDF0;
+  --vit-papel: #F2E6CC;
+  --vit-papel-sombra: #CDB892;
+  --vit-tinta: #8A7458;
+
+  /* O Nego Nei e os instrumentos */
+  --vit-gato: #17151C;
+  --vit-gato-brilho: #3C3847;
+  --vit-gato-branco: #F4F1EA;
+  --vit-gato-rosa: #E7A1A8;
+  --vit-coleira: #B8323A;
+  --vit-prata: #C9CED6;
+  --vit-prata-escura: #7F8795;
+  --vit-clarinete: #221D27;
+
+  /* As lombadas dos livros, uma cor por referência da trilha */
+  --vit-livro-1: #9A3631;
+  --vit-livro-2: #2F7280;
+  --vit-livro-3: #C0903A;
+  --vit-livro-4: #3A5294;
+  --vit-livro-5: #4A7E43;
+  --vit-livro-6: #7E4A80;
+  --vit-livro-7: #B0633A;
+  --vit-livro-8: #7A3045;
+}
+
+/* Dentro do portal, os tokens do app apontam para a paleta do cantinho; o escuro vale nos dois temas */
+[data-mundo="vitor"] {
+  color-scheme: dark;
+  --cor-fundo: var(--vit-fundo);
+  --cor-superficie: var(--vit-superficie);
+  --cor-superficie-2: var(--vit-superficie-2);
+  --cor-linha: var(--vit-linha);
+  --cor-texto: var(--vit-texto);
+  --cor-texto-2: var(--vit-texto-2);
+  --cor-primaria: var(--vit-primaria);
+  --cor-primaria-texto: var(--vit-primaria-texto);
+  --cor-primaria-suave: var(--vit-primaria-suave);
+  --cor-foco: var(--vit-foco);
+  --sombra-cor: transparent;
+}
