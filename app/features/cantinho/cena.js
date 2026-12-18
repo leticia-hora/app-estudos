@@ -120,7 +120,7 @@ const GATO = [
   "......KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........",
   "............KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.............",
 ];
-const GATO_MAPA = { K: "gato", k: "gato-brilho", e: "gato-olho", W: "gato-branco", w: "papel-sombra", P: "gato-rosa", R: "coleira", Y: "ouro" };
+const GATO_MAPA = { K: "gato", k: "gato-brilho", e: "gato-olho", W: "gato-branco", w: "papel-sombra", P: "gato-rosa", R: "coleira", Y: "ouro", d: "ouro-escuro" };
 const GX = 62, GY = 129;  // canto do Nego Nei na cena
 
 function fundo(p) {
