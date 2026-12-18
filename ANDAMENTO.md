@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, o Cantinho do Vitor (#95, D45)
+Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, o Cantinho do Vitor (#95, PR #96, D45)
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -38,7 +38,7 @@ Atualizado em 17/12/2026 · Fase: Bloco 3 (estudo ativo); em revisão, o Cantinh
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. Revisar e aprovar o PR do Cantinho do Vitor (#95, D45), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR. O cantinho é seu: diga o que mudar no Nego Nei, nas músicas ou na trilha · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
+1. Revisar e aprovar o PR #96, o Cantinho do Vitor (#95, D45), feito pelo Claude do Projeto a pedido da Letícia, que não aprova o próprio PR. O cantinho é seu: diga o que mudar no Nego Nei, nas músicas ou na trilha · #42 3.7 "Copiar prompt" · #92 3.9 Blocos de prova, com resumo e lista · #93 SEM0403 revista com o Hibbeler, em blocos · #43 Ponto de controle do Bloco 3, com a árvore e os blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -77,7 +77,7 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O estudo do cantinho fica no mundo dele: não entra na constância, na árvore nem no Progresso.
   - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
   - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
-- Próximo passo: o Vitor revisa e aprova o PR. A Letícia confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
+- Próximo passo: o Vitor revisa e aprova o PR #96. A Letícia confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
 
 ### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
 - Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
