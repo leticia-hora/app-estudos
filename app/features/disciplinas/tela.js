@@ -4,6 +4,7 @@ import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total, porDisciplina } from "../../core/calc.js";
 import { carregar, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
 import { teoria } from "../leitor/tela.js";
+import { cartaoPortal } from "../cantinho/tela.js";
 
 const jupiter = cod => "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=" + encodeURIComponent(cod);
 const creditos = d => `${d.creditosAula || 0} créditos aula${d.creditosTrab ? ` + ${d.creditosTrab} trabalho` : ""}`;
@@ -44,7 +45,9 @@ export async function montarEstudar(tela, [codigo] = []) {
       ? H`<ul class="lista">${minhas.map(d => H`<li><a class="linha" href="#estudar/${d.codigo}"><span class="linha-texto"><span class="linha-titulo">${d.nome}</span><span class="linha-sub">${d.codigo} · ${periodo(d)}</span></span>${tempo.get(d.codigo) ? H`<span class="linha-dir">${dur(tempo.get(d.codigo))}</span>` : ""}</a></li>`)}</ul>`
       : H`<p>Nenhuma disciplina marcada ainda. No catálogo, marque as deste semestre.</p>`}
     <a class="${minhas.length ? "botao-2" : "botao"}" href="#catalogo">Catálogo da EESC</a>
-    <p class="nota">As trilhas de Aeronáutica, Softwares e Idiomas chegam no Bloco 5.</p>`.s;
+    <p class="nota">As trilhas de Aeronáutica, Softwares e Idiomas chegam no Bloco 5.</p>
+    <h2>Portais</h2>
+    ${cartaoPortal()}`.s;
 }
 
 const linhaCatalogo = d => H`<li class="linha"><a class="linha-texto" href="#estudar/${d.codigo}"><span class="linha-titulo">${d.nome}</span><span class="linha-sub">${d.codigo} · ${creditos(d)}${d.origem === "manual" ? " · adicionada por você" : ""}</span></a><label class="marcar"><input type="checkbox" data-mat="${d.codigo}"${d.matriculada ? raw(" checked") : ""}><span class="oculto">Matriculada em ${d.nome}</span></label></li>`;
