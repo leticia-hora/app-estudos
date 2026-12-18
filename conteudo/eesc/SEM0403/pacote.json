@@ -9,7 +9,8 @@
    "titulo": "Fluidos e suas propriedades",
    "unidades": [
     { "id": "01-o-que-e-um-fluido", "titulo": "O que é um fluido", "minutos": 7 },
-    { "id": "02-massa-especifica", "titulo": "Massa específica, peso específico e densidade relativa", "minutos": 6 }
+    { "id": "26-viscosidade-em-folgas-finas", "titulo": "Viscosidade em folgas finas: pistão, mancal e disco", "minutos": 9 },
+    { "id": "02-massa-especifica", "titulo": "Massa específica, peso específico e densidade relativa", "minutos": 7 }
    ]
   },
   {
@@ -23,7 +24,7 @@
   {
    "titulo": "Dinâmica dos fluidos e a equação de Bernoulli",
    "unidades": [
-    { "id": "06-equacao-de-bernoulli", "titulo": "A equação de Bernoulli", "minutos": 8 },
+    { "id": "06-equacao-de-bernoulli", "titulo": "A equação de Bernoulli", "minutos": 9 },
     { "id": "07-pitot-venturi-e-jatos", "titulo": "Jatos, tubo de Pitot e Venturi", "minutos": 9 },
     { "id": "08-escoamento-em-torno-do-cilindro", "titulo": "Escoamento potencial em torno de um cilindro", "minutos": 8 }
    ]
@@ -40,7 +41,7 @@
    "unidades": [
     { "id": "11-transporte-de-reynolds-e-massa", "titulo": "Teorema de transporte de Reynolds e conservação da massa", "minutos": 8 },
     { "id": "12-quantidade-de-movimento", "titulo": "Quantidade de movimento: jatos, curvas e bocais", "minutos": 9 },
-    { "id": "13-volume-de-controle-movel", "titulo": "Volume de controle em movimento: pás e foguetes", "minutos": 8 },
+    { "id": "13-volume-de-controle-movel", "titulo": "Volume de controle em movimento: pás e foguetes", "minutos": 10 },
     { "id": "14-equacao-da-energia", "titulo": "A equação da energia: bombas, turbinas e perdas", "minutos": 9 }
    ]
   },
@@ -56,7 +57,7 @@
    "titulo": "Análise diferencial e as equações de Navier-Stokes",
    "unidades": [
     { "id": "18-continuidade-diferencial", "titulo": "A continuidade na forma diferencial e a função corrente", "minutos": 8 },
-    { "id": "19-navier-stokes", "titulo": "As equações de Navier-Stokes e como simplificá-las", "minutos": 9 },
+    { "id": "19-navier-stokes", "titulo": "As equações de Navier-Stokes e como simplificá-las", "minutos": 10 },
     { "id": "20-solucoes-exatas", "titulo": "Soluções exatas: Couette, Poiseuille e o filme que escorre", "minutos": 10 }
    ]
   },
@@ -70,10 +71,15 @@
   {
    "titulo": "Escoamento externo e noções de camada limite",
    "unidades": [
-    { "id": "23-camada-limite", "titulo": "A camada limite e a separação", "minutos": 9 },
+    { "id": "23-camada-limite", "titulo": "A camada limite e a separação", "minutos": 10 },
     { "id": "24-arrasto", "titulo": "Arrasto: atrito, pressão e potência", "minutos": 9 },
     { "id": "25-sustentacao", "titulo": "Sustentação, ângulo de ataque e estol", "minutos": 9 }
    ]
   }
+ ],
+ "blocos": [
+  { "id": "p1", "titulo": "P1", "nome": "Propriedades, estática e Bernoulli", "topicos": [1, 2, 3] },
+  { "id": "p2", "titulo": "P2", "nome": "Cinemática e volume de controle", "topicos": [4, 5] },
+  { "id": "p3", "titulo": "P3", "nome": "Tubulações, Navier-Stokes, semelhança e escoamento externo", "topicos": [6, 7, 8, 9] }
  ]
 }

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "q92",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "figura": {
+   "arquivo": "reservatorios-tubo.svg",
+   "descricao": "Dois reservatórios abertos ligados por um tubo de diâmetro D e comprimento L; a superfície do de cima fica Δz acima da do de baixo."
+  },
+  "enunciado": "Dois reservatórios abertos, com $10\\ \\text{m}$ de diferença entre as superfícies, são ligados por $200\\ \\text{m}$ de tubo de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $100\\ \\text{mm}$ de diâmetro. A água tem $\\nu = 1{,}00 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$. Despreze as perdas localizadas, inclusive a da saída.\n\n(a) Escreva a equação da energia entre as superfícies.\n\n(b) Ache a vazão, iterando com o diagrama de Moody ou com Colebrook.\n\n(c) Confira o regime.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, fluido incompressível, superfícies na pressão atmosférica e com velocidade desprezível, e só a perda distribuída.",
+   "Reduziu a equação da energia a $\\Delta z = f\\,(L/D)\\,V^2/2g$.",
+   "Iterou: chutou $f$, calculou $V$ e $Re$, achou o novo $f$ com $\\varepsilon/D = 0{,}00045$ e parou quando $f$ estabilizou, perto de $0{,}0183$.",
+   "Chegou a $V \\approx 2{,}31\\ \\text{m/s}$ e $Q \\approx 18{,}2\\ \\text{L/s}$, com $Re \\approx 2{,}3 \\times 10^5$, turbulento."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente; água incompressível; as superfícies estão na pressão atmosférica e quase paradas; só a perda distribuída no tubo.\n\n**(a)** Da superfície de cima (1) à de baixo (2): $z_1 = z_2 + h_L$, então $f\\,\\dfrac{L}{D}\\,\\dfrac{V^2}{2g} = 10\\ \\text{m}$, e $V = \\sqrt{2g \\cdot 10\\, D/(f L)} = \\sqrt{0{,}0981/f}$.\n\n**(b)** A rugosidade relativa é $\\varepsilon/D = 0{,}045/100 = 0{,}00045$. Chutando $f = 0{,}017$, perto do regime rugoso: $V \\approx 2{,}40\\ \\text{m/s}$ e $Re \\approx 2{,}40 \\times 10^5$. Colebrook dá $f \\approx 0{,}0183$. Com ele, $V \\approx 2{,}31\\ \\text{m/s}$, $Re \\approx 2{,}31 \\times 10^5$, e $f$ quase não muda. Então $Q = (\\pi/4)\\,0{,}1^2 \\cdot 2{,}31 \\approx 0{,}0182\\ \\text{m}^3/\\text{s} = 18{,}2\\ \\text{L/s}$.\n\n**(c)** $Re \\approx 2{,}3 \\times 10^5$, bem acima de 2300: turbulento, como a conta supôs."
+ },
+ {
+  "id": "q93",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "bomba.svg",
+   "descricao": "Bomba que leva água de um reservatório (ponto 1) para outro mais alto (ponto 2), com a diferença de nível Δz, a carga da bomba e a perda de carga na tubulação."
+  },
+  "enunciado": "Uma bomba leva $0{,}03\\ \\text{m}^3/\\text{s}$ de água ($\\nu = 1{,}00 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$) de um reservatório para outro, cuja superfície fica $25\\ \\text{m}$ mais alta, por $150\\ \\text{m}$ de tubo de aço comercial ($\\varepsilon = 0{,}045\\ \\text{mm}$) de $150\\ \\text{mm}$. As perdas localizadas somam $K = 5$, e o rendimento da bomba é de $75\\%$. Qual é a potência que a bomba pede, em kW?",
+  "resposta": {
+   "valor": 11.09,
+   "unidade": "kW",
+   "tolerancia": 0.03
+  },
+  "resolucao": "A velocidade no tubo é $V = 0{,}03/((\\pi/4)\\,0{,}15^2) \\approx 1{,}70\\ \\text{m/s}$, e $Re \\approx 2{,}55 \\times 10^5$. Com $\\varepsilon/D = 0{,}0003$, Colebrook (ou o Moody) dá $f \\approx 0{,}0173$. As perdas são $h_L = (f L/D + \\sum K)\\,V^2/2g = (17{,}3 + 5) \\cdot 0{,}147 \\approx 3{,}27\\ \\text{m}$. Entre as superfícies, $h_{\\text{bomba}} = 25 + 3{,}27 \\approx 28{,}3\\ \\text{m}$, e a potência é $\\gamma Q h_{\\text{bomba}}/\\eta = 9810 \\cdot 0{,}03 \\cdot 28{,}3/0{,}75 \\approx 11{,}1\\ \\text{kW}$."
+ },
+ {
+  "id": "q94",
+  "nivel": "N4",
+  "tipo": "discursiva",
+  "figura": {
+   "arquivo": "cilindros-coaxiais.svg",
+   "descricao": "Viscosímetro de cilindros coaxiais visto de cima: o cilindro interno, de raio R_i, gira com ω; o externo, de raio R_e, fica parado; o líquido enche o espaço entre os dois, com altura L."
+  },
+  "enunciado": "Num viscosímetro, o cilindro interno, de raio $R_i = 30\\ \\text{mm}$, gira a $120\\ \\text{rpm}$ dentro de um cilindro externo parado, de raio $R_e = 33\\ \\text{mm}$. O líquido enche o espaço entre os dois numa altura $L = 100\\ \\text{mm}$, e o torque medido é de $0{,}05\\ \\text{N}\\cdot\\text{m}$. Despreze os efeitos das pontas.\n\n(a) Simplifique a equação de Navier-Stokes na direção $\\theta$ e ache $v_\\theta(r)$.\n\n(b) Ache a tensão no cilindro interno e o torque em função de $\\mu$.\n\n(c) Ache a viscosidade do líquido.",
+  "criterios": [
+   "Escreveu as hipóteses: regime permanente, escoamento laminar e só circular ($v_r = v_z = 0$, $v_\\theta$ só de $r$), sem efeito das pontas e sem gradiente de pressão em $\\theta$.",
+   "Reduziu Navier-Stokes em $\\theta$ a $\\dfrac{d}{dr}\\left[\\dfrac{1}{r}\\dfrac{d(r v_\\theta)}{dr}\\right] = 0$ e chegou a $v_\\theta = A r + B/r$.",
+   "Aplicou as condições de contorno, $v_\\theta(R_i) = \\omega R_i$ e $v_\\theta(R_e) = 0$.",
+   "Chegou ao torque $M = 4\\pi\\mu\\omega L R_i^2 R_e^2/(R_e^2 - R_i^2)$ e a $\\mu \\approx 0{,}611\\ \\text{Pa}\\cdot\\text{s}$."
+  ],
+  "resolucao": "**Hipóteses:** regime permanente; escoamento laminar; fluido newtoniano e incompressível; só há $v_\\theta$, que depende só de $r$; cilindros longos, sem efeito das pontas; sem gradiente de pressão em $\\theta$, por simetria.\n\n**(a)** Com essas hipóteses, a equação em $\\theta$ fica $0 = \\mu\\,\\dfrac{d}{dr}\\left[\\dfrac{1}{r}\\dfrac{d(r v_\\theta)}{dr}\\right]$. Integrando duas vezes, $v_\\theta = A r + B/r$. As condições são $v_\\theta(R_i) = \\omega R_i$, porque o líquido não escorrega no cilindro que gira, e $v_\\theta(R_e) = 0$. Delas, $A = -\\omega R_i^2/(R_e^2 - R_i^2)$ e $B = \\omega R_i^2 R_e^2/(R_e^2 - R_i^2)$.\n\n**(b)** A tensão é $\\tau_{r\\theta} = \\mu\\, r\\, \\dfrac{d}{dr}\\left(\\dfrac{v_\\theta}{r}\\right) = -\\dfrac{2\\mu B}{r^2}$. No cilindro interno, o módulo é $2\\mu\\omega R_e^2/(R_e^2 - R_i^2)$, e o torque é a tensão vezes a área $2\\pi R_i L$ vezes o braço $R_i$: $M = \\dfrac{4\\pi\\mu\\omega L R_i^2 R_e^2}{R_e^2 - R_i^2}$.\n\n**(c)** Com $\\omega = 120 \\cdot 2\\pi/60 \\approx 12{,}57\\ \\text{rad/s}$: $\\mu = \\dfrac{M (R_e^2 - R_i^2)}{4\\pi\\omega L R_i^2 R_e^2} = \\dfrac{0{,}05 \\cdot (0{,}033^2 - 0{,}030^2)}{4\\pi \\cdot 12{,}57 \\cdot 0{,}1 \\cdot 0{,}030^2 \\cdot 0{,}033^2} \\approx 0{,}611\\ \\text{Pa}\\cdot\\text{s}$. Com o perfil linear da folga fina, daria cerca de $0{,}704\\ \\text{Pa}\\cdot\\text{s}$, 15% a mais: a folga de $3\\ \\text{mm}$ é um décimo do raio."
+ },
+ {
+  "id": "q95",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "tubo-inclinado.svg",
+   "descricao": "Tubo inclinado de 30° com a horizontal, com óleo subindo da seção 1, embaixo, para a seção 2, em cima, separadas de L ao longo do tubo."
+  },
+  "enunciado": "Óleo ($\\rho = 900\\ \\text{kg/m}^3$, $\\mu = 0{,}1\\ \\text{Pa}\\cdot\\text{s}$) sobe por um tubo de $10\\ \\text{mm}$ de diâmetro, inclinado $30^\\circ$ com a horizontal, com vazão de $0{,}02\\ \\text{L/s}$. Qual é a diferença de pressão entre duas seções separadas por $10\\ \\text{m}$ ao longo do tubo, em kPa?",
+  "resposta": {
+   "valor": 125.6,
+   "unidade": "kPa",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Primeiro o regime: $V = Q/A \\approx 0{,}255\\ \\text{m/s}$ e $Re = \\rho V D/\\mu \\approx 23$, laminar. Em Hagen-Poiseuille com o tubo inclinado, quem empurra é a queda de $p + \\gamma z$: $\\Delta(p + \\gamma z) = 128\\mu L Q/(\\pi D^4) = 128 \\cdot 0{,}1 \\cdot 10 \\cdot 2 \\times 10^{-5}/(\\pi \\cdot 10^{-8}) \\approx 81{,}5\\ \\text{kPa}$. A seção de cima está $10 \\operatorname{sen} 30^\\circ = 5\\ \\text{m}$ mais alta, então $p_1 - p_2 = 81{,}5 + 900 \\cdot 9{,}81 \\cdot 5/1000 \\approx 81{,}5 + 44{,}1 = 125{,}6\\ \\text{kPa}$."
+ },
+ {
+  "id": "q96",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "aviao.svg",
+   "descricao": "Avião em voo nivelado com velocidade V: a sustentação F_S aponta para cima, o peso W para baixo, o arrasto F_A para trás e a tração T para a frente."
+  },
+  "enunciado": "Um avião de $1200\\ \\text{kg}$, com asa de $16\\ \\text{m}^2$, voa nivelado a $60\\ \\text{m/s}$ numa altitude em que $\\rho = 1{,}0\\ \\text{kg/m}^3$. O coeficiente de arrasto do avião inteiro, com a área da asa, é $C_A = 0{,}032$. Qual é a potência que o motor precisa entregar para manter o voo, em kW?",
+  "resposta": {
+   "valor": 55.3,
+   "unidade": "kW",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em voo nivelado, a sustentação equilibra o peso, e a tração, o arrasto. A pressão dinâmica é $\\rho V^2/2 = 1800\\ \\text{Pa}$, e a sustentação pede $C_S = W/(A\\,\\rho V^2/2) = 11\\,772/(16 \\cdot 1800) \\approx 0{,}41$. O arrasto é $F_A = 0{,}032 \\cdot 16 \\cdot 1800 \\approx 922\\ \\text{N}$, e a potência, $F_A V = 922 \\cdot 60 \\approx 55{,}3\\ \\text{kW}$."
+ },
+ {
+  "id": "q97",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "placa-turbulenta.svg",
+   "descricao": "Placa lisa de comprimento L e largura b rebocada com velocidade U na água, com uma camada limite turbulenta desde a borda de ataque nas duas faces."
+  },
+  "enunciado": "Uma placa lisa de $2\\ \\text{m}$ de comprimento e $2\\ \\text{m}$ de largura é rebocada a $4\\ \\text{m/s}$, alinhada com o movimento, dentro da água ($\\rho = 1000\\ \\text{kg/m}^3$, $\\nu = 1{,}00 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$). Uma tira áspera na borda de ataque deixa a camada limite turbulenta desde o início. Qual é a potência para vencer o arrasto de atrito nas duas faces, em W?",
+  "resposta": {
+   "valor": 788.6,
+   "unidade": "W",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Com $Re_L = U L/\\nu = 4 \\cdot 2/10^{-6} = 8 \\times 10^6$, abaixo de $10^7$, vale $C_{Af} = 0{,}074/Re_L^{1/5} \\approx 0{,}074/24{,}0 \\approx 0{,}00308$. Em cada face, $F_{Af} = C_{Af}\\,(\\rho U^2/2)\\,b L = 0{,}00308 \\cdot 8000 \\cdot 4 \\approx 98{,}6\\ \\text{N}$. Nas duas, $197\\ \\text{N}$, e a potência é $197 \\cdot 4 \\approx 789\\ \\text{W}$."
+ },
+ {
+  "id": "q98",
+  "nivel": "N3",
+  "tipo": "numero",
+  "enunciado": "Um modelo na escala 1:10 de uma peça submersa é ensaiado em água a $50\\ ^\\circ\\text{C}$ ($\\nu = 0{,}554 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$). O protótipo trabalha a $2\\ \\text{m/s}$ em água a $10\\ ^\\circ\\text{C}$ ($\\nu = 1{,}31 \\times 10^{-6}\\ \\text{m}^2/\\text{s}$). Com semelhança de Reynolds, a que velocidade deve ser o ensaio, em m/s?",
+  "resposta": {
+   "valor": 8.458,
+   "unidade": "m/s",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Reynolds igual: $V_m L_m/\\nu_m = V_p L_p/\\nu_p$, então $V_m = V_p\\,(L_p/L_m)\\,(\\nu_m/\\nu_p) = 2 \\cdot 10 \\cdot 0{,}554/1{,}31 \\approx 8{,}46\\ \\text{m/s}$. Com a água do modelo na mesma temperatura do protótipo, seriam $20\\ \\text{m/s}$: aquecer a água do ensaio diminui $\\nu$ e a velocidade pedida."
+ },
+ {
+  "id": "q99",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "esteira-tunel.svg",
+   "descricao": "Túnel bidimensional de altura H com um aerofólio. Antes dele, a velocidade é uniforme, U; depois, há uma esteira de largura 2b com um déficit de velocidade triangular, máximo no centro, e fora dela a velocidade é U_e."
+  },
+  "enunciado": "Num túnel de vento bidimensional de $0{,}5\\ \\text{m}$ de altura, o ar chega a um aerofólio com velocidade uniforme de $20\\ \\text{m/s}$. Depois dele, a esteira ocupa $50\\ \\text{mm}$ de altura, com um déficit de velocidade triangular: no centro, a velocidade fica $2\\ \\text{m/s}$ abaixo da de fora, e o déficit cai a zero nas bordas da esteira. Com o ar incompressível, qual é a velocidade fora da esteira, em m/s?",
+  "resposta": {
+   "valor": 20.1,
+   "unidade": "m/s",
+   "tolerancia": 0.002
+  },
+  "resolucao": "Pela continuidade, a vazão por unidade de largura é a mesma antes e depois: $U H = U_e H - (\\text{área do déficit})$. O triângulo tem base de $0{,}05\\ \\text{m}$ e altura de $2\\ \\text{m/s}$: área $0{,}05 \\cdot 2/2 = 0{,}05\\ \\text{m}^2/\\text{s}$. Então $20 \\cdot 0{,}5 = 0{,}5\\, U_e - 0{,}05$, e $U_e = 20{,}1\\ \\text{m/s}$. A esteira atrasa o ar, e o resto acelera para passar a mesma vazão."
+ }
+]
