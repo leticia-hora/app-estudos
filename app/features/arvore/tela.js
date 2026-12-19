@@ -5,6 +5,7 @@ import { H, plural, dataCurta, diaKey, esperar } from "../../core/util.js";
 import { listar, ler } from "../../core/dados.js";
 import { ESTAGIOS, medidas, aparencia, alcancados, proximos, novos, falta, valorTexto, contagem } from "./crescimento.js";
 import { svgArvore } from "../../ui/arvore.js";
+import { barra } from "../../ui/componentes.js";
 
 const CHAVE = "arvore-vistos";
 const lerVistos = () => { try { const v = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(v) ? v : null; } catch { return null; } };
@@ -30,7 +31,6 @@ export function linhaArvore(m) {
   return H`<a class="linha" href="#arvore"><span class="linha-icone arvore-mini">${svgArvore(aparencia(m), { decorativa: true })}</span><span class="linha-texto"><span class="linha-titulo">Sua árvore cresceu</span><span class="linha-sub">${destaque.titulo}${mais}</span></span></a>`;
 }
 
-const barra = f => H`<span class="barra" aria-hidden="true"><span style="width: ${Math.round(Math.min(1, Math.max(0, f)) * 100)}%"></span></span>`;
 
 // #arvore: a árvore grande, os eixos com o próximo marco, as regras em uma frase cada e a história, do mais novo ao
 // mais antigo. Abrir a página marca os marcos como vistos, e a linha de Hoje some
