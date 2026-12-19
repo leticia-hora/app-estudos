@@ -303,6 +303,35 @@ summary.linha::-webkit-details-marker { display: none; }
 .desempenho .linha:hover { background: var(--cor-superficie-2); }
 .tendencia[data-sentido="sobe"] { color: var(--cor-sucesso); }
 .tendencia[data-sentido="cai"] { color: var(--cor-atencao); }
+/* Resumos (4.3): a escolha do período, o topo com as setas, os números e os gráficos em SVG, só com classes e tokens */
+.periodos { display: flex; gap: var(--esp-1); padding: var(--esp-1); border-radius: var(--raio-pilula); background: var(--cor-superficie-2); }
+.periodos a { flex: 1; display: grid; place-items: center; min-height: var(--alvo-min); border-radius: var(--raio-pilula); color: var(--cor-texto); font-weight: var(--peso-medio); text-decoration: none; }
+.periodos a[aria-current] { background: var(--cor-superficie); color: var(--cor-primaria); box-shadow: var(--sombra-card); }
+.periodo-topo { display: flex; align-items: center; gap: var(--esp-2); }
+.periodo-topo h2 { flex: 1; text-align: center; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--esp-4); margin: 0; }
+.numeros dt { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.numeros dd { margin: 0; font-family: var(--fonte-titulo); font-size: var(--titulo-sm); font-weight: var(--peso-medio); }
+.numeros dd small { display: block; font-family: var(--fonte-texto); font-size: var(--texto-xs); font-weight: var(--peso-normal); color: var(--cor-texto-2); }
+.grafico { display: block; width: 100%; max-width: 28rem; height: auto; margin: 0 auto; }
+.grafico text { font-family: var(--fonte-texto); font-size: var(--texto-xs); text-anchor: middle; fill: var(--cor-texto-2); }
+.grafico .gr-inicio { text-anchor: start; }
+.grafico .gr-fim { text-anchor: end; }
+.gr-barra { fill: var(--cor-primaria); }
+.gr-meta { stroke: var(--cor-texto-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.grafico .gr-valor { fill: var(--cor-texto); }
+.grafico .hoje .gr-dia { fill: var(--cor-primaria); font-weight: var(--peso-forte); }
+.calor-0 { fill: var(--cor-superficie-2); }
+.calor-1, .calor-2, .calor-3 { fill: var(--cor-primaria); }
+.calor-1 { fill-opacity: .25; }
+.calor-2 { fill-opacity: .45; }
+.calor-4 { fill: var(--area-eesc-texto); }
+.calor-futuro { fill: none; stroke: var(--cor-linha); stroke-width: 1.5; }
+.calor rect.hoje { stroke: var(--cor-texto); stroke-width: 2.5; }
+.grafico .calor-num { font-size: var(--texto-sm); fill: var(--cor-texto); }
+.grafico .calor-num.forte { fill: var(--cor-primaria-texto); }
+.grafico .calor-num.depois { fill: var(--cor-texto-2); }
+.calor-legenda { max-width: 14rem; margin-top: var(--esp-2); }
 .barra { display: block; height: var(--esp-2); overflow: hidden; border-radius: var(--raio-pilula); background: var(--cor-superficie-2); }
 .barra > span { display: block; height: 100%; border-radius: inherit; background: var(--area, var(--cor-primaria)); }
 .historia { display: grid; margin: 0; padding: 0; list-style: none; }

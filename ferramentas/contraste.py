@@ -40,6 +40,8 @@ PARES = [
     ("cor-primaria", "cor-sucesso-suave", 4.5),
     # o desempenho (4.2): a tendência escrita sobre o card, em verde quando sobe e em âmbar quando cai
     ("cor-sucesso", "cor-superficie", 4.5), ("cor-atencao", "cor-superficie", 4.5),
+    # os resumos (4.3): o número do dia no tom mais forte do mapa de calor
+    ("cor-primaria-texto", "area-eesc-texto", 4.5),
     # a árvore da constância (3.8): o tronco sobre o card e as folhas sobre a copa
     ("area-idiomas-texto", "cor-superficie", 3.0), ("area-softwares", "area-softwares-suave", 3.0),
     # o Cantinho do Vitor (D45): o texto e o botão dourado sobre as superfícies de madeira escura, o foco e a borda dos campos
