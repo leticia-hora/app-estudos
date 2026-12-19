@@ -5,6 +5,8 @@ import { total, porDisciplina } from "../../core/calc.js";
 import { carregar, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
 import { teoria } from "../leitor/tela.js";
 import { cartaoPortal } from "../cantinho/tela.js";
+import { linhaNotas } from "../notas/tela.js";
+import { metaDe } from "../notas/notas.js";
 
 const jupiter = cod => "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=" + encodeURIComponent(cod);
 const creditos = d => `${d.creditosAula || 0} créditos aula${d.creditosTrab ? ` + ${d.creditosTrab} trabalho` : ""}`;
@@ -12,10 +14,10 @@ const periodo = d => d.periodo ? `${d.periodo}º período` : "sem período";
 const opcoesPeriodo = Array.from({ length: 10 }, (_, i) => H`<option value="${i + 1}">${i + 1}º período</option>`);
 const diaDa = s => s.dia || diaKey(s.inicio);
 
-// catálogo, registros e sessões
+// catálogo, registros, sessões e notas
 async function carregarTudo() {
-  const [cat, regs, sessoes] = await Promise.all([carregar(), listar("disciplinas"), listar("sessoes")]);
-  return { cat, lista: juntar(cat.disciplinas, regs), sessoes };
+  const [cat, regs, sessoes, notas] = await Promise.all([carregar(), listar("disciplinas"), listar("sessoes"), listar("notas")]);
+  return { cat, lista: juntar(cat.disciplinas, regs), sessoes, notas };
 }
 const abrir = (tela, topo) => esperar(tela, topo, carregarTudo(), "Não consegui abrir as disciplinas");
 
@@ -126,9 +128,10 @@ async function pagina(tela, codigo) {
       <p>Nos últimos 7 dias: <strong>${dur(total(ses, somaDias(diaKey(), -6)))}</strong>.</p>
       <p>Última sessão: ${ses.length ? dataCurta(diaDa(ses[0])) : "nenhuma ainda"}.</p>
     </div>
+    ${linhaNotas(codigo, x.notas.filter(a => a.disciplina === codigo), metaDe(d))}
     <p><a class="link" href="${jupiter(codigo)}" target="_blank" rel="noopener">Ementa no Júpiter</a></p>
     <div class="teoria" data-teoria></div>
-    <p class="nota" data-falta>A teoria, as questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.</p>
+    <p class="nota" data-falta>A teoria, as questões e os vídeos desta disciplina ainda não estão no app.</p>
     <h2>Requisitos</h2>
     ${links(d.requisitos || [], r => r.tipo === "forte" ? "requisito" : "requisito fraco") || H`<p class="nota">${d.origem === "manual" ? "Sem informação de requisitos." : "Nenhum requisito no Júpiter."}</p>`}
     <h2>Abre caminho para</h2>
@@ -142,7 +145,7 @@ async function pagina(tela, codigo) {
   teoria(codigo).then(t => {
     if (!t || !tela.contains(status)) return;
     tela.querySelector("[data-teoria]").innerHTML = t.s;
-    tela.querySelector("[data-falta]").textContent = "As questões, as revisões e os vídeos desta disciplina chegam no Bloco 3; as notas das provas, no Bloco 4.";
+    tela.querySelector("[data-falta]").hidden = true;
   }).catch(() => {});
   tela.querySelector("[data-mat]").onchange = e => marcar(e.target, d, t => { status.textContent = t; });
   const remover = tela.querySelector("[data-remover]");

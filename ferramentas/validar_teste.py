@@ -36,7 +36,8 @@ def montar(raiz):
     pacote = {"id": "XYZ0001", "titulo": "Teste", "area": "eesc", "codigo": "XYZ0001", "ementa": "Algo.",
               "topicos": [{"titulo": "Um", "unidades": [{"id": "01-um", "titulo": "Um", "minutos": 6}]},
                           {"titulo": "Dois", "unidades": []}],
-              "blocos": [{"id": "p1", "titulo": "P1", "nome": "Um e dois", "topicos": [1, 2]}]}
+              "blocos": [{"id": "p1", "titulo": "P1", "nome": "Um e dois", "topicos": [1, 2]}],
+              "playlist": {"titulo": "Aulas", "url": "https://www.youtube.com/playlist?list=PLabcdefghij12", "conferidaEm": "2026-12-19"}}
     figura = {"arquivo": "f.svg", "descricao": "Uma figura."}
     questoes = [{"id": "q01", "nivel": "N1", "tipo": "escolha", "enunciado": "E?", "alternativas": ["a", "b"], "resposta": 1, "resolucao": "R."},
                 {"id": "q02", "nivel": "N2", "tipo": "numero", "enunciado": "E?", "resposta": {"valor": 2.5, "unidade": "Pa", "tolerancia": 0.02}, "resolucao": "R.", "figura": figura},
@@ -106,6 +107,12 @@ casos = [
     (lambda p: editar_json(p / "blocos" / "p1.json", lambda d: d[0].update(id="q01")), "blocos/p1.json: id repetido no pacote (q01)"),
     (lambda p: editar_json(p / "questoes" / "01-um.json", lambda d: d[1]["figura"].update(arquivo="g.svg")), "usa a figura g.svg, que não existe"),
     (lambda p: editar_json(p / "blocos" / "p1.json", lambda d: d[0]["figura"].pop("descricao")), "figura sem 'arquivo' ou sem 'descricao'"),
+    # a playlist (5.1, D05)
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(url="https://www.youtube.com/watch?v=abc123def45")), "tem de ser uma playlist do YouTube"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].pop("titulo")), "'playlist' sem 'titulo'"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(conferidaEm="19/12/2026")), "'playlist' sem 'conferidaEm'"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(nenhuma="Motivo.")), "e só um dos dois"),
+    (lambda p: editar_json(p / "pacote.json", lambda d: d.update(playlist={"nenhuma": " ", "conferidaEm": "2026-12-19"})), "'playlist.nenhuma' tem de dizer o motivo"),
 ]
 
 falhas = 0

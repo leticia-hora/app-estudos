@@ -9,8 +9,9 @@ const { webkit, chromium, devices } = await import('playwright-core').catch(() =
   ?? process.env.APPDATA + '/npm/node_modules/@playwright/cli/node_modules/playwright-core/index.mjs')));
 const [base, out, so] = process.argv.slice(2);  // so: uma largura só (wk360, wk390, wk430 ou cr1280)
 fs.mkdirSync(out + '/telas', { recursive: true });
-// gerados pelo regressao.mjs: a v0.5 sintética e a cópia do Bloco 3 (leituras e tentativas que vencem hoje)
-const arqV05 = out + '/sintetico-v05.json', arqB3 = out + '/sintetico-bloco3.json';
+// gerados pelo regressao.mjs: a v0.5 sintética, a cópia do Bloco 3 (leituras e tentativas que vencem hoje) e a do Bloco 4
+// (sessões com nota de foco, respostas e as avaliações da SEM0403)
+const arqV05 = out + '/sintetico-v05.json', arqB3 = out + '/sintetico-bloco3.json', arqB4 = out + '/sintetico-bloco4.json';
 
 const ativa = { id: 'a1', disciplina: 'SEM0169', conteudo: 'Torção em eixos', inicio: T0 - 25 * 60e3, pausas: [{ i: T0 - 15 * 60e3, f: T0 - 10 * 60e3 }], interrupcoes: 2 };
 const rotas = [
@@ -21,6 +22,7 @@ const rotas = [
   ['progresso', '#progresso'], ['arvore', '#arvore'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['pratica', '#pratica'], ['erros', '#erros'], ['componentes', '#componentes'],
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
+  ['notas', '#notas/SEM0403'], ['desempenho', '#desempenho'], ['resumos-dia', '#resumos/dia'], ['resumos-semana', '#resumos'], ['resumos-mes', '#resumos/mes'], ['foco', '#foco'],  // Bloco 4
 ];
 const alvos = [
   ['wk360', webkit, { ...devices['iPhone 13'], viewport: { width: 360, height: 740 } }],
@@ -51,7 +53,7 @@ for (const [alvo, bt, opcoes] of alvos.filter(a => !so || a[0] === so)) {
     p.on('pageerror', e => erros.push('pageerror: ' + e));
     p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
     await p.clock.setFixedTime(T0);
-    for (const arq of [arqV05, arqB3]) {
+    for (const arq of [arqV05, arqB3, arqB4]) {
       await p.goto(base + '#dados'); await p.reload(); await p.waitForSelector('#d-arquivo');
       await p.setInputFiles('#d-arquivo', arq); await p.waitForSelector('[data-previa]:not([hidden])'); await p.click('[data-trazer]');
       await p.waitForFunction(() => document.querySelector('[data-status]').textContent.startsWith('Pronto'));

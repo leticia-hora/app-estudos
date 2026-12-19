@@ -2,6 +2,212 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 18/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 3)
+- Feito: o ponto de controle do Bloco 3 (issue #43).
+  - **`testes/regressao.mjs`:** a função `estudo`, num aparelho limpo, com o pacote da SEM0403 e o relógio fixo às 10:00 de 1/12 a 3/12:
+    - a Teoria em três blocos;
+    - uma sessão do cronômetro em que a pessoa lê a unidade 01, responde três questões (uma errada), usa o "Levar ao Claude" antes e depois de conferir, marca um item do "Sei fazer?" e responde uma questão da lista;
+    - o card "Sessão salva", com os números batendo com os registros, e "Sua árvore cresceu";
+    - no dia seguinte, a linha das Revisões em Hoje, as 4 questões com a escada (a errada amanhã e as outras em 3 dias), a prática intercalada, o caderno com a pendente e a corrigida e o "Levar ao Claude" no caderno;
+    - o portal do cantinho, que esconde as abas e não mexe na semana;
+    - a cópia num aparelho limpo, com a mesma fila em 3/12, o "Sei fazer?" marcado, a leitura e a árvore;
+    - 8 telas do Bloco 3 abrindo offline.
+
+    A regressão grava também uma cópia sintética do Bloco 3, com leituras e tentativas da véspera.
+  - **`testes/varredura.mjs`:** importa essa cópia depois da v0.5, para as Revisões, a prática, o caderno e a árvore aparecerem cheios nas 28 telas.
+  - **`testes/LEIAME.md`:** descreve os fluxos novos.
+  - **Conferido:**
+    - a regressão passou nas 186 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (119 do Bloco 2 e 67 do Bloco 3);
+    - a varredura, em 224 combinações, achou só o link "Júpiter Web", que já era permitido;
+    - a validação, o contraste e os 17 testes passam.
+
+    O offline fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline.
+  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), item por item, num comentário da #43 e no PR:
+    - o Bloco 3 cobre o que prometia;
+    - o que falta tem etapa marcada nos Blocos 4 e 5 e nos pacotes.
+  - **Passo a passo do iPhone:** num comentário da #43.
+- Decisões:
+  - Os fluxos do Bloco 3 rodam num aparelho limpo, separados dos do Bloco 2, para as contas da escada e do resumo serem feitas à mão.
+  - Nenhuma mudança no app: o PR só traz testes e documentação.
+  - Divergência nova, no PR, para a Letícia decidir: a D04 previa que as questões geradas pelo Claude entrassem no app com o selo "não verificada"; desde a D20, elas ficam na conversa do Claude.
+  - Esta branch saiu da `feat/copiar-prompt` (#100), porque a regressão confere o "Levar ao Claude".
+- Próximo passo: a Letícia pediu o merge do #99, do #100 e deste PR em 19/12, antes do teste no iPhone; a #43 fica aberta até ela testar com o passo a passo e contar como foi. O colega corrige o que ela apontar, roda a regressão no site no ar e segue com a SEM0172 (#50).
+
+### 18/12/2026 · Colega, com o Claude Code (3.7 e README)
+- Feito: Bloco 3.7, o "Copiar prompt" (issue #42), e o README atualizado (PR #99).
+  - **`app/features/questoes/prompt.js`**, só lógica pura: `montarPrompt` escreve o texto para colar no Claude:
+    - a disciplina, a unidade, o nível, o enunciado e as alternativas (ou a unidade da resposta);
+    - a resposta dada: a alternativa, o número com vírgula ou, na discursiva, os critérios cumpridos e os que faltaram;
+    - a resposta certa e a resolução, só depois de conferir; antes, o texto pede para o Claude não entregar a resposta final;
+    - um dos três pedidos da issue, e o aviso de que as fórmulas estão em LaTeX.
+  - **Tela:** a seção recolhida "Levar ao Claude", no fim de cada card de questão (pelo `montarQuestoes`: Teste-se, Revisões, prática e lista do bloco) e de cada questão do caderno de erros, que agora guarda a última resposta errada.
+    - A cópia acontece no próprio toque, sem `await` antes, porque o Safari só copia assim; os nomes da disciplina e da unidade são carregados quando as questões abrem.
+    - O retorno "Copiado: …" fica num `role="status"`. Se a cópia falhar, o texto aparece num campo já selecionado.
+  - Exemplo na vitrine `#componentes`; `prompt.js` na `CASCA` do `sw.js`.
+  - **Testes:** `prompt.test.mjs` (12 casos) e um caso novo no `pratica.test.mjs`.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 86 verificações:
+    - recolhido no início, nenhuma chamada de rede ao copiar e o retorno visível;
+    - o texto antes de conferir, sem a resposta, e depois, com a certa e a resolução, na escolha, no número e na discursiva;
+    - o caderno com a última resposta errada;
+    - a cópia recusada, com o texto selecionado;
+    - alvos de 44 px, nenhuma rolagem lateral e o caderno offline.
+
+    A regressão passou nas 119 verificações, e a varredura achou só o link "Júpiter Web", que já era permitido. A cópia de verdade no iPhone fica para a Letícia, como pede o aceite.
+  - Comparado com R04, R17, D20 e o `docs/DESIGN.md` §5: sem divergências.
+- Decisões:
+  - Três pedidos fixos, sem campo de pedido livre: o texto copiado pode ser editado no Claude antes de enviar.
+  - A seção fica recolhida, para não pesar no card.
+- Próximo passo: a Letícia aprovou o #99 e este PR em 19/12; a cópia no iPhone, no Safari e no app instalado, está nos passos 4 a 6 do roteiro da #43. O colega segue com o ponto de controle do Bloco 3 (#43).
+
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (SEM0403 em blocos, #93)
+- Feito: a #93, a SEM0403 revista com o Hibbeler e organizada em blocos de prova, a partir do acervo da disciplina que a Letícia trouxe (provas, listas e testes antigos, o livro e a playlist das aulas).
+  - **Raio-X, edição 2:** feito sobre o acervo maior; o completo na pasta do Drive (D42), com o índice e o texto para o Claude atualizados, e o público na #38.
+  - **Blocos** no `pacote.json`: P1 (tópicos 1 a 3), P2 (4 e 5) e P3 (6 a 9). Os resumos `blocos/p1.md` a `p3.md` seguem o Raio-X; as listas `blocos/p1.json` a `p3.json` têm 21 questões novas (q79 a q99), que juntam assuntos como a prova, 6 delas discursivas.
+  - **Unidade 26**, viscosidade em folgas finas (pistão, mancal, disco, embreagem e cone e placa), no tópico 1, com as questões q76 a q78: o Raio-X mostra esse assunto em todas as P1.
+  - **Notação do livro:**
+    - $S$ para a densidade relativa;
+    - $\bar h$, $\bar y$, $\bar I_x$ e o centro de pressão $P$;
+    - $h_{\text{bomba}}$ e $h_{\text{turb}}$, e $V_{f/sc}$ no volume de controle móvel;
+    - $F_A$ e $C_A$ de arrasto, $F_S$ e $C_S$ de sustentação, $A_p$ e $C_{Af}$;
+    - $M$ para o torque, e sen e tg.
+
+    O rendimento continua $\eta$ (o livro escreve $\varepsilon$, que no pacote é a rugosidade); a unidade 14 e o resumo da P2 avisam.
+  - **Unidades revistas:**
+    - 13: a série de pás, a potência máxima e a velocidade no fim da queima do foguete;
+    - 23: o atrito numa placa com a camada limite turbulenta;
+    - 02, 06 e 19: os nomes no livro, as linhas de energia e piezométrica e o elemento de fluido;
+    - 24 e 25: a notação do arrasto e da sustentação.
+  - **Figuras (D43):** 38 novas, 56 ao todo. Ganharam figura as 32 questões das unidades que dependiam de uma geometria, de um sistema ou de um gráfico, as questões dos blocos que pedem figura e as 5 unidades que estavam sem. Os rótulos das figuras antigas seguem a notação nova.
+  - **Leitor:** um nível de lista dentro de um item, para o resumo mostrar, em cada fórmula, quando usar e as hipóteses. Entrou no #97, que é a base desta branch.
+  - **`verificacao.py`:** lê também as questões dos blocos. Confere no SymPy as fórmulas da unidade 26 (com o perfil da coroa resolvido), das pás, do foguete e do viscosímetro de cilindros, as fórmulas escritas nos resumos e as respostas novas: 140 contas escritas, 52 respostas numéricas e 21 discursivas.
+  - **`fontes.md`:** a edição do Hibbeler, a seção de cada unidade, a notação e os blocos.
+  - **Varredura:** ganhou a unidade 26, os resumos da P1 e da P3 e a lista da P2.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px:
+    - as 26 unidades e as 51 questões das listas com as figuras desenhadas, as fórmulas sem erro e nenhuma rolagem lateral (nos resumos e nas listas, também a 320 px);
+    - uma questão da P1 respondida, gravada como `bloco-p1` com origem `lista`;
+    - offline, depois da primeira visita à disciplina, os resumos, as listas e a unidade 26 abrem com as figuras.
+
+    A validação, o contraste, o teste do validador e todos os testes passam. A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+- Decisões:
+  - A ordem dos tópicos segue o programa e as provas (Bernoulli na P1), e não a do livro (Bernoulli no cap. 5).
+  - O rendimento continua $\eta$.
+  - Couette entre cilindros e as duas camadas entre placas, que o Raio-X mostra na P3, entram por enquanto numa questão (q94) e no resumo. Uma unidade própria fica para a Letícia decidir, no PR.
+  - A playlist das aulas ficou na #55 (5.1, vídeos).
+  - Esta branch saiu da `feat/blocos-de-prova` (#97). Depois do merge do #97 (squash, em 18/12), foi refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: o Vitor aprovou o #97 e este PR em 18/12, e o Claude do Projeto fez o merge dos dois, a pedido da Letícia. A Letícia confere no iPhone e decide as quatro escolhas do PR #98 (passo 8 dela). O colega segue com a 3.7 (#42).
+
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
+- Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
+  - **Formato** (`conteudo/LEIAME.md`): `blocos` no `pacote.json` (`id`, `titulo`, `nome` e os números dos `topicos`); o resumo em `blocos/<id>.md`, com as seções "O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas" e "Sei fazer?", nesta ordem, e os itens `- [<unidade>] texto`; as questões só do bloco em `blocos/<id>.json`; e o campo `figura` (`arquivo` e `descricao`) em qualquer questão.
+  - **`app/features/blocos/blocos.js`**, só lógica pura: os blocos do pacote, o bloco de cada unidade, o resumo em seções e os itens do "Sei fazer?" (com uma chave estável, FNV-1a do texto), a marca na loja `checklist`, as candidatas da lista e a seção do bloco na Teoria. As questões só do bloco gravam a unidade `bloco-<id>` e aparecem como "Lista da P1" nas Revisões, na prática e no caderno.
+  - **`app/features/blocos/tela.js`:** `#resumo/<CÓDIGO>/<bloco>` e `#lista/<CÓDIGO>/<bloco>`. A lista usa a `sessao` da 3.5 (primeiro as erradas da última vez, sem a mesma unidade em seguida), 6 de cada vez, com origem `"lista"`.
+  - **Também:**
+    - a Teoria agrupada por bloco e o card "Fim da P1" no leitor (`leitor/tela.js`);
+    - o `pastaPacote` passou para `leitor/pacote.js`, e o desenho das figuras, para `leitor/figuras.js`, que as questões também usam;
+    - o `baixarPacote` baixa os resumos, as questões dos blocos e as figuras das questões, para abrir offline;
+    - a loja `checklist` (banco na versão 5) no backup;
+    - os três módulos na `CASCA` do `sw.js`; um par novo no `contraste.py` (122 combinações);
+    - exemplos na vitrine `#componentes`; o `docs/DESIGN.md` §5.
+  - **Validação** (`ferramentas/pacote.py`): os blocos (todo tópico em um bloco só), o resumo (as cinco seções na ordem, as figuras e os itens apontando para unidades do bloco), as questões só do bloco e as figuras das questões. O `validar_teste.py` passou de 27 para 40 erros barrados e confere também o pacote sem blocos.
+  - **Testes:** `blocos.test.mjs` (16 verificações); a loja nova no `backup.test.mjs`; o `pacotes.test.mjs` compila também as fórmulas dos blocos.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px, com um pacote sintético (a SEM0403 com blocos só na resposta do servidor):
+    - a Teoria em três blocos com os links;
+    - o resumo com as cinco seções, as fórmulas e a figura;
+    - o "Sei fazer?" marcando, voltando marcado e desmarcando;
+    - a lista com 10 questões, a do bloco com figura, a resposta gravada como `bloco-p1` com origem `lista` e "Mais 4";
+    - o "Fim da P1" na última unidade da P1;
+    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console.
+  - Comparado com a D21, a D22, a D27, a D41, a D43 e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O resumo é um arquivo por bloco, `blocos/<id>.md`, com as seções fixas, para o colega escrever no mesmo Markdown das unidades e a validação conferir a ordem.
+  - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
+  - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
+- Próximo passo: o Vitor aprovou este PR em 18/12, e o merge entrou junto com o da #93.
+
+### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
+- Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
+  - **Portal:** o card "Cantinho do Vitor" em **Estudar** leva a `#vitor`. Uma rota com `mundo` põe `data-mundo` no `<body>`: os tokens do app apontam para a paleta do cantinho e a barra das abas some (`app/core/rotas.js`). "Abrir o app no cantinho, neste aparelho" faz o app abrir ali quando não há hash.
+  - **`app/features/cantinho/cena.js`:** a biblioteca em pixel art, um SVG de 180 × 232 pixels só de retângulos. Madeira, a luminária pendente com o cone de luz amarela, a janela em arco com a chuva, a hera, o globo e a trompa, a flauta na parede, a partitura, o clarinete, a luminária verde, os livros deitados, a caneca com vapor e a vitrola. O Nego Nei (frajola) dorme sobre o livro aberto, com a coleira vermelha, a plaquinha dourada e o nome bordado no pano da mesa, a partir dos dados. A estante atrás dele tem uma prateleira por etapa, com a plaquinha do número, e um livro por marco feito; a largura dos livros divide a prateleira pelos marcos da etapa.
+  - **`app/features/cantinho/trilha.js`**, só lógica pura: o progresso (a etapa atual e o próximo marco), a estante, as sessões do cronômetro do cantinho (começar, pausar, encerrar e guardar, com a duração que só diminui) e a conferência do formato.
+  - **`app/features/cantinho/musica.js`:** a música gerada no Web Audio, sem arquivo nem internet: lo-fi (piano elétrico FM, chiado e batida), o Prelúdio em Dó maior, BWV 846, de Bach (compassos 1 a 19, domínio público), um noturno para flauta e uma bossa de violão de nylon (Karplus-Strong), compostos para o app, mais chuva, lareira e ruído marrom; troca suave, volume e `navigator.audioSession.type = "playback"` para o iPhone tocar mesmo no silencioso. Nada toca sozinho, e sair do portal desliga o som.
+  - **`app/features/cantinho/tela.js`:** `#vitor` (a cena com o selo de livros e o crachá com as horas, áreas tocáveis na estante, no gato e na vitrola, o card "Agora" e os atalhos), as folhas da estante, da prateleira (marcos e volumes), do volume e da música; `#vitor/trilha` (as quatro etapas, com as referências, os links e os marcos) e `#vitor/estudar` (o cronômetro do cantinho, que pergunta no fim se algum marco terminou).
+  - **Conteúdo:** `conteudo/cantinhos/vitor/` com o `cantinho.json`, a trilha `EDPOO.json` (4 etapas, 12 referências e 91 marcos, com os links e as edições conferidos em 17/12) e o `fontes.md`.
+  - **Dados:** a loja `cantinho` (banco na versão 4), no "Levar meus dados", separada da constância, da árvore e do Progresso.
+  - **Visual:** a direção "Biblioteca aconchegante" (`docs/DESIGN.md` §8), com os tokens `--vit-*` em `tokens.css` e os estilos em `app/ui/cantinho.css`. O `contraste.py` passou a ler as cores de um valor só e ganhou 18 pares do cantinho (120 combinações).
+  - **Testes:** `cantinho.test.mjs` (34 verificações, com a harmonia do prelúdio conferida compasso a compasso) e a loja nova no `backup.test.mjs`; a casca do `sw.js` ganhou os 7 arquivos, e a varredura, as três telas.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro: o fluxo inteiro (portal, estante, três marcos, música, trilha, sessão de 25 min com um marco, crachá e saída do portal) passou, e o Progresso continua sem a sessão do cantinho. Cada música e cada som de fundo, renderizados offline por 10 s: picos de 0,10 a 0,51, sem silêncio no meio e sem valor inválido. A regressão passou (61 verificações), e a varredura achou nas telas novas só alvos de 44 px medidos durante a animação de entrada, que agora não muda mais o tamanho. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o pedido da Letícia, o `docs/PLANO.md` e o `docs/DESIGN.md`: a área nova, a paleta própria e o movimento contínuo são decisões dela, registradas na D45.
+- Decisões:
+  - D45.
+  - O estudo do cantinho fica no mundo dele: não entra na constância, na árvore nem no Progresso.
+  - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
+  - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
+- Próximo passo: o Vitor aprovou o PR #96 em 17/12; a Letícia faz o merge e confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
+
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
+- Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
+  - **De onde veio a teoria da SEM0403:** do conhecimento geral do modelo, na ordem do programa do Júpiter, com o livro só como referência de capítulo no `fontes.md`; o N4 calibrado pelo Raio-X.
+  - **D40:** o conteúdo passa a sair do livro do professor, que o colega anexa no Claude dele, guardado fora do projeto. O `.gitignore` ignora `livros/` e os formatos de e-book, e o `validar.py` barra os e-books, como já barrava PDF.
+  - **D41:** blocos de prova, com o resumo em lista e a lista do bloco no fim de cada um. Etapa nova: 3.9 (#92).
+  - **Issues:** a #92 (3.9) e a #93 (a SEM0403 revista com o Hibbeler, em blocos). As #50 a #54 ganharam o livro do professor e os blocos de cada disciplina, pelo Raio-X, sem link para arquivo de livro.
+  - **D42:** a pasta privada "Raio-X da Letícia · app de estudos", no Drive da Letícia, com o índice, os seis Raio-X do semestre seguinte em PDF e um arquivo de texto com os seis, para o Claude ler de uma vez, com as notas do acervo. Os materiais das conversas anteriores (SET0184, SEM0169, SEL0410 e SMA0304) estão listados no índice; a Letícia salva os PDFs. O `CLAUDE.md` traz o link e as regras.
+  - **D43:** figura em toda questão que dependa de uma geometria, de um sistema ou de um gráfico. A #92 ganhou o campo da figura na questão e um diagrama dos blocos; a #93, as figuras da SEM0403 (nenhuma das 75 questões tem, e 5 unidades estão sem); as #50 a #54, o critério e o link da pasta.
+  - **D44:** o colega anexa também as provas antigas e as listas, fora do projeto, e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base. O `.gitignore` ignora `provas/` e `listas/`, e o `CLAUDE.md` avisa que fotos de prova ficam fora do projeto, porque a validação não barra imagens.
+  - **Correção:** o Raio-X da #38 dizia que o Potter e Wiggert não estava no programa. Está, como complementar, junto com o Brunetti; o comentário foi corrigido, e os dois entraram no `fontes.md` da SEM0403.
+  - **Conferido:** a validação e o teste do validador passam. Comparado com o `docs/PLANO.md` e os requisitos: a 4.3 continua sendo o resumo de atividade (R10); o resumo do bloco é novo, por isso a D41.
+- Decisões:
+  - D40, D41, D42, D43 e D44.
+  - Este PR saiu da branch do #91, por causa do `ANDAMENTO.md` e do `docs/DECISOES.md`. Depois do merge do #91 (squash, em 14/12), foi refeito sobre a `main` com `git rebase --onto`, sem mudar o conteúdo: os conflitos vinham só do commit do #91, que a `main` já tinha pelo squash.
+- Próximo passo: o colega revisa e aprova este PR; depois segue com a #42, a #92 e a #93. A Letícia confere a árvore no iPhone, dá ao colega acesso às provas e listas, confirma no Moodle o livro da SEL0404, diz o professor da turma em cada disciplina e salva os PDFs antigos na pasta do Drive (passos 2, 4, 5 e 6 dela).
+
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
+- Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
+  - **`app/features/arvore/crescimento.js`**, só lógica pura:
+    - os dias de estudo (D12, com a meta da época), somados, sem exigir sequência, decidem o estágio: semente, broto (1), muda (3), arvoreta (7), árvore jovem (14), árvore (30), árvore adulta (66) e árvore frondosa (100);
+    - as horas de foco (o tempo do cronômetro) dão folhas, com marcos em 1, 5, 10, 25, 50, 100 e 200 h;
+    - os acertos, no máximo um por questão por dia, dão flores (marcos em 10, 50, 100, 250, 500 e 1000);
+    - cada questão que a escada de revisões já levou ao degrau de 14 dias dá um fruto (marcos em 1, 5, 10, 25, 50 e 100);
+    - os marcos com o dia em que chegaram, o próximo marco de cada eixo, o texto do que falta e os marcos ainda não vistos.
+  - **`app/ui/arvore.js`:** o desenho em SVG, com os oito estágios. As folhas, flores e frutos ficam em posições sorteadas com semente fixa, então ganhar uma folha não move as outras. Só classes `.arv-*` com tokens; rótulo para o leitor de tela.
+  - **`app/features/arvore/tela.js`:** o card no topo de Progresso; a página `#arvore`, com a árvore, os quatro eixos com a barra até o próximo marco, as regras e a história; e a linha "Sua árvore cresceu", em Hoje e na tela "Sessão salva" da 3.6, que some quando a página é aberta.
+  - **`app/features/revisoes/escada.js`:** cada cartão passa a dizer quando chegou pela primeira vez a cada degrau (`alcancou`), para o fruto ficar mesmo depois de um erro.
+  - **Também:** a rota `#arvore` (e na varredura), os três módulos na `CASCA` do `sw.js`, os oito estágios na vitrine `#componentes`, dois pares novos no `contraste.py` (o tronco sobre o card e as folhas sobre a copa), a D39 e a 3.8 no `docs/PLANO.md` e no `docs/DESIGN.md`.
+  - **Testes:** `arvore.test.mjs`, com 42 verificações e contas à mão.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro, com dados sintéticos: a vitrine, Progresso, `#arvore` e a linha em Hoje, sem rolagem lateral e sem erro no console. Num aparelho limpo, uma sessão de 40 min com a meta de 30 mostra "1 dia de estudo: virou broto" na tela "Sessão salva"; a linha continua até abrir `#arvore` e depois some, ali e em Hoje. A validação, o contraste e todos os testes passam. A regressão passou no Chromium a 1280 px (61 verificações), e a varredura, que ganhou a página `#arvore`, achou no Chrome a 360 e a 1280 px só o link "Júpiter Web", que já era permitido. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o R05, a D12, a D21, a D22 e o `docs/DESIGN.md` §1: sem divergências. A árvore nunca murcha, não cobra sequência e não usa confete nem medalhas avulsas.
+- Decisões:
+  - D39.
+  - Nada novo é gravado, além da lista dos marcos já mostrados neste aparelho, que serve só à linha de Hoje.
+  - Na primeira vez num aparelho, os marcos que já existem ficam como vistos, para não chegar uma enxurrada de avisos.
+  - O enquadramento abre conforme a árvore cresce, para ela encher o card desde a semente.
+- Próximo passo: o colega revisa e aprova o PR #91. A Letícia confere no iPhone (passo 4 dela). O colega segue com a 3.7 (#42).
+
+### 11/12/2026 · Colega, com o Claude Code (3.6)
+- Feito: Bloco 3.6, o resumo de fim de sessão (issue #41).
+  - **`app/features/cronometro/resumo.js`**, só lógica pura:
+    - `resumo` conta o que aconteceu entre Começar e Encerrar: as unidades marcadas como lidas e as tentativas, com os acertos, de qualquer pacote;
+    - junta o total do dia e a meta (`total` e `metaDoDia`, do `calc.js`) e as revisões (as vencidas hoje ou a próxima data, pela escada da 3.4);
+    - `linhas` escreve as até três frases do card, só as que têm o que dizer.
+  - **Cronômetro:** depois de "Salvar sessão", a tela "Sessão salva" mostra o card, com "Ir para Hoje" (ou "Ver as Revisões", quando há revisão vencida) e "Nova sessão". Antes, voltava para a tela de começar com um aviso de uma linha.
+    - Com a meta ainda não cumprida, o card diz quanto falta.
+    - Sem nenhum acerto, diz que as questões voltam amanhã nas Revisões.
+  - O `quando` ("amanhã (sáb, 12 de dez)") passou da tela das Revisões para a `escada.js`, para as duas telas usarem a mesma frase.
+  - Exemplo na vitrine `#componentes`. A regressão passou a conferir o card no lugar do aviso antigo.
+  - **Testes:** `resumo.test.mjs` (12 casos).
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, com o relógio da página fixo, em 68 verificações:
+    - uma sessão só com o tempo, que fica com uma linha;
+    - uma sessão com a leitura da unidade 01 da SEM0403 e 3 questões, uma errada, em que os números batem com os registros;
+    - no dia seguinte, as 3 questões vencidas, com o link e "Ver as Revisões";
+    - o foco no título, alvos de 44 px, nenhuma rolagem lateral e o cronômetro offline.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R05, R10, D22, D27 e o `docs/DESIGN.md` §5 e §6: sem divergências.
+- Decisões:
+  - O resumo conta o que foi feito durante a sessão em qualquer disciplina, e não só na disciplina escolhida no cronômetro.
+  - A sessão registrada à mão não mostra o resumo, porque não houve uma janela de estudo no app.
+  - Esta branch saiu da `fix/pratica-rotas` (#89), que devolve a prática ao app.
+- Próximo passo: a Letícia revisa o #89 (correção da 3.5) e depois este PR. O colega segue com a 3.7 (#42), começando pelo plano curto.
+
 ### 11/12/2026 · Colega, com o Claude Code (correção da 3.5)
 - Feito: devolvidas as rotas `#pratica` e `#erros`, a seção "Praticar mais" da aba Revisões, os dois módulos na `CASCA` do `sw.js`, a linha do `pratica.test.mjs` no `testes/LEIAME.md` e a entrada da 3.5 neste registro.
   - **Por quê:** no PR #87, o "Merge main into feat/pratica" feito no GitHub ficou com a versão da `main` desses arquivos. A verificação passou, porque nada quebrava na importação, mas a prática e o caderno de erros ficaram fora do app depois do merge.
