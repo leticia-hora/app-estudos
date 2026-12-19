@@ -21,6 +21,7 @@ const rotas = [
   ['progresso', '#progresso'], ['arvore', '#arvore'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['pratica', '#pratica'], ['erros', '#erros'], ['componentes', '#componentes'],
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
+  ['notas', '#notas/SEM0169'],  // 4.1
 ];
 const alvos = [
   ['wk360', webkit, { ...devices['iPhone 13'], viewport: { width: 360, height: 740 } }],
