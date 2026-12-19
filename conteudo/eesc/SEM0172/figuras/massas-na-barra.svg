@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-labelledby="t">
+ <title id="t">Barra rígida articulada no pino O, com a massa m1 a l1 do pino e a massa m2 na ponta, a l2</title>
+ <polygon points="40,86 30,104 50,104" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="40" y="80" width="240" height="10" fill="var(--area-eesc)"/>
+ <circle cx="40" cy="86" r="4" fill="currentColor"/>
+ <circle cx="140" cy="85" r="12" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="276" cy="85" r="14" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="40" y1="130" x2="140" y2="130"/><line x1="40" y1="150" x2="276" y2="150"/>
+  <line x1="40" y1="120" x2="40" y2="156"/><line x1="140" y1="124" x2="140" y2="136"/><line x1="276" y1="144" x2="276" y2="156"/>
+  <line x1="276" y1="60" x2="276" y2="30" stroke-width="1.5"/><polyline points="271,36 276,30 281,36" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="26" y="76">O</text>
+  <text x="128" y="66">m₁</text>
+  <text x="246" y="62">m₂</text>
+  <text x="284" y="42">ẋ</text>
+  <text x="84" y="126">l₁</text>
+  <text x="150" y="146">l₂</text>
+ </g>
+</svg>

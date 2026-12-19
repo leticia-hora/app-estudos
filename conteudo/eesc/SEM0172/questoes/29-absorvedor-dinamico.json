@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q117",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "absorvedor.svg",
+      "descricao": "Máquina de massa m1 sobre molas de rigidez total k1, com a força F0 sen omega t, e um absorvedor de massa m2 preso a ela pela mola k2"
+    },
+    "enunciado": "Na máquina da figura, o absorvedor está sintonizado: $k_2/m_2 = \\omega^2$. Por que a máquina fica parada?",
+    "alternativas": [
+      "A mola do absorvedor faz na máquina uma força igual e contrária à excitação",
+      "A massa do absorvedor soma à da máquina e tira o sistema da ressonância",
+      "O absorvedor dissipa a energia da vibração",
+      "A mola $k_2$ deixa a máquina mais rígida"
+    ],
+    "resposta": 0,
+    "resolucao": "Sintonizado, o absorvedor vibra com $X_2 = -F_0/k_2$, e a mola dele empurra a máquina com $k_2(X_2 - X_1) = -F_0$, com a máquina parada. As duas forças na máquina se cancelam. O absorvedor sem amortecedor não dissipa nada: ele só redistribui a força."
+  },
+  {
+    "id": "q118",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "absorvedor.svg",
+      "descricao": "Máquina de massa m1 sobre molas de rigidez total k1, com a força F0 sen omega t, e um absorvedor de massa m2 preso a ela pela mola k2"
+    },
+    "enunciado": "Uma máquina gira a $1500\\ \\text{rpm}$ e recebe uma força de $300\\ \\text{N}$ nessa frequência. O absorvedor pode vibrar no máximo $3\\ \\text{mm}$. Qual deve ser a massa do absorvedor?",
+    "resposta": {
+      "valor": 4.053,
+      "unidade": "kg",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A rigidez sai da amplitude: $k_2 = F_0/|X_2| = 300/0{,}003 = 100$ kN/m. A massa sai da sintonia: com $\\omega = 1500 \\times 2\\pi/60 = 157{,}1$ rad/s, $m_2 = k_2/\\omega^2 = 100\\,000/24\\,674 = 4{,}05$ kg."
+  },
+  {
+    "id": "q119",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "absorvedor.svg",
+      "descricao": "Máquina de massa m1 sobre molas de rigidez total k1, com a força F0 sen omega t, e um absorvedor de massa m2 preso a ela pela mola k2"
+    },
+    "enunciado": "Uma máquina com $\\omega_1 = \\sqrt{k_1/m_1} = 150\\ \\text{rad/s}$ recebe um absorvedor sintonizado nessa frequência, com $m_2/m_1 = 0{,}1$. Qual é a menor das duas frequências naturais do conjunto?",
+    "resposta": {
+      "valor": 128.1,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $\\mu = 0{,}1$: $(\\Omega/\\omega_1)^2 = 1 + 0{,}05 \\pm \\sqrt{0{,}1 + 0{,}0025} = 1{,}05 \\pm 0{,}320$, ou seja, $0{,}730$ e $1{,}370$. As frequências são $150\\sqrt{0{,}730} = 128{,}1$ e $150\\sqrt{1{,}370} = 175{,}6$ rad/s. A máquina passa pela de baixo ao ligar e ao desligar."
+  },
+  {
+    "id": "q120",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "absorvedor.svg",
+      "descricao": "Máquina de massa m1 sobre molas de rigidez total k1, com a força F0 sen omega t, e um absorvedor de massa m2 preso a ela pela mola k2"
+    },
+    "enunciado": "Um motor-gerador trabalha a $1800\\ \\text{rpm}$, na ressonância. Um absorvedor de teste de $1{,}5\\ \\text{kg}$, sintonizado em 1800 rpm, leva as ressonâncias para 1500 e 2160 rpm. Qual deve ser a massa de um absorvedor, também sintonizado em 1800 rpm, para que a ressonância de baixo fique em 1200 rpm?",
+    "resposta": {
+      "valor": 7.748,
+      "unidade": "kg",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com o absorvedor sintonizado na ressonância da máquina, os valores de $r^2 = (\\Omega/\\omega_1)^2$ são as raízes de $r^4 - (2 + \\mu)r^2 + 1 = 0$: a soma delas é $2 + \\mu$, e o produto é 1. No teste, $r_1 = 1500/1800 = 0{,}833$ e $r_2 = 2160/1800 = 1{,}2$ (e $r_1 r_2 = 1$, como deve). Então $\\mu = 0{,}694 + 1{,}44 - 2 = 0{,}134$, e a máquina tem $m_1 = 1{,}5/0{,}134 = 11{,}2$ kg. Com $r_1 = 1200/1800 = 2/3$, $r_2 = 3/2$, e $\\mu = 0{,}444 + 2{,}25 - 2 = 0{,}694$: $m_2 = 0{,}694 \\times 11{,}16 = 7{,}75$ kg. A ressonância de cima vai para 2700 rpm."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q80",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "cinco-massas.svg",
+      "descricao": "Cinco massas iguais em linha, sobre um piso sem atrito, ligadas por quatro molas, sem parede nem apoio que as prenda"
+    },
+    "enunciado": "Cinco massas em linha, ligadas por quatro molas, sem nada que as prenda (figura), formam um sistema de 5 graus de liberdade. Mas o espectro da vibração livre mostra só 4 frequências. Por quê?",
+    "alternativas": [
+      "Uma das frequências naturais é zero: é o movimento de corpo rígido, que não oscila",
+      "Dois modos têm sempre a mesma frequência num sistema solto",
+      "O amortecimento elimina o modo mais alto",
+      "Um sistema com 4 molas tem só 4 graus de liberdade"
+    ],
+    "resposta": 0,
+    "resolucao": "Sem nada que o prenda, o sistema pode andar inteiro, sem deformar nenhuma mola: é o modo de corpo rígido, com $\\omega = 0$. A matriz de rigidez é singular, $\\det[k] = 0$. As outras 4 frequências são as vibrações de verdade, e só elas aparecem como picos no espectro. Os graus de liberdade continuam 5: são as 5 coordenadas das massas."
+  },
+  {
+    "id": "q81",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "vagoes.svg",
+      "descricao": "Dois vagões, de massas m1 e m2, ligados por uma mola de engate k, soltos nos trilhos, e os dois modos: juntos, com frequência zero, e um contra o outro"
+    },
+    "enunciado": "Dois vagões, de $8\\ \\text{t}$ e $12\\ \\text{t}$, estão ligados por uma mola de engate de $1{,}5\\ \\text{MN/m}$, soltos nos trilhos (figura). Qual é a frequência natural da vibração dos dois, um contra o outro?",
+    "resposta": {
+      "valor": 17.68,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O sistema é semidefinido: uma frequência é zero (os dois andam juntos). A outra é $\\omega_2 = \\sqrt{k(m_1 + m_2)/(m_1 m_2)} = \\sqrt{1{,}5 \\times 10^6 \\times 20\\,000/(9{,}6 \\times 10^7)} = \\sqrt{312{,}5} = 17{,}7\\ \\text{rad/s}$. É a frequência de uma massa só, de $m_1 m_2/(m_1 + m_2) = 4{,}8\\ \\text{t}$, presa na mesma mola."
+  },
+  {
+    "id": "q82",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "motor-ventilador.svg",
+      "descricao": "Um motor de inércia J1 aciona um ventilador de 5 pás, de inércia J2, por um eixo de rigidez de torção kt apoiado em dois mancais"
+    },
+    "enunciado": "Um motor ($J_1 = 0{,}2\\ \\text{kg}\\cdot\\text{m}^2$) aciona um ventilador de 5 pás ($J_2 = 0{,}6\\ \\text{kg}\\cdot\\text{m}^2$) por um eixo de rigidez $k_t = 1200\\ \\text{N}\\cdot\\text{m/rad}$, os dois livres nos mancais (figura). A passagem das pás excita a torção do eixo. A que rotação do motor essa excitação coincide com a frequência natural de torção? Dê em rpm.",
+    "resposta": {
+      "valor": 170.8,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Livre nos mancais, o conjunto pode girar inteiro, e uma frequência é zero. A outra é $\\omega_2 = \\sqrt{k_t(J_1 + J_2)/(J_1 J_2)} = \\sqrt{1200 \\times 0{,}8/0{,}12} = \\sqrt{8000} = 89{,}4\\ \\text{rad/s}$, ou $14{,}24\\ \\text{Hz}$. A passagem das pás tem frequência igual a 5 vezes a rotação: $5n = 14{,}24\\ \\text{Hz}$ dá $n = 2{,}85\\ \\text{rot/s} = 171\\ \\text{rpm}$. A armadilha é esquecer o número de pás: com a rotação direta, a resposta seria 854 rpm."
+  }
+]

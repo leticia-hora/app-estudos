@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-labelledby="t">
+ <title id="t">Motor com rotor desbalanceado montado no meio de uma viga biapoiada de comprimento L; a viga funciona como a mola do sistema</title>
+ <polygon points="40,110 30,126 50,126" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="280,110 270,126 290,126" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="40" y="100" width="240" height="10" fill="var(--area-eesc)"/>
+ <rect x="130" y="52" width="60" height="48" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="160" cy="76" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="170" cy="68" r="4" fill="var(--area-eesc)"/>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="40" y1="146" x2="280" y2="146"/><line x1="40" y1="140" x2="40" y2="152"/><line x1="280" y1="140" x2="280" y2="152"/>
+  <path d="M176,46 A22,22 0 0,1 190,58" stroke-width="1.5"/><polyline points="184,56 190,58 190,51" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="154" y="142">L</text>
+  <text x="196" y="46">ω</text>
+  <text x="120" y="44">motor</text>
+ </g>
+</svg>

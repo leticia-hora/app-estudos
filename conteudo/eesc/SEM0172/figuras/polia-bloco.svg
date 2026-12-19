@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Bloco de massa m pendurado num fio enrolado numa polia de raio r e momento de inércia J, que gira em torno de um eixo fixo</title>
+ <circle cx="140" cy="60" r="42" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="140" cy="60" r="5" fill="currentColor"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="140" y1="60" x2="140" y2="10"/>
+  <line x1="120" y1="10" x2="160" y2="10"/>
+  <line x1="182" y1="60" x2="182" y2="130"/>
+  <line x1="140" y1="60" x2="174" y2="36" stroke-width="1"/>
+  <path d="M100,40 A46,46 0 0,1 120,20" stroke-width="1.5"/><polyline points="112,20 120,20 117,28" stroke-width="1.5"/>
+  <line x1="230" y1="140" x2="230" y2="176" stroke-width="1.5"/><polyline points="225,170 230,176 235,170" stroke-width="1.5"/>
+ </g>
+ <rect x="160" y="130" width="44" height="40" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="154" y="40">r</text>
+  <text x="92" y="30">θ</text>
+  <text x="92" y="100">J</text>
+  <text x="212" y="156">m</text>
+  <text x="238" y="164">x</text>
+ </g>
+</svg>

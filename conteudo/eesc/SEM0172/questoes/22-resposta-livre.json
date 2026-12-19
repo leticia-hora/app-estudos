@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q83",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "resposta-livre-2gdl.svg",
+      "descricao": "O deslocamento x1 ao longo do tempo: a curva é a soma de uma parcela lenta, do modo 1, com uma parcela rápida e menor, do modo 2"
+    },
+    "enunciado": "A figura mostra a vibração livre de uma das massas de um sistema de 2 graus de liberdade, sem amortecimento. Por que a curva não é uma senoide?",
+    "alternativas": [
+      "Porque é a soma das parcelas dos dois modos, cada uma com a sua frequência",
+      "Porque o amortecimento muda a frequência ao longo do tempo",
+      "Porque a massa bate na outra",
+      "Porque a mola deixa de ser linear em amplitudes grandes"
+    ],
+    "resposta": 0,
+    "resolucao": "A resposta livre é $\\{x(t)\\} = \\sum\\{X\\}^{(i)}(C_i\\cos\\omega_i t + D_i\\operatorname{sen}\\omega_i t)$: cada coordenada soma uma parcela de cada modo. Só quando as condições iniciais têm a forma de um modo uma parcela some, e a massa vibra numa frequência só. Como $\\omega_2/\\omega_1$, em geral, não é uma razão de inteiros, a soma nem é periódica."
+  },
+  {
+    "id": "q84",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, com $m_1 = m_2 = 1\\ \\text{kg}$ e as três molas de $100\\ \\text{N/m}$, a massa 1 é deslocada de $10\\ \\text{mm}$, com a massa 2 parada no lugar, e as duas são soltas do repouso. Quanto vale $x_2$ em $t = 0{,}2\\ \\text{s}$?",
+    "resposta": {
+      "valor": 2.661,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As frequências são $10$ e $\\sqrt{300} = 17{,}32\\ \\text{rad/s}$, com os modos $\\{1;\\ 1\\}$ e $\\{1;\\ -1\\}$. Do repouso, $D_1 = D_2 = 0$, e $\\{x(0)\\} = C_1\\{1;\\ 1\\} + C_2\\{1;\\ -1\\} = \\{10;\\ 0\\}$ dá $C_1 = C_2 = 5\\ \\text{mm}$. Então $x_2(t) = 5\\cos 10t - 5\\cos 17{,}32t$, e em $t = 0{,}2\\ \\text{s}$: $x_2 = 5\\cos 2 - 5\\cos 3{,}464 = -2{,}081 + 4{,}742 = 2{,}66\\ \\text{mm}$."
+  },
+  {
+    "id": "q85",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, sem a mola $k_3$, com $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$, as duas massas estão paradas no equilíbrio quando a massa 2 recebe um golpe que lhe dá $0{,}5\\ \\text{m/s}$. Qual é a amplitude da parcela do modo 1 no movimento da massa 1?",
+    "resposta": {
+      "valor": 19.3,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Pela unidade 20, $\\omega_1 = 9{,}02$ e $\\omega_2 = 19{,}20\\ \\text{rad/s}$, com os modos $\\{1;\\ 1{,}686\\}$ e $\\{1;\\ -1{,}186\\}$. Partindo do equilíbrio, os $C_i$ são zero, e a velocidade dá os $D_i$. Pela ortogonalidade, $\\omega_1 D_1 = \\{X\\}^{(1)T}[m]\\{\\dot x(0)\\}/(\\{X\\}^{(1)T}[m]\\{X\\}^{(1)}) = 1{,}686 \\times 0{,}5/4{,}843 = 0{,}1741\\ \\text{m/s}$, e $D_1 = 0{,}1741/9{,}02 = 0{,}0193\\ \\text{m}$. Na massa 1, a parcela do modo 1 é $D_1\\operatorname{sen}\\omega_1 t$, com amplitude $19{,}3\\ \\text{mm}$. Do mesmo jeito, $\\omega_2 D_2 = -0{,}1741\\ \\text{m/s}$ e $D_2 = -9{,}07\\ \\text{mm}$: as duas parcelas se cancelam na velocidade inicial da massa 1, que é zero."
+  },
+  {
+    "id": "q86",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No mesmo sistema (sem $k_3$, $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$), uma força de $15\\ \\text{N}$, aplicada devagar na massa 1, é retirada de repente. Qual é a amplitude da parcela do modo 2 no movimento da massa 2?",
+    "resposta": {
+      "valor": 14.17,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A forma inicial sai da estática: $[k]\\{x(0)\\} = \\{15;\\ 0\\}$. A segunda linha, $-200x_1 + 200x_2 = 0$, dá $x_1 = x_2$, e a primeira, $300x_1 = 15$: $\\{x(0)\\} = \\{0{,}05;\\ 0{,}05\\}\\ \\text{m}$ (só a mola 1 deforma). Do repouso, os $D_i$ são zero. Pela ortogonalidade, $C_2 = [2(0{,}05) - 1{,}186(0{,}05)]/(2 + 1{,}186^2) = 0{,}0407/3{,}407 = 0{,}01194\\ \\text{m}$. Na massa 2, a parcela do modo 2 é $C_2 X_2^{(2)}\\cos\\omega_2 t$, com amplitude $0{,}01194 \\times 1{,}186 = 0{,}01417\\ \\text{m} = 14{,}2\\ \\text{mm}$. A do modo 1 é $C_1 \\times 1{,}686 = 0{,}0381 \\times 1{,}686 = 64{,}2\\ \\text{mm}$."
+  }
+]

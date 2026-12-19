@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q19",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um pêndulo simples oscila com pequena amplitude. A massa na ponta do fio é trocada por outra com o dobro da massa, e o fio continua com o mesmo comprimento. O que acontece com o período?",
+    "alternativas": [
+      "Dobra.",
+      "Aumenta $\\sqrt2$ vezes.",
+      "Não muda.",
+      "Cai pela metade."
+    ],
+    "resposta": 2,
+    "resolucao": "Em $ml^2\\ddot\\theta + mgl\\,\\theta = 0$, a massa aparece nos dois termos e se cancela: $\\omega_n = \\sqrt{g/l}$. O período, $2\\pi\\sqrt{l/g}$, só depende do comprimento e da gravidade."
+  },
+  {
+    "id": "q20",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pendulos.svg",
+      "descricao": "Disco de momento de inércia J na ponta de um eixo de comprimento l engastado em cima, que torce quando o disco gira"
+    },
+    "enunciado": "Um disco com momento de inércia de $0{,}05\\ \\text{kg}\\cdot\\text{m}^2$ está preso na ponta de um eixo de aço ($G = 80\\ \\text{GPa}$) de $10\\ \\text{mm}$ de diâmetro e $0{,}5\\ \\text{m}$ de comprimento, engastado na outra ponta. Qual é a frequência natural de torção? Dê a resposta em Hz.",
+    "resposta": { "valor": 8.92, "unidade": "Hz", "tolerancia": 0.02 },
+    "resolucao": "$J_p = \\dfrac{\\pi d^4}{32} = \\dfrac{\\pi \\cdot 0{,}01^4}{32} = 9{,}817 \\cdot 10^{-10}\\ \\text{m}^4$ e $k_t = \\dfrac{GJ_p}{l} = \\dfrac{80 \\cdot 10^9 \\cdot 9{,}817 \\cdot 10^{-10}}{0{,}5} = 157{,}1\\ \\text{N}\\cdot\\text{m/rad}$. Então $\\omega_n = \\sqrt{157{,}1/0{,}05} = 56{,}05\\ \\text{rad/s}$, e $f_n \\approx 8{,}92\\ \\text{Hz}$."
+  },
+  {
+    "id": "q21",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pendulo-anel.svg",
+      "descricao": "Barra delgada de comprimento L pendurada num pino O na ponta de cima, com um anel fixado a uma distância y do pino"
+    },
+    "enunciado": "Uma barra delgada de $0{,}6\\ \\text{kg}$ e $0{,}5\\ \\text{m}$ oscila pendurada num pino na ponta de cima. Um anel de $0{,}3\\ \\text{kg}$, tratado como massa concentrada, pode ser fixado ao longo da barra para ajustar o período. A que distância $y$ do pino o anel deve ficar para que o período seja de $1{,}2\\ \\text{s}$? Dê a resposta em m.",
+    "resposta": { "valor": 0.389, "unidade": "m", "tolerancia": 0.02 },
+    "resolucao": "Em relação ao pino: $J_O = \\dfrac{0{,}6 \\cdot 0{,}5^2}{3} + 0{,}3\\,y^2 = 0{,}05 + 0{,}3\\,y^2$. O momento do peso, para $\\theta$ pequeno, é $g\\,(0{,}6 \\cdot 0{,}25 + 0{,}3\\,y)\\,\\theta$. Com $\\tau = 2\\pi\\sqrt{J_O/k_t}$ e $(1{,}2/2\\pi)^2 = 0{,}03648$: $0{,}03648 \\cdot 9{,}81\\,(0{,}15 + 0{,}3\\,y) = 0{,}05 + 0{,}3\\,y^2$, ou $0{,}3\\,y^2 - 0{,}1074\\,y - 0{,}00368 = 0$. A raiz positiva é $y \\approx 0{,}389\\ \\text{m}$."
+  },
+  {
+    "id": "q22",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "polia-dupla.svg",
+      "descricao": "Duas polias soldadas, de raios R e r, num eixo fixo; uma mola k presa ao chão puxa um fio enrolado na polia grande, e uma massa m pende de um fio enrolado na polia pequena"
+    },
+    "enunciado": "Duas polias soldadas giram juntas num eixo fixo, com momento de inércia total de $0{,}02\\ \\text{kg}\\cdot\\text{m}^2$. Um fio enrolado na polia grande ($R = 0{,}15\\ \\text{m}$) vai a uma mola de $800\\ \\text{N/m}$ presa ao chão; um bloco de $2\\ \\text{kg}$ pende de um fio enrolado na polia pequena ($r = 0{,}05\\ \\text{m}$). Os fios não escorregam. Qual é a frequência natural do sistema? Dê a resposta em Hz.",
+    "resposta": { "valor": 4.27, "unidade": "Hz", "tolerancia": 0.02 },
+    "resolucao": "Com o ângulo $\\theta$ das polias medido a partir do equilíbrio estático, o peso do bloco e a força inicial da mola se cancelam. A mola estica $R\\theta$ e faz o momento $kR^2\\theta$; o bloco desce $r\\theta$ e soma $mr^2$ à inércia: $(J + mr^2)\\,\\ddot\\theta + kR^2\\theta = 0$. Então $\\omega_n = \\sqrt{\\dfrac{800 \\cdot 0{,}15^2}{0{,}02 + 2 \\cdot 0{,}05^2}} = \\sqrt{\\dfrac{18}{0{,}025}} = 26{,}83\\ \\text{rad/s}$, e $f_n \\approx 4{,}27\\ \\text{Hz}$."
+  }
+]
