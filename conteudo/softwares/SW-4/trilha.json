@@ -1,0 +1,32 @@
+{
+ "id": "SW-4",
+ "titulo": "Python para engenharia",
+ "area": "softwares",
+ "objetivo": "Usar Python em problemas de engenharia (perfis, vigas, dados de ensaio e otimização), com projetos documentados no GitHub (R33 a R35).",
+ "marcos": [
+  { "id": "m01", "titulo": "Análise de perfis aerodinâmicos", "requisito": "R35",
+    "checklist": ["Gerar as coordenadas de um perfil NACA de 4 dígitos a partir das equações", "Calcular a espessura máxima, a curvatura e a área da seção", "Desenhar o perfil com matplotlib", "Exportar as coordenadas para usar no CATIA e no XFLR5"],
+    "validacao": "O programa gera qualquer perfil NACA de 4 dígitos, e as coordenadas batem com uma tabela publicada.",
+    "evidencia": "O código, o gráfico do perfil e a comparação com a tabela." },
+  { "id": "m02", "titulo": "Automatizar cálculos de vigas", "requisito": "R34",
+    "checklist": ["Escrever uma função que recebe a viga, os apoios e as cargas", "Calcular as reações, a força cortante e o momento fletor", "Desenhar os diagramas", "Conferir com um caso resolvido à mão"],
+    "validacao": "Os diagramas de um caso resolvido à mão saem iguais no programa.",
+    "evidencia": "O código, os diagramas e o caso de conferência." },
+  { "id": "m03", "titulo": "Gráficos de sustentação e arrasto", "requisito": "R35",
+    "checklist": ["Ler as polares exportadas do XFLR5", "Desenhar Cl contra α, Cd contra α e a polar de arrasto", "Marcar no gráfico o estol e o melhor Cl/Cd"],
+    "validacao": "Os gráficos saem de um script, sem passo manual, e marcam os pontos importantes.",
+    "evidencia": "O script e os gráficos gerados." },
+  { "id": "m04", "titulo": "Analisar dados de ensaio", "requisito": "R34",
+    "checklist": ["Carregar dados de túnel de vento ou de ensaio (de um conjunto público) com pandas", "Limpar, filtrar e calcular as grandezas derivadas", "Ajustar uma curva e calcular a incerteza do ajuste"],
+    "validacao": "A análise roda do arquivo bruto ao gráfico final, e o ajuste vem com a incerteza.",
+    "evidencia": "O notebook ou script, os dados de origem citados e o gráfico com o ajuste." },
+  { "id": "m05", "titulo": "Métodos numéricos e otimização", "requisito": "R34",
+    "checklist": ["Resolver uma EDO de engenharia, como uma queda com arrasto, com solve_ivp", "Achar uma raiz e calcular uma integral numérica", "Otimizar o peso de um componente simples com restrição de tensão (scipy.optimize)"],
+    "validacao": "Cada método foi conferido contra uma solução conhecida, e a otimização respeita a restrição.",
+    "evidencia": "O código e a conferência de cada método." },
+  { "id": "m06", "titulo": "Documentar no GitHub", "requisito": "R35",
+    "checklist": ["Organizar os projetos num repositório com README", "Explicar no README como rodar cada projeto e mostrar um resultado", "Escrever testes simples para as funções principais"],
+    "validacao": "Alguém de fora consegue rodar os projetos só com o README, e os testes passam.",
+    "evidencia": "O link do repositório." }
+ ]
+}

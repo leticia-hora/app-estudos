@@ -12,6 +12,8 @@ import { carregarQuestoes } from "../questoes/tela.js";
 import { blocosDe, unidadeDoBloco } from "../blocos/blocos.js";
 import { pct } from "../desempenho/desempenho.js";
 import { criterios, certificado, cumpridos, ACERTO_MINIMO } from "./certificacao.js";
+import { montarAreaSoftwares, montarTrilhaProjeto } from "./softwares-tela.js";
+import { areaDoCodigo } from "../leitor/pacote.js";
 
 const NOMES = { aeronautica: "Aeronáutica" };
 const minimo = pct(ACERTO_MINIMO);
@@ -41,9 +43,10 @@ const resumoDisciplina = d => [d.base, !d.temPacote ? "pacote em preparação" :
 const linhaDisciplina = d => H`<li><a class="linha" href="#estudar/${d.codigo}"><span class="linha-texto"><span class="linha-titulo">${d.nome.replace(/ \(opcional\)$/i, "")}</span><span class="linha-sub">${d.codigo} · ${resumoDisciplina(d)}</span></span>${d.ok && H`<span class="linha-dir">concluída</span>`}</a></li>`;
 
 export async function montarArea(tela, [area = "aeronautica"] = []) {
+  if (area === "softwares") return montarAreaSoftwares(tela);
   const voltar = H`<a class="botao-icone" href="#estudar" aria-label="Voltar para Estudar">${raw(ic.voltar)}</a>`;
   if (!Object.hasOwn(NOMES, area)) {
-    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app. Softwares e Idiomas chegam nas próximas etapas do Bloco 5.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
+    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app. Idiomas chega na próxima etapa do Bloco 5.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
     return;
   }
   const x = await esperar(tela, H`${voltar}<h1>${NOMES[area]}</h1>`, carregarArea(area), "Não consegui abrir a área");
@@ -83,8 +86,10 @@ const secaoProjeto = d => {
   </section>`;
 };
 
-// a página da trilha (#estudar/AER-1), aberta pela página de Estudar quando o código é de uma trilha
+// a página da trilha (#estudar/AER-1), aberta pela página de Estudar quando o código é de uma trilha; as de Softwares
+// (#estudar/SW-1) são trilhas de projeto, com marcos (softwares-tela.js)
 export async function montarTrilha(tela, codigo) {
+  if (areaDoCodigo(codigo) === "softwares") return montarTrilhaProjeto(tela, codigo);
   const voltar = H`<a class="botao-icone" href="#area/aeronautica" aria-label="Voltar para a área de Aeronáutica">${raw(ic.voltar)}</a>`;
   const x = await esperar(tela, voltar, carregarArea("aeronautica"), "Não consegui abrir a disciplina");
   if (!x) return;

@@ -50,8 +50,9 @@ export async function montarEstudar(tela, [codigo] = []) {
       : H`<p>Nenhuma disciplina marcada ainda. No catálogo, marque as deste semestre.</p>`}
     <a class="${minhas.length ? "botao-2" : "botao"}" href="#catalogo">Catálogo da EESC</a>
     <h2>Áreas</h2>
-    <ul class="lista"><li><a class="linha" href="#area/aeronautica" data-area="aeronautica"><span class="linha-icone">${raw(ic.aviao)}</span><span class="linha-texto"><span class="linha-titulo">Aeronáutica</span><span class="linha-sub">8 disciplinas, com a certificação autodidata</span></span></a></li></ul>
-    <p class="nota">As áreas de Softwares e de Idiomas chegam nas próximas etapas do Bloco 5.</p>
+    <ul class="lista"><li><a class="linha" href="#area/aeronautica" data-area="aeronautica"><span class="linha-icone">${raw(ic.aviao)}</span><span class="linha-texto"><span class="linha-titulo">Aeronáutica</span><span class="linha-sub">8 disciplinas, com a certificação autodidata</span></span></a></li>
+      <li><a class="linha" href="#area/softwares" data-area="softwares"><span class="linha-icone">${raw(ic.codigo)}</span><span class="linha-texto"><span class="linha-titulo">Softwares</span><span class="linha-sub">CATIA V5, FEA, CFD, Python e MATLAB/Simulink, com marcos de projeto</span></span></a></li></ul>
+    <p class="nota">A área de Idiomas chega na próxima etapa do Bloco 5.</p>
     <h2>Portais</h2>
     ${cartaoPortal()}`.s;
 }
