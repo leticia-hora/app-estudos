@@ -2,6 +2,7 @@
    Nada de DOM no topo do módulo, para os testes importarem no Node. */
 import { H, raw, ic } from "../core/util.js";
 import { svgArvore } from "./arvore.js";
+import { graficoSemana, mapaDeCalor, legendaCalor } from "./graficos.js";
 
 // segmentos de progresso; o texto ao lado ("Unidade 3 de 5") diz o mesmo, por isso aria-hidden
 export const segmentos = (total, feitos) => H`<span class="segmentos" aria-hidden="true">${
@@ -16,6 +17,9 @@ export function anel(fracao, valor, meta) {
     f > 0 && H`<circle class="feito" cx="50" cy="50" r="${R}" stroke-dasharray="${(f * VOLTA).toFixed(1)} ${VOLTA.toFixed(1)}"/>`
   }</svg><p class="anel-valor">${valor}<small>${meta}</small></p></div>`;
 }
+
+// barra de progresso de 0 a 1, na cor da área (--area); o número escrito ao lado diz o mesmo, por isso aria-hidden
+export const barra = f => H`<span class="barra" aria-hidden="true"><span style="width: ${Math.round(Math.min(1, Math.max(0, f)) * 100)}%"></span></span>`;
 
 // os dias da semana (seg a dom) ou do mês: [{ nome: "segunda", rotulo?, estudou, hoje, futuro }]; no mês, `vazios`
 // casas antes do dia 1. O rótulo visível é a inicial ou o número; o estado vai escrito para o leitor de tela
@@ -37,6 +41,10 @@ const PARA_HOJE = [
   ["softwares", "Softwares", "CATIA V5: esboço com restrições", "30 min"],
   ["idiomas", "Idiomas", "Inglês técnico: fraseologia de controle de tráfego aéreo", "20 min"],
 ];
+// uma semana e um mês de exemplo para os gráficos dos resumos (4.3), em minutos por dia, com a meta de 30 min
+const exDia = (i, min) => ({ dia: `2026-12-${String(i).padStart(2, "0")}`, seg: min * 60, meta: 30 });
+const SEMANA_EX = [40, 0, 60, 25, 0, 90, 0].map((min, i) => exDia(14 + i, min));
+const MES_EX = Array.from({ length: 31 }, (_, i) => exDia(i + 1, [0, 10, 20, 35, 70][i * 3 % 5]));
 // a figura de exemplo da questão com figura: um tanque com uma comporta, só com currentColor e as cores da área
 const FIG_EXEMPLO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" aria-hidden="true"><title>Tanque com comporta</title>
   <rect x="40" y="30" width="160" height="100" fill="var(--area-eesc-suave)"/>
@@ -126,6 +134,34 @@ export function vitrine(tela) {
     <section class="fim-bloco" aria-labelledby="ex-fim"><h2 id="ex-fim">Fim da P1</h2><p>Antes de seguir, junte o bloco no resumo e treine com a lista, que mistura os assuntos como a prova.</p></section>
     <h2>Resumo de fim de sessão</h2>
     <section class="card resumo"><p><strong>42 min</strong> de Fundamentos da Mecânica dos Fluidos. Hoje são 1 h 10, e a meta de 30 min está cumprida.</p><p>Você leu 2 unidades e respondeu 6 questões, 4 certas.</p><p>Próxima revisão: amanhã (sáb, 12 de dez).</p></section>
+    <h2>Notas (4.1)</h2>
+    <div class="card"><p class="rotulo-numero">Média parcial</p><p class="numero-grande">5,0</p><p>Para fechar com 5,0, você precisa de 5,0 na próxima: P3.</p><p class="nota">2 de 3 avaliações com nota · meta 5,0</p></div>
+    <ul class="lista">
+      <li><details class="avaliacao" open><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P1</span><span class="linha-sub">peso 3</span></span><span class="nota-valor">4,0</span></summary><div class="avaliacao-corpo"><label class="campo">Nota<input inputmode="decimal" value="4"></label><button type="button" class="botao-2">Salvar P1</button></div></details></li>
+      <li><details class="avaliacao"><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P3</span><span class="linha-sub">peso 4</span></span><span class="linha-dir">sem nota</span></summary><div class="avaliacao-corpo"><p class="nota">A nota entra quando sair.</p></div></details></li>
+    </ul>
+    <h2>Estudo × nota (4.4)</h2>
+    <section class="card"><table class="tabela">
+      <caption class="oculto">O estudo antes de cada avaliação e a nota</caption>
+      <thead><tr><th scope="col">Avaliação</th><th scope="col">Estudo</th><th scope="col">Acerto</th><th scope="col">Nota</th></tr></thead>
+      <tbody><tr><th scope="row">P1<small>10/04</small></th><td>6 h 20<small>9 dias</small></td><td>72%<small>40 respostas</small></td><td>7,5</td></tr>
+        <tr><th scope="row">P2<small>20/05</small></th><td>2 h<small>3 dias</small></td><td>—<small>0 respostas</small></td><td>—</td></tr></tbody>
+    </table><p class="nota">Os números ficam lado a lado, mas não provam que um causou o outro.</p></section>
+    <h2>Desempenho (4.2)</h2>
+    <section class="card desempenho" data-area="eesc">
+      <ul class="eixos">
+        <li class="eixo"><p class="eixo-titulo"><span>Estática dos fluidos</span><span class="eixo-valor">80%</span></p>${barra(0.8)}<p class="nota">8 certas em 10 respostas · <span class="tendencia" data-sentido="sobe"><span aria-hidden="true">↑ </span>subindo 20 pontos</span></p></li>
+        <li class="eixo"><p class="eixo-titulo"><span>Equação de Bernoulli</span><span class="eixo-valor">50%</span></p>${barra(0.5)}<p class="nota">5 certas em 10 respostas · <span class="tendencia" data-sentido="cai"><span aria-hidden="true">↓ </span>caindo 10 pontos</span></p></li>
+      </ul>
+      <a class="linha" href="#componentes"><span class="linha-texto"><span class="linha-titulo">Caderno de erros</span><span class="linha-sub">1 pendente, 2 corrigidas</span></span></a>
+    </section>
+    <h2>Resumos (4.3)</h2>
+    <nav class="periodos" aria-label="Período"><a href="#componentes">Dia</a><a href="#componentes" aria-current="page">Semana</a><a href="#componentes">Mês</a></nav>
+    <section class="card">
+      <dl class="numeros"><div><dt>Tempo</dt><dd>3 h 35</dd></div><div><dt>Sessões</dt><dd>6</dd></div><div><dt>Dias de estudo</dt><dd>3<small>de 7</small></dd></div><div><dt>Questões</dt><dd>18<small>12 certas (67%)</small></dd></div></dl>
+    </section>
+    <section class="card">${graficoSemana(SEMANA_EX, "2026-12-19")}<p class="nota">A linha tracejada é a meta de cada dia.</p></section>
+    <section class="card">${mapaDeCalor(MES_EX, "2026-12-27")}${legendaCalor}</section>
     <h2>Semana</h2>
     <section class="card semana">
       ${anel(190 / 300, "3 h 10", "de 5 h")}
