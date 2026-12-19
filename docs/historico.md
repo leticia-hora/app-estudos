@@ -2,6 +2,22 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
+- Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
+  - **De onde veio a teoria da SEM0403:** do conhecimento geral do modelo, na ordem do programa do Júpiter, com o livro só como referência de capítulo no `fontes.md`; o N4 calibrado pelo Raio-X.
+  - **D40:** o conteúdo passa a sair do livro do professor, que o colega anexa no Claude dele, guardado fora do projeto. O `.gitignore` ignora `livros/` e os formatos de e-book, e o `validar.py` barra os e-books, como já barrava PDF.
+  - **D41:** blocos de prova, com o resumo em lista e a lista do bloco no fim de cada um. Etapa nova: 3.9 (#92).
+  - **Issues:** a #92 (3.9) e a #93 (a SEM0403 revista com o Hibbeler, em blocos). As #50 a #54 ganharam o livro do professor e os blocos de cada disciplina, pelo Raio-X, sem link para arquivo de livro.
+  - **D42:** a pasta privada "Raio-X da Letícia · app de estudos", no Drive da Letícia, com o índice, os seis Raio-X do semestre seguinte em PDF e um arquivo de texto com os seis, para o Claude ler de uma vez, com as notas do acervo. Os materiais das conversas anteriores (SET0184, SEM0169, SEL0410 e SMA0304) estão listados no índice; a Letícia salva os PDFs. O `CLAUDE.md` traz o link e as regras.
+  - **D43:** figura em toda questão que dependa de uma geometria, de um sistema ou de um gráfico. A #92 ganhou o campo da figura na questão e um diagrama dos blocos; a #93, as figuras da SEM0403 (nenhuma das 75 questões tem, e 5 unidades estão sem); as #50 a #54, o critério e o link da pasta.
+  - **D44:** o colega anexa também as provas antigas e as listas, fora do projeto, e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base. O `.gitignore` ignora `provas/` e `listas/`, e o `CLAUDE.md` avisa que fotos de prova ficam fora do projeto, porque a validação não barra imagens.
+  - **Correção:** o Raio-X da #38 dizia que o Potter e Wiggert não estava no programa. Está, como complementar, junto com o Brunetti; o comentário foi corrigido, e os dois entraram no `fontes.md` da SEM0403.
+  - **Conferido:** a validação e o teste do validador passam. Comparado com o `docs/PLANO.md` e os requisitos: a 4.3 continua sendo o resumo de atividade (R10); o resumo do bloco é novo, por isso a D41.
+- Decisões:
+  - D40, D41, D42, D43 e D44.
+  - Este PR saiu da branch do #91, por causa do `ANDAMENTO.md` e do `docs/DECISOES.md`. Depois do merge do #91 (squash, em 14/12), foi refeito sobre a `main` com `git rebase --onto`, sem mudar o conteúdo: os conflitos vinham só do commit do #91, que a `main` já tinha pelo squash.
+- Próximo passo: o colega revisa e aprova este PR; depois segue com a #42, a #92 e a #93. A Letícia confere a árvore no iPhone, dá ao colega acesso às provas e listas, confirma no Moodle o livro da SEL0404, diz o professor da turma em cada disciplina e salva os PDFs antigos na pasta do Drive (passos 2, 4, 5 e 6 dela).
+
 ### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
 - Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
   - **`app/features/arvore/crescimento.js`**, só lógica pura:

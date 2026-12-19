@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou pela 4.1 (notas e média), no PR #105
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou: a 4.1 (notas e média) está no PR #105 e a 4.2 (desempenho nas questões), no PR #106
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -28,6 +28,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38 e revisto com o Hibbeler na #93: os 9 tópicos da ementa em 26 unidades, organizadas em três blocos de prova, 99 questões de N1 a N4 (21 discursivas, calibradas pelo Raio-X), 56 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - **Ponto de controle do Bloco 3 concluído em 19/12 (#43, PR #101):** a regressão ganhou os fluxos do estudo ativo (186 verificações, 67 delas do Bloco 3), e a varredura passou a abrir as Revisões, a prática e o caderno cheios. O app inteiro foi comparado com o texto original da Letícia. A Letícia testou no iPhone, com o passo a passo da #43, e funcionou. Na mesma data, ela confirmou a opção A da divergência da D04: as questões que o Claude cria no "Mais questões parecidas" ficam na conversa de lá, e o banco do app continua só com questões conferidas no SymPy (D20). Ainda em 19/12, a regressão (186 verificações) e a varredura passaram no site no ar.
 - **Notas e média (4.1, #44, PR #105, aguardando revisão):** na página de cada disciplina, a linha "Notas e média" abre `#notas/<CÓDIGO>`: as avaliações (provas, listas e trabalhos), com o peso, a data e a nota; a média parcial, ponderada pelos pesos; e a nota necessária nas que faltam para chegar à meta, que a pessoa escolhe (padrão 5,0, a média de aprovação). Quando a meta já não dá para alcançar, a frase diz até onde a média chega, sem culpa. As avaliações ficam na loja `notas` (banco na versão 6), que vai junto em "Levar meus dados"; a meta fica no registro da disciplina.
+- **Desempenho nas questões (4.2, #45, PR #106, aguardando revisão):** em **Progresso**, a linha "Desempenho nas questões" abre `#desempenho`: o acerto geral, por nível (N1 a N4) e por disciplina, com os conteúdos de cada uma (os tópicos do pacote e as listas dos blocos), a partir de todas as respostas da loja `tentativas`. A tendência compara as últimas respostas com as anteriores (a partir de 8) e vem escrita, com a seta. Cada disciplina leva ao caderno de erros dela (`#erros/<CÓDIGO>`). Nada novo é gravado.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -43,14 +44,14 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
-10. A 4.1 (notas e média) está no PR #105, que saiu da branch do #104: aprove o #104 primeiro. Depois do merge, abra uma disciplina no iPhone, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária. A escolha do PR (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+10. A 4.1 (notas e média) e a 4.2 (desempenho nas questões) estão nos PRs #105 e #106, empilhados sobre o #104: aprove na ordem #104, #105 e #106. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária; depois, em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #50 SEM0172 (em andamento: a P1 está no PR #103, em rascunho; faltam a P2, a P3 e a Parte extra) · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
 
 **Bloco 4 · Desempenho e notas**
-2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
+2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos.
@@ -64,6 +65,33 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
+- Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
+  - **`app/features/desempenho/desempenho.js`**, só lógica pura:
+    - `acerto` e `tendencia`: a tendência compara as últimas k respostas com as k anteriores (k = 10, ou a metade com menos de 20; nada com menos de 8) e sobe ou cai a partir de 10 pontos;
+    - `painel`: o geral, por nível e por disciplina (a estudada mais recentemente primeiro), com os conteúdos na ordem do pacote (os tópicos e, no fim, as listas dos blocos) e as pendentes do caderno de erros;
+    - cada resposta conta, inclusive as repetidas nas Revisões, porque é nelas que a evolução aparece.
+  - **Tela:**
+    - em Progresso, a linha "Desempenho nas questões" ("60% de acerto em 10 respostas · subindo 40 pontos");
+    - a página `#desempenho`, com os eixos (a porcentagem, a barra e as respostas) e a tendência escrita com a seta, em verde quando sobe e em âmbar quando cai; em cada disciplina, a linha do caderno de erros dela.
+  - **Caderno de erros:** `#erros/<CÓDIGO>` abre na disciplina.
+  - **Também:**
+    - o `barra` da árvore passou para `app/ui/componentes.js`, para as duas telas usarem;
+    - dois pares novos no `contraste.py` (a tendência sobre o card; 126 combinações);
+    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `desempenho.test.mjs` (22 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 98 verificações. Os dados foram 10 respostas sintéticas na SEM0403, com as contas à mão: 6 de 10, subindo 40 pontos; N2 com 25%; "Fluidos e suas propriedades" com 80%, "Estática dos fluidos" com 33% e a "Lista da P1" com 50%; 1 pendente e 2 corrigidas no caderno.
+    - o Progresso e o desempenho, vazios e cheios; as barras, a tendência e o caderno aberto pela disciplina;
+    - alvos de 44 px, foco visível pelo teclado (no Chromium: no Safari, a tecla Tab só passa pelos links com Option+Tab), nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    Com uma disciplina só, a página do caderno é curta e não chega a rolar até ela; a rolagem aparece quando houver erros em mais de uma disciplina. A validação, o contraste, o teste do validador e os 19 arquivos de teste passam. A regressão passou nas 186 verificações, e a varredura, nas 240 combinações, achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R02, R09, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O conteúdo é o tópico do pacote; as questões só de um bloco ficam em "Lista da P1".
+  - Nada novo é gravado: o painel sai da loja `tentativas`.
+  - Esta branch saiu da `feat/notas-e-media` (#105), que saiu da `fix/regressao-no-ar` (#104). Depois de cada merge, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104, #105 e #106. O colega segue com a 4.3 (#46).
 
 ### 19/12/2026 · Colega, com o Claude Code (4.1, notas e média)
 - Feito: Bloco 4.1, as notas e a média com a nota necessária (issue #44). A SEM0172 segue na outra sessão do colega (PR #103), e esta pegou o Bloco 4, para as duas não se cruzarem.
@@ -283,19 +311,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
   - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
 - Próximo passo: o Vitor aprovou o PR #96 em 17/12; a Letícia faz o merge e confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
-
-### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
-- Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
-  - **De onde veio a teoria da SEM0403:** do conhecimento geral do modelo, na ordem do programa do Júpiter, com o livro só como referência de capítulo no `fontes.md`; o N4 calibrado pelo Raio-X.
-  - **D40:** o conteúdo passa a sair do livro do professor, que o colega anexa no Claude dele, guardado fora do projeto. O `.gitignore` ignora `livros/` e os formatos de e-book, e o `validar.py` barra os e-books, como já barrava PDF.
-  - **D41:** blocos de prova, com o resumo em lista e a lista do bloco no fim de cada um. Etapa nova: 3.9 (#92).
-  - **Issues:** a #92 (3.9) e a #93 (a SEM0403 revista com o Hibbeler, em blocos). As #50 a #54 ganharam o livro do professor e os blocos de cada disciplina, pelo Raio-X, sem link para arquivo de livro.
-  - **D42:** a pasta privada "Raio-X da Letícia · app de estudos", no Drive da Letícia, com o índice, os seis Raio-X do semestre seguinte em PDF e um arquivo de texto com os seis, para o Claude ler de uma vez, com as notas do acervo. Os materiais das conversas anteriores (SET0184, SEM0169, SEL0410 e SMA0304) estão listados no índice; a Letícia salva os PDFs. O `CLAUDE.md` traz o link e as regras.
-  - **D43:** figura em toda questão que dependa de uma geometria, de um sistema ou de um gráfico. A #92 ganhou o campo da figura na questão e um diagrama dos blocos; a #93, as figuras da SEM0403 (nenhuma das 75 questões tem, e 5 unidades estão sem); as #50 a #54, o critério e o link da pasta.
-  - **D44:** o colega anexa também as provas antigas e as listas, fora do projeto, e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base. O `.gitignore` ignora `provas/` e `listas/`, e o `CLAUDE.md` avisa que fotos de prova ficam fora do projeto, porque a validação não barra imagens.
-  - **Correção:** o Raio-X da #38 dizia que o Potter e Wiggert não estava no programa. Está, como complementar, junto com o Brunetti; o comentário foi corrigido, e os dois entraram no `fontes.md` da SEM0403.
-  - **Conferido:** a validação e o teste do validador passam. Comparado com o `docs/PLANO.md` e os requisitos: a 4.3 continua sendo o resumo de atividade (R10); o resumo do bloco é novo, por isso a D41.
-- Decisões:
-  - D40, D41, D42, D43 e D44.
-  - Este PR saiu da branch do #91, por causa do `ANDAMENTO.md` e do `docs/DECISOES.md`. Depois do merge do #91 (squash, em 14/12), foi refeito sobre a `main` com `git rebase --onto`, sem mudar o conteúdo: os conflitos vinham só do commit do #91, que a `main` já tinha pelo squash.
-- Próximo passo: o colega revisa e aprova este PR; depois segue com a #42, a #92 e a #93. A Letícia confere a árvore no iPhone, dá ao colega acesso às provas e listas, confirma no Moodle o livro da SEL0404, diz o professor da turma em cada disciplina e salva os PDFs antigos na pasta do Drive (passos 2, 4, 5 e 6 dela).
