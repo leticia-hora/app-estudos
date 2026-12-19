@@ -1,7 +1,7 @@
 /* dados.js — os dados de estudo no IndexedDB deste aparelho (D15, D17). Nunca vão para o repositório.
-   Banco "app-estudos", versão 5 (a 2 trouxe a loja "leitura", na 3.2; a 3, "tentativas", na 3.3; a 4, "cantinho", com o
-   Cantinho do Vitor, D45; a 5, "checklist", com o "Sei fazer?" dos resumos dos blocos, na 3.9): as lojas de backup.js,
-   todas com keyPath "id". */
+   Banco "app-estudos", versão 6 (a 2 trouxe a loja "leitura", na 3.2; a 3, "tentativas", na 3.3; a 4, "cantinho", com o
+   Cantinho do Vitor, D45; a 5, "checklist", com o "Sei fazer?" dos resumos dos blocos, na 3.9; a 6, "notas", na 4.1): as
+   lojas de backup.js, todas com keyPath "id". */
 import { LOJAS, montarBackup, mesclar } from "./backup.js";
 
 const pedido = r => new Promise((ok, falha) => { r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); });
@@ -10,7 +10,7 @@ const concluir = tx => new Promise((ok, falha) => { tx.oncomplete = () => ok(); 
 let banco = null;
 export function abrir() {
   return banco ??= new Promise((ok, falha) => {
-    const p = indexedDB.open("app-estudos", 5);
+    const p = indexedDB.open("app-estudos", 6);
     p.onupgradeneeded = () => { for (const loja of LOJAS) if (!p.result.objectStoreNames.contains(loja)) p.result.createObjectStore(loja, { keyPath: "id" }); };
     p.onsuccess = () => {
       navigator.storage?.persist?.().catch(() => {});  // pede para o navegador (o iPhone, sobretudo) não apagar os dados sozinho

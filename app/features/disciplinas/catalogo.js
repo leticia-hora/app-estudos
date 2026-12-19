@@ -15,9 +15,10 @@ export const carregarTrilhas = () => buscar("conteudo/trilhas.json");
 
 // as obrigatórias com a matrícula dos registros, mais as adicionadas pelo código (registros com manual: true).
 // Uma adicionada com código que está no catálogo não se repete: vale a do catálogo, com a matrícula do registro.
+// A meta da média (notaMinima, 4.1) também vem do registro.
 export function juntar(catalogo, registros) {
   const reg = new Map(registros.map(r => [r.id, r])), noCatalogo = new Set(catalogo.map(d => d.codigo));
-  return catalogo.map(d => ({ ...d, origem: "catalogo", matriculada: !!reg.get(d.codigo)?.matriculada, desde: reg.get(d.codigo)?.desde }))
+  return catalogo.map(d => ({ ...d, origem: "catalogo", matriculada: !!reg.get(d.codigo)?.matriculada, desde: reg.get(d.codigo)?.desde, notaMinima: reg.get(d.codigo)?.notaMinima }))
     .concat(registros.filter(r => r.manual && !noCatalogo.has(r.id)).map(r => ({ ...r, codigo: r.id, origem: "manual", matriculada: !!r.matriculada })));
 }
 
