@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110; o Bloco 5 começou pela 5.1 (vídeos), no #111
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110; o Bloco 5 começou pela 5.1 (vídeos), no #111, e pela 5.2 (Aeronáutica e certificado), no #112
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -34,6 +34,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Tempo de foco ideal (4.5, #48, PR #109, aguardando revisão):** em **Progresso**, a linha "Seu tempo de foco ideal" abre `#foco`: as sessões do cronômetro ficam em faixas de duração (até 25 min, 25 a 40, 40 a 55, 55 a 75, 75 a 100 e mais de 100), cada uma com o rendimento (a nota de foco e, com 3 respostas ou mais durante a sessão, o acerto), as sessões, o foco médio e o acerto. A partir de 15 sessões com nota de foco, a estimativa mostra a faixa que rende mais e a faixa provável (as que não dá para distinguir da melhor, com 2,58 erros-padrão). Quando nenhuma se destaca, a tela diz isso. Nada novo é gravado.
 - **Ponto de controle do Bloco 4 (#49), em parte (PR #110):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
 - **Vídeos (5.1, #55, PR #111, aguardando revisão):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 entra depois do merge do #103.
+- **Aeronáutica e certificado (5.2, #56, PR #112, aguardando revisão):** em **Estudar**, a seção "Áreas" leva à Aeronáutica (`#area/aeronautica`): as 8 disciplinas da D31, com quantos dos três critérios cada uma cumpriu, e o card do certificado. A página de cada trilha abre pelo `#estudar/AER-1`, com os critérios (a teoria com todas as unidades lidas, o acerto de 70% na última resposta de cada questão N3 e N4, com todas respondidas, e o projeto aplicado, que a pessoa marca como feito, com um link opcional), o projeto e a teoria. O certificado (`#certificado/aeronautica`) só sai com as 7 disciplinas obrigatórias concluídas (a AER-7 é opcional), leva o nome que a pessoa escreve e imprime sem a navegação. Os pacotes das trilhas ficam na pasta da área (`conteudo/aeronautica/AER-1/`), e o `pacote.json` de Aeronáutica precisa do `projeto`. Os projetos feitos ficam na loja `projetos` (banco na versão 7). Os 70% são a proposta da D31, para a Letícia confirmar no PR.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -51,6 +52,8 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
 10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104, e os testes do ponto de controle estão no #110: aprove na ordem, do #104 ao #110. Depois dos merges, siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi.
 11. A 5.1 (vídeos) está no PR #111, empilhado sobre o #110: aprove a lista de playlists do PR (por ora, a das aulas da SEM0403, que você indicou). Depois do merge, abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+12. A 5.2 (Aeronáutica e certificado) está no PR #112, empilhado sobre o #111: confirme no PR o acerto mínimo de 70% nas questões N3 e N4 (a D31 pede que você confirme o valor). Depois do merge, abra **Estudar → Aeronáutica** e uma disciplina: os pacotes das 8 disciplinas ainda vão ser escritos (#63 a #69 e #79), por isso elas aparecem como "pacote em preparação".
+13. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
@@ -61,7 +64,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos (PR #111, aguardando revisão; a playlist da SEM0172 entra depois do merge do #103).
-4. #56 5.2 Aeronáutica e certificação, depois #63 a #69 e #79 (AER-1 a AER-8, D31).
+4. #56 5.2 Aeronáutica e certificação (PR #112, aguardando revisão), depois #63 a #69 e #79 (AER-1 a AER-8, D31; esperam os livros de base, passo 13 da Letícia).
 5. #57 5.3 Softwares e prompts do Copilot, depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32).
 6. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
 7. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
@@ -71,6 +74,37 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (5.2, Aeronáutica e certificado)
+- Feito: Bloco 5.2, a área de Aeronáutica com a certificação autodidata (issue #56, D31).
+  - **`app/features/areas/certificacao.js`**, só lógica pura:
+    - os três critérios de cada disciplina: a teoria (todas as unidades do pacote lidas), o acerto (todas as questões N3 e N4 respondidas, com a última resposta de cada uma somando 70% ou mais) e o projeto aplicado (marcado como feito);
+    - cada critério leva o dia em que foi cumprido, e a disciplina se conclui no último deles;
+    - o certificado sai só com as disciplinas obrigatórias concluídas; a AER-7 (Compósitos) é opcional (D31).
+  - **Telas** (`app/features/areas/tela.js`):
+    - em Estudar, a seção "Áreas", com a linha da Aeronáutica;
+    - a área (`#area/aeronautica`): as 8 disciplinas, com quantos critérios cada uma cumpriu, e o card do certificado, com os segmentos;
+    - a página da trilha, pelo `#estudar/AER-1` (assim os "voltar" das unidades, dos resumos e das listas funcionam): o tempo estudado, os três critérios com "feito" ou "falta", o projeto aplicado com o link opcional (só `http` ou `https`) e a teoria;
+    - o certificado (`#certificado/aeronautica`): trancado, ele diz o que falta em cada disciplina; liberado, traz as disciplinas concluídas, as datas, o tempo de estudo e o nome que a pessoa escreve (guardado no registro `config`), imprime sem a navegação e diz que é um registro pessoal, que não substitui um certificado oficial.
+  - **Pacotes das trilhas:** o `pastaPacote` reconhece a área pelo prefixo do código (AER, SW e ID). O campo `projeto` (`titulo` e `descricao`) entrou no formato (`conteudo/LEIAME.md`) e é obrigatório nos pacotes de Aeronáutica; o `validar_teste.py` passou a barrar 46 erros e o pacote de Aeronáutica sem projeto.
+  - **Dados:** a loja `projetos` (banco na versão 7), no "Levar meus dados".
+  - **Também:** o ícone do avião em `app/core/util.js`, os módulos na `CASCA` do `sw.js`, o exemplo na vitrine e o `docs/DESIGN.md` §5.
+  - **Testes:** `certificacao.test.mjs` (19 verificações) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 130 verificações. Os pacotes de Aeronáutica ainda não existem, então o roteiro entregou pacotes sintéticos pela interceptação de rede (com o service worker desligado nesses contextos):
+    - a área sem pacotes (8 disciplinas "em preparação", a AER-7 opcional e 0 de 7 no certificado);
+    - a página da trilha com os critérios em falta, a teoria pela pasta da área, o link do projeto barrado fora do formato, o projeto marcado e desmarcado;
+    - 6 de 7 concluídas, com o certificado trancado pela falta do projeto da AER-8; o projeto marcado pela tela e o certificado liberado, com as 7 disciplinas, o aviso e o nome, que continua depois de recarregar;
+    - na impressão, só o certificado; alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; a área offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 24 arquivos de teste passam. A regressão passou em 218 das 219 verificações. A que falhou é a da prática intercalada no Chromium: ela ficou sem questões porque uma busca do pacote no servidor local falhou, e, rodado sozinho, o fluxo passou inteiro nos dois navegadores. A regressão também ganhou dois ajustes: a verificação da tela Estudar conta só as linhas das disciplinas, e a espera da prática não derruba mais o resto quando as questões não vêm. A varredura, nas 296 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R20 a R24, AD02, D31, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. O acerto mínimo (70%) é a proposta que a D31 pede, para a Letícia confirmar no PR.
+- Decisões:
+  - Os 70% contam a última resposta de cada questão N3 e N4, com todas respondidas, para o critério medir o que a pessoa sabe agora.
+  - A página da trilha usa o `#estudar/<código>`, e não uma rota nova.
+  - O certificado é um registro pessoal e diz isso no texto.
+  - Esta branch saiu da `feat/videos` (#111).
+  - Os pacotes AER-1 a AER-8 esperam os livros de base (D40), que não estão com o colega (passo 13 da Letícia); a fila segue pela 5.3.
+- Próximo passo: a Letícia confirma os 70% no PR #112. O colega segue com a 5.3 (#57).
 
 ### 19/12/2026 · Colega, com o Claude Code (5.1, vídeos)
 - Feito: Bloco 5.1, os vídeos com playlists conferidas (issue #55).
@@ -282,12 +316,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Este `ANDAMENTO.md`: a fase passa a ser a dos pacotes do semestre seguinte; o passo 3 da Letícia lembra a parte do Dia 2 do roteiro, e o passo 1 do colega fica só com a regressão no site no ar.
 - Decisões: a opção A da D04, da Letícia.
 - Próximo passo: o colega revisa e aprova este PR, roda a regressão e a varredura no site no ar e segue com a SEM0172 (#50).
-
-### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão do #99, do #100 e do #101)
-- Feito: a revisão e o merge dos três PRs do colega, a pedido da Letícia, procurando inconsistências antes de aprovar.
-  - **Conferido:** a validação, o contraste, o teste do validador e os 17 testes; a regressão nova inteira no Chrome a 1280 px (os fluxos do Bloco 2 e do Bloco 3, com o offline); a varredura nas 28 telas a 360, 390 e 1280 px, claro e escuro, que achou só o link "Júpiter Web", já permitido; e o "Levar ao Claude" à mão a 360 px, claro e escuro. Nenhum erro no app.
-  - **#100 (3.7):** aprovado e mesclado como estava.
-  - **#101 (ponto de controle):** refeito sobre a `main` depois do merge do #100, com `git rebase --onto`, sem mudar o conteúdo. Mesclado sem fechar a #43, que espera o teste da Letícia no iPhone. Este `ANDAMENTO.md` ficou com o estado depois dos merges, o passo 3 da Letícia sem o "só aprove depois do teste" e a divergência da D04 como passo 9 dela.
-  - **#99 (README):** ganhou o "Levar ao Claude" e o Cantinho do Vitor no que já está pronto, o "A seguir" sem a 3.7, os testes no "Como contribuir" e o endereço e o iPhone em parágrafos separados.
-- Decisões: o #101 entrou antes do teste no iPhone, a pedido da Letícia; por isso o PR passou a citar a #43 sem fechá-la.
-- Próximo passo: a Letícia testa no iPhone com o roteiro da #43 e decide a D04 (passo 9 dela). O colega corrige o que ela apontar e segue com a SEM0172 (#50).
