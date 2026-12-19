@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="t">
+ <title id="t">Duas massas iguais m num piso sem atrito, entre duas paredes, ligadas por três molas iguais k; uma força harmônica F0 cos omega t age na massa 1</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="40" x2="20" y2="140"/>
+  <line x1="340" y1="40" x2="340" y2="140"/>
+  <line x1="20" y1="140" x2="340" y2="140"/>
+  <polyline points="20,105 29,105 31.5,112 36.5,98 41.5,112 46.5,98 51.5,112 56.5,98 61.5,112 66.5,98 71.5,112 76.5,98 79,105 88,105"/>
+  <polyline points="144,105 153,105 155.7,112 161.1,98 166.5,112 171.9,98 177.3,112 182.7,98 188.1,112 193.5,98 198.9,112 204.3,98 207,105 216,105"/>
+  <polyline points="272,105 281,105 283.5,112 288.5,98 293.5,112 298.5,98 303.5,112 308.5,98 313.5,112 318.5,98 323.5,112 328.5,98 331,105 340,105"/>
+  <line x1="92" y1="56" x2="140" y2="56" stroke-width="1.5"/><polyline points="134,60.8 140,56 134,51.2" stroke-width="1.5"/>
+ </g>
+ <rect x="88" y="70" width="56" height="70" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="216" y="70" width="56" height="70" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="48" y="90">k</text>
+  <text x="176" y="90">k</text>
+  <text x="302" y="90">k</text>
+  <text x="110" y="112">m</text>
+  <text x="238" y="112">m</text>
+  <text x="84" y="42" font-size="13">F₀ cos ωt</text>
+ </g>
+</svg>

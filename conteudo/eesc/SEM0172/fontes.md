@@ -46,9 +46,15 @@ Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a u
 - 22 Resposta livre e ortogonalidade dos modos: 5.3, 6.10.2, 6.11 e 6.13.
 - 23 Amortecimento e autovalores complexos: 6.15 (o amortecimento proporcional e as observações sobre o caso geral) e 5.10.
 - 24 O que os modos dizem: 6.10 e 6.14 (a força modal), com os exemplos escritos para o pacote.
+- 25 Coordenadas principais e análise modal: 5.5 e 6.14.
+- 26 Resposta harmônica, a matriz de impedância: 5.6.
+- 27 Receptância e antirressonância: 5.6 e 6.14, e 9.11 (a antirressonância como ideia do absorvedor).
+- 28 Resposta modal com amortecimento e impulso: 6.14 e 6.15.
+- 29 Absorvedor dinâmico: 9.11.1.
+- 30 Absorvedor na viga, pêndulo e absorvedor amortecido: 9.11.2, e 2.5 (a massa equivalente pela energia, que dá os fatores das vigas).
 
 ## Blocos de prova (D41)
-Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4) e a P2, de N graus de liberdade em vibração livre (o tópico 5). A P3 (vibração forçada de N graus de liberdade e o absorvedor dinâmico) e o bloco dos sistemas contínuos entram com as unidades deles.
+Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4), a P2, de N graus de liberdade em vibração livre (o tópico 5), e a P3, de vibração forçada de N graus de liberdade e do absorvedor dinâmico (os tópicos 6 e 7). O bloco dos sistemas contínuos entra com as unidades dele.
 
 ## Valores usados
 - $g = 9{,}81\ \text{m/s}^2$.

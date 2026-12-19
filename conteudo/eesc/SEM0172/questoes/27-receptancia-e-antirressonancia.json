@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q109",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "receptancias.svg",
+      "descricao": "Receptâncias alfa 11 e alfa 21 de duas massas iguais, em escala logarítmica: as duas vão ao infinito nas ressonâncias, e só alfa 11 zera entre elas, na antirressonância"
+    },
+    "enunciado": "Na figura, a receptância $\\alpha_{11}$ cai a zero entre as duas ressonâncias. O que isso quer dizer?",
+    "alternativas": [
+      "Nessa frequência, uma força na massa 1 não move a massa 1: é uma antirressonância",
+      "O sistema perde um grau de liberdade nessa frequência",
+      "A massa 2 também fica parada nessa frequência",
+      "O amortecimento é máximo nessa frequência"
+    ],
+    "resposta": 0,
+    "resolucao": "A receptância $\\alpha_{11}$ é a amplitude da massa 1 por unidade de força na massa 1. Onde ela zera, a força não mexe o próprio ponto em que age: é a antirressonância. A massa 2 não para, ao contrário: ela vibra, e a mola dela cancela a força na massa 1. O $\\alpha_{21}$, da massa 2, não zera nessa frequência."
+  },
+  {
+    "id": "q110",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Numa frequência, a receptância de um sistema de 2 graus de liberdade tem $\\alpha_{11} = 12$, $\\alpha_{12} = \\alpha_{21} = 8$ e $\\alpha_{22} = 12$, em mm/N. Uma força de $3\\ \\text{N}$ age na massa 1 e outra de $2\\ \\text{N}$, em oposição de fase, na massa 2. Qual é a amplitude da massa 1?",
+    "resposta": {
+      "valor": 20,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As amplitudes somam: $X_1 = \\alpha_{11}F_1 + \\alpha_{12}F_2 = 12 \\times 3 + 8 \\times (-2) = 36 - 16 = 20\\ \\text{mm}$. A força em oposição de fase entra com o sinal trocado. A massa 2 fica com $X_2 = 8 \\times 3 + 12 \\times (-2) = 0$: nessas condições, ela não vibra."
+  },
+  {
+    "id": "q111",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "receptancias.svg",
+      "descricao": "Receptâncias alfa 11 e alfa 21 de duas massas iguais, em escala logarítmica: as duas vão ao infinito nas ressonâncias, e só alfa 11 zera entre elas, na antirressonância"
+    },
+    "enunciado": "Por que a receptância de ponto ($\\alpha_{jj}$) sempre tem uma antirressonância entre duas ressonâncias seguidas, e a de transferência ($\\alpha_{jk}$, $j \\ne k$) pode não ter?",
+    "alternativas": [
+      "Na de ponto, os numeradores modais são quadrados, todos positivos; na de transferência, podem ter sinais diferentes",
+      "A de ponto tem amortecimento maior",
+      "A de transferência tem menos modos",
+      "A de ponto é sempre positiva"
+    ],
+    "resposta": 0,
+    "resolucao": "Pelos modos, $\\alpha_{jk} = \\sum X_j^{(i)}X_k^{(i)}/(\\omega_i^2 - \\omega^2)$. Na de ponto, cada numerador é $(X_j^{(i)})^2 > 0$: logo depois de uma ressonância, a soma está em $-\\infty$, e logo antes da seguinte, em $+\\infty$; ela tem de cruzar o zero no meio. Na de transferência, se os numeradores de dois modos seguidos tiverem sinais opostos, a soma vai de $-\\infty$ a $-\\infty$ (ou de $+\\infty$ a $+\\infty$) e pode não cruzar. No sistema de duas massas iguais, $\\alpha_{21}$ não tem antirressonância."
+  },
+  {
+    "id": "q112",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, sem a mola $k_3$, com $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$, uma força harmônica age na massa 2. Em que frequência a massa 2 fica parada?",
+    "resposta": {
+      "valor": 15.81,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "É a antirressonância de $\\alpha_{22} = Z_{11}/\\det[Z]$, onde $Z_{11} = 500 - 2\\omega^2$ zera: $\\omega = \\sqrt{250} = 15{,}8$ rad/s, entre as duas ressonâncias (9,02 e 19,20 rad/s). Leitura física: com a massa 2 parada, a massa 1 fica presa por $k_1 + k_2 = 500$ N/m, e $\\sqrt{500/2}$ é a frequência dela. Ela vira um absorvedor da massa 2."
+  }
+]

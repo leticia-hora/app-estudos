@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q101",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "desacoplamento.svg",
+      "descricao": "Duas massas com as coordenadas físicas acopladas e, depois da troca de coordenadas, dois sistemas separados de massa 1, rigidez omega ao quadrado e força modal Q"
+    },
+    "enunciado": "A figura mostra a troca das coordenadas físicas pelas coordenadas principais, $\\{x\\} = [X]\\{q\\}$, com os modos normalizados pela massa. O que acontece com as equações do movimento?",
+    "alternativas": [
+      "Ficam desacopladas: cada uma é um sistema de 1 grau de liberdade, com a frequência de um modo",
+      "Continuam acopladas, mas só pela matriz de massa",
+      "Viram uma equação só, com a média das frequências",
+      "As frequências naturais mudam, porque as coordenadas mudaram"
+    ],
+    "resposta": 0,
+    "resolucao": "Com os modos normalizados, $[X]^T[m][X] = [I]$ e $[X]^T[k][X] = \\operatorname{diag}(\\omega_i^2)$. Multiplicando as equações por $[X]^T$, sobra $\\ddot q_i + \\omega_i^2 q_i = Q_i$ em cada linha: um sistema de massa 1 e rigidez $\\omega_i^2$ por modo. As frequências são as mesmas; só a forma de escrever o movimento mudou."
+  },
+  {
+    "id": "q102",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, sem a mola $k_3$, com $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$, o modo 1 normalizado pela massa é $\\{0{,}454;\\ 0{,}766\\}$. Uma força de $10\\ \\text{N}$ age na massa 2. Quanto vale a força modal do modo 1?",
+    "resposta": {
+      "valor": 7.662,
+      "unidade": "N",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A força modal é $Q_1 = \\{X\\}^{(1)T}\\{F\\} = 0{,}454 \\times 0 + 0{,}766 \\times 10 = 7{,}66\\ \\text{N}$. Ela empurra a coordenada principal $q_1$, que responde como um sistema de massa 1 e rigidez $\\omega_1^2 = 81{,}39$. Com a força na massa 1, seria $4{,}54\\ \\text{N}$."
+  },
+  {
+    "id": "q103",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No mesmo sistema (sem $k_3$, $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$), os modos normalizados são $\\{0{,}454;\\ 0{,}766\\}$ e $\\{0{,}542;\\ -0{,}643\\}$, com $\\omega_1^2 = 81{,}39$ e $\\omega_2^2 = 368{,}6$. Uma força $1\\cos 5t$ N age na massa 1. Pelas coordenadas principais, qual é a amplitude de $x_1$?",
+    "resposta": {
+      "valor": 4.516,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As forças modais são $Q_1 = 0{,}454$ N e $Q_2 = 0{,}542$ N. Com $\\omega^2 = 25$, abaixo das duas ressonâncias: $q_1 = 0{,}454/(81{,}39 - 25) = 0{,}00806$ m e $q_2 = 0{,}542/(368{,}6 - 25) = 0{,}00158$ m. Então $x_1 = 0{,}454 \\times 0{,}00806 + 0{,}542 \\times 0{,}00158 = 0{,}00452$ m, ou $4{,}52\\ \\text{mm}$. A conta direta, $X_1 = Z_{22}F/\\det[Z] = 175/38\\,750$, dá o mesmo."
+  },
+  {
+    "id": "q104",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No mesmo sistema (sem $k_3$, $m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$), parado no equilíbrio, uma força constante de $12\\ \\text{N}$ passa a agir de repente na massa 2. A massa 1 oscila em torno da nova posição de equilíbrio. Qual é a amplitude da parcela do modo 2 nessa oscilação?",
+    "resposta": {
+      "valor": 11.33,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Pelas coordenadas principais, cada modo recebe um degrau: $q_i(t) = (Q_i/\\omega_i^2)(1 - \\cos\\omega_i t)$ (unidade 17). Com o modo 2 normalizado, $\\{0{,}542;\\ -0{,}643\\}$, $Q_2 = -0{,}643 \\times 12 = -7{,}71$ N e $Q_2/\\omega_2^2 = -7{,}71/368{,}6 = -0{,}0209$ m. Na massa 1, a parcela do modo 2 é $0{,}542 \\times (-0{,}0209)(1 - \\cos\\omega_2 t)$, que oscila com amplitude $0{,}542 \\times 0{,}0209 = 0{,}0113$ m, ou $11{,}3\\ \\text{mm}$. É a mesma amplitude da unidade 22: o degrau é o contrário de soltar o sistema da deformação estática."
+  }
+]

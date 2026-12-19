@@ -1,0 +1,70 @@
+[
+  {
+    "id": "q121",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "viga-absorvedor.svg",
+      "descricao": "À esquerda, máquina na ponta de uma viga em balanço com um absorvedor de mola e massa; à direita, poste em balanço com uma placa no alto e um pêndulo absorvedor de comprimento l"
+    },
+    "enunciado": "Uma máquina está na ponta de uma viga em balanço (figura, à esquerda). Que fração da massa da viga entra na massa equivalente do sistema de 1 grau de liberdade?",
+    "alternativas": [
+      "$33/140$",
+      "$1/3$",
+      "$17/35$",
+      "A massa toda"
+    ],
+    "resposta": 0,
+    "resolucao": "A massa equivalente sai da energia cinética, com a viga vibrando na forma da deformada estática. Em balanço, com a carga na ponta, isso dá $\\tfrac{33}{140} \\approx 0{,}236$ da massa da viga. O $1/3$ é o da mola (unidade 07), e o $17/35$, o da viga biapoiada com a carga no meio."
+  },
+  {
+    "id": "q122",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-absorvedor.svg",
+      "descricao": "À esquerda, máquina na ponta de uma viga em balanço com um absorvedor de mola e massa; à direita, poste em balanço com uma placa no alto e um pêndulo absorvedor de comprimento l"
+    },
+    "enunciado": "Um pêndulo será o absorvedor de uma estrutura que balança a $0{,}8\\ \\text{Hz}$ (figura, à direita). Qual deve ser o comprimento do pêndulo?",
+    "resposta": {
+      "valor": 0.3883,
+      "unidade": "m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O pêndulo tem $\\omega_a = \\sqrt{g/l}$. Sintonizado em $\\omega = 2\\pi \\times 0{,}8 = 5{,}03$ rad/s: $l = g/\\omega^2 = 9{,}81/25{,}27 = 0{,}388$ m."
+  },
+  {
+    "id": "q123",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "motor-viga.svg",
+      "descricao": "Motor com rotor desbalanceado montado no meio de uma viga biapoiada de comprimento L; a viga funciona como a mola do sistema"
+    },
+    "enunciado": "Um motor de $250\\ \\text{kg}$ está no meio de uma viga de aço biapoiada (figura), com $L = 3\\ \\text{m}$, $I = 8 \\times 10^{-6}\\ \\text{m}^4$, $E = 200\\ \\text{GPa}$ e $120\\ \\text{kg}$ de massa. Qual é a frequência natural do conjunto, em rpm?",
+    "resposta": {
+      "valor": 917.3,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A viga é a mola: $k = 48EI/L^3 = 48 \\times 200 \\times 10^9 \\times 8 \\times 10^{-6}/27 = 2{,}84$ MN/m. Com a carga no meio, a massa equivalente é $17/35$ da massa da viga, $58{,}3$ kg, e $m_1 = 308{,}3$ kg. Então $\\omega_n = \\sqrt{2{,}844 \\times 10^6/308{,}3} = 96{,}1$ rad/s, ou $96{,}1 \\times 60/2\\pi = 917$ rpm. Desprezando a massa da viga, daria 1019 rpm."
+  },
+  {
+    "id": "q124",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "motor-balanco.svg",
+      "descricao": "Motor com rotor desbalanceado montado na ponta de uma viga em balanço de comprimento L, engastada à esquerda"
+    },
+    "enunciado": "Um motor de $30\\ \\text{kg}$, com um desbalanceamento $me = 0{,}02\\ \\text{kg}\\cdot\\text{m}$, está na ponta de uma viga de aço em balanço (figura), com $L = 1{,}5\\ \\text{m}$, $I = 2 \\times 10^{-6}\\ \\text{m}^4$, $E = 200\\ \\text{GPa}$ e $24\\ \\text{kg}$ de massa. Ele gira a $950\\ \\text{rpm}$. Verifique se ele trabalha perto da ressonância, projete um absorvedor sintonizado que vibre no máximo $5\\ \\text{mm}$ e ache as novas frequências naturais. O que acontece na partida?",
+    "criterios": [
+      "A viga como mola e massa: $k = 3EI/L^3 \\approx 355{,}6\\ \\text{kN/m}$, $m_{eq} = \\tfrac{33}{140} \\times 24 = 5{,}66\\ \\text{kg}$ e $m_1 = 35{,}66\\ \\text{kg}$",
+      "A frequência natural, $\\omega_n = \\sqrt{k/m_1} \\approx 99{,}9\\ \\text{rad/s}$ (954 rpm), quase igual à de operação, $99{,}5\\ \\text{rad/s}$: o motor está na ressonância",
+      "A força, $F_0 = me\\,\\omega^2 \\approx 198\\ \\text{N}$, e o absorvedor: $k_2 = F_0/|X_2| \\approx 39{,}6\\ \\text{kN/m}$ e $m_2 = k_2/\\omega^2 = 4{,}0\\ \\text{kg}$",
+      "As novas frequências naturais, pelas matrizes do conjunto: cerca de $84{,}4$ e $117{,}7\\ \\text{rad/s}$ (806 e 1124 rpm)",
+      "Na partida, o motor passa pela primeira ressonância nova, em 806 rpm: é preciso passar rápido por ela ou usar um absorvedor com amortecimento"
+    ],
+    "resolucao": "A viga em balanço tem $k = 3 \\times 200 \\times 10^9 \\times 2 \\times 10^{-6}/1{,}5^3 = 355{,}6$ kN/m e massa equivalente $33 \\times 24/140 = 5{,}66$ kg; com o motor, $m_1 = 35{,}66$ kg e $\\omega_n = \\sqrt{355\\,600/35{,}66} = 99{,}9$ rad/s, ou 954 rpm. A 950 rpm, $\\omega = 99{,}5$ rad/s: o motor trabalha praticamente na ressonância. A força do desbalanceamento é $F_0 = me\\,\\omega^2 = 0{,}02 \\times 99{,}5^2 = 198$ N. Para o absorvedor vibrar 5 mm, $k_2 = 198/0{,}005 = 39{,}6$ kN/m, e a sintonia dá $m_2 = k_2/\\omega^2 = me/|X_2| = 0{,}02/0{,}005 = 4{,}0$ kg. O conjunto tem $[m] = \\operatorname{diag}(35{,}66;\\ 4{,}0)$ e $[k]$ com $k + k_2 = 395{,}1$ kN/m, $-k_2$ e $k_2$; a equação de frequências dá $\\Omega_1 = 84{,}4$ e $\\Omega_2 = 117{,}7$ rad/s, ou 806 e 1124 rpm. Na partida e na parada, o motor passa por 806 rpm, onde o conjunto ressoa: a partida tem de ser rápida, ou o absorvedor precisa de amortecimento (unidade 30)."
+  }
+]

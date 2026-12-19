@@ -530,6 +530,179 @@ respostas_p2 = {
     "q100": frequencias([[100, 0], [0, 50]], [[16 * 10**5, -5 * 10**5], [-5 * 10**5, 2 * 10**5]])[1][0] / (2 * pi),
 }
 
+# 5. P3: vibração forçada de N graus de liberdade e absorvedor dinâmico (unidades 25 a 30 e a lista da P3)
+# 25: a matriz modal normalizada desacopla as equações; a soma modal é a resposta direta
+Xn = (X1m / sqrt((X1m.T * M18 * X1m)[0])).row_join(X2m / sqrt((X2m.T * M18 * X2m)[0]))
+assert nula(Xn.T * M18 * Xn - eye(2)) and nula(Xn.T * K18 * Xn - Matrix([[r20[0], 0], [0, r20[1]]])), "[X]ᵀ[m][X] = [I] e [X]ᵀ[k][X] = diag(ω²)"
+Q25 = Xn.T * Matrix([0, 1])
+q25 = [Q25[i] / (r20[i] - 144) for i in range(2)]
+x25 = Xn * Matrix(q25)
+assert nula(x25 - (K18 - 144 * M18).inv() * Matrix([0, 1])), "a soma dos modos dá a resposta direta"
+
+# 26: a inversa 2 × 2 da impedância
+Z11, Z12, Z22, F10, F20 = symbols("Z11 Z12 Z22 F10 F20")
+X_imp = Matrix([[Z11, Z12], [Z12, Z22]]).inv() * Matrix([F10, F20])
+assert nula(X_imp - Matrix([Z22 * F10 - Z12 * F20, -Z12 * F10 + Z11 * F20]) / (Z11 * Z22 - Z12**2))
+Z26 = lambda w2: Matrix([[200 - w2, -100], [-100, 200 - w2]])
+X26 = Z26(144).inv() * Matrix([2, 0])
+X26a = Z26(200).inv() * Matrix([2, 0])
+assert X26a[0] == 0, "antirressonância da massa forçada em ω² = 200"
+
+# 27: a receptância pelos modos é a inversa da impedância; a antirressonância de ponto é a frequência com o ponto travado
+modos_iguais = [Matrix([1, 1]) / sqrt(2), Matrix([1, -1]) / sqrt(2)]
+alfa_modal = Matrix(2, 2, lambda j, k_: sum(X_m[j] * X_m[k_] / (r_ - W2) for X_m, r_ in zip(modos_iguais, [100, 300])))
+assert nula(alfa_modal - Z26(W2).inv()), "α pelos modos = [Z]⁻¹"
+assert solve(Z26(W2).inv()[0, 0], W2) == [200], "α11 zera em (k + k)/m = 200, a frequência da massa 2 com a massa 1 travada"
+assert solve((K18 - W2 * M18).inv()[1, 1], W2) == [250], "q112: α22 zera em ω² = (k1 + k2)/m1"
+
+# 28: na ressonância do modo, |q| = Q/(2ζω²); exemplo com [c] = 0,02[k]
+z_, Qa, wn28, r28 = symbols("zeta_28 Q_a omega_28 r_28", positive=True)
+amp28 = (Qa / wn28**2) / sqrt((1 - r28**2)**2 + (2 * z_ * r28)**2)
+assert simplify(amp28.subs(r28, 1) - Qa / (2 * z_ * wn28**2)) == 0
+z28 = [Q(2, 100) * w_ / 2 for w_ in w20]
+q28 = abs(Xn[1, 0]) / (2 * z28[0] * r20[0])
+Zc28 = (K18 - r20[0] * M18 + sym_I * w20[0] * Q(2, 100) * K18).evalf(30)
+X28 = Zc28.inv() * Matrix([0, 1])
+
+# 29: as amplitudes com o absorvedor, a sintonia e as ressonâncias novas
+m1s, m2s, k1s, k2s, F0s = symbols("m_1s m_2s k_1s k_2s F_0s", positive=True)
+Zab = Matrix([[k1s + k2s - m1s * W2, -k2s], [-k2s, k2s - m2s * W2]])
+Xab = Zab.inv() * Matrix([F0s, 0])
+Dab = (k1s + k2s - m1s * W2) * (k2s - m2s * W2) - k2s**2
+assert nula(Xab - Matrix([(k2s - m2s * W2) * F0s, k2s * F0s]) / Dab)
+assert simplify(Xab[0].subs(W2, k2s / m2s)) == 0 and simplify(Xab[1].subs(W2, k2s / m2s) + F0s / k2s) == 0, "sintonizado: X1 = 0 e X2 = −F0/k2"
+w1s, mus = symbols("omega_1s mu_s", positive=True)
+sint = {m2s: mus * m1s, k1s: m1s * w1s**2, k2s: mus * m1s * w1s**2}     # ωa = ω1 e μ = m2/m1
+raizes29 = solve(Dab.subs(sint), W2)
+esperadas29 = [w1s**2 * (1 + mus / 2 + s_ * sqrt(mus + mus**2 / 4)) for s_ in (1, -1)]
+assert all(any(simplify(r1_ - r2_) == 0 for r2_ in esperadas29) for r1_ in raizes29) and len(raizes29) == 2
+w29 = sqrt(Q(2 * 10**6, 200))
+k2_29 = Q(500) / Q(5, 1000); m2_29 = k2_29 / w29**2; mu29 = m2_29 / 200
+Om29 = [w29 * sqrt(1 + mu29 / 2 + s_ * sqrt(mu29 + mu29**2 / 4)) for s_ in (-1, 1)]
+assert sorted(frequencias([[200, 0], [0, m2_29]], [[2 * 10**6 + k2_29, -k2_29], [-k2_29, k2_29]])[1], key=float) == sorted(Om29, key=float) or \
+    all(perto(a_, b_) for a_, b_ in zip(frequencias([[200, 0], [0, m2_29]], [[2 * 10**6 + k2_29, -k2_29], [-k2_29, k2_29]])[1], Om29))
+
+# 30: as massas equivalentes das vigas, pela energia cinética com a forma da deformada estática
+xv, Lv = symbols("x_v L_v", positive=True)
+forma_balanco = (3 * Lv * xv**2 - xv**3) / (2 * Lv**3)                   # deflexão de viga em balanço com carga na ponta, 1 na ponta
+forma_biapoiada = (3 * Lv**2 * xv - 4 * xv**3) / Lv**3                    # biapoiada com carga no meio, 1 no meio (metade esquerda)
+assert forma_balanco.subs(xv, Lv) == 1 and forma_biapoiada.subs(xv, Lv / 2) == 1
+assert simplify(integrate(forma_balanco**2, (xv, 0, Lv)) / Lv) == Q(33, 140), "massa equivalente em balanço: 33/140"
+assert simplify(2 * integrate(forma_biapoiada**2, (xv, 0, Lv / 2)) / Lv) == Q(17, 35), "massa equivalente biapoiada: 17/35"
+kv30 = 3 * 200 * 10**9 * Q(12, 10) * Q(1, 10**6) / Q(12, 10)**3
+m1v30 = 40 + Q(33, 140) * 20
+wn30 = sqrt(kv30 / m1v30)
+# absorvedor amortecido no ajuste ótimo: o pico fica perto de √(1 + 2/μ) (conferido numa malha de frequências)
+mu30 = Q(5, 100); f30 = 1 / (1 + mu30); zot30 = sqrt(3 * mu30 / (8 * (1 + mu30)**3))
+gv = symbols("g_v", positive=True)
+num30 = (2 * zot30 * gv)**2 + (gv**2 - f30**2)**2
+den30 = (2 * zot30 * gv)**2 * (gv**2 - 1 + mu30 * gv**2)**2 + (mu30 * f30**2 * gv**2 - (gv**2 - 1) * (gv**2 - f30**2))**2
+pico30 = max(float(sqrt(num30 / den30).subs(gv, Q(i_, 500))) for i_ in range(350, 650))
+assert perto(pico30, sqrt(1 + 2 / mu30), rel=Q(1, 100)), (pico30, float(sqrt(1 + 2 / mu30)))
+
+# a lista e as questões
+Mcar, Kcar = Matrix([[1200, 0], [0, 1600]]), Matrix([[55000, 4000], [4000, 107200]])
+modos_car = []
+for r_ in r79:
+    v_ = (Kcar - r_ * Mcar).nullspace()[0]
+    modos_car.append(v_ / sqrt((v_.T * Mcar * v_)[0]))
+kv124 = 3 * 200 * 10**9 * 2 * Q(1, 10**6) / Q(15, 10)**3
+m1v124 = 30 + Q(33, 140) * 24
+w124 = 950 * rpm
+F0_124 = Q(2, 100) * w124**2
+k2_124 = F0_124 / Q(5, 1000); m2_124 = k2_124 / w124**2
+Om124 = frequencias([[m1v124, 0], [0, m2_124]], [[kv124 + k2_124, -k2_124], [-k2_124, k2_124]])[1]
+l129 = g / Q(95, 10)**2
+Th129 = -10 / (8 * l129 * Q(95, 10)**2)
+Z129 = Matrix([[5000 - 50 * Q(95, 10)**2, -8 * l129 * Q(95, 10)**2], [-8 * l129 * Q(95, 10)**2, 8 * g * l129 - 8 * l129**2 * Q(95, 10)**2]])
+assert nula((Z129.inv() * Matrix([10, 0])) - Matrix([0, Th129])), "q129: com l = g/ω², a máquina para e Θ = −F0/(mlω²)"
+modos3n = [modos24[0] / 2, modos24[1] / sqrt(2), modos24[2] / 2]
+alfa13 = sum(X_m[0] * X_m[2] / (1000 * a_ - 900) for X_m, a_ in zip(modos3n, autos24))
+assert nula(alfa13 - (1000 * K24 - 900 * eye(3)).inv()[0, 2]), "q126: α13 pelos modos = inversa direta"
+mu120 = lambda r1_: r1_**2 + 1 / r1_**2 - 2                            # r1 r2 = 1 com o absorvedor sintonizado
+contas += [
+    ("25-coordenadas-principais", Xn[0, 0], Q(454, 1000), r"\{0{,}454;\ 0{,}766\}"),
+    ("25-coordenadas-principais", Xn[1, 0], Q(766, 1000), r"\{0{,}454;\ 0{,}766\}"),
+    ("25-coordenadas-principais", Xn[0, 1], Q(542, 1000), r"\{0{,}542;\ -0{,}643\}"),
+    ("25-coordenadas-principais", Xn[1, 1], Q(-643, 1000), r"\{0{,}542;\ -0{,}643\}"),
+    ("25-coordenadas-principais", q25[0], Q(-1224, 100000), r"= -0{,}01224\ \text{m}"),
+    ("25-coordenadas-principais", q25[1], Q(-286, 100000), r"= -0{,}00286\ \text{m}"),
+    ("25-coordenadas-principais", x25[0] * 1000, Q(-711, 100), r"= -7{,}11\ \text{mm}"),
+    ("25-coordenadas-principais", x25[1] * 1000, Q(-754, 100), r"= -7{,}54\ \text{mm}"),
+    ("26-resposta-harmonica", sqrt(300), Q(1732, 100), r"17{,}32"),
+    ("26-resposta-harmonica", X26[0] * 1000, Q(-163, 10), r"X_1 = 112/(-6864) = -16{,}3"),
+    ("26-resposta-harmonica", X26[1] * 1000, Q(-291, 10), r"X_2 = 200/(-6864) = -29{,}1"),
+    ("26-resposta-harmonica", sqrt(200), Q(1414, 100), r"\sqrt{200} = 14{,}14"),
+    ("26-resposta-harmonica", X26a[1], Q(-2, 100), r"= -0{,}02"),
+    ("26-resposta-harmonica", 100 * X26a[1], -2, r"100 \times (-0{,}02) = -2"),
+    ("27-receptancia-e-antirressonancia", 12 * 3 + 8 * 1, 44, r"12 \times 3 + 8 \times 1 = 44"),
+    ("28-resposta-modal-amortecida", z28[0], Q(90, 1000), r"\zeta_1 = 0{,}090"),
+    ("28-resposta-modal-amortecida", z28[1], Q(192, 1000), r"\zeta_2 = 0{,}192"),
+    ("28-resposta-modal-amortecida", q28 * 1000, Q(522, 10), r"= 52{,}2"),
+    ("28-resposta-modal-amortecida", Xn[1, 0] * q28 * 1000, 40, r"= 40{,}0"),
+    ("28-resposta-modal-amortecida", Abs(X28[1]) * 1000, Q(403, 10), r"40{,}3"),
+    ("29-absorvedor-dinamico", w29, 100, r"\omega_1 = 100"),
+    ("29-absorvedor-dinamico", w29 * 60 / (2 * pi), 955, r"(955 rpm)"),
+    ("29-absorvedor-dinamico", k2_29 / 1000, 100, r"k_2 = 500/0{,}005 = 100"),
+    ("29-absorvedor-dinamico", m2_29, 10, r"m_2 = 100\,000/100^2 = 10"),
+    ("29-absorvedor-dinamico", mu29, Q(5, 100), r"\mu = 0{,}05"),
+    ("29-absorvedor-dinamico", 1 + mu29 / 2, Q(1025, 1000), r"1{,}025 \pm 0{,}225"),
+    ("29-absorvedor-dinamico", sqrt(mu29 + mu29**2 / 4), Q(225, 1000), r"1{,}025 \pm 0{,}225"),
+    ("29-absorvedor-dinamico", Om29[0], Q(894, 10), r"$89{,}4$"),
+    ("29-absorvedor-dinamico", Om29[1], Q(1118, 10), r"$111{,}8$ rad/s"),
+    ("29-absorvedor-dinamico", Om29[0] * 60 / (2 * pi), 854, r"854 e 1068 rpm"),
+    ("29-absorvedor-dinamico", Om29[1] * 60 / (2 * pi), 1068, r"854 e 1068 rpm"),
+    ("30-absorvedor-na-pratica", kv30 / 1000, Q(4167, 10), r"= 416{,}7$ kN/m"),
+    ("30-absorvedor-na-pratica", Q(33, 140) * 20, Q(471, 100), r"= 4{,}71$ kg"),
+    ("30-absorvedor-na-pratica", wn30, Q(965, 10), r"= 96{,}5$ rad/s"),
+    ("30-absorvedor-na-pratica", wn30 * 60 / (2 * pi), 922, r"ou 922 rpm"),
+    ("30-absorvedor-na-pratica", Q(200) / Q(4, 1000) / 1000, 50, r"k_2 = 200/0{,}004 = 50"),
+    ("30-absorvedor-na-pratica", Q(50000) / wn30**2, Q(537, 100), r"= 5{,}37$ kg"),
+    ("30-absorvedor-na-pratica", g / (2 * pi * Q(12, 10))**2, Q(173, 1000), r"= 0{,}173$ m"),
+    ("30-absorvedor-na-pratica", f30, Q(952, 1000), r"\omega_a/\omega_1 = 0{,}952"),
+    ("30-absorvedor-na-pratica", zot30, Q(127, 1000), r"\zeta_{\text{ót}} = 0{,}127"),
+    ("30-absorvedor-na-pratica", sqrt(1 + 2 / mu30), Q(64, 10), r"\sqrt{41} = 6{,}4"),
+    ("q124", kv124 / 1000, Q(3556, 10), r"= 355{,}6$ kN/m"),
+    ("q124", Q(33, 140) * 24, Q(566, 100), r"= 5{,}66$ kg"),
+    ("q124", sqrt(kv124 / m1v124), Q(999, 10), r"= 99{,}9$ rad/s"),
+    ("q124", sqrt(kv124 / m1v124) * 60 / (2 * pi), 954, r"ou 954 rpm"),
+    ("q124", w124, Q(995, 10), r"\omega = 99{,}5$ rad/s"),
+    ("q124", F0_124, 198, r"= 198$ N"),
+    ("q124", k2_124 / 1000, Q(396, 10), r"= 39{,}6$ kN/m"),
+    ("q124", m2_124, 4, r"= 4{,}0$ kg"),
+    ("q124", (kv124 + k2_124) / 1000, Q(3951, 10), r"k + k_2 = 395{,}1"),
+    ("q124", Om124[0], Q(844, 10), r"\Omega_1 = 84{,}4"),
+    ("q124", Om124[1], Q(1177, 10), r"\Omega_2 = 117{,}7"),
+    ("q124", Om124[0] * 60 / (2 * pi), 806, r"806 e 1124 rpm"),
+    ("q124", Om124[1] * 60 / (2 * pi), 1124, r"806 e 1124 rpm"),
+    ("q129", Q(95, 10)**2, Q(9025, 100), r"90{,}25"),
+    ("q129", l129, Q(109, 1000), r"= 0{,}109$ m"),
+    ("q129", Th129, Q(-127, 1000), r"= -0{,}127$ rad"),
+    ("q129", -Th129 * 180 / pi, Q(73, 10), r"ou 7,3°"),
+]
+respostas_p3 = {
+    "q102": Xn[1, 0] * 10,
+    "q103": (Xn * Matrix([Xn[0, i_] / (r20[i_] - 25) for i_ in range(2)]))[0] * 1000,
+    "q104": Abs(Xn[0, 1] * Xn[1, 1] * 12 / r20[1]) * 1000,
+    "q106": (Z26(25).inv() * Matrix([2, 0]))[0] * 1000,
+    "q107": Abs(((Matrix([[4000, 0], [0, 400]]) - 625 * Matrix([[10, 1], [1, Q(1, 2)]])).inv() * Matrix([100, 0]))[0]) * 1000,
+    "q110": 12 * 3 + 8 * (-2),
+    "q112": sqrt(250),
+    "q114": Q(2) / (2 * Q(5, 100) * 400) * 1000,
+    "q115": Abs(modos_iguais[1][1] * (modos_iguais[1].T * Matrix([Q(1, 2), 0]))[0] / sqrt(300)) * 1000,
+    "q116": Xn[0, 1] * Abs(Xn[1, 1]) / (2 * z28[1] * r20[1]) * 1000,
+    "q118": Q(300) / Q(3, 1000) / (1500 * rpm)**2,
+    "q119": 150 * sqrt(1 + Q(1, 20) - sqrt(Q(1, 10) + Q(1, 400))),
+    "q120": mu120(Q(2, 3)) * Q(3, 2) / mu120(Q(1500, 1800)),
+    "q122": g / (2 * pi * Q(8, 10))**2,
+    "q123": sqrt(48 * 200 * 10**9 * 8 * Q(1, 10**6) / 27 / (250 + Q(17, 35) * 120)) * 60 / (2 * pi),
+    "q125": Abs(modos_car[1][1] * modos_car[1][1] * 200) / w79[1] * 1000,
+    "q126": Abs(alfa13) * 10 * 1000,
+    "q127": g / (3 * 200 * 10**9 * 2 * Q(1, 10**7) / 64 / (12 + Q(33, 140) * 20)) * 1000,
+    "q128": Abs((1 - Q(121, 100)) / ((1 + Q(5, 100) - Q(121, 100)) * (1 - Q(121, 100)) - Q(5, 100))) * 2,
+    "q130": (Z26(400).inv() * Matrix([2, 0]))[1] * 1000,
+}
+
 respostas_lista = {
     "q64": y64,
     "q65": 2 * m65 * wn65 / 1000,
@@ -538,7 +711,7 @@ respostas_lista = {
     "q69": g / 400 * 1000,
 }
 
-# as fórmulas dos resumos estão escritas lá (e conferidas acima: as da P1 na seção 1, as da P2 na seção 4)
+# as fórmulas dos resumos estão escritas lá (e conferidas acima: as da P1 na seção 1, as da P2 na seção 4 e as da P3 na seção 5)
 FORMULAS_RESUMO = {
     "p1": ["k = \\left.\\dfrac{dF}{dx}\\right|_{x^*}", "k_{eq} = k\\left(\\dfrac{a}{b}\\right)^2", "k = \\dfrac{3EI}{L^3}",
            "k = \\dfrac{48EI}{L^3}", "J_O = J_G + m d^2", "\\omega_n = \\sqrt{\\dfrac{k}{m}} = \\sqrt{\\dfrac{g}{\\delta_{\\text{est}}}}",
@@ -554,6 +727,10 @@ FORMULAS_RESUMO = {
            "\\{X\\}^{(i)T}[m]\\{X\\}^{(j)} = 0", "C_i = \\dfrac{\\{X\\}^{(i)T}[m]\\{x(0)\\}}{\\{X\\}^{(i)T}[m]\\{X\\}^{(i)}}",
            "\\omega_n = |\\lambda| = \\sqrt{\\sigma^2 + \\omega_d^2}", "\\zeta = -\\sigma/|\\lambda|",
            "\\zeta_i = \\dfrac12\\left(\\dfrac{\\alpha}{\\omega_i} + \\beta\\,\\omega_i\\right)"],
+    "p3": ["Q_i = \\{X\\}^{(i)T}\\{F\\}", "X_1 = \\dfrac{Z_{22}F_{10} - Z_{12}F_{20}}{\\det[Z]}",
+           "\\alpha_{jk} = \\sum_i \\dfrac{X_j^{(i)}X_k^{(i)}}{\\omega_i^2 - \\omega^2}", "|q_i| = \\dfrac{Q_{i0}}{2\\zeta_i\\omega_i^2}",
+           "\\left(\\dfrac{\\Omega}{\\omega_1}\\right)^2 = 1 + \\dfrac{\\mu}{2} \\pm \\sqrt{\\mu + \\dfrac{\\mu^2}{4}}", "m_{eq} = \\tfrac{33}{140}\\,m_v",
+           "m_{eq} = \\tfrac{17}{35}\\,m_v", "\\zeta_{\\text{ót}} = \\sqrt{\\dfrac{3\\mu}{8(1 + \\mu)^3}}"],
 }
 for bloco, formulas in FORMULAS_RESUMO.items():
     texto = (AQUI / "blocos" / f"{bloco}.md").read_text(encoding="utf-8")
@@ -618,6 +795,7 @@ respostas = {
     "q63": Q(50, 40000) * 1000 / Abs(1 - Q(9, 4)),
     **respostas_lista,
     **respostas_p2,
+    **respostas_p3,
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

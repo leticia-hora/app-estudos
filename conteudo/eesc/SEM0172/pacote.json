@@ -53,10 +53,27 @@
         { "id": "23-amortecimento-e-autovalores-complexos", "titulo": "Amortecimento e autovalores complexos", "minutos": 9 },
         { "id": "24-o-que-os-modos-dizem", "titulo": "O que os modos dizem: nós, excitação e medição", "minutos": 7 }
       ]
+    },
+    {
+      "titulo": "Vibração forçada de N graus de liberdade",
+      "unidades": [
+        { "id": "25-coordenadas-principais", "titulo": "Coordenadas principais e análise modal", "minutos": 9 },
+        { "id": "26-resposta-harmonica", "titulo": "Resposta harmônica: a matriz de impedância", "minutos": 9 },
+        { "id": "27-receptancia-e-antirressonancia", "titulo": "Receptância e antirressonância", "minutos": 9 },
+        { "id": "28-resposta-modal-amortecida", "titulo": "Resposta modal com amortecimento e impulso", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Absorvedor dinâmico de vibrações",
+      "unidades": [
+        { "id": "29-absorvedor-dinamico", "titulo": "Absorvedor dinâmico", "minutos": 9 },
+        { "id": "30-absorvedor-na-pratica", "titulo": "Absorvedor na viga, pêndulo e absorvedor amortecido", "minutos": 9 }
+      ]
     }
   ],
   "blocos": [
     { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] },
-    { "id": "p2", "titulo": "P2", "nome": "Vibração livre com N graus de liberdade", "topicos": [5] }
+    { "id": "p2", "titulo": "P2", "nome": "Vibração livre com N graus de liberdade", "topicos": [5] },
+    { "id": "p3", "titulo": "P3", "nome": "Vibração forçada com N graus de liberdade e absorvedor dinâmico", "topicos": [6, 7] }
   ]
 }
