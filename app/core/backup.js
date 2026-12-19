@@ -10,7 +10,9 @@
 // app/features/cantinho/trilha.js), separados das sessões e da constância do resto do app
 // checklist: os itens do "Sei fazer?" que a pessoa marcou nos resumos dos blocos de prova (3.9), um registro por item
 // ({ id: "<pacote>:<bloco>:<chave>", pacote, bloco, chave, unidade, marcadoEm }); desmarcar grava a lápide
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist"];
+// notas: as avaliações de cada disciplina, com o peso, a data e a nota (4.1; formato em app/features/notas/notas.js);
+// a meta da média fica no registro da disciplina (notaMinima)
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist", "notas"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);
