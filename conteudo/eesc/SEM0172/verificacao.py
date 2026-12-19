@@ -5,8 +5,8 @@ Uso: python3 verificacao.py (de dentro da pasta do pacote)
 """
 import json
 from pathlib import Path
-from sympy import (Abs, Function, I as sym_I, Matrix, Rational as Q, atan, cos, diff, dsolve, E, Eq, exp, expand, eye,
-                   integrate, log, pi, simplify, sin, solve, sqrt, symbols)
+from sympy import (Abs, Function, I as sym_I, Matrix, Rational as Q, atan, cos, cosh, diff, dsolve, E, Eq, exp, expand,
+                   eye, integrate, log, nsolve, pi, simplify, sin, solve, sqrt, symbols)
 
 AQUI = Path(__file__).resolve().parent
 g = Q(981, 100)
@@ -703,6 +703,98 @@ respostas_p3 = {
     "q130": (Z26(400).inv() * Matrix([2, 0]))[1] * 1000,
 }
 
+# 6. Parte extra: sistemas contínuos (unidades 31 a 33 e a lista do bloco)
+xc, lc, tc, cc, wc = symbols("x_c l_c t_c c_c omega_c", positive=True)
+nn = symbols("n_n", integer=True, positive=True)
+# 31: o modo satisfaz a equação da onda; as condições nas pontas dão as frequências
+uc = sin(wc * xc / cc) * cos(wc * tc)
+assert simplify(diff(uc, tc, 2) - cc**2 * diff(uc, xc, 2)) == 0, "equação da onda"
+w_el = (2 * nn - 1) * pi * cc / (2 * lc)
+assert simplify(cos(w_el * lc / cc)) == 0, "engastada e livre: cos(ωl/c) = 0"
+assert simplify(sin(nn * pi * cc / lc * lc / cc)) == 0, "livre e livre e engastada nas duas: sen(ωl/c) = 0"
+c_aco, c_alu = sqrt(Q(200 * 10**9, 7850)), sqrt(Q(70 * 10**9, 2700))
+# 32: as constantes da barra esticada e solta, pela ortogonalidade
+dc = symbols("delta_c", positive=True)
+Cn_barra = 2 / lc * integrate(dc * xc / lc * sin((2 * nn - 1) * pi * xc / (2 * lc)), (xc, 0, lc))
+assert simplify(Cn_barra - 8 * dc * (-1)**(nn + 1) / (pi**2 * (2 * nn - 1)**2)) == 0, "Cn da barra esticada"
+assert simplify(integrate(sin(pi * xc / (2 * lc)) * sin(3 * pi * xc / (2 * lc)), (xc, 0, lc))) == 0, "modos ortogonais"
+w1_32 = pi * c_aco / 4
+T32 = 2 * pi / w1_32
+t32 = Q(2, 10**4)
+u32 = 8 / pi**2 * sum(cos((2 * k_ - 1) * w1_32 * t32) / (2 * k_ - 1)**2 for k_ in (1, 2, 3))
+# 33: a viga biapoiada satisfaz a equação; as raízes da viga em balanço; Rayleigh com a deformada estática
+EIc, rAc = symbols("EI_c rhoA_c", positive=True)
+wv_ = sin(nn * pi * xc / lc) * cos((nn * pi / lc)**2 * sqrt(EIc / rAc) * tc)
+assert simplify(EIc * diff(wv_, xc, 4) + rAc * diff(wv_, tc, 2)) == 0, "viga biapoiada: (βl)² = (nπ)²"
+bc = symbols("beta_c", positive=True)
+betas = [nsolve(cos(bc) * cosh(bc) + 1, bc, chute) for chute in (1.9, 4.7)]
+assert perto(betas[0], Q(1875, 1000)) and perto(betas[1], Q(4694, 1000)), betas
+Wc = (3 * lc * xc**2 - xc**3) / (2 * lc**3)
+ray33 = sqrt(integrate(diff(Wc, xc, 2)**2, (xc, 0, lc)) / integrate(Wc**2, (xc, 0, lc)) * lc**4)
+assert simplify(ray33**2 - Q(420, 33)) == 0 and ray33 > betas[0]**2, "Rayleigh com a deformada estática: 3,568, acima do exato"
+EI33, rA33 = 200 * 10**9 * Q(40 * 10**3, 12) * Q(1, 10**12), 7850 * Q(400, 10**6)
+raiz33 = sqrt(EI33 / rA33)
+lam33 = symbols("lambda_33")
+lams33 = sorted(solve((2 - lam33 / 2) * (1 - lam33 / 4) - 1, lam33), key=float)
+assert lams33 == [4 - 2 * sqrt(2), 4 + 2 * sqrt(2)]
+Mdisc, Kdisc = Matrix([[Q(1, 2), 0], [0, Q(1, 4)]]), 2 * Matrix([[2, -1], [-1, 1]])   # m = 1, EA/l = 1: λ = ω²m/(2EA/l)
+assert sorted(solve((Kdisc - W2 * Mdisc).det(), W2), key=float) == [2 * l_ for l_ in lams33], "o modelo de duas massas"
+contas += [
+    ("31-barra-longitudinal", c_aco, 5050, r"cerca de $5050$ m/s no aço"),
+    ("31-barra-longitudinal", c_alu, 5090, r"$5090$ m/s no alumínio"),
+    ("31-barra-longitudinal", c_aco, 5048, r"\sqrt{200 \times 10^9/7850} = 5048"),
+    ("31-barra-longitudinal", c_aco / 8, 631, r"f_1 = c/(4l) = 631"),
+    ("31-barra-longitudinal", 3 * c_aco / 8, 1893, r"3f_1 = 1893"),
+    ("31-barra-longitudinal", 5 * c_aco / 8, 3155, r"5f_1 = 3155"),
+    ("31-barra-longitudinal", c_alu / 12, 424, r"f_1 = c/(2l) = 424"),
+    ("31-barra-longitudinal", 2 * c_alu / 12, 849, r"f_2 = 849"),
+    ("31-barra-longitudinal", 3 * c_alu / 12, 1273, r"f_3 = 1273"),
+    ("32-resposta-livre-da-barra", 8 / pi**2 * 100, 81, r"8/\pi^2 = 81\%"),
+    ("32-resposta-livre-da-barra", 8 / pi**2 * (1 + Q(1, 9) + Q(1, 25)) * 100, 93, r"os três primeiros, $93\%$"),
+    ("32-resposta-livre-da-barra", Q(40000) * 2 / (200 * 10**9 * Q(4, 10**4)) * 1000, 1, r"= 1$ mm"),
+    ("32-resposta-livre-da-barra", w1_32, 3964, r"\omega_1 = \pi c/(2l) = 3964"),
+    ("32-resposta-livre-da-barra", Cn_barra.subs({nn: 1, dc: 1}), Q(811, 1000), r"0{,}811\cos\omega_1 t"),
+    ("32-resposta-livre-da-barra", Abs(Cn_barra.subs({nn: 2, dc: 1})), Q(90, 1000), r"0{,}090\cos 3\omega_1 t"),
+    ("32-resposta-livre-da-barra", Cn_barra.subs({nn: 3, dc: 1}), Q(324, 10000), r"0{,}0324\cos 5\omega_1 t"),
+    ("32-resposta-livre-da-barra", T32 * 1000, Q(1585, 1000), r"T = 1{,}585$ ms"),
+    ("33-vigas-e-discretizacao", Q(40 * 10**3, 12), 3333, r"= 3333$ mm⁴"),
+    ("33-vigas-e-discretizacao", EI33, Q(6667, 10), r"EI = 666{,}7$"),
+    ("33-vigas-e-discretizacao", rA33, Q(314, 100), r"\rho A = 3{,}14$"),
+    ("33-vigas-e-discretizacao", betas[0]**2 * raiz33, Q(512, 10), r"= 51{,}2$ rad/s"),
+    ("33-vigas-e-discretizacao", betas[0]**2 * raiz33 / (2 * pi), Q(815, 100), r"(8,15 Hz)"),
+    ("33-vigas-e-discretizacao", betas[1]**2 * raiz33, Q(3211, 10), r"\omega_2 = 321{,}1$"),
+    ("33-vigas-e-discretizacao", betas[1]**2 * raiz33 / (2 * pi), Q(511, 10), r"(51,1 Hz)"),
+    ("33-vigas-e-discretizacao", (betas[1] / betas[0])**2, Q(627, 100), r"= 6{,}27"),
+    ("33-vigas-e-discretizacao", ray33, Q(3568, 1000), r"3{,}568\sqrt"),
+    ("33-vigas-e-discretizacao", betas[0]**2, Q(3516, 1000), r"exato, $3{,}516$"),
+    ("33-vigas-e-discretizacao", (ray33 / betas[0]**2 - 1) * 100, Q(147, 100), r"só $1{,}47\%$ acima"),
+    ("33-vigas-e-discretizacao", sqrt(2 * lams33[0]), Q(1531, 1000), r"\omega_1 = 1{,}531\,c/l"),
+    ("33-vigas-e-discretizacao", (1 - sqrt(2 * lams33[0]) / (pi / 2)) * 100, Q(255, 100), r"$2{,}55\%$ abaixo do exato"),
+    ("33-vigas-e-discretizacao", pi / 2, Q(1571, 1000), r"\pi/2 = 1{,}571"),
+    ("33-vigas-e-discretizacao", sqrt(2 * lams33[1]), Q(3696, 1000), r"\omega_2 = 3{,}696\,c/l"),
+    ("33-vigas-e-discretizacao", (1 - sqrt(2 * lams33[1]) / (3 * pi / 2)) * 100, Q(216, 10), r"$21{,}6\%$ abaixo"),
+    ("33-vigas-e-discretizacao", 3 * pi / 2, Q(4712, 1000), r"3\pi/2 = 4{,}712"),
+    ("q145", c_alu, 5092, r"= 5092$ m/s"),
+    ("q145", c_alu / 18, Q(2829, 10), r"n \times 282{,}9"),
+    ("q145", c_alu / 18, 283, r"$283$, $566$ e $849$ Hz"),
+    ("q145", 2 * c_alu / 18, 566, r"$283$, $566$ e $849$ Hz"),
+    ("q145", 3 * c_alu / 18, 849, r"$283$, $566$ e $849$ Hz"),
+    ("q145", Q(9, 2), Q(45, 10), r"l/2 = 4{,}5"),
+]
+respostas_extra = {
+    "q132": c_aco / (4 * Q(3, 2)),
+    "q133": c_alu / 4,
+    "q136": 8 / c_aco * 1000,
+    "q137": 8 / pi**2 * 100,
+    "q138": u32,
+    "q140": pi**2 * sqrt(Q(40000) / (Q(942, 100) * 16)) / (2 * pi),
+    "q141": sqrt(3 * EI33 / (Q(33, 140) * rA33)),
+    "q142": sqrt(2 * lams33[0]) * c_aco / 2,
+    "q143": sqrt(200 * 10**9 * Q(1, 10**4) / (20 + 7850 * Q(1, 10**4) / 3)) / (2 * pi),
+    "q146": c_aco / 5,
+    "q147": 8 * 1 * 2 / (pi**2 * c_aco) * 1000,
+}
+
 respostas_lista = {
     "q64": y64,
     "q65": 2 * m65 * wn65 / 1000,
@@ -711,7 +803,7 @@ respostas_lista = {
     "q69": g / 400 * 1000,
 }
 
-# as fórmulas dos resumos estão escritas lá (e conferidas acima: as da P1 na seção 1, as da P2 na seção 4 e as da P3 na seção 5)
+# as fórmulas dos resumos estão escritas lá (e conferidas acima: as da P1 na seção 1, as da P2 na seção 4, as da P3 na seção 5 e as da Parte extra na seção 6)
 FORMULAS_RESUMO = {
     "p1": ["k = \\left.\\dfrac{dF}{dx}\\right|_{x^*}", "k_{eq} = k\\left(\\dfrac{a}{b}\\right)^2", "k = \\dfrac{3EI}{L^3}",
            "k = \\dfrac{48EI}{L^3}", "J_O = J_G + m d^2", "\\omega_n = \\sqrt{\\dfrac{k}{m}} = \\sqrt{\\dfrac{g}{\\delta_{\\text{est}}}}",
@@ -731,6 +823,9 @@ FORMULAS_RESUMO = {
            "\\alpha_{jk} = \\sum_i \\dfrac{X_j^{(i)}X_k^{(i)}}{\\omega_i^2 - \\omega^2}", "|q_i| = \\dfrac{Q_{i0}}{2\\zeta_i\\omega_i^2}",
            "\\left(\\dfrac{\\Omega}{\\omega_1}\\right)^2 = 1 + \\dfrac{\\mu}{2} \\pm \\sqrt{\\mu + \\dfrac{\\mu^2}{4}}", "m_{eq} = \\tfrac{33}{140}\\,m_v",
            "m_{eq} = \\tfrac{17}{35}\\,m_v", "\\zeta_{\\text{ót}} = \\sqrt{\\dfrac{3\\mu}{8(1 + \\mu)^3}}"],
+    "extra": ["\\dfrac{\\partial^2 u}{\\partial t^2} = c^2\\dfrac{\\partial^2 u}{\\partial x^2}", "\\omega_n = \\dfrac{(2n - 1)\\pi c}{2l}",
+              "\\omega_n = \\dfrac{n\\pi c}{l}", "C_n = \\dfrac{8\\delta\\,(-1)^{n+1}}{\\pi^2(2n - 1)^2}",
+              "\\omega_n = (\\beta_nl)^2\\sqrt{\\dfrac{EI}{\\rho Al^4}}", "\\omega^2 \\approx \\dfrac{\\int_0^l EI\\,(W'')^2\\,dx}{\\int_0^l \\rho A\\,W^2\\,dx}"],
 }
 for bloco, formulas in FORMULAS_RESUMO.items():
     texto = (AQUI / "blocos" / f"{bloco}.md").read_text(encoding="utf-8")
@@ -796,6 +891,7 @@ respostas = {
     **respostas_lista,
     **respostas_p2,
     **respostas_p3,
+    **respostas_extra,
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

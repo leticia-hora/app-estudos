@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q139",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "viga-modos.svg",
+      "descricao": "Os três primeiros modos de uma viga em balanço: sem nó, com um nó perto da ponta e com dois nós"
+    },
+    "enunciado": "Numa viga em balanço, a segunda frequência natural é um múltiplo inteiro da primeira, como na barra?",
+    "alternativas": [
+      "Não: $\\omega_2/\\omega_1 = (4{,}694/1{,}875)^2 \\approx 6{,}27$",
+      "Sim: $\\omega_2 = 2\\omega_1$",
+      "Sim: $\\omega_2 = 3\\omega_1$",
+      "Não: $\\omega_2/\\omega_1 = 4{,}694/1{,}875 \\approx 2{,}5$"
+    ],
+    "resposta": 0,
+    "resolucao": "Na viga, $\\omega_n$ cresce com $(\\beta_nl)^2$, e os $\\beta_nl$ da viga em balanço (1,875, 4,694 e 7,855) não são múltiplos uns dos outros. A razão é $(4{,}694/1{,}875)^2 = 6{,}27$; a última alternativa esquece o quadrado. Na viga biapoiada, com $\\beta_nl = n\\pi$, a razão é 4."
+  },
+  {
+    "id": "q140",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-biapoiada.svg",
+      "descricao": "Viga de comprimento l, com rigidez à flexão EI e massa por comprimento rho A, apoiada nas duas pontas; a deflexão w é vertical"
+    },
+    "enunciado": "Uma viga de aço biapoiada (figura), com $l = 2\\ \\text{m}$, $EI = 40\\,000\\ \\text{N}\\cdot\\text{m}^2$ e $\\rho A = 9{,}42\\ \\text{kg/m}$, vibra em flexão. Qual é a primeira frequência natural, em Hz?",
+    "resposta": {
+      "valor": 25.59,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na biapoiada, $\\beta_1l = \\pi$, e $\\omega_1 = \\pi^2\\sqrt{EI/(\\rho Al^4)} = 9{,}870\\sqrt{40\\,000/(9{,}42 \\times 16)} = 9{,}870 \\times 16{,}29 = 160{,}8$ rad/s, ou $25{,}6$ Hz. A segunda é 4 vezes maior: $102{,}4$ Hz."
+  },
+  {
+    "id": "q141",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-modos.svg",
+      "descricao": "Os três primeiros modos de uma viga em balanço: sem nó, com um nó perto da ponta e com dois nós"
+    },
+    "enunciado": "Na régua de aço da unidade 33 ($l = 1\\ \\text{m}$, $EI = 666{,}7\\ \\text{N}\\cdot\\text{m}^2$ e $\\rho A = 3{,}14\\ \\text{kg/m}$, em balanço), estime a primeira frequência pelo método de Rayleigh, com a deformada estática $W = (3lx^2 - x^3)/(2l^3)$. Dê em rad/s.",
+    "resposta": {
+      "valor": 51.98,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $W'' = 3(l - x)/l^3$, o numerador é $\\int_0^l EI(W'')^2dx = 3EI/l^3 = 2000$ N/m, e o denominador, $\\int_0^l \\rho AW^2dx = \\tfrac{33}{140}\\rho Al = 0{,}740$ kg. Então $\\omega \\approx \\sqrt{2000/0{,}740} = 52{,}0$ rad/s. O valor exato é $1{,}875^2\\sqrt{666{,}7/3{,}14} = 51{,}2$ rad/s: Rayleigh erra $1{,}47\\%$ para cima."
+  },
+  {
+    "id": "q142",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra-discreta.svg",
+      "descricao": "Barra engastada e livre de massa m e comprimento l e o modelo de duas massas, m sobre 2 no meio e m sobre 4 na ponta, ligadas por molas de 2EA sobre l"
+    },
+    "enunciado": "Uma barra de aço engastada e livre ($c = 5048\\ \\text{m/s}$) de $2\\ \\text{m}$ é representada pelo modelo de duas massas da figura. Qual é a primeira frequência natural do modelo, em rad/s?",
+    "resposta": {
+      "valor": 3863,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $\\lambda = \\omega^2m/(2EA/l)$, a equação de frequências é $(2 - \\lambda/2)(1 - \\lambda/4) - 1 = 0$, ou $\\lambda^2 - 8\\lambda + 8 = 0$, com $\\lambda_1 = 4 - 2\\sqrt2 = 1{,}172$. Como $m = \\rho Al$, $\\omega_1^2 = 2\\lambda_1c^2/l^2$, e $\\omega_1 = 1{,}531\\,c/l = 3863$ rad/s. O valor exato é $\\pi c/(2l) = 3964$ rad/s: o modelo de duas massas fica $2{,}55\\%$ abaixo."
+  }
+]

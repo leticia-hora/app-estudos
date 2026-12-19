@@ -18,6 +18,7 @@ A notação, as definições e a ordem seguem o Rao:
 - no desbalanceamento, $M$ é a massa total, $m$ a massa desbalanceada e $e$ a excentricidade;
 - $T_d$ e $T_f$ são as transmissibilidades de deslocamento e de força; $Z$ é o movimento relativo à base.
 - em N graus de liberdade, $[m]$, $[c]$ e $[k]$ são as matrizes de massa, de amortecimento e de rigidez, $\{X\}^{(i)}$ é o modo $i$, com a frequência $\omega_i$, e $\lambda$ é o autovalor do sistema amortecido.
+- nos sistemas contínuos, $u(x, t)$ é o deslocamento axial da barra e $w(x, t)$, a deflexão da viga; $c = \sqrt{E/\rho}$ é a velocidade da onda, $U_n(x)$ o modo $n$, e $\beta_n$ vem das condições de contorno da viga.
 
 Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a unidade 12 avisa) e $d$ para o coeficiente de amortecimento.
 
@@ -52,9 +53,12 @@ Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a u
 - 28 Resposta modal com amortecimento e impulso: 6.14 e 6.15.
 - 29 Absorvedor dinâmico: 9.11.1.
 - 30 Absorvedor na viga, pêndulo e absorvedor amortecido: 9.11.2, e 2.5 (a massa equivalente pela energia, que dá os fatores das vigas).
+- 31 Barra em vibração longitudinal: 8.3 (as condições de contorno e as frequências da barra engastada e livre, livre e livre e engastada nas duas pontas).
+- 32 Resposta livre da barra: 8.3 (a resposta pela soma dos modos e a barra esticada e solta).
+- 33 Vigas em flexão, Rayleigh e discretização: 8.5 (a viga biapoiada e a viga em balanço), 8.7 (o método de Rayleigh) e 6.2 (o contínuo como N graus de liberdade).
 
 ## Blocos de prova (D41)
-Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4), a P2, de N graus de liberdade em vibração livre (o tópico 5), e a P3, de vibração forçada de N graus de liberdade e do absorvedor dinâmico (os tópicos 6 e 7). O bloco dos sistemas contínuos entra com as unidades dele.
+Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4), a P2, de N graus de liberdade em vibração livre (o tópico 5), e a P3, de vibração forçada de N graus de liberdade e do absorvedor dinâmico (os tópicos 6 e 7). Os sistemas contínuos (o tópico 8) ficam no bloco "Parte extra", porque só uma das linhas os cobra.
 
 ## Valores usados
 - $g = 9{,}81\ \text{m/s}^2$.

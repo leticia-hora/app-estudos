@@ -69,11 +69,20 @@
         { "id": "29-absorvedor-dinamico", "titulo": "Absorvedor dinâmico", "minutos": 9 },
         { "id": "30-absorvedor-na-pratica", "titulo": "Absorvedor na viga, pêndulo e absorvedor amortecido", "minutos": 9 }
       ]
+    },
+    {
+      "titulo": "Sistemas contínuos",
+      "unidades": [
+        { "id": "31-barra-longitudinal", "titulo": "Barra em vibração longitudinal", "minutos": 9 },
+        { "id": "32-resposta-livre-da-barra", "titulo": "Resposta livre da barra", "minutos": 8 },
+        { "id": "33-vigas-e-discretizacao", "titulo": "Vigas em flexão, Rayleigh e discretização", "minutos": 9 }
+      ]
     }
   ],
   "blocos": [
     { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] },
     { "id": "p2", "titulo": "P2", "nome": "Vibração livre com N graus de liberdade", "topicos": [5] },
-    { "id": "p3", "titulo": "P3", "nome": "Vibração forçada com N graus de liberdade e absorvedor dinâmico", "topicos": [6, 7] }
+    { "id": "p3", "titulo": "P3", "nome": "Vibração forçada com N graus de liberdade e absorvedor dinâmico", "topicos": [6, 7] },
+    { "id": "extra", "titulo": "Parte extra", "nome": "Sistemas contínuos, cobrados só por uma das linhas", "topicos": [8] }
   ]
 }
