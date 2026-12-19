@@ -6,12 +6,14 @@ App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em 
 
 **O que já está pronto:**
 - **Fundação (Bloco 2):** catálogo da EESC e matrícula, cronômetro com foco e interrupções, constância (semana, mês e meta diária), tela Hoje e "Levar meus dados" / "Trazer dados".
-- **Estudo ativo (Bloco 3):** leitor de unidades curtas, com fórmulas e figuras; Teste-se com retorno imediato e grau de confiança, inclusive questões discursivas; Revisões de hoje (1, 3, 7, 14 e 30 dias); prática intercalada e caderno de erros; resumo de fim de sessão; árvore da constância; blocos de prova (P1, P2 e P3), com resumo e lista no fim de cada um.
+- **Estudo ativo (Bloco 3):** leitor de unidades curtas, com fórmulas e figuras; Teste-se com retorno imediato e grau de confiança, inclusive questões discursivas; Revisões de hoje (1, 3, 7, 14 e 30 dias); prática intercalada e caderno de erros; resumo de fim de sessão; "Levar ao Claude", que copia a questão e a sua resposta para colar numa conversa com o Claude, sem IA dentro do app; árvore da constância; blocos de prova (P1, P2 e P3), com resumo e lista no fim de cada um.
 - **Conteúdo:** SEM0403 Fundamentos da Mecânica dos Fluidos, com 26 unidades, 99 questões de N1 a N4 e 56 figuras, em três blocos de prova.
+- **Cantinho do Vitor:** a área do Vitor, uma biblioteca em pixel art com a trilha de Estruturas de Dados e POO, um cronômetro próprio e música gerada pelo app.
 
-**A seguir:** o botão "Copiar prompt" e o ponto de controle do Bloco 3; os pacotes das disciplinas do semestre seguinte; notas e desempenho (Bloco 4); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
+**A seguir:** o teste do ponto de controle do Bloco 3 no iPhone; os pacotes das disciplinas do semestre seguinte; notas e desempenho (Bloco 4); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
 
 **Endereço:** https://leticia-hora.github.io/app-estudos/
+
 **No iPhone:** abra o endereço no Safari e toque em Compartilhar → Adicionar à Tela de Início (precisa do iOS 17.5 ou mais novo). Use sempre pelo ícone: ele guarda os dados separados do Safari.
 
 ## Como abrir no computador
@@ -24,7 +26,7 @@ Depois abra http://localhost:8000 no navegador. O service worker guarda os arqui
 ## Como contribuir
 1. Leia o `CLAUDE.md` (regras e ritual de sessão), o `ANDAMENTO.md` (o que está acontecendo) e o `docs/PLANO.md`.
 2. Uma tarefa, uma branch, um pull request para a `main`; a outra pessoa revisa.
-3. Antes do pull request: `python3 ferramentas/validar.py` e `python3 ferramentas/contraste.py`.
+3. Antes do pull request: `python3 ferramentas/validar.py`, `python3 ferramentas/contraste.py` e os testes de `testes/` (como rodar, no `testes/LEIAME.md`).
 
 ## Onde está cada coisa
 - `app/`: código do app, design (`app/ui/tokens.css`), KaTeX e fontes.
