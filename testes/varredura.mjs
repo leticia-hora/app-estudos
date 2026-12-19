@@ -18,6 +18,7 @@ const rotas = [
   ['catalogo', '#catalogo'], ['cronometro', '#cronometro'], ['sessao-nova', '#sessao/nova'], ['sessao-editar', '#sessao/s1'],
   ['pacote', '#estudar/SEM0403'], ['unidade', '#unidade/SEM0403/04-manometros'], ['unidade-figura', '#unidade/SEM0403/01-o-que-e-um-fluido'],
   ['unidade-folgas', '#unidade/SEM0403/26-viscosidade-em-folgas-finas'], ['resumo-p1', '#resumo/SEM0403/p1'], ['resumo-p3', '#resumo/SEM0403/p3'], ['lista-p2', '#lista/SEM0403/p2'],
+  ['vibracoes', '#estudar/SEM0172'], ['vibracoes-isolamento', '#unidade/SEM0172/16-transmissibilidade-e-isolamento'], ['vibracoes-resumo-p1', '#resumo/SEM0172/p1'], ['vibracoes-lista-p1', '#lista/SEM0172/p1'],
   ['progresso', '#progresso'], ['arvore', '#arvore'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['pratica', '#pratica'], ['erros', '#erros'], ['componentes', '#componentes'],
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
