@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 210" role="img" aria-labelledby="t">
+ <title id="t">Massa m sobre mola k e amortecedor c presos a uma base que se move com y igual a Y sen omega t; x é o deslocamento absoluto da massa</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="110,166 110,156 100,150 120,142 100,134 120,126 110,120 110,100"/>
+  <polyline points="190,166 190,150"/><polyline points="178,150 202,150"/>
+  <polyline points="180,146 180,124 200,124 200,146"/><polyline points="190,124 190,100"/>
+  <line x1="250" y1="80" x2="250" y2="44" stroke-width="1.5"/><polyline points="245,50 250,44 255,50" stroke-width="1.5"/>
+  <line x1="250" y1="196" x2="250" y2="172" stroke-width="1.5"/><polyline points="245,178 250,172 255,178" stroke-width="1.5"/>
+ </g>
+ <rect x="80" y="52" width="140" height="48" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="70" y="166" width="160" height="12" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="84" y="140">k</text>
+  <text x="206" y="140">c</text>
+  <text x="144" y="82">m</text>
+  <text x="258" y="62">x</text>
+  <text x="258" y="190">y = Y sen ωt</text>
+  <text x="114" y="200">base</text>
+ </g>
+</svg>

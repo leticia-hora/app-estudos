@@ -1,0 +1,80 @@
+[
+  {
+    "id": "q64",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pendulo-anel-mola.svg",
+      "descricao": "Barra delgada pendurada no pino O, com uma mola horizontal k presa a uma distância a do pino e um anel fixado a uma distância y do pino"
+    },
+    "enunciado": "Uma barra delgada de $0{,}3\\ \\text{kg}$ e $0{,}6\\ \\text{m}$ pende de um pino $O$ na ponta de cima. Uma mola horizontal de $8\\ \\text{N/m}$, indeformada com a barra na vertical, está presa a $0{,}4\\ \\text{m}$ do pino. Um anel de $0{,}4\\ \\text{kg}$, tratado como massa concentrada, pode ser fixado ao longo da barra. A que distância $y$ do pino o anel deve ficar para que o período das pequenas oscilações seja de $0{,}9\\ \\text{s}$? Dê a resposta em m.",
+    "resposta": { "valor": 0.277, "unidade": "m", "tolerancia": 0.02 },
+    "resolucao": "Inércia em relação ao pino: $J_O = \\dfrac{0{,}3 \\cdot 0{,}6^2}{3} + 0{,}4\\,y^2 = 0{,}036 + 0{,}4\\,y^2$. Rigidez de torção: a mola dá $ka^2 = 8 \\cdot 0{,}4^2 = 1{,}28$, e o peso da barra e do anel, $g(0{,}3 \\cdot 0{,}3 + 0{,}4\\,y) = 0{,}8829 + 3{,}924\\,y$, então $k_t = 2{,}163 + 3{,}924\\,y$. Com $\\omega_n^2 = (2\\pi/0{,}9)^2 = 48{,}74$ e $J_O\\,\\omega_n^2 = k_t$: $19{,}50\\,y^2 - 3{,}924\\,y - 0{,}4083 = 0$. A raiz positiva é $y \\approx 0{,}277\\ \\text{m}$."
+  },
+  {
+    "id": "q65",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "curva-medida.svg",
+      "descricao": "Vibração livre medida: o primeiro pico vale 12 mm e o seguinte, 7,5 mm, separados por 0,2 s"
+    },
+    "enunciado": "Uma máquina que pesa $2000\\ \\text{N}$ está sobre um apoio de molas e amortecedores. Empurrada e solta, ela vibra como na figura: picos de $12\\ \\text{mm}$ e $7{,}5\\ \\text{mm}$ separados por $0{,}2\\ \\text{s}$. Que coeficiente de amortecimento o apoio deveria ter para a máquina voltar ao equilíbrio sem oscilar, com a mesma rigidez? Dê a resposta em kN·s/m.",
+    "resposta": { "valor": 12.85, "unidade": "kN·s/m", "tolerancia": 0.02 },
+    "resolucao": "Massa: $m = 2000/9{,}81 = 203{,}9\\ \\text{kg}$. Da curva: $\\delta = \\ln(12/7{,}5) = 0{,}4700$, $\\zeta = \\dfrac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}} = 0{,}0746$, $\\omega_d = 2\\pi/0{,}2 = 31{,}42\\ \\text{rad/s}$ e $\\omega_n = \\omega_d/\\sqrt{1 - \\zeta^2} = 31{,}50\\ \\text{rad/s}$. A rigidez é $k = m\\omega_n^2 \\approx 202\\ \\text{kN/m}$, e o amortecimento atual, $c = 2\\zeta m\\omega_n \\approx 958\\ \\text{N}\\cdot\\text{s/m}$. Para não oscilar, o amortecimento tem de chegar ao crítico: $c_c = 2m\\omega_n \\approx 12{,}85\\ \\text{kN}\\cdot\\text{s/m}$, mais de 13 vezes o atual."
+  },
+  {
+    "id": "q66",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "motor-balanco.svg",
+      "descricao": "Motor com rotor desbalanceado montado na ponta de uma viga em balanço de comprimento L"
+    },
+    "enunciado": "Um motor de $25\\ \\text{kg}$ está na ponta de uma viga em balanço de $0{,}8\\ \\text{m}$, com $EI = 4000\\ \\text{N}\\cdot\\text{m}^2$ e massa desprezível. O rotor é desbalanceado, e o fator de amortecimento do conjunto é $0{,}2$. Em que rotação do motor a amplitude da vibração é máxima? Dê a resposta em rpm.",
+    "resposta": { "valor": 304.8, "unidade": "rpm", "tolerancia": 0.02 },
+    "resolucao": "A viga é a mola: $k = \\dfrac{3EI}{L^3} = \\dfrac{3 \\cdot 4000}{0{,}8^3} = 23\\,438\\ \\text{N/m}$, e $\\omega_n = \\sqrt{23\\,438/25} = 30{,}62\\ \\text{rad/s}$. Com desbalanceamento, a força cresce com $\\omega^2$, e o pico de $r^2/\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}$ fica **depois** da ressonância, em $r = 1/\\sqrt{1 - 2\\zeta^2} = 1/\\sqrt{0{,}92} = 1{,}043$. Então $\\omega = 31{,}92\\ \\text{rad/s}$, ou $\\approx 305\\ \\text{rpm}$. (Com força de amplitude constante, o pico ficaria antes, em $r = \\sqrt{1 - 2\\zeta^2}$.)"
+  },
+  {
+    "id": "q67",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "barra-horizontal.svg",
+      "descricao": "Barra uniforme horizontal articulada no pino O, com um amortecedor vertical c a uma distância a do pino, e uma mola vertical k e uma massa concentrada m na ponta livre"
+    },
+    "enunciado": "Uma barra uniforme de $6\\ \\text{kg}$ e $L = 1{,}5\\ \\text{m}$ fica na horizontal, articulada no pino $O$. Na ponta livre há uma massa concentrada de $2\\ \\text{kg}$ e uma mola vertical de $3000\\ \\text{N/m}$; a $0{,}5\\ \\text{m}$ do pino, um amortecedor vertical de $80\\ \\text{N}\\cdot\\text{s/m}$. Para pequenos giros em torno do equilíbrio, ache a equação do movimento, a frequência natural e o fator de amortecimento.",
+    "criterios": [
+      "Inércia em relação ao pino: $J_O = \\tfrac{mL^2}{3} + m_p L^2 = 9\\ \\text{kg}\\cdot\\text{m}^2$",
+      "A gravidade só muda o equilíbrio: com $\\theta$ medido dele, o peso sai da equação",
+      "Rigidez e amortecimento de torção: $kL^2 = 6750\\ \\text{N}\\cdot\\text{m/rad}$ e $ca^2 = 20\\ \\text{N}\\cdot\\text{m}\\cdot\\text{s/rad}$",
+      "Equação: $9\\,\\ddot\\theta + 20\\,\\dot\\theta + 6750\\,\\theta = 0$",
+      "$\\omega_n \\approx 27{,}4\\ \\text{rad/s}$ e $\\zeta \\approx 0{,}0406$"
+    ],
+    "resolucao": "Com $\\theta$ medido a partir do equilíbrio (barra na horizontal, mola já deformada pelo peso), o peso e a força inicial da mola se cancelam. Inércia: $J_O = \\dfrac{6 \\cdot 1{,}5^2}{3} + 2 \\cdot 1{,}5^2 = 4{,}5 + 4{,}5 = 9\\ \\text{kg}\\cdot\\text{m}^2$. A ponta desce $L\\theta$, e a mola faz o momento $kL^2\\theta = 6750\\,\\theta$; o amortecedor, a $a$ do pino, faz $ca^2\\dot\\theta = 20\\,\\dot\\theta$. Então $9\\,\\ddot\\theta + 20\\,\\dot\\theta + 6750\\,\\theta = 0$, com $\\omega_n = \\sqrt{6750/9} \\approx 27{,}4\\ \\text{rad/s}$ e $\\zeta = \\dfrac{20}{2\\sqrt{6750 \\cdot 9}} \\approx 0{,}0406$."
+  },
+  {
+    "id": "q68",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "carro-pista.svg",
+      "descricao": "Carro modelado como massa sobre mola e amortecedor presos a uma roda que segue uma pista senoidal de comprimento de onda lambda"
+    },
+    "enunciado": "Um carro de $1100\\ \\text{kg}$, modelado com 1 grau de liberdade, tem suspensão de $300\\ \\text{kN/m}$. Ele anda numa pista ondulada com comprimento de onda de $8\\ \\text{m}$. Em que velocidade a pista excita a ressonância da suspensão? Dê a resposta em km/h.",
+    "resposta": { "valor": 75.7, "unidade": "km/h", "tolerancia": 0.02 },
+    "resolucao": "A pista sobe e desce com $\\omega = 2\\pi v/\\lambda$. A ressonância é em $\\omega = \\omega_n = \\sqrt{300\\,000/1100} = 16{,}51\\ \\text{rad/s}$: $v = \\dfrac{\\omega_n\\lambda}{2\\pi} = \\dfrac{16{,}51 \\cdot 8}{2\\pi} = 21{,}03\\ \\text{m/s} \\approx 75{,}7\\ \\text{km/h}$."
+  },
+  {
+    "id": "q69",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "blocos-empilhados.svg",
+      "descricao": "Um bloco de massa m2 apenas apoiado sobre um bloco de massa m1, preso a uma mola vertical k sobre o chão"
+    },
+    "enunciado": "Um bloco de $2\\ \\text{kg}$ está apenas apoiado sobre outro de $3\\ \\text{kg}$, preso a uma mola vertical de $2000\\ \\text{N/m}$. O conjunto é empurrado para baixo a partir do equilíbrio e solto. Qual é o maior deslocamento inicial para que o bloco de cima não se separe do de baixo? Dê a resposta em mm.",
+    "resposta": { "valor": 24.5, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Enquanto estão juntos, os blocos vibram com $\\omega_n^2 = k/(m_1 + m_2) = 2000/5 = 400\\ \\text{rad}^2/\\text{s}^2$ e amplitude $x_0$. No ponto mais alto, a aceleração é $\\omega_n^2 x_0$ para baixo. O bloco de cima só é empurrado para cima pelo de baixo; ele se separa quando essa aceleração passa de $g$. Então $x_0 \\le g/\\omega_n^2 = 9{,}81/400 \\approx 24{,}5\\ \\text{mm}$."
+  }
+]

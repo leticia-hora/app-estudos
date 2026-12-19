@@ -1,0 +1,47 @@
+# Fontes · SEM0172 Vibrações Mecânicas
+
+Texto, exemplos, questões e figuras escritos por nós. Nenhum trecho, figura ou exercício foi copiado de livro, apostila, slide ou prova. Os números de todas as contas estão conferidos no `verificacao.py`.
+
+## Programa da disciplina
+- Júpiter Web, USP: SEM0172, Vibrações Mecânicas, versão ativada em 15/07/2024 (ementa, objetivos e conteúdo programático). Consultado em 19/12/2026: https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=SEM0172
+
+## Bibliografia de referência (a da disciplina)
+- RAO, S. S. *Mechanical Vibrations*. 5. ed. Upper Saddle River: Prentice Hall (Pearson), 2011. ISBN 978-0-13-212819-3. É a edição usada no pacote (D40). O programa cita a tradução da 4. ed. (*Vibrações Mecânicas*, Pearson Prentice Hall, 2008); a ordem dos capítulos e das seções usadas é a mesma.
+- CRAIG Jr., R. R.; KURDILA, A. J. *Fundamentals of Structural Dynamics*. 2. ed. Wiley, 2006.
+- Complementares do programa: CRAIG Jr., R. R. *Structural Dynamics: An Introduction to Computer Methods*. Wiley, 1981; INMAN, D. J. *Engineering Vibration*. 3. ed. Pearson Prentice Hall, 2008; THOMSON, W. T.; DAHLEH, M. D. *Theory of Vibration with Applications*. 4. ed. Stanley Thornes, 1998.
+
+## O pacote e o Rao (D40)
+A notação, as definições e a ordem seguem o Rao:
+- $x$ é o deslocamento, $k$ a rigidez, $c$ o coeficiente de amortecimento, $\omega_n$ a frequência natural e $\omega_d$ a amortecida;
+- $\zeta = c/c_c$ é o fator de amortecimento, com $c_c = 2m\omega_n$; $\delta$ é o decremento logarítmico;
+- na vibração forçada, $\omega$ é a frequência da força, $r = \omega/\omega_n$ a razão de frequências, $\delta_{\text{est}} = F_0/k$ a deflexão estática e $X/\delta_{\text{est}}$ o fator de amplificação;
+- no desbalanceamento, $M$ é a massa total, $m$ a massa desbalanceada e $e$ a excentricidade;
+- $T_d$ e $T_f$ são as transmissibilidades de deslocamento e de força; $Z$ é o movimento relativo à base.
+
+Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a unidade 12 avisa) e $d$ para o coeficiente de amortecimento.
+
+## Capítulo e seção de cada unidade (Rao, 5. ed.)
+- 01 O que é uma vibração e como modelar: 1.4 a 1.6.
+- 02 Molas: 1.7 (linearização, elementos elásticos, associação, a gravidade como mola) e o Apêndice B (deflexão de vigas).
+- 03 Massa equivalente, inércia e amortecedor: 1.8 e 1.9 (o amortecedor de placas paralelas).
+- 04 Movimento harmônico: 1.10.
+- 05 Massa e mola: 2.2.
+- 06 Sistemas que giram e pêndulos: 2.2 e 2.3.
+- 07 Método de energia e de Rayleigh: 2.2.2 e 2.5 (a massa da mola).
+- 08 Amortecimento viscoso: 2.6.
+- 09 Decremento logarítmico: 2.6.
+- 10 Impacto e condições iniciais: 2.6 (o recuo com amortecimento crítico).
+- 11 Estabilidade: 2.11.
+- 12 Ressonância: 3.3.
+- 13 Fator de amplificação: 3.4 (o fator de qualidade).
+- 14 Desbalanceamento rotativo: 3.7.
+- 15 Movimento da base e instrumentos: 3.6 e 10.3.
+- 16 Transmissibilidade e isolamento: 3.6, 3.7 e 9.10.
+- 17 Impulso, degrau e força periódica: 4.2, 4.4 e 4.5.
+
+## Blocos de prova (D41)
+Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade: os tópicos 1 a 4. Os blocos de N graus de liberdade, do absorvedor dinâmico e dos sistemas contínuos entram com as unidades deles.
+
+## Valores usados
+- $g = 9{,}81\ \text{m/s}^2$.
+- Aço: $E = 200$ a $210\ \text{GPa}$ e $G = 80\ \text{GPa}$, os valores usuais das tabelas de propriedades.

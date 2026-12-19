@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="t">
+ <title id="t">Viga em balanço de comprimento L com a carga P na ponta e a deflexão delta</title>
+ <rect x="20" y="30" width="16" height="110" fill="var(--area-eesc-suave)"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="36" y1="30" x2="36" y2="140"/>
+  <path d="M36,80 Q170,84 260,116" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <line x1="268" y1="80" x2="268" y2="116" stroke-width="1.5"/><polyline points="264,110 268,116 272,110" stroke-width="1.5"/>
+  <line x1="260" y1="20" x2="260" y2="62" stroke-width="2.5"/><polyline points="254,54 260,62 266,54" stroke-width="2.5"/>
+  <line x1="36" y1="156" x2="260" y2="156" stroke-width="1"/><polyline points="42,152 36,156 42,160" stroke-width="1"/><polyline points="254,152 260,156 254,160" stroke-width="1"/>
+ </g>
+ <rect x="36" y="72" width="224" height="14" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="270" y="30">P</text>
+  <text x="276" y="104">δ</text>
+  <text x="142" y="150">L</text>
+  <text x="120" y="60">k = 3EI/L³</text>
+ </g>
+</svg>

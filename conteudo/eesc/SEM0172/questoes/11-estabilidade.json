@@ -1,0 +1,58 @@
+[
+  {
+    "id": "q38",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "A equação do movimento de um sistema é $m\\ddot x + c\\dot x + k_{eq}\\,x = 0$, com $m > 0$ e $c > 0$. Quando ele é instável?",
+    "alternativas": [
+      "Quando $c$ é maior que o amortecimento crítico.",
+      "Quando $k_{eq} < 0$.",
+      "Quando $k_{eq}$ é muito grande.",
+      "Nunca, porque o amortecimento é positivo."
+    ],
+    "resposta": 1,
+    "resolucao": "As raízes de $ms^2 + cs + k_{eq} = 0$ têm parte real negativa só se os três coeficientes forem positivos. Com $k_{eq} < 0$, uma raiz é real e positiva, e o deslocamento cresce exponencialmente, por mais amortecimento que haja. Um amortecimento acima do crítico só faz o sistema voltar sem oscilar."
+  },
+  {
+    "id": "q39",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pendulo-invertido.svg",
+      "descricao": "Barra leve articulada no pino A, com a massa m no topo a uma altura h e duas molas horizontais k presas a uma altura a"
+    },
+    "enunciado": "Um pêndulo invertido é uma barra leve articulada embaixo, com uma massa no topo, a $0{,}6\\ \\text{m}$ do pino, e duas molas horizontais de $800\\ \\text{N/m}$ cada, presas a $0{,}3\\ \\text{m}$ do pino. Qual é a maior massa que o sistema suporta no topo sem ficar instável? Dê a resposta em kg.",
+    "resposta": { "valor": 24.46, "unidade": "kg", "tolerancia": 0.02 },
+    "resolucao": "Num giro $\\theta$, as molas fazem o momento restaurador $2ka^2\\theta$, e o peso, o momento $mgh\\theta$, que empurra para fora. Fica estável enquanto $2ka^2 > mgh$: $m < \\dfrac{2 \\cdot 800 \\cdot 0{,}3^2}{9{,}81 \\cdot 0{,}6} = \\dfrac{144}{5{,}886} \\approx 24{,}5\\ \\text{kg}$."
+  },
+  {
+    "id": "q40",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pendulo-invertido.svg",
+      "descricao": "Barra leve articulada no pino A, com a massa m no topo a uma altura h e duas molas horizontais k presas a uma altura a"
+    },
+    "enunciado": "No pêndulo invertido da figura, $k = 500\\ \\text{N/m}$ (cada mola), $a = 0{,}4\\ \\text{m}$, $h = 0{,}8\\ \\text{m}$, e a massa no topo é de $10\\ \\text{kg}$. A barra é leve. Qual é o período das pequenas oscilações? Dê a resposta em s.",
+    "resposta": { "valor": 1.7605, "unidade": "s", "tolerancia": 0.02 },
+    "resolucao": "$mh^2\\ddot\\theta + (2ka^2 - mgh)\\,\\theta = 0$, com $mh^2 = 10 \\cdot 0{,}64 = 6{,}4\\ \\text{kg}\\cdot\\text{m}^2$ e $2ka^2 - mgh = 160 - 78{,}48 = 81{,}52\\ \\text{N}\\cdot\\text{m/rad}$. Então $\\omega_n = \\sqrt{81{,}52/6{,}4} = 3{,}569\\ \\text{rad/s}$, e $\\tau_n = 2\\pi/\\omega_n \\approx 1{,}76\\ \\text{s}$. Sem o efeito do peso, seria $1{,}26\\ \\text{s}$: a gravidade deixa o pêndulo invertido mais lento."
+  },
+  {
+    "id": "q41",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "barra-invertida.svg",
+      "descricao": "Barra uniforme de massa m e comprimento L articulada na base A, com uma mola horizontal k presa no topo; a barra gira de theta"
+    },
+    "enunciado": "Uma barra uniforme de massa $m = 3\\ \\text{kg}$ e comprimento $L = 1{,}2\\ \\text{m}$ está articulada na base $A$ e presa no topo por uma mola horizontal de rigidez $k$, que fica horizontal e indeformada com a barra na vertical. Pelas equações de Lagrange, ache a equação do movimento para pequenos ângulos, a menor rigidez que mantém a barra estável e a frequência natural para $k = 40\\ \\text{N/m}$.",
+    "criterios": [
+      "Energia cinética com a inércia em relação ao pino: $T = \\tfrac12\\cdot\\tfrac{mL^2}{3}\\,\\dot\\theta^2$",
+      "Energia potencial da mola e do peso: $V = \\tfrac12 k (L\\operatorname{sen}\\theta)^2 + mg\\tfrac{L}{2}\\cos\\theta$",
+      "Linearização: $\\tfrac{mL^2}{3}\\ddot\\theta + \\left(kL^2 - mg\\tfrac{L}{2}\\right)\\theta = 0$",
+      "Estável se $k > \\dfrac{mg}{2L} \\approx 12{,}3\\ \\text{N/m}$",
+      "Para $k = 40\\ \\text{N/m}$: $\\omega_n \\approx 5{,}27\\ \\text{rad/s}$"
+    ],
+    "resolucao": "Com $\\theta$ a partir da vertical, a inércia em relação ao pino é $J_A = mL^2/3 = 1{,}44\\ \\text{kg}\\cdot\\text{m}^2$, e $T = \\tfrac12 J_A\\dot\\theta^2$. O topo anda $L\\operatorname{sen}\\theta$ na horizontal, e a mola guarda $\\tfrac12 k(L\\operatorname{sen}\\theta)^2$; o centro de massa fica a $\\tfrac{L}{2}\\cos\\theta$ acima do pino, e o peso guarda $mg\\tfrac{L}{2}\\cos\\theta$. Lagrange dá $J_A\\ddot\\theta + kL^2\\operatorname{sen}\\theta\\cos\\theta - mg\\tfrac{L}{2}\\operatorname{sen}\\theta = 0$, e, para $\\theta$ pequeno, $J_A\\ddot\\theta + \\left(kL^2 - mg\\tfrac{L}{2}\\right)\\theta = 0$. A rigidez equivalente é positiva se $k > \\dfrac{mg}{2L} = \\dfrac{3 \\cdot 9{,}81}{2{,}4} \\approx 12{,}3\\ \\text{N/m}$. Com $k = 40\\ \\text{N/m}$: $kL^2 - mgL/2 = 57{,}6 - 17{,}66 = 39{,}94\\ \\text{N}\\cdot\\text{m/rad}$, e $\\omega_n = \\sqrt{39{,}94/1{,}44} \\approx 5{,}27\\ \\text{rad/s}$."
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q04",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "molas-associadas.svg",
+      "descricao": "Duas molas k1 e k2 em paralelo sob um bloco e, ao lado, as duas em série, uma depois da outra"
+    },
+    "enunciado": "Duas molas iguais, cada uma de rigidez $k$, são ligadas **em série** entre um bloco e o chão. Qual é a rigidez equivalente?",
+    "alternativas": [
+      "$2k$",
+      "$k$",
+      "$k/2$",
+      "$k/4$"
+    ],
+    "resposta": 2,
+    "resolucao": "Em série, as duas molas têm a mesma força e as deformações se somam: $1/k_{eq} = 1/k + 1/k = 2/k$, e $k_{eq} = k/2$. Em paralelo, seria $2k$."
+  },
+  {
+    "id": "q05",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-em-balanco.svg",
+      "descricao": "Viga em balanço engastada à esquerda, de comprimento L, com uma carga P na ponta livre e a deflexão delta na ponta"
+    },
+    "enunciado": "Uma viga de aço em balanço ($E = 210\\ \\text{GPa}$), de seção quadrada com $20\\ \\text{mm}$ de lado e $L = 0{,}5\\ \\text{m}$ de comprimento, sustenta um equipamento na ponta. Qual é a rigidez da viga para o movimento vertical da ponta? Dê a resposta em kN/m.",
+    "resposta": { "valor": 67.2, "unidade": "kN/m", "tolerancia": 0.02 },
+    "resolucao": "$I = \\dfrac{a^4}{12} = \\dfrac{0{,}02^4}{12} = 1{,}333 \\cdot 10^{-8}\\ \\text{m}^4$. Para a carga na ponta da viga em balanço, $k = \\dfrac{3EI}{L^3} = \\dfrac{3 \\cdot 210 \\cdot 10^9 \\cdot 1{,}333 \\cdot 10^{-8}}{0{,}5^3} = 67\\,200\\ \\text{N/m} = 67{,}2\\ \\text{kN/m}$."
+  },
+  {
+    "id": "q06",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-cabo.svg",
+      "descricao": "Viga em balanço com um cabo de aço preso na ponta livre e uma massa m pendurada na outra ponta do cabo"
+    },
+    "enunciado": "Uma massa está pendurada por um cabo de aço ($E = 200\\ \\text{GPa}$, diâmetro de $3\\ \\text{mm}$ e $2\\ \\text{m}$ de comprimento) preso na ponta de uma viga em balanço com $L = 1{,}2\\ \\text{m}$ e $EI = 3000\\ \\text{N}\\cdot\\text{m}^2$. Qual é a rigidez equivalente que a massa sente na vertical? Dê a resposta em N/m.",
+    "resposta": { "valor": 5170, "unidade": "N/m", "tolerancia": 0.02 },
+    "resolucao": "A viga e o cabo carregam a mesma força: estão em série. Viga: $k_v = \\dfrac{3EI}{L^3} = \\dfrac{3 \\cdot 3000}{1{,}2^3} = 5208\\ \\text{N/m}$. Cabo: $A = \\pi (0{,}0015)^2 = 7{,}069 \\cdot 10^{-6}\\ \\text{m}^2$ e $k_c = \\dfrac{EA}{L} = \\dfrac{200 \\cdot 10^9 \\cdot 7{,}069 \\cdot 10^{-6}}{2} = 706\\,858\\ \\text{N/m}$. Em série, $k_{eq} = \\left(\\dfrac{1}{5208} + \\dfrac{1}{706\\,858}\\right)^{-1} \\approx 5170\\ \\text{N/m}$. O cabo é tão mais rígido que quase não conta."
+  },
+  {
+    "id": "q07",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "alavanca-molas.svg",
+      "descricao": "Barra rígida sem massa articulada num pino O na ponta esquerda, com uma mola k1 a 0,3 m do pino, uma mola k2 a 0,6 m e a ponta livre a 0,8 m, onde se mede o deslocamento x"
+    },
+    "enunciado": "Uma barra rígida sem massa é articulada num pino $O$ e se apoia em duas molas verticais: $k_1 = 2000\\ \\text{N/m}$ a $0{,}3\\ \\text{m}$ do pino e $k_2 = 5000\\ \\text{N/m}$ a $0{,}6\\ \\text{m}$. Qual é a rigidez equivalente para o deslocamento vertical da ponta, a $0{,}8\\ \\text{m}$ do pino? Dê a resposta em N/m.",
+    "resposta": { "valor": 3093.75, "unidade": "N/m", "tolerancia": 0.02 },
+    "resolucao": "Com a ponta deslocada de $x$ (giro pequeno $\\theta = x/0{,}8$), a mola 1 deforma $0{,}3\\,x/0{,}8$ e a mola 2, $0{,}6\\,x/0{,}8$. Igualando a energia potencial à de uma mola única na ponta: $k_{eq} = k_1\\left(\\dfrac{0{,}3}{0{,}8}\\right)^2 + k_2\\left(\\dfrac{0{,}6}{0{,}8}\\right)^2 = 281{,}25 + 2812{,}5 = 3093{,}75\\ \\text{N/m}$."
+  }
+]

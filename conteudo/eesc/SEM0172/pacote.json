@@ -1,0 +1,49 @@
+{
+  "id": "SEM0172",
+  "titulo": "Vibrações Mecânicas",
+  "area": "eesc",
+  "codigo": "SEM0172",
+  "ementa": "Fundamentos e classificação das vibrações; vibração livre de sistemas com 1 grau de liberdade, com e sem amortecimento, e estabilidade; vibração forçada de 1 grau de liberdade: força harmônica, movimento da base, desbalanceamento rotativo, transmissibilidade e isolamento, e excitação não harmônica; modelagem e vibração livre de sistemas com N graus de liberdade: frequências naturais e modos de vibrar; vibração forçada de N graus de liberdade: decomposição modal, função de resposta em frequência, ressonância e antirressonância; absorvedores dinâmicos; sistemas contínuos e sua discretização.",
+  "topicos": [
+    {
+      "titulo": "Fundamentos de vibrações",
+      "unidades": [
+        { "id": "01-o-que-e-vibracao", "titulo": "O que é uma vibração e como modelar", "minutos": 8 },
+        { "id": "02-molas-e-rigidez-equivalente", "titulo": "Molas: rigidez equivalente, série e paralelo", "minutos": 9 },
+        { "id": "03-massa-equivalente-e-amortecedor", "titulo": "Massa equivalente, inércia e amortecedor viscoso", "minutos": 9 },
+        { "id": "04-movimento-harmonico", "titulo": "Movimento harmônico: amplitude, frequência e fase", "minutos": 7 }
+      ]
+    },
+    {
+      "titulo": "Vibração livre de 1 grau de liberdade",
+      "unidades": [
+        { "id": "05-massa-mola", "titulo": "Massa e mola: frequência natural e deflexão estática", "minutos": 9 },
+        { "id": "06-sistemas-que-giram", "titulo": "Sistemas que giram e pêndulos", "minutos": 9 },
+        { "id": "07-metodo-de-energia", "titulo": "Método de energia e de Rayleigh", "minutos": 8 },
+        { "id": "08-amortecimento-viscoso", "titulo": "Vibração livre com amortecimento viscoso", "minutos": 10 },
+        { "id": "09-decremento-logaritmico", "titulo": "Decremento logarítmico: medir o amortecimento", "minutos": 9 },
+        { "id": "10-impacto-e-condicoes-iniciais", "titulo": "Impacto, condições iniciais e o caso crítico", "minutos": 9 },
+        { "id": "11-estabilidade", "titulo": "Estabilidade: o pêndulo invertido", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Vibração forçada harmônica de 1 grau de liberdade",
+      "unidades": [
+        { "id": "12-ressonancia", "titulo": "Força harmônica sem amortecimento: ressonância", "minutos": 9 },
+        { "id": "13-fator-de-amplificacao", "titulo": "Força harmônica com amortecimento: o fator de amplificação", "minutos": 10 },
+        { "id": "14-desbalanceamento-rotativo", "titulo": "Desbalanceamento rotativo", "minutos": 9 },
+        { "id": "15-movimento-da-base", "titulo": "Movimento da base e instrumentos de medição", "minutos": 10 },
+        { "id": "16-transmissibilidade-e-isolamento", "titulo": "Transmissibilidade e isolamento", "minutos": 10 }
+      ]
+    },
+    {
+      "titulo": "Excitação não harmônica",
+      "unidades": [
+        { "id": "17-impulso-degrau-e-forca-periodica", "titulo": "Impulso, degrau e força periódica", "minutos": 10 }
+      ]
+    }
+  ],
+  "blocos": [
+    { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] }
+  ]
+}

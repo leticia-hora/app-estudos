@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q26",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tres-casos.svg",
+      "descricao": "Respostas livres subamortecida, crítica e superamortecida a partir do mesmo deslocamento inicial"
+    },
+    "enunciado": "Um mecanismo precisa voltar à posição de repouso o mais rápido possível depois de ser deslocado, sem passar do ponto e oscilar. Que ajuste do amortecedor faz isso?",
+    "alternativas": [
+      "Subamortecido, com $\\zeta$ pequeno.",
+      "Criticamente amortecido, com $\\zeta = 1$.",
+      "Superamortecido, com $\\zeta$ bem maior que 1.",
+      "Sem amortecimento."
+    ],
+    "resposta": 1,
+    "resolucao": "Com $\\zeta < 1$, o sistema passa do equilíbrio e oscila. Com $\\zeta > 1$, ele não oscila, mas volta devagar, porque o amortecedor freia demais. O crítico, $\\zeta = 1$, é o limite entre os dois e volta sem oscilar no menor tempo."
+  },
+  {
+    "id": "q27",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola-amortecedor.svg",
+      "descricao": "Bloco de massa m preso a uma parede por uma mola k e um amortecedor c"
+    },
+    "enunciado": "Um equipamento de $80\\ \\text{kg}$ está sobre um apoio com rigidez de $32\\ \\text{kN/m}$ e amortecimento de $800\\ \\text{N}\\cdot\\text{s/m}$. Qual é o fator de amortecimento? Dê a resposta em %.",
+    "resposta": { "valor": 25, "unidade": "%", "tolerancia": 0.02 },
+    "resolucao": "$c_c = 2\\sqrt{km} = 2\\sqrt{32\\,000 \\cdot 80} = 2 \\cdot 1600 = 3200\\ \\text{N}\\cdot\\text{s/m}$. Então $\\zeta = c/c_c = 800/3200 = 0{,}25$, ou 25%: subamortecido."
+  },
+  {
+    "id": "q28",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola-amortecedor.svg",
+      "descricao": "Bloco de massa m preso a uma parede por uma mola k e um amortecedor c"
+    },
+    "enunciado": "Um sistema tem $m = 2\\ \\text{kg}$, $k = 1800\\ \\text{N/m}$ e $c = 24\\ \\text{N}\\cdot\\text{s/m}$. Solto a partir de um deslocamento, ele oscila. Qual é o período dessas oscilações? Dê a resposta em s.",
+    "resposta": { "valor": 0.2138, "unidade": "s", "tolerancia": 0.02 },
+    "resolucao": "$\\omega_n = \\sqrt{1800/2} = 30\\ \\text{rad/s}$, $c_c = 2 \\cdot 2 \\cdot 30 = 120\\ \\text{N}\\cdot\\text{s/m}$ e $\\zeta = 24/120 = 0{,}2$. O sistema oscila com $\\omega_d = 30\\sqrt{1 - 0{,}04} = 29{,}39\\ \\text{rad/s}$, e o período é $\\tau_d = 2\\pi/\\omega_d \\approx 0{,}214\\ \\text{s}$, um pouco maior que o natural, $2\\pi/30 = 0{,}209\\ \\text{s}$."
+  },
+  {
+    "id": "q29",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "mola-nao-linear.svg",
+      "descricao": "Curva força por deformação de uma mola não linear, mais rígida conforme deforma, com a tangente no ponto de pré-deformação"
+    },
+    "enunciado": "Um carrinho de $100\\ \\text{kg}$ anda num trilho horizontal, preso a uma parede por um amortecedor de $3000\\ \\text{N}\\cdot\\text{s/m}$ e por uma mola não linear, $F = 8 \\cdot 10^6\\,x^3$ ($F$ em N, $x$ em m), que um parafuso deixa pré-comprimida de $x_0$. Para pequenas vibrações em torno da pré-compressão, a partir de que valor de $x_0$ o carrinho passa a oscilar quando perturbado? Dê a resposta em mm.",
+    "resposta": { "valor": 30.62, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Linearizando em torno de $x_0$: $k = \\dfrac{dF}{dx} = 3 \\cdot 8 \\cdot 10^6\\,x_0^2$. O carrinho oscila quando o amortecimento é menor que o crítico, $c < 2\\sqrt{km}$, ou seja, $k > \\dfrac{c^2}{4m} = \\dfrac{3000^2}{400} = 22\\,500\\ \\text{N/m}$. Então $x_0 > \\sqrt{\\dfrac{22\\,500}{24 \\cdot 10^6}} \\approx 0{,}0306\\ \\text{m} \\approx 30{,}6\\ \\text{mm}$. Abaixo disso, o sistema é superamortecido e volta sem oscilar."
+  }
+]
