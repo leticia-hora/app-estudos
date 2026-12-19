@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" role="img" aria-labelledby="t">
+ <title id="t">Três massas iguais m ligadas por quatro molas iguais k, entre duas paredes. Abaixo, os três modos: no modo 1, as três vão para o mesmo lado, a do meio mais que as outras; no modo 2, as das pontas vão para lados opostos e a do meio fica parada, num nó; no modo 3, as das pontas vão para um lado e a do meio para o outro</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="14" y1="20" x2="14" y2="90"/>
+  <line x1="326" y1="20" x2="326" y2="90"/>
+  <line x1="14" y1="90" x2="326" y2="90"/>
+  <polyline points="14,70 23,70 25,77 29,63 33,77 37,63 41,77 45,63 49,77 53,63 55,70 64,70"/>
+  <polyline points="108,70 117,70 118.8,77 122.5,63 126.2,77 129.8,63 133.5,77 137.2,63 139,70 148,70"/>
+  <polyline points="192,70 201,70 202.8,77 206.5,63 210.2,77 213.8,63 217.5,77 221.2,63 223,70 232,70"/>
+  <polyline points="276,70 285,70 287,77 291,63 295,77 299,63 303,77 307,63 311,77 315,63 317,70 326,70"/>
+  <line x1="14" y1="134" x2="326" y2="134" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="14" y1="182" x2="326" y2="182" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="14" y1="230" x2="326" y2="230" stroke-width="1" stroke-dasharray="4 3"/>
+ </g>
+ <rect x="64" y="50" width="44" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="148" y="50" width="44" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="232" y="50" width="44" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polyline points="14,134 86,118 170,111.4 254,118 326,134" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <circle cx="86" cy="118" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="170" cy="111.4" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="254" cy="118" r="3.5" fill="var(--area-eesc)"/>
+ <polyline points="14,182 86,166 170,182 254,198 326,182" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <circle cx="86" cy="166" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="170" cy="182" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="254" cy="198" r="3.5" fill="var(--area-eesc)"/>
+ <polyline points="14,230 86,214 170,252.6 254,214 326,230" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <circle cx="86" cy="214" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="170" cy="252.6" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="254" cy="214" r="3.5" fill="var(--area-eesc)"/>
+ <circle cx="170" cy="182" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="34" y="56">k</text>
+  <text x="124" y="56">k</text>
+  <text x="208" y="56">k</text>
+  <text x="296" y="56">k</text>
+  <text x="80" y="76">m</text>
+  <text x="164" y="76">m</text>
+  <text x="248" y="76">m</text>
+  <text x="2" y="112">modo 1</text>
+  <text x="2" y="160">modo 2</text>
+  <text x="2" y="208">modo 3</text>
+  <text x="178" y="172">nó</text>
+ </g>
+</svg>

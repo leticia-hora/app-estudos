@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="t">
+ <title id="t">Duas massas, m1 e m2, num piso sem atrito, entre duas paredes: a mola k1 liga a parede à massa 1, a mola k2 liga as duas massas e a mola k3 liga a massa 2 à outra parede; x1 e x2 medem os deslocamentos</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="40" x2="20" y2="140"/>
+  <line x1="340" y1="40" x2="340" y2="140"/>
+  <line x1="20" y1="140" x2="340" y2="140"/>
+  <polyline points="20,105 29,105 31.5,112 36.5,98 41.5,112 46.5,98 51.5,112 56.5,98 61.5,112 66.5,98 71.5,112 76.5,98 79,105 88,105"/>
+  <polyline points="144,105 153,105 155.7,112 161.1,98 166.5,112 171.9,98 177.3,112 182.7,98 188.1,112 193.5,98 198.9,112 204.3,98 207,105 216,105"/>
+  <polyline points="272,105 281,105 283.5,112 288.5,98 293.5,112 298.5,98 303.5,112 308.5,98 313.5,112 318.5,98 323.5,112 328.5,98 331,105 340,105"/>
+  <line x1="100" y1="52" x2="136" y2="52" stroke-width="1.5"/><polyline points="130,56.8 136,52 130,47.2" stroke-width="1.5"/>
+  <line x1="228" y1="52" x2="264" y2="52" stroke-width="1.5"/><polyline points="258,56.8 264,52 258,47.2" stroke-width="1.5"/>
+ </g>
+ <rect x="88" y="70" width="56" height="70" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="216" y="70" width="56" height="70" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="44" y="90">k₁</text>
+  <text x="172" y="90">k₂</text>
+  <text x="298" y="90">k₃</text>
+  <text x="106" y="112">m₁</text>
+  <text x="234" y="112">m₂</text>
+  <text x="140" y="57">x₁</text>
+  <text x="268" y="57">x₂</text>
+ </g>
+</svg>

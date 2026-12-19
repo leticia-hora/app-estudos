@@ -17,6 +17,7 @@ A notação, as definições e a ordem seguem o Rao:
 - na vibração forçada, $\omega$ é a frequência da força, $r = \omega/\omega_n$ a razão de frequências, $\delta_{\text{est}} = F_0/k$ a deflexão estática e $X/\delta_{\text{est}}$ o fator de amplificação;
 - no desbalanceamento, $M$ é a massa total, $m$ a massa desbalanceada e $e$ a excentricidade;
 - $T_d$ e $T_f$ são as transmissibilidades de deslocamento e de força; $Z$ é o movimento relativo à base.
+- em N graus de liberdade, $[m]$, $[c]$ e $[k]$ são as matrizes de massa, de amortecimento e de rigidez, $\{X\}^{(i)}$ é o modo $i$, com a frequência $\omega_i$, e $\lambda$ é o autovalor do sistema amortecido.
 
 Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a unidade 12 avisa) e $d$ para o coeficiente de amortecimento.
 
@@ -38,9 +39,16 @@ Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a u
 - 15 Movimento da base e instrumentos: 3.6 e 10.3.
 - 16 Transmissibilidade e isolamento: 3.6, 3.7 e 9.10.
 - 17 Impulso, degrau e força periódica: 4.2, 4.4 e 4.5.
+- 18 Equações do movimento e acoplamento: 5.2, 5.5 e 6.3 (o carro com translação e arfagem e o acoplamento elástico e inercial).
+- 19 Equações de Lagrange: 6.5 a 6.7.
+- 20 Frequências naturais e modos de vibrar: 5.3, 6.9 e 6.10.1.
+- 21 Modo de corpo rígido e sistemas soltos: 5.7 e 6.12.
+- 22 Resposta livre e ortogonalidade dos modos: 5.3, 6.10.2, 6.11 e 6.13.
+- 23 Amortecimento e autovalores complexos: 6.15 (o amortecimento proporcional e as observações sobre o caso geral) e 5.10.
+- 24 O que os modos dizem: 6.10 e 6.14 (a força modal), com os exemplos escritos para o pacote.
 
 ## Blocos de prova (D41)
-Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade: os tópicos 1 a 4. Os blocos de N graus de liberdade, do absorvedor dinâmico e dos sistemas contínuos entram com as unidades deles.
+Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4) e a P2, de N graus de liberdade em vibração livre (o tópico 5). A P3 (vibração forçada de N graus de liberdade e o absorvedor dinâmico) e o bloco dos sistemas contínuos entram com as unidades deles.
 
 ## Valores usados
 - $g = 9{,}81\ \text{m/s}^2$.

@@ -5,8 +5,8 @@ Uso: python3 verificacao.py (de dentro da pasta do pacote)
 """
 import json
 from pathlib import Path
-from sympy import (Abs, Function, I as sym_I, Rational as Q, atan, cos, diff, dsolve, E, Eq, exp, integrate, log, pi,
-                   simplify, sin, solve, sqrt, symbols)
+from sympy import (Abs, Function, I as sym_I, Matrix, Rational as Q, atan, cos, diff, dsolve, E, Eq, exp, expand, eye,
+                   integrate, log, pi, simplify, sin, solve, sqrt, symbols)
 
 AQUI = Path(__file__).resolve().parent
 g = Q(981, 100)
@@ -373,6 +373,163 @@ contas += [
     ("q68", wn68 * 8 / (2 * pi), Q(2103, 100), "21{,}03\\ \\text{m/s}"),
     ("q69", Q(2000, 5), 400, "= 400"),
 ]
+# 4. P2: vibração livre de N graus de liberdade (unidades 18 a 24 e a lista da P2)
+W2 = symbols("W2", positive=True)                         # omega ao quadrado
+
+
+def frequencias(M_, K_):
+    """As raízes de det([k] − ω²[m]) = 0, em ordem crescente, e as frequências."""
+    raizes_ = sorted(solve((Matrix(K_) - W2 * Matrix(M_)).det(), W2), key=float)
+    return raizes_, [sqrt(r_) for r_ in raizes_]
+
+
+def nula(expr):
+    return all(simplify(e) == 0 for e in Matrix([expr]))
+
+
+# 18: as matrizes saem das derivadas segundas da energia potencial
+x1, x2, k3, l1, l2 = symbols("x1 x2 k3 l1 l2", positive=True)
+V18 = k1 * x1**2 / 2 + k2 * (x2 - x1)**2 / 2 + k3 * x2**2 / 2
+assert Matrix(2, 2, lambda i, j: diff(V18, (x1, x2)[i], (x1, x2)[j])) == Matrix([[k1 + k2, -k2], [-k2, k2 + k3]]), "[k] de duas massas e três molas"
+V_carro = k1 * (x - l1 * th)**2 / 2 + k2 * (x + l2 * th)**2 / 2
+assert expand(diff(V_carro, x, th) - (k2 * l2 - k1 * l1)) == 0, "acoplamento elástico do carro: k2 l2 − k1 l1"
+assert expand(diff(V_carro, th, 2) - (k1 * l1**2 + k2 * l2**2)) == 0 and diff(V_carro, x, 2) == k1 + k2
+M18, K18 = Matrix([[2, 0], [0, 1]]), Matrix([[500, -200], [-200, 200]])
+assert K18 == Matrix(2, 2, lambda i, j: diff(V18, (x1, x2)[i], (x1, x2)[j])).subs({k1: 300, k2: 200, k3: 0})
+
+# 19: carrinho com pêndulo; a energia cinética, as matrizes linearizadas e a equação do pêndulo sem linearizar
+Mc, mp, lp, X_, TH, XD, THD = symbols("M m_p l_p X_ TH XD THD")
+T19 = Mc * XD**2 / 2 + mp * ((XD + lp * cos(TH) * THD)**2 + (lp * sin(TH) * THD)**2) / 2
+V19 = k * X_**2 / 2 + mp * g * lp * (1 - cos(TH))
+assert simplify(T19 - ((Mc + mp) * XD**2 / 2 + mp * lp * cos(TH) * XD * THD + mp * lp**2 * THD**2 / 2)) == 0
+assert nula(Matrix(2, 2, lambda i, j: diff(T19, (XD, THD)[i], (XD, THD)[j]).subs(TH, 0)) - Matrix([[Mc + mp, mp * lp], [mp * lp, mp * lp**2]]))
+assert nula(Matrix(2, 2, lambda i, j: diff(V19, (X_, TH)[i], (X_, TH)[j]).subs(TH, 0)) - Matrix([[k, 0], [0, mp * g * lp]]))
+xt, tt = Function("x")(t), Function("theta")(t)
+no_tempo = {XD: diff(xt, t), THD: diff(tt, t), X_: xt, TH: tt}
+eq_pendulo = (diff(diff(T19, THD).subs(no_tempo, simultaneous=True), t) - diff(T19, TH).subs(no_tempo, simultaneous=True)
+              + diff(V19, TH).subs(no_tempo, simultaneous=True))
+assert simplify(eq_pendulo - (mp * lp**2 * diff(tt, t, 2) + mp * lp * cos(tt) * diff(xt, t, 2) + mp * g * lp * sin(tt))) == 0, \
+    "q75: os termos com x'θ' se cancelam"
+
+# 20: o exemplo de duas massas
+r20, w20 = frequencias(M18, K18)
+assert expand((K18 - W2 * M18).det() / 2) == W2**2 - 450 * W2 + 30000
+modos20 = [Matrix([1, (500 - 2 * r_) / 200]) for r_ in r20]
+assert all(nula((K18 - r_ * M18) * X_m) for r_, X_m in zip(r20, modos20))
+X1m, X2m = modos20
+
+# 21: sistema solto: det[k] = 0, uma frequência zero e o modo 2 com o centro de massa parado
+m1, m2 = symbols("m1 m2", positive=True)
+M21, K21 = Matrix([[m1, 0], [0, m2]]), Matrix([[k, -k], [-k, k]])
+assert K21.det() == 0 and expand((K21 - W2 * M21).det() - W2 * (m1 * m2 * W2 - k * (m1 + m2))) == 0
+w21 = k * (m1 + m2) / (m1 * m2)
+assert nula((K21 - w21 * M21) * Matrix([1, -m1 / m2])) and nula(K21 * Matrix([1, 1]))
+w21_ex = sqrt(w21.subs({k: 6 * 10**6, m1: 20000, m2: 30000}))
+
+# 22: ortogonalidade e as constantes da resposta livre
+assert nula(X1m.T * M18 * X2m) and nula(X1m.T * K18 * X2m), "modos ortogonais em relação a [m] e a [k]"
+x0_22 = K18.inv() * Matrix([0, 12])
+C22 = [(X_m.T * M18 * x0_22)[0] / (X_m.T * M18 * X_m)[0] for X_m in modos20]
+assert nula(C22[0] * X1m + C22[1] * X2m - x0_22), "as constantes pela ortogonalidade refazem x(0)"
+n22 = (X1m.T * M18 * X1m)[0]
+
+# 23: o par de autovalores de um modo e o amortecimento proporcional
+z23, wn23, lam = symbols("zeta_23 omega_23 lambda", positive=True)
+sig23, wd23 = -z23 * wn23, wn23 * sqrt(1 - z23**2)
+assert expand((lam - sig23 - sym_I * wd23) * (lam - sig23 + sym_I * wd23) - (lam**2 + 2 * z23 * wn23 * lam + wn23**2)) == 0
+assert simplify(sqrt(sig23**2 + wd23**2) - wn23) == 0 and simplify(-sig23 / sqrt(sig23**2 + wd23**2) - z23) == 0
+al, be = symbols("alpha beta", positive=True)
+for r_, X_m in zip(r20, modos20):          # projetado num modo, [c] = α[m] + β[k] vira 2 ζi ωi
+    c_modal = (X_m.T * (al * M18 + be * K18) * X_m)[0] / (X_m.T * M18 * X_m)[0]
+    assert simplify(c_modal / (2 * sqrt(r_)) - (al / sqrt(r_) + be * sqrt(r_)) / 2) == 0
+
+# 24: três massas iguais entre paredes; a mola no meio não mexe no modo 2 (q94)
+K24 = Matrix([[2, -1, 0], [-1, 2, -1], [0, -1, 2]])
+autos24 = [2 - sqrt(2), 2, 2 + sqrt(2)]
+modos24 = [Matrix([1, sqrt(2), 1]), Matrix([1, 0, -1]), Matrix([1, -sqrt(2), 1])]
+assert set(K24.eigenvals()) == set(autos24) and all(nula((K24 - a_ * eye(3)) * X_m) for a_, X_m in zip(autos24, modos24))
+K94 = K24 + Matrix([[0, 0, 0], [0, 1, 0], [0, 0, 0]])
+assert nula((K94 - 2 * eye(3)) * modos24[1]) and sorted(K94.eigenvals(), key=float) == [1, 2, 4]
+
+# a lista e as questões
+r79, w79 = frequencias([[1200, 0], [0, 1600]], [[55000, 4000], [4000, 107200]])
+th79 = [-(55000 - 1200 * r_) / 4000 for r_ in r79]
+V98 = mp * g * lp * (2 - cos(x1) - cos(x2)) + k * A**2 * (x2 - x1)**2 / 2      # x1 e x2 são os ângulos
+assert nula(Matrix(2, 2, lambda i, j: diff(V98, (x1, x2)[i], (x1, x2)[j]).subs({x1: 0, x2: 0}))
+            - Matrix([[mp * g * lp + k * A**2, -k * A**2], [-k * A**2, mp * g * lp + k * A**2]]))
+r98, w98 = frequencias([[2, 0], [0, 2]], [[2 * g + 8, -8], [-8, 2 * g + 8]])
+sig96 = [(Q(1, 2) / w_ + Q(2, 1000) * w_) / 2 * w_ for w_ in w20]
+contas += [
+    ("18-equacoes-do-movimento", K18[0, 0], 500, r"500 & -200 \\ -200 & 200"),
+    ("20-frequencias-e-modos", r20[0], Q(8139, 100), r"\omega^2 = 81{,}39"),
+    ("20-frequencias-e-modos", r20[1], Q(3686, 10), r"368{,}6"),
+    ("20-frequencias-e-modos", w20[0], Q(902, 100), r"\omega_1 = 9{,}02\ \text{rad/s}"),
+    ("20-frequencias-e-modos", w20[1], Q(1920, 100), r"\omega_2 = 19{,}20\ \text{rad/s}"),
+    ("20-frequencias-e-modos", X1m[1], Q(1686, 1000), r"\{1;\ 1{,}686\}"),
+    ("20-frequencias-e-modos", X2m[1], Q(-1186, 1000), r"\{1;\ -1{,}186\}"),
+    ("21-modo-de-corpo-rigido", w21_ex, Q(224, 10), r"= 22{,}4\ \text{rad/s}"),
+    ("21-modo-de-corpo-rigido", Q(-20, 30), Q(-667, 1000), r"\{1;\ -0{,}667\}"),
+    ("22-resposta-livre", x0_22[0], Q(4, 100), r"\{x(0)\} = \{0{,}04;\ 0{,}10\}"),
+    ("22-resposta-livre", x0_22[1], Q(10, 100), r"\{x(0)\} = \{0{,}04;\ 0{,}10\}"),
+    ("22-resposta-livre", C22[0], Q(513, 10000), r"= 0{,}0513\ \text{m}"),
+    ("22-resposta-livre", C22[1], Q(-113, 10000), r"C_2 = 0{,}04 - C_1 = -0{,}0113\ \text{m}"),
+    ("22-resposta-livre", C22[0] * 1000, Q(513, 10), r"x_1 &= 51{,}3\cos 9{,}02t"),
+    ("22-resposta-livre", -C22[1] * 1000, Q(113, 10), r"- 11{,}3\cos 19{,}20t"),
+    ("22-resposta-livre", C22[0] * X1m[1] * 1000, Q(866, 10), r"x_2 &= 86{,}6\cos 9{,}02t"),
+    ("22-resposta-livre", C22[1] * X2m[1] * 1000, Q(134, 10), r"+ 13{,}4\cos 19{,}20t"),
+    ("22-resposta-livre", n22, Q(4843, 1000), r"\sqrt{4{,}843}"),
+    ("22-resposta-livre", 1 / sqrt(n22), Q(454, 1000), r"\{0{,}454;\ 0{,}766\}"),
+    ("22-resposta-livre", X1m[1] / sqrt(n22), Q(766, 1000), r"\{0{,}454;\ 0{,}766\}"),
+    ("23-amortecimento-e-autovalores-complexos", sqrt(Q(12, 10)**2 + Q(1194, 100)**2), 12, r"= 12{,}0\ \text{rad/s}"),
+    ("23-amortecimento-e-autovalores-complexos", Q(12, 10) / sqrt(Q(12, 10)**2 + Q(1194, 100)**2), Q(1, 10), r"\zeta = 1{,}2/12{,}0 = 0{,}10"),
+    ("23-amortecimento-e-autovalores-complexos", sqrt(4 + Q(3995, 100)**2), 40, r"\omega_n = 40{,}0\ \text{rad/s}"),
+    ("23-amortecimento-e-autovalores-complexos", 2 / sqrt(4 + Q(3995, 100)**2), Q(5, 100), r"\zeta = 2{,}0/40{,}0 = 0{,}05"),
+    ("23-amortecimento-e-autovalores-complexos", log(100) / 2, Q(230, 100), r"\ln 100/2{,}0 = 2{,}30\ \text{s}"),
+    ("23-amortecimento-e-autovalores-complexos", log(100) / Q(12, 10), Q(384, 100), r"\ln 100/1{,}2 = 3{,}84\ \text{s}"),
+    ("23-amortecimento-e-autovalores-complexos", Q(2, 1000) * w20[0] / 2, Q(90, 10000), r"= 0{,}0090"),
+    ("23-amortecimento-e-autovalores-complexos", Q(2, 1000) * w20[1] / 2, Q(192, 10000), r"= 0{,}0192"),
+    ("24-o-que-os-modos-dizem", sqrt(autos24[0] * 1000), Q(242, 10), r"\omega_1 = 24{,}2"),
+    ("24-o-que-os-modos-dizem", sqrt(autos24[1] * 1000), Q(447, 10), r"\omega_2 = 44{,}7"),
+    ("24-o-que-os-modos-dizem", sqrt(autos24[2] * 1000), Q(584, 10), r"\omega_3 = 58{,}4\ \text{rad/s}"),
+    ("q79", -(55000 * 1600 + 107200 * 1200) / Q(1200 * 1600), -Q(1128, 10), r"\omega^4 - 112{,}8\,\omega^2 + 3062{,}5 = 0"),
+    ("q79", Q(55000 * 107200 - 4000**2, 1200 * 1600), Q(30625, 10), r"\omega^4 - 112{,}8\,\omega^2 + 3062{,}5 = 0"),
+    ("q79", r79[0], Q(4545, 100), r"\omega^2 = 45{,}45"),
+    ("q79", r79[1], Q(6739, 100), r"67{,}39"),
+    ("q79", w79[0], Q(674, 100), r"\omega_1 \approx 6{,}74\ \text{rad/s}"),
+    ("q79", w79[1], Q(821, 100), r"\omega_2 \approx 8{,}21\ \text{rad/s}"),
+    ("q79", w79[0] / (2 * pi), Q(107, 100), r"1{,}07\ \text{Hz}"),
+    ("q79", w79[1] / (2 * pi), Q(131, 100), r"1{,}31\ \text{Hz}"),
+    ("q79", th79[0], Q(-116, 1000), r"\Theta/X \approx -0{,}116\ \text{rad/m}"),
+    ("q79", th79[1], Q(647, 100), r"\approx 6{,}47\ \text{rad/m}"),
+    ("q79", -1 / th79[0], Q(86, 10), "cerca de 8,6 m atrás"),
+    ("q79", 1 / th79[1], Q(155, 1000), r"$0{,}155\ \text{m}$ no modo 2"),
+    ("q79", sqrt(Q(55000, 1200)), Q(677, 100), r"\sqrt{55\,000/1200} = 6{,}77"),
+    ("q79", sqrt(Q(107200, 1600)), Q(819, 100), r"\sqrt{107\,200/1600} = 8{,}19"),
+    ("q98", w98[0], Q(313, 100), r"\sqrt{g/l} = 3{,}13\ \text{rad/s}"),
+    ("q98", w98[1], Q(422, 100), r"\sqrt{17{,}81} = 4{,}22\ \text{rad/s}"),
+    ("q98", w98[1]**2, Q(1781, 100), r"\sqrt{17{,}81}"),
+    ("q98", w98[1] - w98[0], Q(1088, 1000), r"\pi/1{,}088"),
+    ("q98", pi / (w98[1] - w98[0]), Q(289, 100), r"\pi/1{,}088 = 2{,}89\ \text{s}"),
+]
+respostas_p2 = {
+    "q72": diff(V_carro, th, 2).subs({k1: 30, k2: 25, l1: Q(12, 10), l2: Q(16, 10)}),
+    "q74": diff(200 * x1**2 - 150 * x1 * x2 + 75 * x2**2, x1, 2),
+    "q77": frequencias(eye(2), [[200, -100], [-100, 200]])[1][1],
+    "q78": frequencias([[5, Q(1, 2)], [Q(1, 2), Q(1, 4)]], [[200, 0], [0, g / 2]])[1][0],
+    "q81": sqrt(w21.subs({k: Q(15, 10) * 10**6, m1: 8000, m2: 12000})),
+    "q82": sqrt(1200 * Q(8, 10) / (Q(2, 10) * Q(6, 10))) / (2 * pi) / 5 * 60,
+    "q84": 5 * cos(2) - 5 * cos(sqrt(300) * Q(2, 10)),
+    "q85": (X1m.T * M18 * Matrix([0, Q(1, 2)]))[0] / n22 / w20[0] * 1000,
+    "q86": Abs((X2m.T * M18 * K18.inv() * Matrix([15, 0]))[0] / (X2m.T * M18 * X2m)[0] * X2m[1]) * 1000,
+    "q88": 3 / sqrt(585) * 100,
+    "q90": solve([al / 10 + 10 * be - Q(4, 100), al / 40 + 40 * be - Q(4, 100)], [al, be])[al],
+    "q93": (modos24[0] / 2)[1] * 10,
+    "q95": frequencias([[10, 1], [1, Q(1, 2)]], [[4000, 0], [0, 400]])[1][0],
+    "q96": log(100) / min(sig96, key=float),
+    "q97": sqrt(6 * 10**6 * Q(20000 * 30000, 50000)) / 1000,
+    "q100": frequencias([[100, 0], [0, 50]], [[16 * 10**5, -5 * 10**5], [-5 * 10**5, 2 * 10**5]])[1][0] / (2 * pi),
+}
+
 respostas_lista = {
     "q64": y64,
     "q65": 2 * m65 * wn65 / 1000,
@@ -381,7 +538,7 @@ respostas_lista = {
     "q69": g / 400 * 1000,
 }
 
-# as fórmulas do resumo da P1 estão escritas lá (e conferidas acima, na seção 1)
+# as fórmulas dos resumos estão escritas lá (e conferidas acima: as da P1 na seção 1, as da P2 na seção 4)
 FORMULAS_RESUMO = {
     "p1": ["k = \\left.\\dfrac{dF}{dx}\\right|_{x^*}", "k_{eq} = k\\left(\\dfrac{a}{b}\\right)^2", "k = \\dfrac{3EI}{L^3}",
            "k = \\dfrac{48EI}{L^3}", "J_O = J_G + m d^2", "\\omega_n = \\sqrt{\\dfrac{k}{m}} = \\sqrt{\\dfrac{g}{\\delta_{\\text{est}}}}",
@@ -392,6 +549,11 @@ FORMULAS_RESUMO = {
            "\\dfrac{MX}{me} = \\dfrac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}",
            "T = \\dfrac{\\sqrt{1 + (2\\zeta r)^2}}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}}",
            "x = \\dfrac{F_0}{k}(1 - \\cos\\omega_n t)"],
+    "p2": ["\\det\\left([k] - \\omega^2[m]\\right) = 0", "m_{ij} = \\dfrac{\\partial^2 T}{\\partial\\dot q_i\\,\\partial\\dot q_j}",
+           "k_{ij} = \\dfrac{\\partial^2 V}{\\partial q_i\\,\\partial q_j}", "\\omega_2 = \\sqrt{\\dfrac{k(m_1 + m_2)}{m_1 m_2}}",
+           "\\{X\\}^{(i)T}[m]\\{X\\}^{(j)} = 0", "C_i = \\dfrac{\\{X\\}^{(i)T}[m]\\{x(0)\\}}{\\{X\\}^{(i)T}[m]\\{X\\}^{(i)}}",
+           "\\omega_n = |\\lambda| = \\sqrt{\\sigma^2 + \\omega_d^2}", "\\zeta = -\\sigma/|\\lambda|",
+           "\\zeta_i = \\dfrac12\\left(\\dfrac{\\alpha}{\\omega_i} + \\beta\\,\\omega_i\\right)"],
 }
 for bloco, formulas in FORMULAS_RESUMO.items():
     texto = (AQUI / "blocos" / f"{bloco}.md").read_text(encoding="utf-8")
@@ -455,6 +617,7 @@ respostas = {
     "q62": Q(2, 5) / 20 * 1000,
     "q63": Q(50, 40000) * 1000 / Abs(1 - Q(9, 4)),
     **respostas_lista,
+    **respostas_p2,
 }
 
 # o formato das questões (ids, níveis, alternativas, critérios) é conferido pelo ferramentas/pacote.py; aqui, só as

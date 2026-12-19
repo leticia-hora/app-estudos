@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q70",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema de duas massas e três molas da figura, quanto vale o termo $k_{12}$ (linha 1, coluna 2) da matriz de rigidez?",
+    "alternativas": [
+      "$-k_2$",
+      "$k_2$",
+      "$k_1 + k_2$",
+      "$-(k_1 + k_2)$"
+    ],
+    "resposta": 0,
+    "resolucao": "A equação da massa 1 é $m_1\\ddot x_1 + (k_1 + k_2)x_1 - k_2 x_2 = F_1$: o termo que multiplica $x_2$ é $-k_2$. Fora da diagonal fica menos a mola que liga as duas massas; na diagonal, a soma das molas presas à massa. A matriz é simétrica, e $k_{21} = -k_2$ também."
+  },
+  {
+    "id": "q71",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "No modelo do carro da figura, com $x$ medido no centro de massa $G$, em que condição as equações de translação e de arfagem ficam desacopladas?",
+    "alternativas": [
+      "$k_1 = k_2$",
+      "$l_1 = l_2$",
+      "$k_1 l_1 = k_2 l_2$",
+      "$k_1 l_1^2 = k_2 l_2^2$"
+    ],
+    "resposta": 2,
+    "resolucao": "O termo que aparece nas duas equações é $k_2 l_2 - k_1 l_1$: é o acoplamento elástico. Ele some quando $k_1 l_1 = k_2 l_2$, e então uma força vertical em $G$ só faz o carro subir e descer, sem arfar. Com molas iguais, isso pede braços iguais, e vice-versa; no caso geral, o que conta é o produto."
+  },
+  {
+    "id": "q72",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "No carro da figura, $k_1 = 30\\ \\text{kN/m}$ a $l_1 = 1{,}2\\ \\text{m}$ de $G$ e $k_2 = 25\\ \\text{kN/m}$ a $l_2 = 1{,}6\\ \\text{m}$. Quanto vale o termo da matriz de rigidez que multiplica $\\theta$ na equação de arfagem? Dê em $\\text{kN}\\cdot\\text{m/rad}$.",
+    "resposta": {
+      "valor": 107.2,
+      "unidade": "kN·m/rad",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com o ângulo $\\theta$, a mola 1 deforma $x - l_1\\theta$ e a mola 2, $x + l_2\\theta$. A energia potencial é $V = \\tfrac12 k_1(x - l_1\\theta)^2 + \\tfrac12 k_2(x + l_2\\theta)^2$, e $\\partial^2 V/\\partial\\theta^2 = k_1 l_1^2 + k_2 l_2^2 = 30 \\times 1{,}44 + 25 \\times 2{,}56 = 43{,}2 + 64{,}0 = 107{,}2\\ \\text{kN}\\cdot\\text{m/rad}$. O acoplamento vale $k_2 l_2 - k_1 l_1 = 40 - 36 = 4\\ \\text{kN}$: pequeno, mas não zero."
+  }
+]

@@ -41,9 +41,22 @@
       "unidades": [
         { "id": "17-impulso-degrau-e-forca-periodica", "titulo": "Impulso, degrau e força periódica", "minutos": 10 }
       ]
+    },
+    {
+      "titulo": "Vibração livre de N graus de liberdade",
+      "unidades": [
+        { "id": "18-equacoes-do-movimento", "titulo": "Equações do movimento e acoplamento", "minutos": 8 },
+        { "id": "19-equacoes-de-lagrange", "titulo": "Equações de Lagrange", "minutos": 9 },
+        { "id": "20-frequencias-e-modos", "titulo": "Frequências naturais e modos de vibrar", "minutos": 9 },
+        { "id": "21-modo-de-corpo-rigido", "titulo": "Modo de corpo rígido e sistemas soltos", "minutos": 7 },
+        { "id": "22-resposta-livre", "titulo": "Resposta livre e ortogonalidade dos modos", "minutos": 10 },
+        { "id": "23-amortecimento-e-autovalores-complexos", "titulo": "Amortecimento e autovalores complexos", "minutos": 9 },
+        { "id": "24-o-que-os-modos-dizem", "titulo": "O que os modos dizem: nós, excitação e medição", "minutos": 7 }
+      ]
     }
   ],
   "blocos": [
-    { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] }
+    { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] },
+    { "id": "p2", "titulo": "P2", "nome": "Vibração livre com N graus de liberdade", "topicos": [5] }
   ]
 }
