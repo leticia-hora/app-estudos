@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou pela 4.1 (notas e média), no PR #105
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -27,6 +27,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38 e revisto com o Hibbeler na #93: os 9 tópicos da ementa em 26 unidades, organizadas em três blocos de prova, 99 questões de N1 a N4 (21 discursivas, calibradas pelo Raio-X), 56 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
 - **Ponto de controle do Bloco 3 concluído em 19/12 (#43, PR #101):** a regressão ganhou os fluxos do estudo ativo (186 verificações, 67 delas do Bloco 3), e a varredura passou a abrir as Revisões, a prática e o caderno cheios. O app inteiro foi comparado com o texto original da Letícia. A Letícia testou no iPhone, com o passo a passo da #43, e funcionou. Na mesma data, ela confirmou a opção A da divergência da D04: as questões que o Claude cria no "Mais questões parecidas" ficam na conversa de lá, e o banco do app continua só com questões conferidas no SymPy (D20). Ainda em 19/12, a regressão (186 verificações) e a varredura passaram no site no ar.
+- **Notas e média (4.1, #44, PR #105, aguardando revisão):** na página de cada disciplina, a linha "Notas e média" abre `#notas/<CÓDIGO>`: as avaliações (provas, listas e trabalhos), com o peso, a data e a nota; a média parcial, ponderada pelos pesos; e a nota necessária nas que faltam para chegar à meta, que a pessoa escolhe (padrão 5,0, a média de aprovação). Quando a meta já não dá para alcançar, a frase diz até onde a média chega, sem culpa. As avaliações ficam na loja `notas` (banco na versão 6), que vai junto em "Levar meus dados"; a meta fica no registro da disciplina.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -42,13 +43,14 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
+10. A 4.1 (notas e média) está no PR #105, que saiu da branch do #104: aprove o #104 primeiro. Depois do merge, abra uma disciplina no iPhone, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária. A escolha do PR (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #50 SEM0172 (em andamento: a P1 está no PR #103, em rascunho; faltam a P2, a P3 e a Parte extra) · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
 
 **Bloco 4 · Desempenho e notas**
-2. #44 4.1 Notas e média · #45 4.2 Desempenho · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
+2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos.
@@ -62,6 +64,34 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (4.1, notas e média)
+- Feito: Bloco 4.1, as notas e a média com a nota necessária (issue #44). A SEM0172 segue na outra sessão do colega (PR #103), e esta pegou o Bloco 4, para as duas não se cruzarem.
+  - **`app/features/notas/notas.js`**, só lógica pura:
+    - `situacao`: a média ponderada das avaliações com nota; nas que faltam, a nota necessária (igual em todas) para a média final chegar à meta e a maior média possível, com 10 em todas;
+    - `frases`: a frase do card e a linha curta da página da disciplina, sem culpa quando a meta já não dá para alcançar;
+    - a média nunca aparece maior do que é (corta na segunda casa), e a nota necessária nunca aparece menor (sobe na primeira casa);
+    - `lerAvaliacao`: lê o formulário (número com vírgula, nota em branco até sair, data opcional) e diz o que corrigir.
+  - **Tela:**
+    - na página da disciplina, a linha "Notas e média", com a situação numa frase ("Média parcial 5,0 · precisa de 5,0 na próxima");
+    - a página `#notas/<CÓDIGO>`: a média em número grande, a frase da nota necessária, as avaliações (cada uma abre para editar ou apagar), "Adicionar avaliação" e a meta, que grava ao sair do campo.
+  - **Dados:** a loja `notas` (banco na versão 6), no "Levar meus dados". A meta fica no registro da disciplina (`notaMinima`), e o `juntar` do catálogo passa a trazê-la.
+  - **Também:**
+    - o aviso da página da disciplina, que ainda dizia que as questões e as revisões chegavam no Bloco 3, agora fala só dos vídeos (Bloco 5);
+    - os dois módulos na `CASCA` do `sw.js`, o exemplo na vitrine `#componentes`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `notas.test.mjs` (29 verificações, com o exemplo feito à mão: P1 = 4,0 e P2 = 6,0, de peso 3, pedem 5,0 na P3, de peso 4) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 124 verificações:
+    - três avaliações, uma sem nota; a meta 7 (precisa de 10,0), a 8 (fora de alcance) e uma inválida; a nota 11 barrada;
+    - editar, apagar e recarregar; a cópia com as notas, a lápide e a meta; a linha da disciplina;
+    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste (122 combinações), o teste do validador e os 18 arquivos de teste passam. A regressão passou em 185 das 186 verificações: a que falhou é a da prática intercalada que o #104 corrige (a unidade 01 aparecia 4 vezes em 6, e a repetição era inevitável). A varredura, a 360 e a 1280 px, achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R08, R12, o `docs/PLANO.md` e o `docs/DESIGN.md`: uma escolha para a Letícia, no PR (a página de notas no lugar de uma aba).
+- Decisões:
+  - A meta é de cada disciplina, com o padrão 5,0.
+  - A média é ponderada pelos pesos. Uma regra com condição (como a nota dos trabalhos só entrar com a média das provas acima de 5) fica de fora até uma disciplina pedir.
+  - Esta branch saiu da `fix/regressao-no-ar` (#104), por causa do `ANDAMENTO.md` e do `docs/historico.md`. Depois do merge do #104, ela é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa o #104 e depois este PR, e decide a escolha. O colega segue com a 4.2 (#45).
 
 ### 19/12/2026 · Colega, com o Claude Code (regressão no ar e SEM0172: Raio-X e bloco P1)
 - Feito: o passo 1 da fila (a regressão e a varredura no site no ar) e o começo da #50, a SEM0172 Vibrações Mecânicas.
@@ -269,26 +299,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - D40, D41, D42, D43 e D44.
   - Este PR saiu da branch do #91, por causa do `ANDAMENTO.md` e do `docs/DECISOES.md`. Depois do merge do #91 (squash, em 14/12), foi refeito sobre a `main` com `git rebase --onto`, sem mudar o conteúdo: os conflitos vinham só do commit do #91, que a `main` já tinha pelo squash.
 - Próximo passo: o colega revisa e aprova este PR; depois segue com a #42, a #92 e a #93. A Letícia confere a árvore no iPhone, dá ao colega acesso às provas e listas, confirma no Moodle o livro da SEL0404, diz o professor da turma em cada disciplina e salva os PDFs antigos na pasta do Drive (passos 2, 4, 5 e 6 dela).
-
-### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
-- Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
-  - **`app/features/arvore/crescimento.js`**, só lógica pura:
-    - os dias de estudo (D12, com a meta da época), somados, sem exigir sequência, decidem o estágio: semente, broto (1), muda (3), arvoreta (7), árvore jovem (14), árvore (30), árvore adulta (66) e árvore frondosa (100);
-    - as horas de foco (o tempo do cronômetro) dão folhas, com marcos em 1, 5, 10, 25, 50, 100 e 200 h;
-    - os acertos, no máximo um por questão por dia, dão flores (marcos em 10, 50, 100, 250, 500 e 1000);
-    - cada questão que a escada de revisões já levou ao degrau de 14 dias dá um fruto (marcos em 1, 5, 10, 25, 50 e 100);
-    - os marcos com o dia em que chegaram, o próximo marco de cada eixo, o texto do que falta e os marcos ainda não vistos.
-  - **`app/ui/arvore.js`:** o desenho em SVG, com os oito estágios. As folhas, flores e frutos ficam em posições sorteadas com semente fixa, então ganhar uma folha não move as outras. Só classes `.arv-*` com tokens; rótulo para o leitor de tela.
-  - **`app/features/arvore/tela.js`:** o card no topo de Progresso; a página `#arvore`, com a árvore, os quatro eixos com a barra até o próximo marco, as regras e a história; e a linha "Sua árvore cresceu", em Hoje e na tela "Sessão salva" da 3.6, que some quando a página é aberta.
-  - **`app/features/revisoes/escada.js`:** cada cartão passa a dizer quando chegou pela primeira vez a cada degrau (`alcancou`), para o fruto ficar mesmo depois de um erro.
-  - **Também:** a rota `#arvore` (e na varredura), os três módulos na `CASCA` do `sw.js`, os oito estágios na vitrine `#componentes`, dois pares novos no `contraste.py` (o tronco sobre o card e as folhas sobre a copa), a D39 e a 3.8 no `docs/PLANO.md` e no `docs/DESIGN.md`.
-  - **Testes:** `arvore.test.mjs`, com 42 verificações e contas à mão.
-  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro, com dados sintéticos: a vitrine, Progresso, `#arvore` e a linha em Hoje, sem rolagem lateral e sem erro no console. Num aparelho limpo, uma sessão de 40 min com a meta de 30 mostra "1 dia de estudo: virou broto" na tela "Sessão salva"; a linha continua até abrir `#arvore` e depois some, ali e em Hoje. A validação, o contraste e todos os testes passam. A regressão passou no Chromium a 1280 px (61 verificações), e a varredura, que ganhou a página `#arvore`, achou no Chrome a 360 e a 1280 px só o link "Júpiter Web", que já era permitido. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
-  - Comparado com o R05, a D12, a D21, a D22 e o `docs/DESIGN.md` §1: sem divergências. A árvore nunca murcha, não cobra sequência e não usa confete nem medalhas avulsas.
-- Decisões:
-  - D39.
-  - Nada novo é gravado, além da lista dos marcos já mostrados neste aparelho, que serve só à linha de Hoje.
-  - Na primeira vez num aparelho, os marcos que já existem ficam como vistos, para não chegar uma enxurrada de avisos.
-  - O enquadramento abre conforme a árvore cresce, para ela encher o card desde a semente.
-- Próximo passo: o colega revisa e aprova o PR #91. A Letícia confere no iPhone (passo 4 dela). O colega segue com a 3.7 (#42).
-
