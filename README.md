@@ -10,7 +10,7 @@ App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em 
 - **Conteúdo:** SEM0403 Fundamentos da Mecânica dos Fluidos, com 26 unidades, 99 questões de N1 a N4 e 56 figuras, em três blocos de prova.
 - **Cantinho do Vitor:** a área do Vitor, uma biblioteca em pixel art com a trilha de Estruturas de Dados e POO, um cronômetro próprio e música gerada pelo app.
 
-**A seguir:** o teste do ponto de controle do Bloco 3 no iPhone; os pacotes das disciplinas do semestre seguinte; notas e desempenho (Bloco 4); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
+**A seguir:** os pacotes das disciplinas do semestre seguinte; notas e desempenho (Bloco 4); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
 
 **Endereço:** https://leticia-hora.github.io/app-estudos/
 

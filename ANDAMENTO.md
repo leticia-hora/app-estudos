@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.7, o "Levar ao Claude" (#42), entrou no app em 19/12, e o ponto de controle do Bloco 3 (#43) espera o teste da Letícia no iPhone
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -25,7 +25,7 @@ Atualizado em 19/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.7, o "Levar ao Cla
 - **Cantinho do Vitor (D45, #95, PR #96, aprovado pelo Vitor em 17/12):** a área do Vitor, em que se entra pelo card "Cantinho do Vitor" em **Estudar**, como por um portal: a paleta muda e as abas somem. É uma biblioteca em pixel art, à noite, com o Nego Nei, preto e branco, dormindo sobre um livro aberto, com a coleira de plaquinha dourada e o nome bordado no pano da mesa; atrás dele, a estante, com uma prateleira por etapa e um livro por marco feito. A trilha de Estruturas de Dados e POO tem quatro etapas, com as referências do roteiro da Letícia e 91 marcos; o cronômetro do cantinho guarda as sessões como volumes; a música é gerada pelo app (lo-fi, Bach, noturno para flauta, bossa, chuva, lareira e ruído marrom). Os dados ficam na loja `cantinho` (banco na versão 4), fora da constância, da árvore e do Progresso. O cantinho é do Vitor: mudanças no Nego Nei, nas músicas ou na trilha entram por PR, como o resto do app.
 - Ponto de controle do Bloco 2 concluído em 10/12: regressão do colega no site no ar e teste da Letícia no iPhone, instalado pelo ícone, que funcionou perfeitamente (issue #24).
 - Formato do pacote fechado (3.1) e pacote da SEM0403 Fundamentos da Mecânica dos Fluidos em `conteudo/eesc/SEM0403/` (D28), completo desde a #38 e revisto com o Hibbeler na #93: os 9 tópicos da ementa em 26 unidades, organizadas em três blocos de prova, 99 questões de N1 a N4 (21 discursivas, calibradas pelo Raio-X), 56 figuras e o `verificacao.py`, que confere no SymPy as fórmulas, os exemplos, as respostas e as resoluções-modelo. Desde a 2.6, a validação de cada PR confere o formato de todo pacote e compila as fórmulas no KaTeX.  A regressão no navegador do fim de cada bloco está em `testes/` (`regressao.mjs` e `varredura.mjs`).
-- **Ponto de controle do Bloco 3 (#43, PR #101, 19/12):** a regressão ganhou os fluxos do estudo ativo (186 verificações, 67 delas do Bloco 3), e a varredura passou a abrir as Revisões, a prática e o caderno cheios. O app inteiro foi comparado com o texto original da Letícia, e o passo a passo do iPhone está na #43. Falta o teste da Letícia no iPhone: a #43 fica aberta até lá.
+- **Ponto de controle do Bloco 3 concluído em 19/12 (#43, PR #101):** a regressão ganhou os fluxos do estudo ativo (186 verificações, 67 delas do Bloco 3), e a varredura passou a abrir as Revisões, a prática e o caderno cheios. O app inteiro foi comparado com o texto original da Letícia. A Letícia testou no iPhone, com o passo a passo da #43, e funcionou. Na mesma data, ela confirmou a opção A da divergência da D04: as questões que o Claude cria no "Mais questões parecidas" ficam na conversa de lá, e o banco do app continua só com questões conferidas no SymPy (D20).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -34,17 +34,16 @@ Atualizado em 19/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.7, o "Levar ao Cla
 ### Letícia (revisa, aprova e decide)
 1. Revisar e aprovar os pull requests do colega: **Files changed → Review changes → Approve**; depois **Squash and merge**. Divergências do plano chegam na seção "Divergências do plano" de cada PR.
 2. Dar ao colega acesso às provas antigas e às listas de cada disciplina, as mesmas pastas do Drive que você mandou ao Claude do Projeto, para o Claude dele fazer o Raio-X das disciplinas novas (D44). O Raio-X das seis disciplinas do semestre seguinte já está nas issues dos pacotes (11/12). As datas de prova, quando saírem, entram só como ordem dos pacotes na #31: nada de data no GitHub.
-3. Em cada ponto de controle (#43, #49 e #62), testar no iPhone e contar como foi na issue. O passo a passo do Bloco 3 está num comentário da #43, e o #99, o #100 e o #101 já entraram no app em 19/12, a seu pedido: faça o teste e conte como foi na #43, que fica aberta até lá. Se o "Levar ao Claude" não aparecer, feche o app e abra de novo.
+3. Em cada ponto de controle (#49 e #62), testar no iPhone e contar como foi na issue. O do Bloco 3 (#43) passou em 19/12. A parte do Dia 2 do roteiro da #43 (passos 13 a 16: as Revisões do dia seguinte, o caderno, "Levar meus dados" e o modo avião) só dá para fazer no dia seguinte ao primeiro teste; se ainda não fez e algo falhar, conte numa issue nova.
 4. A árvore (issue #90) está no ar desde 14/12: abrir **Progresso** no iPhone, no claro e no escuro, tocar em **Como ela cresce** e dizer se prefere outro símbolo (um bichinho, por exemplo): a troca é só no desenho. Se ela não aparecer, fechar o app e abrir de novo, que a versão nova entra.
 5. Confirmar no Moodle o livro que o professor usa quando a issue do pacote pedir (por ora, a SEL0404, #52: o Chapman das aulas ou o Fitzgerald do programa) e contar ao Claude do Projeto quem é o professor da sua turma em cada disciplina do semestre seguinte, porque várias têm duas linhas de provas.
 6. Salvar na pasta "2026-2 · semestre atual" do Drive (Raio-X da Letícia) os PDFs das conversas anteriores do Projeto, que o índice da pasta lista com o link de cada conversa (D42).
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
-9. Decidir a divergência da D04, descrita no PR #101: as questões que o Claude cria no "Mais questões parecidas" ficam na conversa de lá (A, que o app segue até você decidir), entram no app com o selo "não verificada" numa etapa nova do Bloco 5 (B) ou a decisão fica para depois do Bloco 4 (C).
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. Depois do teste da Letícia no iPhone (#43), corrigir o que ela apontar e rodar a regressão e a varredura no site no ar.
+1. Rodar a regressão e a varredura no site no ar, como no fim do Bloco 2. O teste da Letícia no iPhone (#43) passou em 19/12.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -64,6 +63,15 @@ Atualizado em 19/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.7, o "Levar ao Cla
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (ponto de controle do Bloco 3 concluído)
+- Feito: o fechamento do ponto de controle do Bloco 3.
+  - **Teste no iPhone:** a Letícia testou com o passo a passo da #43 e contou que funcionou. A #43 foi fechada, e os critérios de aceite da #42 e da #43 foram marcados.
+  - **D04:** a Letícia escolheu a opção A, que o app já seguia: as questões que o Claude cria ficam na conversa de lá. A confirmação entrou na D20, que já substituía a D04, e o passo 9 dela saiu da lista.
+  - **README:** o "A seguir" ficou sem o teste do ponto de controle.
+  - Este `ANDAMENTO.md`: a fase passa a ser a dos pacotes do semestre seguinte; o passo 3 da Letícia lembra a parte do Dia 2 do roteiro, e o passo 1 do colega fica só com a regressão no site no ar.
+- Decisões: a opção A da D04, da Letícia.
+- Próximo passo: o colega revisa e aprova este PR, roda a regressão e a varredura no site no ar e segue com a SEM0172 (#50).
 
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão do #99, do #100 e do #101)
 - Feito: a revisão e o merge dos três PRs do colega, a pedido da Letícia, procurando inconsistências antes de aprovar.
@@ -279,10 +287,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - A sessão registrada à mão não mostra o resumo, porque não houve uma janela de estudo no app.
   - Esta branch saiu da `fix/pratica-rotas` (#89), que devolve a prática ao app.
 - Próximo passo: a Letícia revisa o #89 (correção da 3.5) e depois este PR. O colega segue com a 3.7 (#42), começando pelo plano curto.
-
-### 11/12/2026 · Colega, com o Claude Code (correção da 3.5)
-- Feito: devolvidas as rotas `#pratica` e `#erros`, a seção "Praticar mais" da aba Revisões, os dois módulos na `CASCA` do `sw.js`, a linha do `pratica.test.mjs` no `testes/LEIAME.md` e a entrada da 3.5 neste registro.
-  - **Por quê:** no PR #87, o "Merge main into feat/pratica" feito no GitHub ficou com a versão da `main` desses arquivos. A verificação passou, porque nada quebrava na importação, mas a prática e o caderno de erros ficaram fora do app depois do merge.
-  - Os 6 arquivos voltaram ao estado conferido na 3.5 (88 verificações no navegador).
-- Decisões: um PR curto só com a correção, para entrar logo; o #88 (3.6) vai por cima dele.
-- Próximo passo: a Letícia aprova e faz o merge deste PR e depois do #88. Nos PRs do colega, ela não usa "Update branch" nem "Resolve conflicts": avisa o colega, que refaz a branch.

@@ -35,7 +35,7 @@ Registro das decisões do projeto, em ordem. Começa no pivô para este reposit�
 ## D20 · 04/12/2026 · Sem IA dentro do app: botão "Copiar prompt"
 - **Decisão:** em vez de chamar uma IA, o app monta a questão, a resposta da Letícia e o contexto num texto para colar no Claude.
 - **Por quê:** um site estático não chama IA sem chave paga, e o repositório não pode ter segredos.
-- **Consequência:** substitui a antiga sub-etapa 3.5 e a D04. Para análises dos dados, a Letícia exporta o JSON e anexa no chat.
+- **Consequência:** substitui a antiga sub-etapa 3.5 e a D04. Para análises dos dados, a Letícia exporta o JSON e anexa no chat. Confirmado pela Letícia em 19/12, no ponto de controle do Bloco 3 (opção A do PR #101): as questões que o Claude cria no "Mais questões parecidas" (3.7) ficam na conversa de lá, e o banco do app continua só com questões conferidas no SymPy.
 
 ## D21 · 04/12/2026 · Revisões de hoje com a escada 1, 3, 7, 14 e 30 dias
 - **Decisão:** cada cartão sobe na escada a cada acerto; um erro volta para 1 dia.
