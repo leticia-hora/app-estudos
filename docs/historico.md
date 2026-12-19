@@ -2,6 +2,28 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.8)
+- Feito: a árvore da constância (issue #90, D39), a pedido da Letícia: algo que ajude no compromisso e na motivação, com um broto que vira árvore e dá frutos conforme a constância, o foco e os acertos.
+  - **`app/features/arvore/crescimento.js`**, só lógica pura:
+    - os dias de estudo (D12, com a meta da época), somados, sem exigir sequência, decidem o estágio: semente, broto (1), muda (3), arvoreta (7), árvore jovem (14), árvore (30), árvore adulta (66) e árvore frondosa (100);
+    - as horas de foco (o tempo do cronômetro) dão folhas, com marcos em 1, 5, 10, 25, 50, 100 e 200 h;
+    - os acertos, no máximo um por questão por dia, dão flores (marcos em 10, 50, 100, 250, 500 e 1000);
+    - cada questão que a escada de revisões já levou ao degrau de 14 dias dá um fruto (marcos em 1, 5, 10, 25, 50 e 100);
+    - os marcos com o dia em que chegaram, o próximo marco de cada eixo, o texto do que falta e os marcos ainda não vistos.
+  - **`app/ui/arvore.js`:** o desenho em SVG, com os oito estágios. As folhas, flores e frutos ficam em posições sorteadas com semente fixa, então ganhar uma folha não move as outras. Só classes `.arv-*` com tokens; rótulo para o leitor de tela.
+  - **`app/features/arvore/tela.js`:** o card no topo de Progresso; a página `#arvore`, com a árvore, os quatro eixos com a barra até o próximo marco, as regras e a história; e a linha "Sua árvore cresceu", em Hoje e na tela "Sessão salva" da 3.6, que some quando a página é aberta.
+  - **`app/features/revisoes/escada.js`:** cada cartão passa a dizer quando chegou pela primeira vez a cada degrau (`alcancou`), para o fruto ficar mesmo depois de um erro.
+  - **Também:** a rota `#arvore` (e na varredura), os três módulos na `CASCA` do `sw.js`, os oito estágios na vitrine `#componentes`, dois pares novos no `contraste.py` (o tronco sobre o card e as folhas sobre a copa), a D39 e a 3.8 no `docs/PLANO.md` e no `docs/DESIGN.md`.
+  - **Testes:** `arvore.test.mjs`, com 42 verificações e contas à mão.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro, com dados sintéticos: a vitrine, Progresso, `#arvore` e a linha em Hoje, sem rolagem lateral e sem erro no console. Num aparelho limpo, uma sessão de 40 min com a meta de 30 mostra "1 dia de estudo: virou broto" na tela "Sessão salva"; a linha continua até abrir `#arvore` e depois some, ali e em Hoje. A validação, o contraste e todos os testes passam. A regressão passou no Chromium a 1280 px (61 verificações), e a varredura, que ganhou a página `#arvore`, achou no Chrome a 360 e a 1280 px só o link "Júpiter Web", que já era permitido. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o R05, a D12, a D21, a D22 e o `docs/DESIGN.md` §1: sem divergências. A árvore nunca murcha, não cobra sequência e não usa confete nem medalhas avulsas.
+- Decisões:
+  - D39.
+  - Nada novo é gravado, além da lista dos marcos já mostrados neste aparelho, que serve só à linha de Hoje.
+  - Na primeira vez num aparelho, os marcos que já existem ficam como vistos, para não chegar uma enxurrada de avisos.
+  - O enquadramento abre conforme a árvore cresce, para ela encher o card desde a semente.
+- Próximo passo: o colega revisa e aprova o PR #91. A Letícia confere no iPhone (passo 4 dela). O colega segue com a 3.7 (#42).
+
 ### 11/12/2026 · Colega, com o Claude Code (3.6)
 - Feito: Bloco 3.6, o resumo de fim de sessão (issue #41).
   - **`app/features/cronometro/resumo.js`**, só lógica pura:
