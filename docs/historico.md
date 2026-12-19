@@ -2,6 +2,13 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 11/12/2026 · Colega, com o Claude Code (correção da 3.5)
+- Feito: devolvidas as rotas `#pratica` e `#erros`, a seção "Praticar mais" da aba Revisões, os dois módulos na `CASCA` do `sw.js`, a linha do `pratica.test.mjs` no `testes/LEIAME.md` e a entrada da 3.5 neste registro.
+  - **Por quê:** no PR #87, o "Merge main into feat/pratica" feito no GitHub ficou com a versão da `main` desses arquivos. A verificação passou, porque nada quebrava na importação, mas a prática e o caderno de erros ficaram fora do app depois do merge.
+  - Os 6 arquivos voltaram ao estado conferido na 3.5 (88 verificações no navegador).
+- Decisões: um PR curto só com a correção, para entrar logo; o #88 (3.6) vai por cima dele.
+- Próximo passo: a Letícia aprova e faz o merge deste PR e depois do #88. Nos PRs do colega, ela não usa "Update branch" nem "Resolve conflicts": avisa o colega, que refaz a branch.
+
 ### 11/12/2026 · Colega, com o Claude Code (3.5)
 - Feito: Bloco 3.5, a prática intercalada e o caderno de erros (issue #40).
   - **`app/features/revisoes/pratica.js`**, só lógica pura:
