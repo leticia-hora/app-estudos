@@ -1,6 +1,7 @@
-// Regressão do ponto de controle do Bloco 2: os fluxos dos testes do Bloco 1 (t12 a t16) adaptados ao app novo,
-// num WebKit com perfil de iPhone e num Chromium de 1280 px. Só dados sintéticos (testes/dados16.mjs), com o
-// relógio da página fixo em 29/11/2026 18:00, para as contas da tela baterem com as contas feitas à mão.
+// Regressão dos pontos de controle: os fluxos dos testes do Bloco 1 (t12 a t16) adaptados ao app novo (Bloco 2) e os
+// do estudo ativo (Bloco 3, função estudo), num WebKit com perfil de iPhone e num Chromium de 1280 px. Só dados
+// sintéticos (testes/dados16.mjs) e o pacote da SEM0403, com o relógio da página fixo, para as contas da tela
+// baterem com as contas feitas à mão.
 // Uso: node testes/regressao.mjs <url_base> <saida>
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -237,7 +238,202 @@ async function fluxos(nome, bt, opcoes) {
   await b.close();
 }
 
+// Bloco 3, num aparelho limpo com o pacote da SEM0403: leitor, Teste-se, "Levar ao Claude", resumo de fim de sessão,
+// árvore, blocos de prova, Revisões no dia seguinte, prática, caderno de erros, cantinho, a ida e volta dos dados e
+// offline. O relógio fica fixo às 10:00 de cada dia, de 1/12 (terça) a 3/12/2026.
+const SEM = new URL('../conteudo/eesc/SEM0403/', import.meta.url), QS = {};  // questão → { ...q, unidade }
+for (const pasta of ['questoes', 'blocos']) for (const f of fs.readdirSync(new URL(pasta, SEM)).filter(f => f.endsWith('.json')))
+  for (const q of JSON.parse(fs.readFileSync(new URL(`${pasta}/${f}`, SEM), 'utf8'))) QS[q.id] = { ...q, unidade: pasta === 'blocos' ? 'bloco-' + f.slice(0, -5) : f.slice(0, -5) };
+const DIA = d => Date.UTC(2026, 11, d, 13, 0, 0);
+const U1 = '#unidade/SEM0403/01-o-que-e-um-fluido';
+
+// cópia sintética do Bloco 3 para a varredura (relógio em T0): duas unidades lidas e três questões respondidas na
+// véspera (uma errada), que vencem hoje nas Revisões e enchem a prática e o caderno
+const ontem = T0 - 24 * 60 * MIN, tent = (questao, acertou, i) => ({ id: `SEM0403:${questao}:${(ontem + i).toString(36)}`, pacote: 'SEM0403', unidade: QS[questao].unidade,
+  questao, nivel: QS[questao].nivel, acertou, resposta: acertou ? QS[questao].resposta : 0, confianca: 2, tempoMs: 30e3, em: ontem + i, origem: 'teste', updatedAt: ontem + i });
+fs.writeFileSync(out + '/sintetico-bloco3.json', JSON.stringify({ app: 'app-estudos', formato: 2, exportadoEm: new Date(T0).toISOString(), dados: {
+  leitura: ['01-o-que-e-um-fluido', '03-pressao-em-repouso'].map(u => ({ id: `SEM0403:${u}`, pacote: 'SEM0403', unidade: u, lidaEm: ontem, updatedAt: ontem })),
+  tentativas: [tent('q01', false, 1), tent('q02', true, 2), tent('q08', true, 3)] } }));
+
+async function estudo(nome, bt, opcoes) {
+  const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + `[${nome} · Bloco 3] ` + m); if (!c) falhas++; };
+  const b = await bt.launch();
+  const novo = async d => {
+    const c = await contexto(b, opcoes);
+    // a área de transferência guarda o que o "Levar ao Claude" copiou (o Safari de verdade fica para o teste no iPhone)
+    await c.ctx.addInitScript(() => { window.__copiado = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => (window.__copiado.push(t), Promise.resolve()) } }); });
+    await c.p.clock.setFixedTime(DIA(d));
+    // a mesma rota de novo recarrega; espera as fórmulas
+    c.abrir = async hash => {
+      if (c.p.url() === base + hash) await c.p.reload(); else await c.ir(hash);
+      await c.p.waitForFunction(() => { const t = document.querySelector('#tela'); return t?.querySelector('h1') && !t.textContent.includes('Carregando') && [...document.querySelectorAll('[data-tex]')].every(e => e.dataset.ok); });
+    };
+    return c;
+  };
+  const { ctx, p, erros, abrir } = await novo(1);
+  const lojas = l => p.evaluate(async l => (await import('./app/core/dados.js')).listar(l), l);
+  const ids = pg => pg.locator('#tela .questao').evaluateAll(fs => fs.map(f => f.dataset.q));
+  async function responder(f, certo) {
+    const q = QS[await f.getAttribute('data-q')];
+    await f.locator('.escolha label').nth(1).click();
+    if (q.tipo === 'discursiva') {
+      await f.locator('button:has-text("Ver a resolução")').click();
+      const crit = f.locator('.questao-modelo .alternativa'), n = await crit.count();
+      for (let i = 0; i < (certo ? n : n - 1); i++) await crit.nth(i).click();
+      await f.locator('button:has-text("Registrar")').click();
+    } else {
+      if (q.tipo === 'escolha') await f.locator('.alternativa').nth(certo ? q.resposta : (q.resposta + 1) % q.alternativas.length).click();
+      else await f.locator('input[inputmode=decimal]').fill(certo ? String(q.resposta.valor).replace('.', ',') : '999999');
+      await f.locator('button:has-text("Conferir")').click();
+    }
+    await f.locator('.retorno[data-res]').waitFor();
+    return q.id;
+  }
+  async function levar(f, pedido) {
+    const det = f.locator('details.levar');
+    if (await det.getAttribute('open') === null) await det.locator('summary').click();
+    await det.locator(`[data-pedido="${pedido}"]`).click();
+    await det.locator('[data-copiado]:not(:empty)').waitFor();
+    return f.page().evaluate(() => window.__copiado.at(-1));
+  }
+  const medir = () => p.evaluate(() => ({ estouro: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    menor: Math.min(...[...document.querySelectorAll('#tela a.botao, #tela a.botao-2, #tela button')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height)) }));
+
+  // 1/12: a disciplina com a Teoria em blocos; Hoje abre antes, para a árvore guardar o ponto de partida (D39)
+  await abrir('#hoje');
+  await abrir('#estudar/SEM0403');
+  const blocos = await p.$$eval('.bloco-prova h3', hs => hs.map(h => h.textContent.trim().split(/\s/)[0]));
+  ok(blocos.join() === 'P1,P2,P3' && await p.locator('.bloco-prova a[href="#resumo/SEM0403/p1"]').count() === 1 && await p.locator('.bloco-prova a[href="#lista/SEM0403/p1"]').count() === 1,
+    'Teoria em três blocos, com o resumo e a lista de cada um: ' + blocos.join());
+
+  // sessão das 10:00 às 10:40: lê a unidade 01, responde três questões, marca um item do "Sei fazer?" e uma da lista
+  await abrir('#cronometro');
+  await p.selectOption('select[name=disciplina]', 'SEM0403'); await p.fill('input[name=conteudo]', 'Tópico 1'); await p.click('form .botao');
+  await p.waitForSelector('[data-relogio]');
+  await p.clock.setFixedTime(DIA(1) + 5 * MIN);
+  await abrir(U1);
+  const q1 = p.locator('.questao[data-q="q01"]');
+  ok(await q1.locator('details.levar').getAttribute('open') === null, 'Levar ao Claude começa recolhido');
+  let t = await levar(q1, 'explicar');
+  ok(t.includes('SEM0403 · Fundamentos da Mecânica dos Fluidos') && t.includes('Ainda não respondi.') && !t.includes('Resposta certa') && t.includes('não me dê a resposta final'), 'Levar ao Claude antes de conferir: sem a resposta');
+  await responder(q1, false); await responder(p.locator('.questao[data-q="q02"]'), true); await responder(p.locator('.questao[data-q="q03"]'), true);
+  t = await levar(q1, 'raciocinio');
+  ok(/Minha resposta: [a-e]\) /.test(t) && t.includes('Resposta certa:') && t.includes('Resolução do app:') && t.includes('Meu raciocínio'), 'Levar ao Claude depois de conferir: a minha, a certa e a resolução');
+  await p.click('[data-lida]'); await p.waitForFunction(u => location.hash !== u, U1);
+  ok(p.url().endsWith('#unidade/SEM0403/26-viscosidade-em-folgas-finas'), '"Marquei como lida" abre a unidade seguinte do tópico 1: ' + p.url().split('#')[1]);
+  await abrir('#resumo/SEM0403/p1');
+  const secoes = await p.$$eval('#tela h2', hs => hs.map(h => h.textContent.trim()));
+  ok(['O que cai na prova', 'Conceitos-chave', 'Fórmulas', 'Armadilhas', 'Sei fazer?'].every((s, i) => secoes[i]?.startsWith(s)), 'resumo da P1 com as cinco seções: ' + secoes.join(' · '));
+  const antes = await texto(p, '[data-contagem]');
+  await p.locator('label.marcar').first().click(); await p.waitForFunction(a => document.querySelector('[data-contagem]').textContent.replace(/\s+/g, ' ').trim() !== a, antes);
+  const contagem = await texto(p, '[data-contagem]');
+  await abrir('#lista/SEM0403/p1');
+  const lista = await ids(p);
+  ok(lista.length === 6 && lista.every(q => ['N3', 'N4'].includes(QS[q].nivel)), 'lista da P1: 6 questões N3 e N4 (' + lista.join(',') + ')');
+  const daLista = await responder(p.locator('#tela .questao').first(), false);
+  await p.clock.setFixedTime(DIA(1) + 40 * MIN);
+  await abrir('#cronometro'); await p.click('[data-acao=encerrar]'); await p.waitForSelector('text=Encerrar sessão');
+  await p.check('input[name=foco][value="4"]', { force: true }); await p.click('form .botao');
+  await p.waitForSelector('.resumo');
+  const linhas = await p.locator('.resumo p').allInnerTexts();
+  ok(linhas[0]?.startsWith('40 min de') && linhas[1] === 'Você leu 1 unidade e respondeu 4 questões, 2 certas.' && linhas[2] === 'Próxima revisão: amanhã (qua, 2 de dez).', 'resumo de fim de sessão: ' + linhas.join(' | '));
+  ok(await p.locator('#tela a.linha[href="#arvore"]').count() === 1, '"Sua árvore cresceu" na sessão salva (o primeiro dia de estudo)');
+  let m = await medir();
+  ok(m.estouro <= 0 && m.menor >= 44, `sessão salva: sem rolagem lateral (${m.estouro}), alvos ≥ ${Math.round(m.menor)} px`);
+  const [ts1, ls1] = [await lojas('tentativas'), await lojas('leitura')];
+  ok(ts1.length === 4 && ls1.length === 1 && ts1.find(x => x.questao === daLista)?.origem === 'lista' && ts1.filter(x => x.origem === 'teste').length === 3,
+    `gravou ${ts1.length} tentativas (3 do Teste-se e 1 da lista, ${daLista}) e ${ls1.length} leitura`);
+  await abrir('#resumo/SEM0403/p1');
+  ok(await p.locator('label.marcar input').first().isChecked() && await texto(p, '[data-contagem]') === contagem, '"Sei fazer?" volta marcado: ' + contagem);
+  await abrir('#hoje');
+  ok((await texto(p, '.continuar-titulo')).startsWith('Viscosidade em folgas finas') && (await texto(p, '.continuar-meta')).startsWith('Unidade 2 de 3'), 'Hoje continua pela unidade seguinte: ' + await texto(p, '.continuar-titulo') + ' · ' + await texto(p, '.continuar-meta'));
+  await abrir('#progresso');
+  ok(await texto(p, '.arvore .arvore-nome') === 'Broto', 'árvore em Progresso: ' + await texto(p, '.arvore .arvore-nome'));
+
+  // 2/12: as Revisões vencem; a q01 errada de novo, as outras certas
+  await p.clock.setFixedTime(DIA(2));
+  await abrir('#hoje');
+  ok(await texto(p, 'a.linha[href="#revisoes"] .linha-sub') === '4 questões, de 1 disciplina', 'Hoje: Revisões de hoje · ' + await texto(p, 'a.linha[href="#revisoes"] .linha-sub'));
+  ok(await p.locator('a.linha[href="#arvore"]').count() === 1, 'Hoje: "Sua árvore cresceu" até abrir a árvore');
+  await abrir('#arvore');
+  ok(await texto(p, '.arvore-grande .arvore-nome') === 'Broto' && await p.locator('.eixo').count() === 4, 'página da árvore: Broto, com os quatro eixos');
+  await abrir('#hoje');
+  ok(await p.locator('a.linha[href="#arvore"]').count() === 0, 'a linha da árvore some depois de abrir a página');
+  await abrir('#revisoes');
+  const fila = await ids(p);
+  ok(fila.length === 4 && ['q01', 'q02', 'q03', daLista].every(q => fila.includes(q)), 'Revisões: ' + fila.join(','));
+  for (const q of fila) await responder(p.locator(`#tela .questao[data-q="${q}"]`), q !== 'q01');
+  await p.waitForFunction(() => [...document.querySelectorAll('#tela .questao .retorno')].every(r => /Próxima revisão/.test(r.innerText)));
+  const prox = await p.$$eval('#tela .questao', fs => fs.map(f => f.dataset.q + ' ' + f.querySelector('.retorno').innerText.match(/Próxima revisão: ([^.\n]+)/)[1]));
+  ok(prox.every(x => x.startsWith('q01 ') ? x.includes(' amanhã') : x.includes(' em 3 dias')), 'escada: ' + prox.join(' | '));
+  await abrir('#pratica');
+  const pr = await ids(p);
+  ok(pr.length > 0 && pr.length <= 6 && pr.every((q, i) => i === 0 || QS[q].unidade !== QS[pr[i - 1]].unidade), 'prática intercalada: ' + pr.join(','));
+  await abrir('#erros');
+  const visiveis = () => p.locator('.erro').evaluateAll(ds => ds.filter(d => !d.parentElement.hidden).length);
+  ok(await visiveis() === 1, 'caderno: 1 pendente (a q01)');
+  await p.locator('[data-pendentes]').uncheck();
+  ok(await visiveis() === 2 && await p.locator('.erro[data-corrigida]').count() === 1, 'caderno sem o filtro: 2, uma corrigida');
+  const e = p.locator('.erro:not([data-corrigida])');
+  await e.locator('summary.linha').click();
+  t = await levar(e, 'raciocinio');
+  ok(/Minha resposta: [a-e]\) /.test(t) && t.includes('Resposta certa:'), 'Levar ao Claude no caderno, com a última resposta errada');
+
+  // o cantinho é um portal: troca a paleta, esconde as abas e não mexe na constância
+  await abrir('#progresso');
+  const anel = await texto(p, '.semana .anel-valor');
+  await abrir('#estudar'); await p.click('a.portal'); await p.waitForFunction(() => document.body.dataset.mundo === 'vitor');
+  ok(!(await p.isVisible('#abas')), 'cantinho: o portal esconde as abas');
+  await p.click('[aria-label="Sair do cantinho"]'); await p.waitForFunction(() => location.hash === '#estudar' && !document.body.dataset.mundo);
+  await abrir('#progresso');
+  ok(await p.isVisible('#abas') && await texto(p, '.semana .anel-valor') === anel, 'saindo do cantinho, as abas voltam e a semana fica igual: ' + anel);
+
+  // levar os dados e trazer num aparelho limpo, em 3/12: a mesma fila, a leitura, o "Sei fazer?" e a árvore
+  await abrir('#dados');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-levar]')]);
+  const arq = `${out}/copia-bloco3-${nome}.json`; await dl.saveAs(arq);
+  const c = JSON.parse(fs.readFileSync(arq, 'utf8')).dados;
+  ok(c.leitura.length === 1 && c.tentativas.length === 8 && c.checklist.length === 1 && Array.isArray(c.cantinho) && c.sessoes.length === 1,
+    `cópia: ${c.leitura.length} leitura, ${c.tentativas.length} tentativas, ${c.checklist.length} item do "Sei fazer?", ${c.sessoes.length} sessão, cantinho ${Array.isArray(c.cantinho) ? 'junto' : 'faltando'}`);
+  await p.clock.setFixedTime(DIA(3));
+  await abrir('#revisoes');
+  const filaAqui = await ids(p);
+  const limpo = await novo(3);
+  const { status } = await importar(limpo.p, limpo.ir, arq);
+  ok(status.startsWith('Pronto:'), 'aparelho limpo: ' + status);
+  await limpo.abrir('#revisoes');
+  const filaLa = await ids(limpo.p);
+  ok(filaAqui.join() === 'q01' && filaLa.join() === filaAqui.join(), `3/12: a mesma fila nos dois aparelhos (${filaAqui.join()} | ${filaLa.join()})`);
+  await limpo.abrir('#resumo/SEM0403/p1');
+  ok(await limpo.p.locator('label.marcar input').first().isChecked(), 'aparelho limpo: o "Sei fazer?" chega marcado');
+  await limpo.abrir('#hoje');
+  ok((await texto(limpo.p, '.continuar-titulo')).startsWith('Viscosidade em folgas finas'), 'aparelho limpo: Hoje continua pela unidade seguinte');
+  await limpo.abrir('#progresso');
+  ok(await texto(limpo.p, '.arvore .arvore-nome') === 'Broto', 'aparelho limpo: a mesma árvore');
+  erros.push(...limpo.erros); await limpo.ctx.close();
+
+  // offline: as telas do Bloco 3 abrem depois da primeira visita (precisa do service worker)
+  const sw = await p.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'sem'; await navigator.serviceWorker.ready; return navigator.serviceWorker.controller ? 'controla' : 'registrado'; });
+  if (sw !== 'sem') {
+    const antes = erros.length;
+    await ctx.setOffline(true);
+    try {
+      await p.reload();
+      const telas = ['#revisoes', '#pratica', '#erros', '#arvore', '#resumo/SEM0403/p1', '#lista/SEM0403/p1', '#unidade/SEM0403/26-viscosidade-em-folgas-finas', U1];
+      for (const h of telas) await abrir(h);
+      ok(await p.locator('.questao[data-q="q01"]').count() === 1, `offline (${sw}): ${telas.length} telas do Bloco 3 abrem`);
+    } catch (x) { console.log(`⚠️  [${nome}] offline do Bloco 3 não conferido aqui (${x.message.slice(0, 80)})`); }
+    await ctx.setOffline(false); await p.waitForTimeout(500);
+    // o WebKit do Playwright às vezes não recarrega offline: o erro dessa tentativa não é do app
+    for (let i = erros.length - 1; i >= antes; i--) if (erros[i].includes('WebKit encountered an internal error')) erros.splice(i, 1);
+  } else console.log(`⚠️  [${nome}] este navegador não tem service worker; offline não conferido aqui`);
+  ok(!erros.length, 'sem erros no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await b.close();
+}
+
 await fluxos('webkit-iphone', webkit, { ...devices['iPhone 13'] });
+await estudo('webkit-iphone', webkit, { ...devices['iPhone 13'] });
 await fluxos('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
+await estudo('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
 console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo');
 process.exitCode = falhas ? 1 : 0;
