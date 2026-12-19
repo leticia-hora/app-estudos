@@ -1,5 +1,6 @@
 /* tela.js — Progresso: a árvore da constância (3.8), a semana e o mês de estudo, sem punição (D12, D22), o desempenho
-   nas questões (4.2), os resumos do dia, da semana e do mês (4.3), a meta diária e as sessões recentes */
+   nas questões (4.2), os resumos do dia, da semana e do mês (4.3), o tempo de foco ideal (4.5), a meta diária e as sessões
+   recentes */
 import { H, plural, dur, hora, dataCurta, diaKey, deDia, esperar } from "../../core/util.js";
 import { ler, gravar, listar } from "../../core/dados.js";
 import { semana, mes, metaDoDia, novaMeta } from "../../core/calc.js";
@@ -8,6 +9,8 @@ import { dadosDoEstudo } from "../cronometro/tela.js";
 import { cartaoArvore, medidasDe } from "../arvore/tela.js";
 import { painel, resumoGeral } from "../desempenho/desempenho.js";
 import { intervalo, resumo } from "../desempenho/resumos.js";
+import { focoIdeal } from "../desempenho/foco.js";
+import { fraseFoco } from "../desempenho/foco-tela.js";
 
 const NOMES = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 const fMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
@@ -41,6 +44,8 @@ export async function montarProgresso(tela) {
     <a class="linha" href="#desempenho"><span class="linha-texto"><span class="linha-titulo">Desempenho nas questões</span><span class="linha-sub">${resumoGeral(painel(x.tentativas).geral)}</span></span></a>
     <h2>Resumos</h2>
     <a class="linha" href="#resumos"><span class="linha-texto"><span class="linha-titulo">Resumo do dia, da semana e do mês</span><span class="linha-sub">Esta semana: ${dur(r.seg)}, ${plural(r.sessoes, "sessão", "sessões")} e ${plural(r.questoes.n, "questão", "questões")}</span></span></a>
+    <h2>Foco</h2>
+    <a class="linha" href="#foco"><span class="linha-texto"><span class="linha-titulo">Seu tempo de foco ideal</span><span class="linha-sub">${fraseFoco(focoIdeal(x.sessoes, x.tentativas))}</span></span></a>
     <h2>Meta diária</h2>
     <form novalidate>
       <label class="campo">Minutos por dia<input name="min" type="number" inputmode="numeric" min="5" max="600" step="5" value="${meta}"></label>

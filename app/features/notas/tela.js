@@ -27,7 +27,7 @@ const cardSituacao = (avaliacoes, meta) => {
   const s = situacao(avaliacoes, meta), f = frases(s, meta);
   if (!f) return H`<p>Cadastre as avaliações da disciplina, com o peso de cada uma, como estão no programa. A média e a nota que falta para a meta aparecem aqui.</p>`;
   const media = s.final ?? s.parcial;
-  return H`${media !== null && H`<p class="notas-rotulo">${s.final !== null ? "Média final" : "Média parcial"}</p><p class="notas-media">${mostrarMedia(media)}</p>`}
+  return H`${media !== null && H`<p class="rotulo-numero">${s.final !== null ? "Média final" : "Média parcial"}</p><p class="numero-grande">${mostrarMedia(media)}</p>`}
     <p>${f.texto}</p>
     <p class="nota">${s.feitas.length} de ${plural(s.feitas.length + s.faltam.length, "avaliação", "avaliações")} com nota · meta ${numero(meta)}</p>`;
 };
