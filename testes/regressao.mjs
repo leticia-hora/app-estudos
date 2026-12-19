@@ -368,6 +368,7 @@ async function estudo(nome, bt, opcoes) {
   const prox = await p.$$eval('#tela .questao', fs => fs.map(f => f.dataset.q + ' ' + f.querySelector('.retorno').innerText.match(/Próxima revisão: ([^.\n]+)/)[1]));
   ok(prox.every(x => x.startsWith('q01 ') ? x.includes(' amanhã') : x.includes(' em 3 dias')), 'escada: ' + prox.join(' | '));
   await abrir('#pratica');
+  await p.waitForSelector('#tela .questao');  // as questões entram depois do título, quando os arquivos delas chegam
   const pr = await ids(p);
   // a mesma unidade em seguida só é aceita quando não há como evitar: com a unidade mais frequente aparecendo n vezes
   // entre as 6, sobram pelo menos n − (6 − n) − 1 repetições forçadas (a questão sorteada da lista muda as unidades)
