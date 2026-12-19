@@ -90,6 +90,14 @@ def conferir_pacote(pasta, area):
             elif not _texto(pl.get("nenhuma")):
                 err("pacote.json: 'playlist.nenhuma' tem de dizer o motivo")
 
+    # projeto aplicado (5.2, D31): 'titulo' e 'descricao'; obrigatório nas disciplinas de Aeronáutica, que dão certificado
+    projeto = info.get("projeto")
+    if projeto is None:
+        if area == "aeronautica":
+            err("pacote.json: falta 'projeto', o projeto aplicado da disciplina (D31)")
+    elif not isinstance(projeto, dict) or not _texto(projeto.get("titulo")) or not _texto(projeto.get("descricao")):
+        err("pacote.json: 'projeto' precisa de 'titulo' e 'descricao'")
+
     # blocos: cada tópico em um bloco só; a lista de unidades de cada bloco serve ao "Sei fazer?" do resumo
     blocos = info.get("blocos")
     bloco_ids, unidades_do_bloco, usados = [], {}, {}
