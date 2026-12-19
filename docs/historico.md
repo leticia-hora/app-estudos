@@ -2,6 +2,32 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 11/12/2026 · Colega, com o Claude Code (3.6)
+- Feito: Bloco 3.6, o resumo de fim de sessão (issue #41).
+  - **`app/features/cronometro/resumo.js`**, só lógica pura:
+    - `resumo` conta o que aconteceu entre Começar e Encerrar: as unidades marcadas como lidas e as tentativas, com os acertos, de qualquer pacote;
+    - junta o total do dia e a meta (`total` e `metaDoDia`, do `calc.js`) e as revisões (as vencidas hoje ou a próxima data, pela escada da 3.4);
+    - `linhas` escreve as até três frases do card, só as que têm o que dizer.
+  - **Cronômetro:** depois de "Salvar sessão", a tela "Sessão salva" mostra o card, com "Ir para Hoje" (ou "Ver as Revisões", quando há revisão vencida) e "Nova sessão". Antes, voltava para a tela de começar com um aviso de uma linha.
+    - Com a meta ainda não cumprida, o card diz quanto falta.
+    - Sem nenhum acerto, diz que as questões voltam amanhã nas Revisões.
+  - O `quando` ("amanhã (sáb, 12 de dez)") passou da tela das Revisões para a `escada.js`, para as duas telas usarem a mesma frase.
+  - Exemplo na vitrine `#componentes`. A regressão passou a conferir o card no lugar do aviso antigo.
+  - **Testes:** `resumo.test.mjs` (12 casos).
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, com o relógio da página fixo, em 68 verificações:
+    - uma sessão só com o tempo, que fica com uma linha;
+    - uma sessão com a leitura da unidade 01 da SEM0403 e 3 questões, uma errada, em que os números batem com os registros;
+    - no dia seguinte, as 3 questões vencidas, com o link e "Ver as Revisões";
+    - o foco no título, alvos de 44 px, nenhuma rolagem lateral e o cronômetro offline.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R05, R10, D22, D27 e o `docs/DESIGN.md` §5 e §6: sem divergências.
+- Decisões:
+  - O resumo conta o que foi feito durante a sessão em qualquer disciplina, e não só na disciplina escolhida no cronômetro.
+  - A sessão registrada à mão não mostra o resumo, porque não houve uma janela de estudo no app.
+  - Esta branch saiu da `fix/pratica-rotas` (#89), que devolve a prática ao app.
+- Próximo passo: a Letícia revisa o #89 (correção da 3.5) e depois este PR. O colega segue com a 3.7 (#42), começando pelo plano curto.
+
 ### 11/12/2026 · Colega, com o Claude Code (correção da 3.5)
 - Feito: devolvidas as rotas `#pratica` e `#erros`, a seção "Praticar mais" da aba Revisões, os dois módulos na `CASCA` do `sw.js`, a linha do `pratica.test.mjs` no `testes/LEIAME.md` e a entrada da 3.5 neste registro.
   - **Por quê:** no PR #87, o "Merge main into feat/pratica" feito no GitHub ficou com a versão da `main` desses arquivos. A verificação passou, porque nada quebrava na importação, mas a prática e o caderno de erros ficaram fora do app depois do merge.

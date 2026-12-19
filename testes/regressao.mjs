@@ -302,6 +302,7 @@ async function estudo(nome, bt, opcoes) {
   // 1/12: a disciplina com a Teoria em blocos; Hoje abre antes, para a árvore guardar o ponto de partida (D39)
   await abrir('#hoje');
   await abrir('#estudar/SEM0403');
+  await p.waitForSelector('.bloco-prova h3');  // a Teoria chega depois do título; no site no ar, a rede demora mais
   const blocos = await p.$$eval('.bloco-prova h3', hs => hs.map(h => h.textContent.trim().split(/\s/)[0]));
   ok(blocos.join() === 'P1,P2,P3' && await p.locator('.bloco-prova a[href="#resumo/SEM0403/p1"]').count() === 1 && await p.locator('.bloco-prova a[href="#lista/SEM0403/p1"]').count() === 1,
     'Teoria em três blocos, com o resumo e a lista de cada um: ' + blocos.join());
@@ -368,7 +369,12 @@ async function estudo(nome, bt, opcoes) {
   ok(prox.every(x => x.startsWith('q01 ') ? x.includes(' amanhã') : x.includes(' em 3 dias')), 'escada: ' + prox.join(' | '));
   await abrir('#pratica');
   const pr = await ids(p);
-  ok(pr.length > 0 && pr.length <= 6 && pr.every((q, i) => i === 0 || QS[q].unidade !== QS[pr[i - 1]].unidade), 'prática intercalada: ' + pr.join(','));
+  // a mesma unidade em seguida só é aceita quando não há como evitar: com a unidade mais frequente aparecendo n vezes
+  // entre as 6, sobram pelo menos n − (6 − n) − 1 repetições forçadas (a questão sorteada da lista muda as unidades)
+  const porUnidade = pr.reduce((c, q) => ({ ...c, [QS[q].unidade]: (c[QS[q].unidade] ?? 0) + 1 }), {});
+  const nMax = Math.max(...Object.values(porUnidade)), forcadas = Math.max(0, nMax - (pr.length - nMax) - 1);
+  const repetidas = pr.filter((q, i) => i > 0 && QS[q].unidade === QS[pr[i - 1]].unidade).length;
+  ok(pr.length > 0 && pr.length <= 6 && repetidas <= forcadas, `prática intercalada: ${pr.join(',')} (${repetidas} repetição, ${forcadas} inevitável)`);
   await abrir('#erros');
   const visiveis = () => p.locator('.erro').evaluateAll(ds => ds.filter(d => !d.parentElement.hidden).length);
   ok(await visiveis() === 1, 'caderno: 1 pendente (a q01)');
