@@ -140,6 +140,13 @@ export function vitrine(tela) {
       <li><details class="avaliacao" open><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P1</span><span class="linha-sub">peso 3</span></span><span class="nota-valor">4,0</span></summary><div class="avaliacao-corpo"><label class="campo">Nota<input inputmode="decimal" value="4"></label><button type="button" class="botao-2">Salvar P1</button></div></details></li>
       <li><details class="avaliacao"><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P3</span><span class="linha-sub">peso 4</span></span><span class="linha-dir">sem nota</span></summary><div class="avaliacao-corpo"><p class="nota">A nota entra quando sair.</p></div></details></li>
     </ul>
+    <h2>Estudo × nota (4.4)</h2>
+    <section class="card"><table class="tabela">
+      <caption class="oculto">O estudo antes de cada avaliação e a nota</caption>
+      <thead><tr><th scope="col">Avaliação</th><th scope="col">Estudo</th><th scope="col">Acerto</th><th scope="col">Nota</th></tr></thead>
+      <tbody><tr><th scope="row">P1<small>10/04</small></th><td>6 h 20<small>9 dias</small></td><td>72%<small>40 respostas</small></td><td>7,5</td></tr>
+        <tr><th scope="row">P2<small>20/05</small></th><td>2 h<small>3 dias</small></td><td>—<small>0 respostas</small></td><td>—</td></tr></tbody>
+    </table><p class="nota">Os números ficam lado a lado, mas não provam que um causou o outro.</p></section>
     <h2>Desempenho (4.2)</h2>
     <section class="card desempenho" data-area="eesc">
       <ul class="eixos">

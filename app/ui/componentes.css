@@ -303,6 +303,15 @@ summary.linha::-webkit-details-marker { display: none; }
 .desempenho .linha:hover { background: var(--cor-superficie-2); }
 .tendencia[data-sentido="sobe"] { color: var(--cor-sucesso); }
 .tendencia[data-sentido="cai"] { color: var(--cor-atencao); }
+/* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
+.tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }
+.tabela tr > :first-child { padding-inline-start: 0; text-align: start; }
+.tabela tr > :last-child { padding-inline-end: 0; }
+.tabela tbody td:last-child { font-family: var(--fonte-titulo); font-size: var(--titulo-sm); }
+.tabela thead th { color: var(--cor-texto-2); font-family: var(--fonte-texto); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.tabela tbody th { font-weight: var(--peso-medio); }
+.tabela small { display: block; color: var(--cor-texto-2); font-family: var(--fonte-texto); font-size: var(--texto-xs); font-weight: var(--peso-normal); }
 /* Resumos (4.3): a escolha do período, o topo com as setas, os números e os gráficos em SVG, só com classes e tokens */
 .periodos { display: flex; gap: var(--esp-1); padding: var(--esp-1); border-radius: var(--raio-pilula); background: var(--cor-superficie-2); }
 .periodos a { flex: 1; display: grid; place-items: center; min-height: var(--alvo-min); border-radius: var(--raio-pilula); color: var(--cor-texto); font-weight: var(--peso-medio); text-decoration: none; }
