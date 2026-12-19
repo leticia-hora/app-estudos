@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou: a 4.1 (notas e média) está no PR #105, a 4.2 (desempenho nas questões) no #106 e a 4.3 (resumos) no #107
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou: a 4.1 (notas e média) está no PR #105, a 4.2 (desempenho nas questões) no #106, a 4.3 (resumos) no #107 e a 4.4 (estudo × nota) no #108
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -30,6 +30,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Notas e média (4.1, #44, PR #105, aguardando revisão):** na página de cada disciplina, a linha "Notas e média" abre `#notas/<CÓDIGO>`: as avaliações (provas, listas e trabalhos), com o peso, a data e a nota; a média parcial, ponderada pelos pesos; e a nota necessária nas que faltam para chegar à meta, que a pessoa escolhe (padrão 5,0, a média de aprovação). Quando a meta já não dá para alcançar, a frase diz até onde a média chega, sem culpa. As avaliações ficam na loja `notas` (banco na versão 6), que vai junto em "Levar meus dados"; a meta fica no registro da disciplina.
 - **Desempenho nas questões (4.2, #45, PR #106, aguardando revisão):** em **Progresso**, a linha "Desempenho nas questões" abre `#desempenho`: o acerto geral, por nível (N1 a N4) e por disciplina, com os conteúdos de cada uma (os tópicos do pacote e as listas dos blocos), a partir de todas as respostas da loja `tentativas`. A tendência compara as últimas respostas com as anteriores (a partir de 8) e vem escrita, com a seta. Cada disciplina leva ao caderno de erros dela (`#erros/<CÓDIGO>`). Nada novo é gravado.
 - **Resumos do dia, da semana e do mês (4.3, #46, PR #107, aguardando revisão):** em **Progresso**, a linha "Resumo do dia, da semana e do mês" abre `#resumos`, com a escolha do período e as setas para o anterior e o seguinte. Cada período traz o tempo, as sessões, os dias de estudo, as questões com os acertos, as revisões, o tempo por disciplina e os conteúdos (as unidades lidas ou respondidas, com o link). Na semana, as barras de cada dia com a meta tracejada; no mês, o mapa de calor, os dois em SVG próprio, só com tokens (`app/ui/graficos.js`). Dia sem estudo é neutro (D22). Nada novo é gravado.
+- **Estudo × nota (4.4, #47, PR #108, aguardando revisão):** na página de notas de cada disciplina, a tabela "Estudo antes de cada avaliação": para cada avaliação com data, o tempo de estudo da disciplina (com os dias), o acerto nas questões e a nota, lado a lado. O estudo de cada avaliação vai do dia seguinte à anterior até a véspera; o dia da prova não entra. O texto abaixo diz que os números não provam causa e efeito.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -45,14 +46,14 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
-10. A 4.1 (notas e média), a 4.2 (desempenho nas questões) e a 4.3 (resumos) estão nos PRs #105, #106 e #107, empilhados sobre o #104: aprove na ordem #104, #105, #106 e #107. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; e em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+10. A 4.1 (notas e média), a 4.2 (desempenho nas questões), a 4.3 (resumos) e a 4.4 (estudo × nota) estão nos PRs #105 a #108, empilhados sobre o #104: aprove na ordem #104, #105, #106, #107 e #108. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; e em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #50 SEM0172 (em andamento: a P1 está no PR #103, em rascunho; faltam a P2, a P3 e a Parte extra) · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
 
 **Bloco 4 · Desempenho e notas**
-2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
+2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota (PR #108, aguardando revisão) · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos.
@@ -66,6 +67,24 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
+- Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
+  - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
+  - **Tela:** na página de notas, a seção "Estudo antes de cada avaliação", com uma tabela de verdade (a avaliação com a data, o estudo com os dias, o acerto com as respostas e a nota), que acompanha a edição das avaliações. O texto abaixo explica a janela e diz que os números ficam lado a lado para perceber padrões, mas não provam que um causou o outro. Sem avaliação com data, um convite para dar a data.
+  - **Também:** a tabela no `componentes.css`, o módulo na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README.
+  - **Testes:** `estudo-nota.test.mjs` (8 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 46 verificações, com o relógio fixo em 19/12, 6 sessões, 6 respostas e 4 avaliações sintéticas (P1 em 10/12: 3 h em 3 dias e 50% em 2 respostas; P2 e Trabalho em 18/12: 2 h em 1 dia e 50% em 4 respostas; P3 em 20/01, ainda sem estudo):
+    - a tabela vazia e cheia, a legenda e os cabeçalhos com `scope`, o texto sem causa e efeito e a tabela que muda quando a P3 ganha nota;
+    - nenhuma rolagem lateral, a tabela dentro do card e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 21 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 264 combinações, achou só o link "Júpiter Web", que já era permitido; numa rodada, a primeira tela teve um erro de conexão com o servidor local, que não se repetiu na rodada seguinte.
+  - Comparado com R12, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A tabela fica na página de notas de cada disciplina, junto das avaliações.
+  - O dia da prova não entra no estudo dela nem no da seguinte.
+  - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
 
 ### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
 - Feito: Bloco 4.3, os resumos de cada período (issue #46).
@@ -289,31 +308,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - A playlist das aulas ficou na #55 (5.1, vídeos).
   - Esta branch saiu da `feat/blocos-de-prova` (#97). Depois do merge do #97 (squash, em 18/12), foi refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
 - Próximo passo: o Vitor aprovou o #97 e este PR em 18/12, e o Claude do Projeto fez o merge dos dois, a pedido da Letícia. A Letícia confere no iPhone e decide as quatro escolhas do PR #98 (passo 8 dela). O colega segue com a 3.7 (#42).
-
-### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
-- Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
-  - **Formato** (`conteudo/LEIAME.md`): `blocos` no `pacote.json` (`id`, `titulo`, `nome` e os números dos `topicos`); o resumo em `blocos/<id>.md`, com as seções "O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas" e "Sei fazer?", nesta ordem, e os itens `- [<unidade>] texto`; as questões só do bloco em `blocos/<id>.json`; e o campo `figura` (`arquivo` e `descricao`) em qualquer questão.
-  - **`app/features/blocos/blocos.js`**, só lógica pura: os blocos do pacote, o bloco de cada unidade, o resumo em seções e os itens do "Sei fazer?" (com uma chave estável, FNV-1a do texto), a marca na loja `checklist`, as candidatas da lista e a seção do bloco na Teoria. As questões só do bloco gravam a unidade `bloco-<id>` e aparecem como "Lista da P1" nas Revisões, na prática e no caderno.
-  - **`app/features/blocos/tela.js`:** `#resumo/<CÓDIGO>/<bloco>` e `#lista/<CÓDIGO>/<bloco>`. A lista usa a `sessao` da 3.5 (primeiro as erradas da última vez, sem a mesma unidade em seguida), 6 de cada vez, com origem `"lista"`.
-  - **Também:**
-    - a Teoria agrupada por bloco e o card "Fim da P1" no leitor (`leitor/tela.js`);
-    - o `pastaPacote` passou para `leitor/pacote.js`, e o desenho das figuras, para `leitor/figuras.js`, que as questões também usam;
-    - o `baixarPacote` baixa os resumos, as questões dos blocos e as figuras das questões, para abrir offline;
-    - a loja `checklist` (banco na versão 5) no backup;
-    - os três módulos na `CASCA` do `sw.js`; um par novo no `contraste.py` (122 combinações);
-    - exemplos na vitrine `#componentes`; o `docs/DESIGN.md` §5.
-  - **Validação** (`ferramentas/pacote.py`): os blocos (todo tópico em um bloco só), o resumo (as cinco seções na ordem, as figuras e os itens apontando para unidades do bloco), as questões só do bloco e as figuras das questões. O `validar_teste.py` passou de 27 para 40 erros barrados e confere também o pacote sem blocos.
-  - **Testes:** `blocos.test.mjs` (16 verificações); a loja nova no `backup.test.mjs`; o `pacotes.test.mjs` compila também as fórmulas dos blocos.
-  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px, com um pacote sintético (a SEM0403 com blocos só na resposta do servidor):
-    - a Teoria em três blocos com os links;
-    - o resumo com as cinco seções, as fórmulas e a figura;
-    - o "Sei fazer?" marcando, voltando marcado e desmarcando;
-    - a lista com 10 questões, a do bloco com figura, a resposta gravada como `bloco-p1` com origem `lista` e "Mais 4";
-    - o "Fim da P1" na última unidade da P1;
-    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console.
-  - Comparado com a D21, a D22, a D27, a D41, a D43 e o `docs/DESIGN.md`: sem divergências.
-- Decisões:
-  - O resumo é um arquivo por bloco, `blocos/<id>.md`, com as seções fixas, para o colega escrever no mesmo Markdown das unidades e a validação conferir a ordem.
-  - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
-  - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
-- Próximo passo: o Vitor aprovou este PR em 18/12, e o merge entrou junto com o da #93.
