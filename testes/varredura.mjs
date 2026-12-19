@@ -9,7 +9,8 @@ const { webkit, chromium, devices } = await import('playwright-core').catch(() =
   ?? process.env.APPDATA + '/npm/node_modules/@playwright/cli/node_modules/playwright-core/index.mjs')));
 const [base, out, so] = process.argv.slice(2);  // so: uma largura só (wk360, wk390, wk430 ou cr1280)
 fs.mkdirSync(out + '/telas', { recursive: true });
-const arqV05 = out + '/sintetico-v05.json';  // gerado pelo regressao.mjs
+// gerados pelo regressao.mjs: a v0.5 sintética e a cópia do Bloco 3 (leituras e tentativas que vencem hoje)
+const arqV05 = out + '/sintetico-v05.json', arqB3 = out + '/sintetico-bloco3.json';
 
 const ativa = { id: 'a1', disciplina: 'SEM0169', conteudo: 'Torção em eixos', inicio: T0 - 25 * 60e3, pausas: [{ i: T0 - 15 * 60e3, f: T0 - 10 * 60e3 }], interrupcoes: 2 };
 const rotas = [
@@ -50,9 +51,11 @@ for (const [alvo, bt, opcoes] of alvos.filter(a => !so || a[0] === so)) {
     p.on('pageerror', e => erros.push('pageerror: ' + e));
     p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
     await p.clock.setFixedTime(T0);
-    await p.goto(base + '#dados');
-    await p.setInputFiles('#d-arquivo', arqV05); await p.click('[data-trazer]');
-    await p.waitForFunction(() => document.querySelector('[data-status]').textContent.startsWith('Pronto'));
+    for (const arq of [arqV05, arqB3]) {
+      await p.goto(base + '#dados'); await p.reload(); await p.waitForSelector('#d-arquivo');
+      await p.setInputFiles('#d-arquivo', arq); await p.waitForSelector('[data-previa]:not([hidden])'); await p.click('[data-trazer]');
+      await p.waitForFunction(() => document.querySelector('[data-status]').textContent.startsWith('Pronto'));
+    }
     for (const [nome, hash, a] of rotas) {
       await p.evaluate(a => a ? localStorage.setItem('app-estudos:ativa', JSON.stringify(a)) : localStorage.removeItem('app-estudos:ativa'), a || null);
       const t0 = Date.now();

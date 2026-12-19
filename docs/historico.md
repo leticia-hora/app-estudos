@@ -2,6 +2,65 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 11/12/2026 · Colega, com o Claude Code (3.5)
+- Feito: Bloco 3.5, a prática intercalada e o caderno de erros (issue #40).
+  - **`app/features/revisoes/pratica.js`**, só lógica pura:
+    - `sessao` escolhe 6 questões das unidades já lidas ou respondidas, na prioridade: errada da última vez, nunca respondida, acertada há mais tempo;
+    - ela intercala, evitando a mesma unidade em seguida e trocando de disciplina quando dá;
+    - `caderno` agrupa por disciplina as questões já erradas, com o último erro e o acerto depois dele.
+  - **`app/features/revisoes/pratica-tela.js`:**
+    - `#pratica`: com o `montarQuestoes` da 3.4; "Mais 6 questões" não repete as da visita; com menos de duas unidades estudadas, a tela explica o motivo;
+    - `#erros`: cada questão numa linha que abre o enunciado, a resposta certa e a resolução, com "Só as pendentes" ligado no início.
+    - As duas entram no fim da aba Revisões, em "Praticar mais".
+  - As tentativas da prática vão para a loja `tentativas` com `origem: "pratica"`, e a escada da 3.4 as conta.
+  - **Testes:** `pratica.test.mjs` (15 casos). A varredura ganhou as duas telas.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 88 verificações:
+    - os estados vazios;
+    - a sessão mista com a errada primeiro e as unidades alternadas;
+    - "Mais 6";
+    - as tentativas da prática;
+    - o caderno com uma pendente e uma corrigida;
+    - offline, alvos de 44 px e nenhuma rolagem lateral.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R01, R19 e o `docs/DESIGN.md` §1: sem divergências.
+- Decisões:
+  - A prática usa as unidades já estudadas de qualquer pacote, e não as disciplinas matriculadas, para a SEM0403 entrar antes do semestre.
+  - Uma sessão tem 6 questões, sem configuração.
+  - Esta branch saiu da `feat/revisoes` (#86).
+- Próximo passo: a Letícia revisa os PRs na ordem #84, #85, #86 e este. O colega segue com a 3.6 (#41), começando pelo plano curto.
+
+### 11/12/2026 · Colega, com o Claude Code (3.4)
+- Feito: Bloco 3.4, as Revisões de hoje (issue #39).
+  - **`app/features/revisoes/escada.js`**, só lógica pura: a escada da D21 recalculada a partir da loja `tentativas`, repassando as tentativas de cada questão em ordem:
+    - a primeira abre o cartão em 1 dia;
+    - um acerto no dia da revisão ou depois sobe um degrau (1, 3, 7, 14 e 30 dias, e fica em 30);
+    - um erro, em qualquer dia, volta para 1 dia;
+    - um acerto antes do dia não muda nada.
+
+    Também a fila do dia (as mais atrasadas primeiro) e a próxima data.
+  - **`app/features/revisoes/tela.js`:** a aba Revisões deixa de estar "em construção".
+    - Mostra as questões vencidas, de todos os pacotes, nos mesmos cards do Teste-se, com o pacote e a unidade no cabeçalho.
+    - Depois de cada resposta, aparece "Próxima revisão: em N dias".
+    - Sem nada vencido: "Nada para revisar hoje", com a próxima data, sem culpa (D22).
+    - A tela Hoje ganha a linha "Revisões de hoje · N questões, de M disciplinas" quando há revisão vencida.
+  - **`app/features/questoes/tela.js`:** o desenho das questões virou `montarQuestoes`, usado pelo Teste-se e pela aba Revisões. Cada questão ganhou uma chave com o pacote, para duas questões `q01` de pacotes diferentes não se misturarem. A tentativa grava `origem` (`"teste"` ou `"revisao"`).
+  - **Testes:** `revisoes.test.mjs`, com 22 casos e as datas conferidas à mão: a escada inteira até 30 dias, virando o ano, o erro, o acerto antecipado e o atrasado, o mesmo dia, o fuso e a fila.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, com o relógio da página avançado dia a dia de 1/12 a 6/12, em 86 verificações:
+    - as datas batem com a conta à mão;
+    - a linha na tela Hoje;
+    - "Trazer dados" num aparelho limpo dá a mesma fila;
+    - a aba abre offline;
+    - alvos de 44 px e nenhuma rolagem lateral.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R01, D21, D22 e o `docs/DESIGN.md` §1: sem divergências.
+- Decisões:
+  - O cartão é a questão, e o histórico é a própria loja `tentativas`, sem loja nova: "Levar meus dados" já leva tudo, e trocar pelo FSRS é trocar só a conta. Registrado na D21.
+  - Um acerto com "Chutei" sobe o degrau, como diz a D21; fica no PR a opção de tratá-lo como erro, para a Letícia decidir.
+  - Esta branch saiu da `feat/discursiva` (#84), porque mexe no mesmo `questoes/tela.js`.
+- Próximo passo: a Letícia revisa o #84, o #85 e este PR. No iPhone, responde um Teste-se e confere no dia seguinte a aba Revisões e a linha na tela Hoje. O colega segue com a 3.5 (#40), começando pelo plano curto.
+
 ### 11/12/2026 · Colega, com o Claude Code (SEM0403 completa)
 - Feito: o pacote da SEM0403 inteiro (issue #38), com os tópicos 3 a 9 e uma unidade nova no tópico 2, pelo plano revisado com o Raio-X.
   - **Unidades 05 a 25**, de 7 a 10 min cada:
