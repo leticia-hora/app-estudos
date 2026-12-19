@@ -2,6 +2,43 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (SEM0403 em blocos, #93)
+- Feito: a #93, a SEM0403 revista com o Hibbeler e organizada em blocos de prova, a partir do acervo da disciplina que a Letícia trouxe (provas, listas e testes antigos, o livro e a playlist das aulas).
+  - **Raio-X, edição 2:** feito sobre o acervo maior; o completo na pasta do Drive (D42), com o índice e o texto para o Claude atualizados, e o público na #38.
+  - **Blocos** no `pacote.json`: P1 (tópicos 1 a 3), P2 (4 e 5) e P3 (6 a 9). Os resumos `blocos/p1.md` a `p3.md` seguem o Raio-X; as listas `blocos/p1.json` a `p3.json` têm 21 questões novas (q79 a q99), que juntam assuntos como a prova, 6 delas discursivas.
+  - **Unidade 26**, viscosidade em folgas finas (pistão, mancal, disco, embreagem e cone e placa), no tópico 1, com as questões q76 a q78: o Raio-X mostra esse assunto em todas as P1.
+  - **Notação do livro:**
+    - $S$ para a densidade relativa;
+    - $\bar h$, $\bar y$, $\bar I_x$ e o centro de pressão $P$;
+    - $h_{\text{bomba}}$ e $h_{\text{turb}}$, e $V_{f/sc}$ no volume de controle móvel;
+    - $F_A$ e $C_A$ de arrasto, $F_S$ e $C_S$ de sustentação, $A_p$ e $C_{Af}$;
+    - $M$ para o torque, e sen e tg.
+
+    O rendimento continua $\eta$ (o livro escreve $\varepsilon$, que no pacote é a rugosidade); a unidade 14 e o resumo da P2 avisam.
+  - **Unidades revistas:**
+    - 13: a série de pás, a potência máxima e a velocidade no fim da queima do foguete;
+    - 23: o atrito numa placa com a camada limite turbulenta;
+    - 02, 06 e 19: os nomes no livro, as linhas de energia e piezométrica e o elemento de fluido;
+    - 24 e 25: a notação do arrasto e da sustentação.
+  - **Figuras (D43):** 38 novas, 56 ao todo. Ganharam figura as 32 questões das unidades que dependiam de uma geometria, de um sistema ou de um gráfico, as questões dos blocos que pedem figura e as 5 unidades que estavam sem. Os rótulos das figuras antigas seguem a notação nova.
+  - **Leitor:** um nível de lista dentro de um item, para o resumo mostrar, em cada fórmula, quando usar e as hipóteses. Entrou no #97, que é a base desta branch.
+  - **`verificacao.py`:** lê também as questões dos blocos. Confere no SymPy as fórmulas da unidade 26 (com o perfil da coroa resolvido), das pás, do foguete e do viscosímetro de cilindros, as fórmulas escritas nos resumos e as respostas novas: 140 contas escritas, 52 respostas numéricas e 21 discursivas.
+  - **`fontes.md`:** a edição do Hibbeler, a seção de cada unidade, a notação e os blocos.
+  - **Varredura:** ganhou a unidade 26, os resumos da P1 e da P3 e a lista da P2.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px:
+    - as 26 unidades e as 51 questões das listas com as figuras desenhadas, as fórmulas sem erro e nenhuma rolagem lateral (nos resumos e nas listas, também a 320 px);
+    - uma questão da P1 respondida, gravada como `bloco-p1` com origem `lista`;
+    - offline, depois da primeira visita à disciplina, os resumos, as listas e a unidade 26 abrem com as figuras.
+
+    A validação, o contraste, o teste do validador e todos os testes passam. A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+- Decisões:
+  - A ordem dos tópicos segue o programa e as provas (Bernoulli na P1), e não a do livro (Bernoulli no cap. 5).
+  - O rendimento continua $\eta$.
+  - Couette entre cilindros e as duas camadas entre placas, que o Raio-X mostra na P3, entram por enquanto numa questão (q94) e no resumo. Uma unidade própria fica para a Letícia decidir, no PR.
+  - A playlist das aulas ficou na #55 (5.1, vídeos).
+  - Esta branch saiu da `feat/blocos-de-prova` (#97). Depois do merge do #97 (squash, em 18/12), foi refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: o Vitor aprovou o #97 e este PR em 18/12, e o Claude do Projeto fez o merge dos dois, a pedido da Letícia. A Letícia confere no iPhone e decide as quatro escolhas do PR #98 (passo 8 dela). O colega segue com a 3.7 (#42).
+
 ### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
 - Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
   - **Formato** (`conteudo/LEIAME.md`): `blocos` no `pacote.json` (`id`, `titulo`, `nome` e os números dos `topicos`); o resumo em `blocos/<id>.md`, com as seções "O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas" e "Sei fazer?", nesta ordem, e os itens `- [<unidade>] texto`; as questões só do bloco em `blocos/<id>.json`; e o campo `figura` (`arquivo` e `descricao`) em qualquer questão.
