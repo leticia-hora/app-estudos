@@ -2,6 +2,32 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 18/12/2026 · Colega, com o Claude Code (3.7 e README)
+- Feito: Bloco 3.7, o "Copiar prompt" (issue #42), e o README atualizado (PR #99).
+  - **`app/features/questoes/prompt.js`**, só lógica pura: `montarPrompt` escreve o texto para colar no Claude:
+    - a disciplina, a unidade, o nível, o enunciado e as alternativas (ou a unidade da resposta);
+    - a resposta dada: a alternativa, o número com vírgula ou, na discursiva, os critérios cumpridos e os que faltaram;
+    - a resposta certa e a resolução, só depois de conferir; antes, o texto pede para o Claude não entregar a resposta final;
+    - um dos três pedidos da issue, e o aviso de que as fórmulas estão em LaTeX.
+  - **Tela:** a seção recolhida "Levar ao Claude", no fim de cada card de questão (pelo `montarQuestoes`: Teste-se, Revisões, prática e lista do bloco) e de cada questão do caderno de erros, que agora guarda a última resposta errada.
+    - A cópia acontece no próprio toque, sem `await` antes, porque o Safari só copia assim; os nomes da disciplina e da unidade são carregados quando as questões abrem.
+    - O retorno "Copiado: …" fica num `role="status"`. Se a cópia falhar, o texto aparece num campo já selecionado.
+  - Exemplo na vitrine `#componentes`; `prompt.js` na `CASCA` do `sw.js`.
+  - **Testes:** `prompt.test.mjs` (12 casos) e um caso novo no `pratica.test.mjs`.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 86 verificações:
+    - recolhido no início, nenhuma chamada de rede ao copiar e o retorno visível;
+    - o texto antes de conferir, sem a resposta, e depois, com a certa e a resolução, na escolha, no número e na discursiva;
+    - o caderno com a última resposta errada;
+    - a cópia recusada, com o texto selecionado;
+    - alvos de 44 px, nenhuma rolagem lateral e o caderno offline.
+
+    A regressão passou nas 119 verificações, e a varredura achou só o link "Júpiter Web", que já era permitido. A cópia de verdade no iPhone fica para a Letícia, como pede o aceite.
+  - Comparado com R04, R17, D20 e o `docs/DESIGN.md` §5: sem divergências.
+- Decisões:
+  - Três pedidos fixos, sem campo de pedido livre: o texto copiado pode ser editado no Claude antes de enviar.
+  - A seção fica recolhida, para não pesar no card.
+- Próximo passo: a Letícia aprovou o #99 e este PR em 19/12; a cópia no iPhone, no Safari e no app instalado, está nos passos 4 a 6 do roteiro da #43. O colega segue com o ponto de controle do Bloco 3 (#43).
+
 ### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (SEM0403 em blocos, #93)
 - Feito: a #93, a SEM0403 revista com o Hibbeler e organizada em blocos de prova, a partir do acervo da disciplina que a Letícia trouxe (provas, listas e testes antigos, o livro e a playlist das aulas).
   - **Raio-X, edição 2:** feito sobre o acervo maior; o completo na pasta do Drive (D42), com o índice e o texto para o Claude atualizados, e o público na #38.
