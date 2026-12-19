@@ -11,6 +11,10 @@ import { montarResumo, montarLista } from "../features/blocos/tela.js";
 import { montarRevisoes } from "../features/revisoes/tela.js";
 import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js";
 import { montarArvore } from "../features/arvore/tela.js";
+import { montarNotas } from "../features/notas/tela.js";
+import { montarDesempenho } from "../features/desempenho/tela.js";
+import { montarResumos } from "../features/desempenho/resumos-tela.js";
+import { montarFoco } from "../features/desempenho/foco-tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -20,16 +24,20 @@ export const rotas = {
   estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina
   revisoes: { titulo: "Revisões", montar: montarRevisoes },
   pratica: { titulo: "Prática intercalada", aba: "revisoes", montar: montarPratica },
-  erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },
+  erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },  // #erros/<CÓDIGO> abre na disciplina
   progresso: { titulo: "Progresso", montar: montarProgresso },
   cronometro: { titulo: "Cronômetro", aba: "hoje", montar: montarCronometro },  // #cronometro/<CÓDIGO> já escolhe a disciplina
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
   arvore: { titulo: "Sua árvore", aba: "progresso", montar: montarArvore },  // a árvore da constância (3.8)
+  desempenho: { titulo: "Desempenho", aba: "progresso", montar: montarDesempenho },  // o acerto nas questões (4.2)
+  resumos: { titulo: "Resumos", aba: "progresso", montar: montarResumos },  // #resumos/<dia|semana|mes>/<data> (4.3)
+  foco: { titulo: "Tempo de foco ideal", aba: "progresso", montar: montarFoco },  // a duração que rende mais (4.5)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
   resumo: { titulo: "Resumo do bloco", aba: "estudar", montar: montarResumo },  // #resumo/<CÓDIGO>/<bloco> (3.9)
   lista: { titulo: "Lista do bloco", aba: "estudar", montar: montarLista },  // #lista/<CÓDIGO>/<bloco> (3.9)
+  notas: { titulo: "Notas", aba: "estudar", montar: montarNotas },  // #notas/<CÓDIGO>: as avaliações e a média (4.1)
   componentes: { titulo: "Componentes", montar: vitrine },  // conferência do design, fora das abas
   // o Cantinho do Vitor (D45): um portal para outro mundo, com a paleta própria e sem as abas (data-mundo no <body>)
   vitor: { titulo: "Cantinho do Vitor", mundo: "vitor", montar: montarCantinho },  // #vitor/estudar e #vitor/trilha
