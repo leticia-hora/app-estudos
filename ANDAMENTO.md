@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou: a 4.1 (notas e média) está no PR #105 e a 4.2 (desempenho nas questões), no PR #106
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; o Bloco 4 começou: a 4.1 (notas e média) está no PR #105, a 4.2 (desempenho nas questões) no #106 e a 4.3 (resumos) no #107
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -29,6 +29,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Ponto de controle do Bloco 3 concluído em 19/12 (#43, PR #101):** a regressão ganhou os fluxos do estudo ativo (186 verificações, 67 delas do Bloco 3), e a varredura passou a abrir as Revisões, a prática e o caderno cheios. O app inteiro foi comparado com o texto original da Letícia. A Letícia testou no iPhone, com o passo a passo da #43, e funcionou. Na mesma data, ela confirmou a opção A da divergência da D04: as questões que o Claude cria no "Mais questões parecidas" ficam na conversa de lá, e o banco do app continua só com questões conferidas no SymPy (D20). Ainda em 19/12, a regressão (186 verificações) e a varredura passaram no site no ar.
 - **Notas e média (4.1, #44, PR #105, aguardando revisão):** na página de cada disciplina, a linha "Notas e média" abre `#notas/<CÓDIGO>`: as avaliações (provas, listas e trabalhos), com o peso, a data e a nota; a média parcial, ponderada pelos pesos; e a nota necessária nas que faltam para chegar à meta, que a pessoa escolhe (padrão 5,0, a média de aprovação). Quando a meta já não dá para alcançar, a frase diz até onde a média chega, sem culpa. As avaliações ficam na loja `notas` (banco na versão 6), que vai junto em "Levar meus dados"; a meta fica no registro da disciplina.
 - **Desempenho nas questões (4.2, #45, PR #106, aguardando revisão):** em **Progresso**, a linha "Desempenho nas questões" abre `#desempenho`: o acerto geral, por nível (N1 a N4) e por disciplina, com os conteúdos de cada uma (os tópicos do pacote e as listas dos blocos), a partir de todas as respostas da loja `tentativas`. A tendência compara as últimas respostas com as anteriores (a partir de 8) e vem escrita, com a seta. Cada disciplina leva ao caderno de erros dela (`#erros/<CÓDIGO>`). Nada novo é gravado.
+- **Resumos do dia, da semana e do mês (4.3, #46, PR #107, aguardando revisão):** em **Progresso**, a linha "Resumo do dia, da semana e do mês" abre `#resumos`, com a escolha do período e as setas para o anterior e o seguinte. Cada período traz o tempo, as sessões, os dias de estudo, as questões com os acertos, as revisões, o tempo por disciplina e os conteúdos (as unidades lidas ou respondidas, com o link). Na semana, as barras de cada dia com a meta tracejada; no mês, o mapa de calor, os dois em SVG próprio, só com tokens (`app/ui/graficos.js`). Dia sem estudo é neutro (D22). Nada novo é gravado.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -44,14 +45,14 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
-10. A 4.1 (notas e média) e a 4.2 (desempenho nas questões) estão nos PRs #105 e #106, empilhados sobre o #104: aprove na ordem #104, #105 e #106. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária; depois, em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+10. A 4.1 (notas e média), a 4.2 (desempenho nas questões) e a 4.3 (resumos) estão nos PRs #105, #106 e #107, empilhados sobre o #104: aprove na ordem #104, #105, #106 e #107. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso do programa e confira a nota necessária; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; e em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #50 SEM0172 (em andamento: a P1 está no PR #103, em rascunho; faltam a P2, a P3 e a Parte extra) · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
 
 **Bloco 4 · Desempenho e notas**
-2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
+2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota · #48 4.5 Tempo de foco ideal · #49 Ponto de controle do Bloco 4.
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos.
@@ -65,6 +66,31 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
+- Feito: Bloco 4.3, os resumos de cada período (issue #46).
+  - **`app/features/desempenho/resumos.js`**, só lógica pura:
+    - `intervalo`: o dia, a semana de segunda a domingo e o mês pedidos na rota, com o anterior e o seguinte (que some enquanto o período não começa), a data inválida ou no futuro trocada por hoje e o título ("Semana de 14 a 20 de dezembro");
+    - `resumo`: o tempo, as sessões, os dias de estudo com a meta da época (D12), o tempo por disciplina, as questões, as revisões (as tentativas com origem "revisao") e os conteúdos (as unidades lidas ou respondidas), contados no dia do aparelho.
+  - **`app/ui/graficos.js`:** as barras da semana, com a meta de cada dia tracejada, e o mapa de calor do mês, com o número do dia e cinco tons (sem estudo, até metade da meta, abaixo da meta, meta cumprida e o dobro), o hoje com contorno e os dias por vir só com o contorno. SVG próprio, só com classes; o texto para o leitor de tela fica no `aria-label`.
+  - **Tela:** em Progresso, a linha "Resumo do dia, da semana e do mês" ("Esta semana: 1 h 55, 4 sessões e 4 questões"); a página `#resumos/<dia|semana|mes>/<data>`, com a escolha do período, as setas, os números, o gráfico, o tempo por disciplina e os conteúdos, cada um com o link para a unidade ou a lista do bloco. Período vazio: "Nada registrado neste período. Pausas fazem parte." (D22).
+  - **Também:**
+    - o ícone de avançar em `app/core/util.js`;
+    - um par novo no `contraste.py` (o número do dia no tom mais forte do mapa; 128 combinações);
+    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e as três telas na varredura.
+  - **Testes:** `resumos.test.mjs` (24 verificações, com as contas à mão, a virada do ano, fevereiro bissexto e a resposta das 23:30 no dia certo).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 106 verificações, com o relógio fixo em 19/12 e 5 sessões, 4 respostas e 1 leitura sintéticas:
+    - a linha do Progresso; a semana (1 h 55, 4 sessões, 2 dias de estudo de 7, 4 questões com 2 certas e 2 revisões com 1 certa), sem a seta da semana seguinte, com 3 barras e 7 metas, o tempo por disciplina e os 2 conteúdos com os links;
+    - a semana anterior, o dia de hoje (15 min, sem gráfico), o dia vazio com a frase sem culpa e o mês (2 h 15, 5 sessões e o mapa com 31 dias, 12 por vir e o hoje marcado);
+    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 20 arquivos de teste passam. A regressão passou nas 186 verificações; a da prática intercalada passou a esperar as questões, que entram depois do título (numa rodada, ela leu a lista ainda vazia). A varredura, nas 264 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R05, R10, D22, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A semana vai de segunda a domingo, como no resto do app, e a sessão conta no dia em que começou.
+  - Os gráficos ficam em `app/ui/graficos.js`, como a árvore em `app/ui/arvore.js`, para a vitrine mostrá-los sem import circular.
+  - Esta branch saiu da `feat/desempenho` (#106). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104, #105, #106 e #107. O colega segue com a 4.4 (#47).
 
 ### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
 - Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
@@ -291,23 +317,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
   - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
 - Próximo passo: o Vitor aprovou este PR em 18/12, e o merge entrou junto com o da #93.
-
-### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
-- Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
-  - **Portal:** o card "Cantinho do Vitor" em **Estudar** leva a `#vitor`. Uma rota com `mundo` põe `data-mundo` no `<body>`: os tokens do app apontam para a paleta do cantinho e a barra das abas some (`app/core/rotas.js`). "Abrir o app no cantinho, neste aparelho" faz o app abrir ali quando não há hash.
-  - **`app/features/cantinho/cena.js`:** a biblioteca em pixel art, um SVG de 180 × 232 pixels só de retângulos. Madeira, a luminária pendente com o cone de luz amarela, a janela em arco com a chuva, a hera, o globo e a trompa, a flauta na parede, a partitura, o clarinete, a luminária verde, os livros deitados, a caneca com vapor e a vitrola. O Nego Nei (frajola) dorme sobre o livro aberto, com a coleira vermelha, a plaquinha dourada e o nome bordado no pano da mesa, a partir dos dados. A estante atrás dele tem uma prateleira por etapa, com a plaquinha do número, e um livro por marco feito; a largura dos livros divide a prateleira pelos marcos da etapa.
-  - **`app/features/cantinho/trilha.js`**, só lógica pura: o progresso (a etapa atual e o próximo marco), a estante, as sessões do cronômetro do cantinho (começar, pausar, encerrar e guardar, com a duração que só diminui) e a conferência do formato.
-  - **`app/features/cantinho/musica.js`:** a música gerada no Web Audio, sem arquivo nem internet: lo-fi (piano elétrico FM, chiado e batida), o Prelúdio em Dó maior, BWV 846, de Bach (compassos 1 a 19, domínio público), um noturno para flauta e uma bossa de violão de nylon (Karplus-Strong), compostos para o app, mais chuva, lareira e ruído marrom; troca suave, volume e `navigator.audioSession.type = "playback"` para o iPhone tocar mesmo no silencioso. Nada toca sozinho, e sair do portal desliga o som.
-  - **`app/features/cantinho/tela.js`:** `#vitor` (a cena com o selo de livros e o crachá com as horas, áreas tocáveis na estante, no gato e na vitrola, o card "Agora" e os atalhos), as folhas da estante, da prateleira (marcos e volumes), do volume e da música; `#vitor/trilha` (as quatro etapas, com as referências, os links e os marcos) e `#vitor/estudar` (o cronômetro do cantinho, que pergunta no fim se algum marco terminou).
-  - **Conteúdo:** `conteudo/cantinhos/vitor/` com o `cantinho.json`, a trilha `EDPOO.json` (4 etapas, 12 referências e 91 marcos, com os links e as edições conferidos em 17/12) e o `fontes.md`.
-  - **Dados:** a loja `cantinho` (banco na versão 4), no "Levar meus dados", separada da constância, da árvore e do Progresso.
-  - **Visual:** a direção "Biblioteca aconchegante" (`docs/DESIGN.md` §8), com os tokens `--vit-*` em `tokens.css` e os estilos em `app/ui/cantinho.css`. O `contraste.py` passou a ler as cores de um valor só e ganhou 18 pares do cantinho (120 combinações).
-  - **Testes:** `cantinho.test.mjs` (34 verificações, com a harmonia do prelúdio conferida compasso a compasso) e a loja nova no `backup.test.mjs`; a casca do `sw.js` ganhou os 7 arquivos, e a varredura, as três telas.
-  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro: o fluxo inteiro (portal, estante, três marcos, música, trilha, sessão de 25 min com um marco, crachá e saída do portal) passou, e o Progresso continua sem a sessão do cantinho. Cada música e cada som de fundo, renderizados offline por 10 s: picos de 0,10 a 0,51, sem silêncio no meio e sem valor inválido. A regressão passou (61 verificações), e a varredura achou nas telas novas só alvos de 44 px medidos durante a animação de entrada, que agora não muda mais o tamanho. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
-  - Comparado com o pedido da Letícia, o `docs/PLANO.md` e o `docs/DESIGN.md`: a área nova, a paleta própria e o movimento contínuo são decisões dela, registradas na D45.
-- Decisões:
-  - D45.
-  - O estudo do cantinho fica no mundo dele: não entra na constância, na árvore nem no Progresso.
-  - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
-  - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
-- Próximo passo: o Vitor aprovou o PR #96 em 17/12; a Letícia faz o merge e confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
