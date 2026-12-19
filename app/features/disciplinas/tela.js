@@ -131,7 +131,7 @@ async function pagina(tela, codigo) {
     ${linhaNotas(codigo, x.notas.filter(a => a.disciplina === codigo), metaDe(d))}
     <p><a class="link" href="${jupiter(codigo)}" target="_blank" rel="noopener">Ementa no Júpiter</a></p>
     <div class="teoria" data-teoria></div>
-    <p class="nota" data-falta>A teoria e as questões desta disciplina ainda não estão no app; os vídeos chegam no Bloco 5.</p>
+    <p class="nota" data-falta>A teoria, as questões e os vídeos desta disciplina ainda não estão no app.</p>
     <h2>Requisitos</h2>
     ${links(d.requisitos || [], r => r.tipo === "forte" ? "requisito" : "requisito fraco") || H`<p class="nota">${d.origem === "manual" ? "Sem informação de requisitos." : "Nenhum requisito no Júpiter."}</p>`}
     <h2>Abre caminho para</h2>
@@ -145,7 +145,7 @@ async function pagina(tela, codigo) {
   teoria(codigo).then(t => {
     if (!t || !tela.contains(status)) return;
     tela.querySelector("[data-teoria]").innerHTML = t.s;
-    tela.querySelector("[data-falta]").textContent = "Os vídeos desta disciplina chegam no Bloco 5.";
+    tela.querySelector("[data-falta]").hidden = true;
   }).catch(() => {});
   tela.querySelector("[data-mat]").onchange = e => marcar(e.target, d, t => { status.textContent = t; });
   const remover = tela.querySelector("[data-remover]");

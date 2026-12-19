@@ -134,6 +134,9 @@ export function vitrine(tela) {
     <section class="fim-bloco" aria-labelledby="ex-fim"><h2 id="ex-fim">Fim da P1</h2><p>Antes de seguir, junte o bloco no resumo e treine com a lista, que mistura os assuntos como a prova.</p></section>
     <h2>Resumo de fim de sessão</h2>
     <section class="card resumo"><p><strong>42 min</strong> de Fundamentos da Mecânica dos Fluidos. Hoje são 1 h 10, e a meta de 30 min está cumprida.</p><p>Você leu 2 unidades e respondeu 6 questões, 4 certas.</p><p>Próxima revisão: amanhã (sáb, 12 de dez).</p></section>
+    <h2>Vídeos (5.1)</h2>
+    <a class="linha" href="#componentes" data-area="eesc"><span class="linha-icone">${raw(ic.play)}</span><span class="linha-texto"><span class="linha-titulo">Mecânica dos Fluidos - Graduação EESC - USP</span><span class="linha-sub">Playlist no YouTube · abre fora do app</span></span></a>
+    <p>Ainda não indicamos uma playlist para esta disciplina.</p><p class="nota">As playlists em português que achamos não cobrem o programa com o rigor das provas.</p>
     <h2>Notas (4.1)</h2>
     <div class="card"><p class="rotulo-numero">Média parcial</p><p class="numero-grande">5,0</p><p>Para fechar com 5,0, você precisa de 5,0 na próxima: P3.</p><p class="nota">2 de 3 avaliações com nota · meta 5,0</p></div>
     <ul class="lista">
