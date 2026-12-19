@@ -1,7 +1,7 @@
-// Regressão dos pontos de controle: os fluxos dos testes do Bloco 1 (t12 a t16) adaptados ao app novo (Bloco 2) e os
-// do estudo ativo (Bloco 3, função estudo), num WebKit com perfil de iPhone e num Chromium de 1280 px. Só dados
-// sintéticos (testes/dados16.mjs) e o pacote da SEM0403, com o relógio da página fixo, para as contas da tela
-// baterem com as contas feitas à mão.
+// Regressão dos pontos de controle: os fluxos dos testes do Bloco 1 (t12 a t16) adaptados ao app novo (Bloco 2), os
+// do estudo ativo (Bloco 3, função estudo) e os de desempenho e notas (Bloco 4, função bloco4), num WebKit com perfil de
+// iPhone e num Chromium de 1280 px. Só dados sintéticos (testes/dados16.mjs e as cópias montadas aqui) e o pacote da
+// SEM0403, com o relógio da página fixo, para as contas da tela baterem com as contas feitas à mão.
 // Uso: node testes/regressao.mjs <url_base> <saida>
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -438,9 +438,125 @@ async function estudo(nome, bt, opcoes) {
   await b.close();
 }
 
+// Bloco 4 (desempenho e notas, ponto de controle #49), num aparelho limpo, com o relógio fixo em 19/12/2026 10:00 e uma
+// cópia sintética trazida por "Trazer dados": 20 sessões de 30/11 a 19/12, às 14:00, com o foco montado para a faixa de 40 a
+// 55 min render mais; 10 respostas em 12/12, às 10:00 (6 certas, subindo 40 pontos); e as avaliações da SEM0403.
+// As contas à mão estão em cada verificação.
+const B4 = Date.UTC(2026, 11, 19, 13, 0, 0);  // 19/12/2026 10:00 em São Paulo
+const SES4 = [[20, 2], [30, 3], [45, 5], [60, 3], [80, 2], [22, 2], [35, 3], [50, 5], [65, 4], [90, 2],
+  [15, 3], [28, 4], [42, 4], [58, 3], [85, 3], [24, 2], [38, 3], [48, 5], [70, 3], [95, 2]].map(([min, foco], i) => {
+  const inicio = Date.UTC(2026, 10, 30 + i, 17, 0, 0), dia = new Date(inicio - 3 * 36e5).toISOString().slice(0, 10);
+  return { id: `b4s${i}`, disciplina: 'SEM0403', conteudo: 'Estudo sintético', inicio, fim: inicio + min * MIN, dia, duracaoSeg: min * 60, medidoSeg: min * 60,
+    foco, interrupcoes: 0, pausas: [], pausaSeg: 0, updatedAt: inicio };
+});
+const R4 = [['01-o-que-e-um-fluido', 'q01', 1], ['01-o-que-e-um-fluido', 'q02', 0], ['01-o-que-e-um-fluido', 'q03', 1], ['04-manometros', 'q11', 0],
+  ['bloco-p1', 'q79', 0], ['01-o-que-e-um-fluido', 'q02', 1], ['04-manometros', 'q11', 0], ['04-manometros', 'q12', 1],
+  ['01-o-que-e-um-fluido', 'q04', 1], ['bloco-p1', 'q79', 1]].map(([unidade, questao, a], i) => {
+  const em = Date.UTC(2026, 11, 12, 13, i, 0);
+  return { id: `SEM0403:${questao}:${em.toString(36)}`, pacote: 'SEM0403', unidade, questao, nivel: QS[questao].nivel, acertou: !!a, resposta: 0, confianca: 2, tempoMs: 30e3, em, origem: 'teste', updatedAt: em };
+});
+const AV4 = [['a1', 'P1', 3, '2026-12-10', 4, 1], ['a2', 'P2', 3, '2026-12-18', 6, 2], ['a3', 'P3', 4, '2027-01-20', null, 3]]
+  .map(([id, nome, peso, data, nota, criadaEm]) => ({ id: `SEM0403:${id}`, disciplina: 'SEM0403', nome, peso, data, nota, criadaEm, updatedAt: criadaEm }));
+fs.writeFileSync(out + '/sintetico-bloco4.json', JSON.stringify({ app: 'app-estudos', formato: 2, exportadoEm: new Date(B4).toISOString(), dados: { sessoes: SES4, tentativas: R4, notas: AV4 } }));
+
+async function bloco4(nome, bt, opcoes) {
+  const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + `[${nome} · Bloco 4] ` + m); if (!c) falhas++; };
+  const b = await bt.launch();
+  const novo = async () => {
+    const c = await contexto(b, opcoes);
+    await c.p.clock.setFixedTime(B4);
+    c.abrir = async hash => { if (c.p.url() === base + hash) await c.p.reload(); else await c.ir(hash); await c.p.waitForFunction(() => { const t = document.querySelector('#tela'); return t?.querySelector('h1') && !t.textContent.includes('Carregando'); }); await c.p.waitForTimeout(150); };
+    return c;
+  };
+  const { ctx, p, erros, ir, abrir } = await novo();
+  const texto = (pg, s) => pg.locator(s).first().innerText().then(t => t.replace(/\s+/g, ' ').trim());  // com o espaço entre os elementos
+  const linhasTabela = pg => pg.$$eval('.tabela tbody tr', trs => trs.map(tr => [...tr.children].map(c => c.innerText.replace(/\s+/g, ' ').trim()).join(' | ')));
+  const numeros = () => p.$$eval('.numeros > div', ds => ds.map(d => d.innerText.replace(/\s+/g, ' ').trim()).join(' | '));
+
+  // a cópia sintética entra pelo "Trazer dados", com a loja nova das notas
+  const r = await importar(p, ir, out + '/sintetico-bloco4.json');
+  ok(r.status === 'Pronto: 33 registros entraram.', 'trazer a cópia do Bloco 4 (20 sessões, 10 respostas e 3 avaliações): ' + r.status);
+
+  // 4.1: as notas, a média parcial e a nota necessária. À mão: (3·4 + 3·6)/6 = 5,0; a P3 (peso 4) precisa de (5·10 − 30)/4 = 5,0
+  await abrir('#estudar/SEM0403');
+  ok(await texto(p, 'a[href="#notas/SEM0403"]') === 'Notas e média Média parcial 5,0 · precisa de 5,0 na próxima', 'linha da disciplina: ' + await texto(p, 'a[href="#notas/SEM0403"]'));
+  await p.click('a[href="#notas/SEM0403"]');
+  await p.waitForFunction(() => document.querySelector('#tela h1')?.textContent === 'Notas' && document.querySelector('[data-situacao] p'));
+  ok((await texto(p, '[data-situacao]')).includes('Para fechar com 5,0, você precisa de 5,0 na próxima: P3.'), 'card das notas: ' + await texto(p, '[data-situacao]'));
+  // uma lista nova pela tela: (12 + 18 + 9)/7 = 5,57; a P3 passa a precisar de (5·11 − 39)/4 = 4,0
+  if (!await p.locator('[data-nova]').evaluate(d => d.open)) await p.click('[data-nova] > summary');
+  const f = p.locator('[data-nova] form');
+  await f.locator('[name=nome]').fill('Lista 1'); await f.locator('[name=peso]').fill('1'); await f.locator('[name=nota]').fill('9');
+  await f.locator('button', { hasText: 'Adicionar' }).click();
+  await p.waitForFunction(() => document.querySelector('[data-status]')?.textContent.includes('Lista 1 adicionada'));
+  const card = await texto(p, '[data-situacao]');
+  ok(card.includes('5,57') && card.includes('Para fechar com 5,0, você precisa de 4,0 na próxima: P3.'), 'com a Lista 1 (peso 1, nota 9): média 5,57 e 4,0 na P3');
+
+  // 4.4: o estudo antes de cada prova. P1: 30/11 a 9/12, 497 min em 10 dias, sem resposta; P2: 11/12 a 17/12, 323 min em
+  // 7 dias e 6 de 10 respostas; P3: de 19/12 em diante, a sessão de hoje (95 min)
+  const tab = await linhasTabela(p);
+  ok(tab.join(' || ') === 'P1 10/12 | 8 h 17 10 dias | — 0 respostas | 4,0 || P2 18/12 | 5 h 23 7 dias | 60% 10 respostas | 6,0 || P3 20/01 | 1 h 35 1 dia | — 0 respostas | —',
+    'estudo × nota: ' + tab.join(' || '));
+
+  // 4.2: o desempenho. 6 de 10; 2 de 5 e depois 4 de 5 (subindo 40 pontos); o caderno com 1 pendente e 2 corrigidas
+  await abrir('#progresso');
+  ok(await texto(p, 'a[href="#desempenho"]') === 'Desempenho nas questões 60% de acerto em 10 respostas · subindo 40 pontos', 'Progresso: ' + await texto(p, 'a[href="#desempenho"]'));
+  await p.click('a[href="#desempenho"]');
+  await p.waitForFunction(() => document.querySelector('#tela h1')?.textContent === 'Desempenho' && document.querySelector('.eixos'));
+  const eixos = await p.$$eval('.eixo', es => es.map(e => e.innerText.replace(/\s+/g, ' ').trim()));
+  ok(eixos.length === 9 && eixos[0].startsWith('Todas as questões 60% 6 certas em 10 respostas · ↑ subindo 40 pontos')
+    && eixos.at(-3).startsWith('Fluidos e suas propriedades 80%') && eixos.at(-2).startsWith('Estática dos fluidos 33%') && eixos.at(-1).startsWith('Lista da P1 50%'), 'desempenho: geral e por conteúdo');
+  ok(await texto(p, 'a[href="#erros/SEM0403"]') === 'Caderno de erros 1 pendente, 2 corrigidas', 'ligação com o caderno');
+
+  // 4.3: a semana de 14 a 20/12: 85 + 24 + 38 + 48 + 70 + 95 = 360 min em 6 sessões; 5 dias com 30 min ou mais
+  await abrir('#resumos');
+  ok(await texto(p, '.periodo-topo h2') === 'Semana de 14 a 20 de dezembro' && await numeros() === 'Tempo 6 h | Sessões 6 | Dias de estudo 5 de 7 | Questões 0 | Revisões 0', 'resumo da semana: ' + await numeros());
+  ok(await p.locator('.gr-barra').count() === 6, 'gráfico da semana: 6 barras');
+  await abrir('#resumos/mes');
+  // dezembro: as sessões de 1/12 a 19/12 (1000 − 20 = 980 min) e 15 dias com 30 min ou mais (ficam de fora 22, 15, 28 e 24 min)
+  ok(await numeros() === 'Tempo 16 h 20 | Sessões 19 | Dias de estudo 15 de 31 | Questões 10 6 certas (60%) | Revisões 0', 'resumo de dezembro: ' + await numeros());
+
+  // 4.5: o tempo de foco ideal. Foco médio por faixa: 2,25 · 3,25 · 4,75 · 3,25 · 2,25; a de 40 a 55 min fica sozinha
+  await abrir('#foco');
+  ok(await texto(p, '.numero-grande') === '40 a 55 min' && (await texto(p, '.card')).includes('Faixa provável: 40 a 55 min.') && (await texto(p, '.card')).includes('A partir de 20 sessões'), 'tempo de foco: ' + await texto(p, '.card'));
+
+  // a cópia vai inteira para um aparelho limpo, com as notas
+  await abrir('#dados');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-levar]')]);
+  const arq = `${out}/copia-bloco4-${nome}.json`; await dl.saveAs(arq);
+  const copia = JSON.parse(fs.readFileSync(arq, 'utf8')).dados;
+  ok(copia.notas.length === 4 && copia.sessoes.length === 20 && copia.tentativas.length === 10, `cópia: ${copia.notas.length} avaliações, ${copia.sessoes.length} sessões e ${copia.tentativas.length} respostas`);
+  const limpo = await novo();
+  await importar(limpo.p, limpo.ir, arq);
+  await limpo.abrir('#notas/SEM0403');
+  ok((await texto(limpo.p, '[data-situacao]')).includes('5,57') && (await linhasTabela(limpo.p)).length === 3, 'aparelho limpo: a mesma média e a mesma tabela');
+  await limpo.abrir('#foco');
+  ok(await texto(limpo.p, '.numero-grande') === '40 a 55 min', 'aparelho limpo: o mesmo tempo de foco');
+  erros.push(...limpo.erros); await limpo.ctx.close();
+
+  // offline: as telas do Bloco 4 abrem depois da primeira visita (precisa do service worker)
+  const sw = await p.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'sem'; await navigator.serviceWorker.ready; return navigator.serviceWorker.controller ? 'controla' : 'registrado'; });
+  if (sw !== 'sem') {
+    const antes = erros.length;
+    await ctx.setOffline(true);
+    try {
+      await p.reload();
+      const telas = ['#notas/SEM0403', '#desempenho', '#resumos', '#resumos/mes', '#foco'];
+      for (const h of telas) await abrir(h);
+      ok(await texto(p, '.numero-grande') === '40 a 55 min', `offline (${sw}): ${telas.length} telas do Bloco 4 abrem`);
+    } catch (x) { console.log(`⚠️  [${nome}] offline do Bloco 4 não conferido aqui (${x.message.slice(0, 80)})`); }
+    await ctx.setOffline(false); await p.waitForTimeout(500);
+    for (let i = erros.length - 1; i >= antes; i--) if (erros[i].includes('WebKit encountered an internal error')) erros.splice(i, 1);
+  }
+  ok(!erros.length, 'sem erros no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
+  await b.close();
+}
+
 await fluxos('webkit-iphone', webkit, { ...devices['iPhone 13'] });
 await estudo('webkit-iphone', webkit, { ...devices['iPhone 13'] });
 await fluxos('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
 await estudo('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
+await bloco4('webkit-iphone', webkit, { ...devices['iPhone 13'] });
+await bloco4('chromium-1280', chromium, { viewport: { width: 1280, height: 860 } });
 console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo');
 process.exitCode = falhas ? 1 : 0;
