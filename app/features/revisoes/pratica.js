@@ -37,7 +37,7 @@ export function caderno(tentativas) {
   for (const t of [...tentativas].sort((a, b) => a.em - b.em)) {
     const k = `${t.pacote}:${t.questao}`;
     const e = porQuestao.get(k) ?? { pacote: t.pacote, unidade: t.unidade, questao: t.questao, errouEm: 0, acertouEm: null };
-    if (!t.acertou) Object.assign(e, { errouEm: t.em, acertouEm: null });
+    if (!t.acertou) Object.assign(e, { errouEm: t.em, acertouEm: null, resposta: t.resposta });
     else if (e.errouEm && !e.acertouEm) e.acertouEm = t.em;
     porQuestao.set(k, e);
   }

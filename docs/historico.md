@@ -2,6 +2,33 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 11/12/2026 · Colega, com o Claude Code (SEM0403 completa)
+- Feito: o pacote da SEM0403 inteiro (issue #38), com os tópicos 3 a 9 e uma unidade nova no tópico 2, pelo plano revisado com o Raio-X.
+  - **Unidades 05 a 25**, de 7 a 10 min cada:
+    - força em superfícies planas e centro de pressão;
+    - Bernoulli; Pitot, Venturi e jatos; o cilindro no escoamento potencial;
+    - Lagrange e Euler; aceleração e vazão;
+    - transporte de Reynolds e massa; quantidade de movimento; volume de controle móvel; energia;
+    - Reynolds e Darcy; Moody e perdas localizadas; sistemas de tubulações;
+    - continuidade diferencial; Navier-Stokes; Couette, Poiseuille e o filme;
+    - análise dimensional; modelos e semelhança;
+    - camada limite; arrasto; sustentação.
+  - **63 questões novas** (q13 a q75): cada tópico de N1 a N4, com 14 discursivas N4 que cobram as hipóteses e a equação de partida, como a prova. As armadilhas do Raio-X estão nas questões: absoluta e manométrica, o manômetro com mercúrio, as forças de pressão na curva, a velocidade relativa, o rendimento na bomba e na turbina, o paralelo, a temperatura na semelhança e o vento contrário.
+  - **15 figuras novas**, no tema.
+  - **`verificacao.py`:** passa a conferir também as contas das resoluções-modelo das discursivas, com o trecho exato no texto. As soluções de Navier-Stokes saem do `dsolve`, a fórmula de Haaland é conferida contra Colebrook, e os grupos Pi, pela matriz de dimensões. São 113 contas escritas, 35 respostas numéricas e 14 discursivas.
+  - **`fontes.md`:** os capítulos de cada tópico no Hibbeler e no Fox, a calibração pelo Raio-X e os valores de tabela novos.
+  - **`ferramentas/validar.py`:** a mensagem de erro do `verificacao.py` chegava como `None` no Windows (acento fora do UTF-8); agora chega certa.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, as 25 unidades e as 75 questões, respondidas certas e erradas, em 856 verificações:
+    - fórmulas sem erro do KaTeX e figuras desenhadas;
+    - nenhuma rolagem lateral;
+    - as 75 tentativas gravadas;
+    - a última unidade offline.
+
+    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com a ementa e com o Raio-X: os 9 tópicos cobertos.
+- Decisões: a unidade da força em comportas entrou no tópico 2, fora da faixa "tópicos 3 a 9" da issue, porque o Raio-X a põe em todas as P1. Os ids seguem a ordem de leitura (`05-…` a `25-…`), e os do piloto não mudaram, para não perder leituras e tentativas já gravadas. Esta branch saiu da `feat/discursiva` (PR #84), porque os N4 usam o tipo novo.
+- Próximo passo: a Letícia revisa o #84 e depois este PR; no iPhone, faz o Teste-se de uma unidade com discursiva. O colega segue com a 3.4 (#39), começando pelo plano curto.
+
 ### 11/12/2026 · Colega, com o Claude Code (questão discursiva, D38)
 - Feito: o tipo de questão `discursiva`, que prepara a #38.
   - **Por quê:** o Raio-X das seis disciplinas chegou em 11/12, nos comentários das issues dos pacotes (#38 e #50 a #54). O da SEM0403 e o da SEL0404 mostram provas dissertativas, em que parte da nota vem do método.

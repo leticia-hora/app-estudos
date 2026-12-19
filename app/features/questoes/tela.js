@@ -7,8 +7,9 @@ import { gravar } from "../../core/dados.js";
 import { desenharFormulas } from "../../core/formulas.js";
 import { markdown, linha, pastaPacote } from "../leitor/pacote.js";
 import { desenharFiguras } from "../leitor/figuras.js";
-import { ehDoBloco, blocoDa } from "../blocos/blocos.js";
+import { ehDoBloco, blocoDa, nomeDaUnidade } from "../blocos/blocos.js";
 import { CONFIANCA, NIVEIS, verificada, lerNumero, corrigir, respostaCerta, tentativa } from "./teste.js";
+import { PEDIDOS, montarPrompt } from "./prompt.js";
 
 // as questões da unidade, ou [] se ela não tem; as questões só de um bloco (3.9) vêm de blocos/<id>.json
 export async function carregarQuestoes(pasta, unidade) {
@@ -18,6 +19,29 @@ export async function carregarQuestoes(pasta, unidade) {
 
 // a figura da questão (D43), antes do enunciado; o SVG entra depois, com desenharFiguras
 export const figuraDaQuestao = q => q.figura && H`<figure class="figura questao-figura" role="img" aria-label="${q.figura.descricao}" data-fig="${q.figura.arquivo}"></figure>`;
+
+// "Levar ao Claude" (3.7, D20): os pedidos, cada um copia um texto pronto para colar numa conversa com o Claude
+export const levar = H`<details class="levar"><summary class="botao-2">Levar ao Claude</summary>
+  <p class="nota">Copia a questão, a sua resposta e um pedido, para colar numa conversa com o Claude.</p>
+  <div class="acoes">${Object.entries(PEDIDOS).map(([k, v]) => H`<button type="button" class="botao-2" data-pedido="${k}">${v}</button>`)}</div>
+  <p class="nota" role="status" data-copiado></p>
+  <textarea class="levar-texto" readonly hidden aria-label="Texto para colar no Claude"></textarea>
+</details>`;
+
+// `texto(pedido)` monta o prompt na hora do toque, sem await antes de copiar: o Safari só copia dentro do toque
+export function ligarLevar(caixa, texto) {
+  const aviso = caixa.querySelector("[data-copiado]"), campo = caixa.querySelector(".levar-texto");
+  for (const b of caixa.querySelectorAll("[data-pedido]")) b.onclick = () => {
+    const t = texto(b.dataset.pedido);
+    const falhou = () => {
+      campo.value = t; campo.hidden = false; campo.focus(); campo.select();
+      aviso.textContent = "Não consegui copiar sozinho. O texto está abaixo, já selecionado: toque e segure para copiar.";
+    };
+    aviso.textContent = ""; campo.hidden = true;
+    if (!navigator.clipboard?.writeText) return falhou();
+    navigator.clipboard.writeText(t).then(() => { aviso.textContent = `Copiado: "${PEDIDOS[b.dataset.pedido]}". Cole numa conversa com o Claude.`; }, falhou);
+  };
+}
 
 const confianca = id => H`<fieldset class="escolha"><legend>Quão seguro você está?</legend><div class="escolha-opcoes">${CONFIANCA.map((c, i) => H`<label><input type="radio" name="${id}-conf" value="${i + 1}"><span>${c}</span></label>`)}</div></fieldset>`;
 
@@ -43,6 +67,7 @@ const questao = ({ q, pacote, cabeca }, k) => H`
       </fieldset>
     </div>`}
     <div class="retorno" role="status"></div>
+    ${levar}
   </form>`;
 
 // desenha o Teste-se em `raiz`; não faz nada se a unidade não tem questões
@@ -56,10 +81,17 @@ export async function testeSe(raiz, { pacote, unidade, pasta }) {
 // desenha as questões `itens` ({ q, pacote, unidade, cabeca }) em `raiz`, com a correção e a tentativa gravada.
 // `aoGravar(item, retorno)` roda depois de gravar, para a tela acrescentar algo ao retorno (a próxima revisão)
 export async function montarQuestoes(raiz, itens, { origem, aoGravar } = {}) {
+  // os nomes da disciplina e da unidade para o "Levar ao Claude", carregados antes (o pacote já está no cache)
+  const pacotes = new Map(await Promise.all([...new Set(itens.map(it => it.pacote))].map(async p =>
+    [p, await fetch(pastaPacote(p) + "pacote.json").then(r => r.ok ? r.json() : null).catch(() => null)])));
   raiz.innerHTML = H`${itens.map(it => questao(it, `${it.pacote}-${it.q.id}`))}`.s;
   for (const [n, form] of [...raiz.querySelectorAll(".questao")].entries()) {
     const it = itens[n], { q, pacote, unidade } = it, k = `${pacote}-${q.id}`, retorno = form.querySelector(".retorno");
     let inicio = 0, fim = 0, conf = 0;  // o tempo conta do primeiro toque na questão até "Conferir" (ou "Ver a resolução")
+    let dada = null;  // a resposta conferida, para o "Levar ao Claude"
+    const pac = pacotes.get(pacote);
+    ligarLevar(form.querySelector(".levar"), pedido => montarPrompt({ disciplina: pac?.titulo ? `${pacote} · ${pac.titulo}` : pacote,
+      unidade: nomeDaUnidade(pac, unidade), q, resposta: dada, conferida: dada !== null, pedido }));
     form.addEventListener("focusin", () => { inicio ||= Date.now(); });
     form.onsubmit = async ev => {
       ev.preventDefault();
@@ -84,6 +116,7 @@ export async function montarQuestoes(raiz, itens, { origem, aoGravar } = {}) {
         return;
       }
       fim ||= Date.now();
+      dada = resposta;
       const certo = corrigir(q, resposta), disc = q.tipo === "discursiva";
       for (const fs of form.querySelectorAll(".questao-resposta")) fs.disabled = true;
       for (const b of form.querySelectorAll("[type=submit]")) b.hidden = true;

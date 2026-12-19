@@ -46,3 +46,4 @@ ok(a[1].errouEm === 10 && a[1].acertouEm === 20 && a[0].acertouEm === null, 'cad
 const b = cad.find(g => g.pacote === 'B').itens[0];
 ok(b.errouEm === 40 && b.acertouEm === null, 'caderno: errou de novo depois de corrigir volta a pendente');
 ok(caderno([t('A', 'q1', true, 9), t('A', 'q1', false, 3)])[0].itens[0].acertouEm === 9, 'caderno: tentativas fora de ordem são ordenadas');
+ok(caderno([{ ...t('A', 'q1', false, 1), resposta: 0 }, { ...t('A', 'q1', false, 5), resposta: 2 }])[0].itens[0].resposta === 2, 'caderno: guarda a última resposta errada, para o "Levar ao Claude"');

@@ -6,7 +6,8 @@ import { listar } from "../../core/dados.js";
 import { desenharFormulas } from "../../core/formulas.js";
 import { carregarPacote, pastaPacote } from "../leitor/tela.js";
 import { markdown, linha } from "../leitor/pacote.js";
-import { carregarQuestoes, montarQuestoes, figuraDaQuestao } from "../questoes/tela.js";
+import { carregarQuestoes, montarQuestoes, figuraDaQuestao, levar, ligarLevar } from "../questoes/tela.js";
+import { montarPrompt } from "../questoes/prompt.js";
 import { desenharFiguras } from "../leitor/figuras.js";
 import { blocosDe, unidadeDoBloco } from "../blocos/blocos.js";
 import { respostaCerta } from "../questoes/teste.js";
@@ -79,6 +80,7 @@ const erro = e => H`<li><details class="erro"${e.acertouEm ? raw(" data-corrigid
     <div class="questao-enunciado">${raw(markdown(e.q.enunciado))}</div>
     ${e.q.tipo !== "discursiva" && H`<p><strong>Resposta certa:</strong> ${raw(linha(respostaCerta(e.q)))}</p>`}
     <div class="questao-enunciado"><p><strong>Resolução</strong></p>${raw(markdown(e.q.resolucao))}</div>
+    ${levar}
   </div>
 </details></li>`;
 
@@ -101,6 +103,12 @@ export async function montarErros(tela) {
     </section>`; })}`.s;
   const filtro = tela.querySelector("[data-pendentes]");
   const aplicar = () => { for (const d of tela.querySelectorAll(".erro[data-corrigida]")) d.parentElement.hidden = filtro.checked; };
+  // "Levar ao Claude" com a última resposta errada
+  const erros = com.flatMap(g => g.itens.map(e => ({ ...e, disciplina: g.titulo === g.pacote ? g.pacote : `${g.pacote} · ${g.titulo}` })));
+  for (const [n, caixa] of [...tela.querySelectorAll(".erro .levar")].entries()) {
+    const e = erros[n];
+    ligarLevar(caixa, pedido => montarPrompt({ disciplina: e.disciplina, unidade: e.unidadeTitulo, q: e.q, resposta: e.resposta, conferida: true, pedido }));
+  }
   filtro.onchange = aplicar;
   aplicar();
   await Promise.all([desenharFormulas(tela), ...[...tela.querySelectorAll(".grupo[data-pacote]")].map(s => desenharFiguras(s, pastaPacote(s.dataset.pacote)))]);

@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.9, os blocos de prova (#92), e a SEM0403 em blocos, revista com o Hibbeler (#93), entraram no app em 18/12
+Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); 3.7 "Copiar prompt" (#42) em revisão
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -17,6 +17,7 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.9, os blocos de pr
 - Teste-se (3.3): no fim de cada unidade, as questões dela, uma por card, com o nível e o selo "verificada" nas numéricas. A pessoa responde, marca "Quão seguro você está?" (Chutei, Em dúvida ou Sabia) e confere; o retorno vem na hora, com a resolução. Cada tentativa vai para a loja `tentativas` (banco na versão 3), que vai junto em "Levar meus dados". Desde a D38, a questão discursiva (o N4 das provas dissertativas): a pessoa resolve no papel, vê a resolução-modelo e marca os critérios que cumpriu.
 - Revisões de hoje (3.4): a aba Revisões traz as questões que vencem no dia, com a escada da D21 (1, 3, 7, 14 e 30 dias; um erro volta para 1 dia), calculada a partir da loja `tentativas`, que é o histórico completo. A tela Hoje mostra uma linha quando há revisão vencida. Na mesma aba (3.5): a prática intercalada (`#pratica`, 6 questões das unidades já estudadas, os erros primeiro, sem a mesma unidade em seguida) e o caderno de erros (`#erros`, por disciplina, com a resolução e as datas).
 - Resumo de fim de sessão (3.6): ao salvar a sessão do cronômetro, um card com até três linhas: o tempo e a meta do dia, as unidades lidas e as questões respondidas durante a sessão, e a próxima revisão (ou as que esperam hoje), sem culpa (D22).
+- "Copiar prompt" (3.7, D20): em cada questão (Teste-se, Revisões, prática e lista do bloco) e no caderno de erros, a seção recolhida "Levar ao Claude", com três pedidos (explicar de outro jeito, mais questões parecidas e corrigir o raciocínio). Cada um copia um texto com a disciplina, a unidade, o nível, a questão e a resposta dada; a resposta certa e a resolução só entram depois de conferir. Sem nenhuma chamada de rede; se a cópia falhar, o texto aparece selecionado.
 - Árvore da constância (3.8, D39): uma árvore que cresce com o estudo, num card no topo de **Progresso** e na página `#arvore`. Os dias de estudo, somados, decidem o estágio (semente a árvore frondosa, em 1, 3, 7, 14, 30, 66 e 100 dias); as horas de foco dão folhas; os acertos, flores; e as questões que a escada já levou aos 14 dias, frutos. A tela Hoje e o fim da sessão mostram "Sua árvore cresceu" quando chega um marco novo. Nunca murcha e não grava nada novo: sai das sessões, das metas e das tentativas.
 - **D40 a D44 (13/12):** a teoria, os resumos e as questões de cada pacote saem do livro do professor, que o colega anexa no Claude dele, numa pasta fora do projeto. Ele anexa também as provas antigas e as listas e faz o Raio-X das disciplinas novas; os seis já feitos ficam como base (D44). Cada pacote ganha blocos de prova, com um resumo em lista e uma lista de questões no fim de cada bloco (3.9, #92). A SEM0403 é revista com o Hibbeler antes dos próximos pacotes (#93). Os Raio-X completos ficam numa pasta privada do Drive da Letícia, compartilhada com o colega, com o link no `CLAUDE.md` (D42). Toda questão que dependa de uma geometria, de um sistema ou de um gráfico ganha figura (D43).
 - **Blocos de prova (3.9, #92, D41 e D43, PR #97, no ar desde 18/12):** o pacote ganha os blocos (P1, P2, P3) no `pacote.json`, e cada bloco, um resumo (`blocos/<id>.md`) e questões só dele (`blocos/<id>.json`), que juntam assuntos como a prova. Na página da disciplina, a Teoria vem agrupada por bloco, com "Resumo da P1" e "Lista da P1" no fim de cada um; a última unidade de um bloco termina com o card "Fim da P1". O resumo (`#resumo/<CÓDIGO>/<bloco>`) traz o que cai na prova, os conceitos-chave, as fórmulas com quando usar e as hipóteses, as armadilhas e o "Sei fazer?", cujas marcas ficam na loja `checklist` (banco na versão 5), que vai junto em "Levar meus dados". A lista (`#lista/<CÓDIGO>/<bloco>`) mistura as questões N3 e N4 das unidades e as do bloco, 6 de cada vez, e as tentativas entram na escada das Revisões. Toda questão pode ter figura (D43), que aparece no Teste-se, nas Revisões, na prática, na lista e no caderno de erros. A validação confere os blocos, os resumos e as figuras. Um pacote sem blocos abre como antes.
@@ -41,7 +42,7 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.9, os blocos de pr
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Bloco 3 · Estudo ativo**
-1. #42 3.7 "Copiar prompt" · #43 Ponto de controle do Bloco 3, com a árvore e os blocos. A 3.9 (#92) e a SEM0403 em blocos (#93) foram feitas pelo Claude do Projeto, a pedido da Letícia, com o acervo do professor, e estão no ar desde 18/12 (você aprovou os PRs #97 e #98). Os próximos pacotes (#50 a #54) usam o mesmo formato de blocos.
+1. #43 Ponto de controle do Bloco 3, com a árvore e os blocos. A 3.9 (#92) e a SEM0403 em blocos (#93) foram feitas pelo Claude do Projeto, a pedido da Letícia, com o acervo do professor, e estão no ar desde 18/12 (você aprovou os PRs #97 e #98). Os próximos pacotes (#50 a #54) usam o mesmo formato de blocos.
 
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 2. #50 SEM0172 · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
@@ -61,6 +62,32 @@ Atualizado em 18/12/2026 · Fase: Bloco 3 (estudo ativo); a 3.9, os blocos de pr
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 18/12/2026 · Colega, com o Claude Code (3.7 e README)
+- Feito: Bloco 3.7, o "Copiar prompt" (issue #42), e o README atualizado (PR #99).
+  - **`app/features/questoes/prompt.js`**, só lógica pura: `montarPrompt` escreve o texto para colar no Claude:
+    - a disciplina, a unidade, o nível, o enunciado e as alternativas (ou a unidade da resposta);
+    - a resposta dada: a alternativa, o número com vírgula ou, na discursiva, os critérios cumpridos e os que faltaram;
+    - a resposta certa e a resolução, só depois de conferir; antes, o texto pede para o Claude não entregar a resposta final;
+    - um dos três pedidos da issue, e o aviso de que as fórmulas estão em LaTeX.
+  - **Tela:** a seção recolhida "Levar ao Claude", no fim de cada card de questão (pelo `montarQuestoes`: Teste-se, Revisões, prática e lista do bloco) e de cada questão do caderno de erros, que agora guarda a última resposta errada.
+    - A cópia acontece no próprio toque, sem `await` antes, porque o Safari só copia assim; os nomes da disciplina e da unidade são carregados quando as questões abrem.
+    - O retorno "Copiado: …" fica num `role="status"`. Se a cópia falhar, o texto aparece num campo já selecionado.
+  - Exemplo na vitrine `#componentes`; `prompt.js` na `CASCA` do `sw.js`.
+  - **Testes:** `prompt.test.mjs` (12 casos) e um caso novo no `pratica.test.mjs`.
+  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 86 verificações:
+    - recolhido no início, nenhuma chamada de rede ao copiar e o retorno visível;
+    - o texto antes de conferir, sem a resposta, e depois, com a certa e a resolução, na escolha, no número e na discursiva;
+    - o caderno com a última resposta errada;
+    - a cópia recusada, com o texto selecionado;
+    - alvos de 44 px, nenhuma rolagem lateral e o caderno offline.
+
+    A regressão passou nas 119 verificações, e a varredura achou só o link "Júpiter Web", que já era permitido. A cópia de verdade no iPhone fica para a Letícia, como pede o aceite.
+  - Comparado com R04, R17, D20 e o `docs/DESIGN.md` §5: sem divergências.
+- Decisões:
+  - Três pedidos fixos, sem campo de pedido livre: o texto copiado pode ser editado no Claude antes de enviar.
+  - A seção fica recolhida, para não pesar no card.
+- Próximo passo: a Letícia revisa o #99 e este PR; no iPhone, copia um prompt no Safari e no app instalado e cola no Claude. O colega segue com o ponto de controle do Bloco 3 (#43).
 
 ### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (SEM0403 em blocos, #93)
 - Feito: a #93, a SEM0403 revista com o Hibbeler e organizada em blocos de prova, a partir do acervo da disciplina que a Letícia trouxe (provas, listas e testes antigos, o livro e a playlist das aulas).
@@ -276,30 +303,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Um acerto com "Chutei" sobe o degrau, como diz a D21; fica no PR a opção de tratá-lo como erro, para a Letícia decidir.
   - Esta branch saiu da `feat/discursiva` (#84), porque mexe no mesmo `questoes/tela.js`.
 - Próximo passo: a Letícia revisa o #84, o #85 e este PR. No iPhone, responde um Teste-se e confere no dia seguinte a aba Revisões e a linha na tela Hoje. O colega segue com a 3.5 (#40), começando pelo plano curto.
-
-### 11/12/2026 · Colega, com o Claude Code (SEM0403 completa)
-- Feito: o pacote da SEM0403 inteiro (issue #38), com os tópicos 3 a 9 e uma unidade nova no tópico 2, pelo plano revisado com o Raio-X.
-  - **Unidades 05 a 25**, de 7 a 10 min cada:
-    - força em superfícies planas e centro de pressão;
-    - Bernoulli; Pitot, Venturi e jatos; o cilindro no escoamento potencial;
-    - Lagrange e Euler; aceleração e vazão;
-    - transporte de Reynolds e massa; quantidade de movimento; volume de controle móvel; energia;
-    - Reynolds e Darcy; Moody e perdas localizadas; sistemas de tubulações;
-    - continuidade diferencial; Navier-Stokes; Couette, Poiseuille e o filme;
-    - análise dimensional; modelos e semelhança;
-    - camada limite; arrasto; sustentação.
-  - **63 questões novas** (q13 a q75): cada tópico de N1 a N4, com 14 discursivas N4 que cobram as hipóteses e a equação de partida, como a prova. As armadilhas do Raio-X estão nas questões: absoluta e manométrica, o manômetro com mercúrio, as forças de pressão na curva, a velocidade relativa, o rendimento na bomba e na turbina, o paralelo, a temperatura na semelhança e o vento contrário.
-  - **15 figuras novas**, no tema.
-  - **`verificacao.py`:** passa a conferir também as contas das resoluções-modelo das discursivas, com o trecho exato no texto. As soluções de Navier-Stokes saem do `dsolve`, a fórmula de Haaland é conferida contra Colebrook, e os grupos Pi, pela matriz de dimensões. São 113 contas escritas, 35 respostas numéricas e 14 discursivas.
-  - **`fontes.md`:** os capítulos de cada tópico no Hibbeler e no Fox, a calibração pelo Raio-X e os valores de tabela novos.
-  - **`ferramentas/validar.py`:** a mensagem de erro do `verificacao.py` chegava como `None` no Windows (acento fora do UTF-8); agora chega certa.
-  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, as 25 unidades e as 75 questões, respondidas certas e erradas, em 856 verificações:
-    - fórmulas sem erro do KaTeX e figuras desenhadas;
-    - nenhuma rolagem lateral;
-    - as 75 tentativas gravadas;
-    - a última unidade offline.
-
-    A regressão passou, e a varredura achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com a ementa e com o Raio-X: os 9 tópicos cobertos.
-- Decisões: a unidade da força em comportas entrou no tópico 2, fora da faixa "tópicos 3 a 9" da issue, porque o Raio-X a põe em todas as P1. Os ids seguem a ordem de leitura (`05-…` a `25-…`), e os do piloto não mudaram, para não perder leituras e tentativas já gravadas. Esta branch saiu da `feat/discursiva` (PR #84), porque os N4 usam o tipo novo.
-- Próximo passo: a Letícia revisa o #84 e depois este PR; no iPhone, faz o Teste-se de uma unidade com discursiva. O colega segue com a 3.4 (#39), começando pelo plano curto.
