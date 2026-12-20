@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q95",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "aerofolio.svg",
+      "descricao": "Seção de asa presa no eixo elástico E por uma mola vertical kh e uma mola de torção k alfa, com o centro de massa G atrás de E; h é o deslocamento vertical e alfa, o ângulo"
+    },
+    "enunciado": "As equações do movimento da seção de asa da figura, com o deslocamento vertical $h$ do eixo elástico e o ângulo $\\alpha$, são $10\\,\\ddot h + \\ddot\\alpha + 4000\\,h = 0$ e $\\ddot h + 0{,}5\\,\\ddot\\alpha + 400\\,\\alpha = 0$ (em unidades do SI). Quanto vale a primeira frequência natural?",
+    "resposta": {
+      "valor": 18.62,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As matrizes são $[m]$, com $10$, $1$ e $0{,}5$, e $[k] = \\operatorname{diag}(4000;\\ 400)$. O acoplamento é inercial: o termo $1$ é a massa vezes a distância do centro de massa ao eixo elástico. O determinante dá $(4000 - 10\\omega^2)(400 - 0{,}5\\omega^2) - \\omega^4 = 0$, ou $4\\omega^4 - 6000\\,\\omega^2 + 1{,}6 \\times 10^6 = 0$. As raízes são $\\omega^2 = 346{,}9$ e $1153$: $\\omega_1 = 18{,}6\\ \\text{rad/s}$ e $\\omega_2 = 34{,}0\\ \\text{rad/s}$. Sem o acoplamento, seriam $\\sqrt{4000/10} = 20$ e $\\sqrt{400/0{,}5} = 28{,}3\\ \\text{rad/s}$: o acoplamento afasta as frequências. Se o centro de massa estivesse no eixo elástico, os dois movimentos seriam independentes."
+  },
+  {
+    "id": "q96",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um sistema tem $[m] = \\operatorname{diag}(2;\\ 1)\\ \\text{kg}$, $[k]$ com $500$, $-200$ e $200\\ \\text{N/m}$ e o amortecimento proporcional $[c] = 0{,}5[m] + 0{,}002[k]$ (em unidades do SI). Depois de uma perturbação, os dois modos vibram. Em quanto tempo o modo que dura mais cai a 1% da amplitude inicial?",
+    "resposta": {
+      "valor": 13.9,
+      "unidade": "s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As frequências são $\\omega_1 = 9{,}02$ e $\\omega_2 = 19{,}20\\ \\text{rad/s}$ (unidade 20). Com $\\zeta_i = \\tfrac12(\\alpha/\\omega_i + \\beta\\omega_i)$: $\\zeta_1 = \\tfrac12(0{,}0554 + 0{,}0180) = 0{,}0367$ e $\\zeta_2 = \\tfrac12(0{,}0260 + 0{,}0384) = 0{,}0322$. Quem manda na duração é $\\zeta\\omega_n$: $0{,}331\\ \\text{s}^{-1}$ no modo 1 e $0{,}619\\ \\text{s}^{-1}$ no modo 2. O modo 1 dura mais, embora tenha o $\\zeta$ maior, e cai a 1% em $\\ln 100/0{,}331 = 13{,}9\\ \\text{s}$; o modo 2, em $7{,}44\\ \\text{s}$."
+  },
+  {
+    "id": "q97",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "vagoes.svg",
+      "descricao": "Dois vagões, de massas m1 e m2, ligados por uma mola de engate k, soltos nos trilhos, e os dois modos: juntos, com frequência zero, e um contra o outro"
+    },
+    "enunciado": "Dois vagões, de $20\\ \\text{t}$ e $30\\ \\text{t}$, estão engatados por uma mola de $6\\ \\text{MN/m}$, parados e soltos nos trilhos (figura). Um tranco dá ao vagão de 20 t a velocidade de $1\\ \\text{m/s}$, com o outro ainda parado. Qual é a força máxima na mola de engate?",
+    "resposta": {
+      "valor": 268.3,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O movimento é a soma do modo de corpo rígido com o modo 2. O centro de massa anda com velocidade constante, $20 \\times 1/50 = 0{,}4\\ \\text{m/s}$, e não deforma a mola. A deformação $z = x_1 - x_2$ obedece a $\\mu\\ddot z + kz = 0$, com a massa reduzida $\\mu = m_1 m_2/(m_1 + m_2) = 12\\ \\text{t}$: $\\omega_2 = \\sqrt{6 \\times 10^6/12\\,000} = 22{,}36\\ \\text{rad/s}$, a mesma da unidade 21. Partindo de $z(0) = 0$ com $\\dot z(0) = 1\\ \\text{m/s}$, a deformação máxima é $\\dot z(0)/\\omega_2 = 0{,}0447\\ \\text{m}$, e a força máxima, $kz_{\\text{máx}} = 6 \\times 10^6 \\times 0{,}0447 = 268\\ \\text{kN}$."
+  },
+  {
+    "id": "q98",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "pendulos-acoplados.svg",
+      "descricao": "Dois pêndulos iguais, de massa m e comprimento l, ligados por uma mola k presa a uma distância a dos pinos; theta1 e theta2 medidos a partir da vertical"
+    },
+    "enunciado": "Dois pêndulos iguais, de massa $m = 2\\ \\text{kg}$ e comprimento $l = 1\\ \\text{m}$, estão ligados por uma mola $k = 50\\ \\text{N/m}$, presa a $a = 0{,}4\\ \\text{m}$ dos pinos e indeformada com os dois na vertical (figura). Pelas equações de Lagrange, ache as equações do movimento para pequenos ângulos, as frequências naturais e os modos. Depois, um dos pêndulos é afastado e solto, com o outro parado na vertical: quanto tempo leva até ele parar e o outro balançar com a amplitude toda?",
+    "criterios": [
+      "As energias: $T = \\tfrac12 ml^2(\\dot\\theta_1^2 + \\dot\\theta_2^2)$ e $V = mgl(1 - \\cos\\theta_1) + mgl(1 - \\cos\\theta_2) + \\tfrac12 ka^2(\\theta_2 - \\theta_1)^2$",
+      "As equações linearizadas: $ml^2\\ddot\\theta_1 + (mgl + ka^2)\\theta_1 - ka^2\\theta_2 = 0$ e a simétrica para $\\theta_2$",
+      "As frequências: $\\omega_1 = \\sqrt{g/l} \\approx 3{,}13\\ \\text{rad/s}$, com o modo $\\{1;\\ 1\\}$, e $\\omega_2 = \\sqrt{g/l + 2ka^2/(ml^2)} \\approx 4{,}22\\ \\text{rad/s}$, com o modo $\\{1;\\ -1\\}$",
+      "A troca de energia: a resposta é a soma dos dois modos com a mesma amplitude, que forma um batimento",
+      "O tempo da troca: $\\pi/(\\omega_2 - \\omega_1) \\approx 2{,}9\\ \\text{s}$"
+    ],
+    "resolucao": "Com os ângulos a partir da vertical, $T = \\tfrac12 ml^2(\\dot\\theta_1^2 + \\dot\\theta_2^2)$. A mola liga pontos que andam $a\\operatorname{sen}\\theta_1$ e $a\\operatorname{sen}\\theta_2$ e, para ângulos pequenos, guarda $\\tfrac12 ka^2(\\theta_2 - \\theta_1)^2$; cada peso guarda $mgl(1 - \\cos\\theta)$. Lagrange dá $ml^2\\ddot\\theta_1 + (mgl + ka^2)\\theta_1 - ka^2\\theta_2 = 0$ e $ml^2\\ddot\\theta_2 - ka^2\\theta_1 + (mgl + ka^2)\\theta_2 = 0$. Com os números, $ml^2 = 2$, $mgl = 19{,}62$ e $ka^2 = 8$. No modo $\\{1;\\ 1\\}$, os pêndulos vão juntos, e a mola não deforma: $\\omega_1 = \\sqrt{g/l} = 3{,}13\\ \\text{rad/s}$. No modo $\\{1;\\ -1\\}$, eles vão um contra o outro: $\\omega_2 = \\sqrt{(19{,}62 + 16)/2} = \\sqrt{17{,}81} = 4{,}22\\ \\text{rad/s}$. Soltando o pêndulo 1 com $\\theta_0$ e o 2 parado, $C_1 = C_2 = \\theta_0/2$, e $\\theta_1 = \\theta_0\\cos\\tfrac{(\\omega_2 - \\omega_1)t}{2}\\cos\\tfrac{(\\omega_1 + \\omega_2)t}{2}$, $\\theta_2 = \\theta_0\\operatorname{sen}\\tfrac{(\\omega_2 - \\omega_1)t}{2}\\operatorname{sen}\\tfrac{(\\omega_1 + \\omega_2)t}{2}$: um batimento. O pêndulo 1 para quando $(\\omega_2 - \\omega_1)t/2 = \\pi/2$, em $t = \\pi/(\\omega_2 - \\omega_1) = \\pi/1{,}088 = 2{,}89\\ \\text{s}$; nesse instante, o 2 balança com a amplitude $\\theta_0$."
+  },
+  {
+    "id": "q99",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "No carro da figura, o modo 1 é quase só subir e descer, com o ponto parado 8,6 m atrás de $G$, e o modo 2 é quase só arfar, com o ponto parado 0,155 m à frente de $G$. Um acelerômetro vertical preso no assoalho exatamente 0,155 m à frente de $G$ mede o carro passando por uma lombada. O que aparece no espectro?",
+    "alternativas": [
+      "Só a frequência do modo 1, porque o sensor está no nó do modo 2",
+      "Só a frequência do modo 2, porque o sensor está perto de $G$",
+      "As duas, com a mesma amplitude",
+      "Nenhuma, porque perto de $G$ o carro não se mexe"
+    ],
+    "resposta": 0,
+    "resolucao": "O ponto a 0,155 m à frente de $G$ não se move no modo 2: é o nó desse modo. O sensor ali mede só o modo 1. A lombada excita os dois modos (ela levanta a frente e depois a traseira), mas o modo 2 fica invisível para esse sensor. Um sensor sobre as rodas da frente veria os dois."
+  },
+  {
+    "id": "q100",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-duas-massas.svg",
+      "descricao": "Viga em balanço com uma massa de 100 kg no meio do vão e outra de 50 kg na ponta; x1 e x2 são os deslocamentos verticais"
+    },
+    "enunciado": "Uma viga em balanço leva uma massa de $100\\ \\text{kg}$ no meio e outra de $50\\ \\text{kg}$ na ponta (figura). Com a massa da viga desprezada, as equações do movimento têm $[m] = \\operatorname{diag}(100;\\ 50)\\ \\text{kg}$ e $[k] = 10^5\\begin{bmatrix} 16 & -5 \\\\ -5 & 2 \\end{bmatrix}\\ \\text{N/m}$. Qual é a primeira frequência natural, em Hz?",
+    "resposta": {
+      "valor": 4.289,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O determinante de $[k] - \\omega^2[m]$ dá $(16 \\times 10^5 - 100\\,\\omega^2)(2 \\times 10^5 - 50\\,\\omega^2) - 25 \\times 10^{10} = 0$, ou $\\omega^4 - 20\\,000\\,\\omega^2 + 1{,}4 \\times 10^7 = 0$. A menor raiz é $\\omega^2 = 726{,}4$: $\\omega_1 = 26{,}95\\ \\text{rad/s}$, ou $26{,}95/2\\pi = 4{,}29\\ \\text{Hz}$. No modo 1, $X_2/X_1 = (16 \\times 10^5 - 100 \\times 726{,}4)/(5 \\times 10^5) = 3{,}05$: a ponta anda três vezes mais que o meio, como na deformada da viga. A armadilha é dar a resposta em rad/s."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": "SEM0172",
+  "titulo": "Vibrações Mecânicas",
+  "area": "eesc",
+  "codigo": "SEM0172",
+  "ementa": "Fundamentos e classificação das vibrações; vibração livre de sistemas com 1 grau de liberdade, com e sem amortecimento, e estabilidade; vibração forçada de 1 grau de liberdade: força harmônica, movimento da base, desbalanceamento rotativo, transmissibilidade e isolamento, e excitação não harmônica; modelagem e vibração livre de sistemas com N graus de liberdade: frequências naturais e modos de vibrar; vibração forçada de N graus de liberdade: decomposição modal, função de resposta em frequência, ressonância e antirressonância; absorvedores dinâmicos; sistemas contínuos e sua discretização.",
+  "topicos": [
+    {
+      "titulo": "Fundamentos de vibrações",
+      "unidades": [
+        { "id": "01-o-que-e-vibracao", "titulo": "O que é uma vibração e como modelar", "minutos": 8 },
+        { "id": "02-molas-e-rigidez-equivalente", "titulo": "Molas: rigidez equivalente, série e paralelo", "minutos": 9 },
+        { "id": "03-massa-equivalente-e-amortecedor", "titulo": "Massa equivalente, inércia e amortecedor viscoso", "minutos": 9 },
+        { "id": "04-movimento-harmonico", "titulo": "Movimento harmônico: amplitude, frequência e fase", "minutos": 7 }
+      ]
+    },
+    {
+      "titulo": "Vibração livre de 1 grau de liberdade",
+      "unidades": [
+        { "id": "05-massa-mola", "titulo": "Massa e mola: frequência natural e deflexão estática", "minutos": 9 },
+        { "id": "06-sistemas-que-giram", "titulo": "Sistemas que giram e pêndulos", "minutos": 9 },
+        { "id": "07-metodo-de-energia", "titulo": "Método de energia e de Rayleigh", "minutos": 8 },
+        { "id": "08-amortecimento-viscoso", "titulo": "Vibração livre com amortecimento viscoso", "minutos": 10 },
+        { "id": "09-decremento-logaritmico", "titulo": "Decremento logarítmico: medir o amortecimento", "minutos": 9 },
+        { "id": "10-impacto-e-condicoes-iniciais", "titulo": "Impacto, condições iniciais e o caso crítico", "minutos": 9 },
+        { "id": "11-estabilidade", "titulo": "Estabilidade: o pêndulo invertido", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Vibração forçada harmônica de 1 grau de liberdade",
+      "unidades": [
+        { "id": "12-ressonancia", "titulo": "Força harmônica sem amortecimento: ressonância", "minutos": 9 },
+        { "id": "13-fator-de-amplificacao", "titulo": "Força harmônica com amortecimento: o fator de amplificação", "minutos": 10 },
+        { "id": "14-desbalanceamento-rotativo", "titulo": "Desbalanceamento rotativo", "minutos": 9 },
+        { "id": "15-movimento-da-base", "titulo": "Movimento da base e instrumentos de medição", "minutos": 10 },
+        { "id": "16-transmissibilidade-e-isolamento", "titulo": "Transmissibilidade e isolamento", "minutos": 10 }
+      ]
+    },
+    {
+      "titulo": "Excitação não harmônica",
+      "unidades": [
+        { "id": "17-impulso-degrau-e-forca-periodica", "titulo": "Impulso, degrau e força periódica", "minutos": 10 }
+      ]
+    },
+    {
+      "titulo": "Vibração livre de N graus de liberdade",
+      "unidades": [
+        { "id": "18-equacoes-do-movimento", "titulo": "Equações do movimento e acoplamento", "minutos": 8 },
+        { "id": "19-equacoes-de-lagrange", "titulo": "Equações de Lagrange", "minutos": 9 },
+        { "id": "20-frequencias-e-modos", "titulo": "Frequências naturais e modos de vibrar", "minutos": 9 },
+        { "id": "21-modo-de-corpo-rigido", "titulo": "Modo de corpo rígido e sistemas soltos", "minutos": 7 },
+        { "id": "22-resposta-livre", "titulo": "Resposta livre e ortogonalidade dos modos", "minutos": 10 },
+        { "id": "23-amortecimento-e-autovalores-complexos", "titulo": "Amortecimento e autovalores complexos", "minutos": 9 },
+        { "id": "24-o-que-os-modos-dizem", "titulo": "O que os modos dizem: nós, excitação e medição", "minutos": 7 }
+      ]
+    },
+    {
+      "titulo": "Vibração forçada de N graus de liberdade",
+      "unidades": [
+        { "id": "25-coordenadas-principais", "titulo": "Coordenadas principais e análise modal", "minutos": 9 },
+        { "id": "26-resposta-harmonica", "titulo": "Resposta harmônica: a matriz de impedância", "minutos": 9 },
+        { "id": "27-receptancia-e-antirressonancia", "titulo": "Receptância e antirressonância", "minutos": 9 },
+        { "id": "28-resposta-modal-amortecida", "titulo": "Resposta modal com amortecimento e impulso", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Absorvedor dinâmico de vibrações",
+      "unidades": [
+        { "id": "29-absorvedor-dinamico", "titulo": "Absorvedor dinâmico", "minutos": 9 },
+        { "id": "30-absorvedor-na-pratica", "titulo": "Absorvedor na viga, pêndulo e absorvedor amortecido", "minutos": 9 }
+      ]
+    },
+    {
+      "titulo": "Sistemas contínuos",
+      "unidades": [
+        { "id": "31-barra-longitudinal", "titulo": "Barra em vibração longitudinal", "minutos": 9 },
+        { "id": "32-resposta-livre-da-barra", "titulo": "Resposta livre da barra", "minutos": 8 },
+        { "id": "33-vigas-e-discretizacao", "titulo": "Vigas em flexão, Rayleigh e discretização", "minutos": 9 }
+      ]
+    }
+  ],
+  "blocos": [
+    { "id": "p1", "titulo": "P1", "nome": "Sistemas com 1 grau de liberdade", "topicos": [1, 2, 3, 4] },
+    { "id": "p2", "titulo": "P2", "nome": "Vibração livre com N graus de liberdade", "topicos": [5] },
+    { "id": "p3", "titulo": "P3", "nome": "Vibração forçada com N graus de liberdade e absorvedor dinâmico", "topicos": [6, 7] },
+    { "id": "extra", "titulo": "Parte extra", "nome": "Sistemas contínuos, cobrados só por uma das linhas", "topicos": [8] }
+  ]
+}

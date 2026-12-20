@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t">
+ <title id="t">O plano complexo, fora de escala, com a parte real na horizontal e a imaginária na vertical. Dois pares de autovalores conjugados ficam à esquerda do eixo vertical. A distância de cada um à origem é a frequência natural do modo; a distância ao eixo vertical é zeta vezes omega n, que diz com que rapidez o modo some. O modo 2 está mais longe do eixo, então some antes, mesmo com zeta menor</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="14" y1="110" x2="306" y2="110" stroke-width="1.5"/>
+  <polyline points="300,105 306,110 300,115" stroke-width="1.5"/>
+  <line x1="262" y1="214" x2="262" y2="6" stroke-width="1.5"/>
+  <polyline points="257,12 262,6 267,12" stroke-width="1.5"/>
+  <line x1="262" y1="110" x2="217" y2="60" stroke-width="1.5"/>
+  <line x1="217" y1="60" x2="262" y2="60" stroke-width="1" stroke-dasharray="3 3"/>
+ </g>
+ <path d="M212,55 L222,65 M212,65 L222,55" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <path d="M212,155 L222,165 M212,165 L222,155" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <path d="M187,10 L197,20 M187,20 L197,10" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <path d="M187,200 L197,210 M187,210 L197,200" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="292" y="128">Re</text>
+  <text x="268" y="18">Im</text>
+  <text x="227" y="54">ζωₙ</text>
+  <text x="212" y="98">ωₙ</text>
+  <text x="268" y="64">ω<tspan font-size="10">d</tspan></text>
+  <text x="150" y="66">modo 1</text>
+  <text x="126" y="20">modo 2</text>
+ </g>
+</svg>

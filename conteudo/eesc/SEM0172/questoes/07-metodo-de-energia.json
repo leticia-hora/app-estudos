@@ -1,0 +1,40 @@
+[
+  {
+    "id": "q23",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Em que se baseia o método de Rayleigh para achar a frequência natural de um sistema sem amortecimento?",
+    "alternativas": [
+      "Na energia cinética máxima igual à energia potencial máxima.",
+      "Na energia cinética sempre igual à energia potencial.",
+      "Na soma das forças igual a zero no equilíbrio.",
+      "Na energia dissipada em cada ciclo."
+    ],
+    "resposta": 0,
+    "resolucao": "Sem perdas, $T + U$ é constante. No equilíbrio, $U = 0$ e a energia é toda cinética; nos extremos, $T = 0$ e é toda potencial. Então $T_{\\text{máx}} = U_{\\text{máx}}$, e, com $\\dot x_{\\text{máx}} = \\omega_n X$, sai a frequência. As duas energias não são iguais a cada instante."
+  },
+  {
+    "id": "q24",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola.svg",
+      "descricao": "Massa pendurada numa mola vertical; na questão, a própria mola tem massa"
+    },
+    "enunciado": "Uma massa de $4\\ \\text{kg}$ vibra presa a uma mola de $2000\\ \\text{N/m}$ cuja própria massa é de $1{,}2\\ \\text{kg}$. Levando em conta a massa da mola, qual é a frequência natural? Dê a resposta em rad/s.",
+    "resposta": { "valor": 21.32, "unidade": "rad/s", "tolerancia": 0.02 },
+    "resolucao": "Um terço da massa da mola se soma à massa que vibra: $\\omega_n = \\sqrt{\\dfrac{k}{m + m_s/3}} = \\sqrt{\\dfrac{2000}{4 + 0{,}4}} \\approx 21{,}32\\ \\text{rad/s}$. Sem a correção, daria $\\sqrt{2000/4} = 22{,}36\\ \\text{rad/s}$, quase 5% a mais."
+  },
+  {
+    "id": "q25",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "cilindro-rolando.svg",
+      "descricao": "Cilindro de massa m e raio R que rola sem escorregar, preso pelo eixo a uma mola k presa numa parede"
+    },
+    "enunciado": "Um cilindro maciço de $6\\ \\text{kg}$ rola sem escorregar num piso horizontal, preso pelo eixo a uma mola de $600\\ \\text{N/m}$. Qual é a frequência natural de oscilação? Dê a resposta em Hz.",
+    "resposta": { "valor": 1.2995, "unidade": "Hz", "tolerancia": 0.02 },
+    "resolucao": "Com o eixo deslocado de $x$ e o giro $x/R$: $T = \\tfrac12 m\\dot x^2 + \\tfrac12\\cdot\\tfrac{mR^2}{2}\\left(\\tfrac{\\dot x}{R}\\right)^2 = \\tfrac12\\cdot\\tfrac32 m\\,\\dot x^2$ e $U = \\tfrac12 kx^2$. Então $\\omega_n = \\sqrt{\\dfrac{2k}{3m}} = \\sqrt{\\dfrac{1200}{18}} = 8{,}165\\ \\text{rad/s}$, e $f_n \\approx 1{,}30\\ \\text{Hz}$. O raio não entra."
+  }
+]

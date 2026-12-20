@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q91",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tres-massas.svg",
+      "descricao": "Três massas iguais m ligadas por quatro molas iguais k entre duas paredes, e os três modos; no modo 2, a massa do meio fica parada, num nó"
+    },
+    "enunciado": "Nas três massas da figura, um acelerômetro preso à massa do meio mede a vibração livre. O espectro mostra só duas frequências. Por quê?",
+    "alternativas": [
+      "O sensor está num nó do modo 2",
+      "O modo 2 é muito amortecido",
+      "A frequência do modo 2 é zero",
+      "Um sistema simétrico tem só dois modos"
+    ],
+    "resposta": 0,
+    "resolucao": "No modo 2, $\\{1;\\ 0;\\ -1\\}$, a massa do meio fica parada: é um nó. O sensor ali não vê esse modo, embora ele exista e as outras massas vibrem nele. Para medir os três modos, o sensor vai numa massa da ponta, que se mexe em todos."
+  },
+  {
+    "id": "q92",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tres-massas.svg",
+      "descricao": "Três massas iguais m ligadas por quatro molas iguais k entre duas paredes, e os três modos; no modo 2, a massa do meio fica parada, num nó"
+    },
+    "enunciado": "Nas três massas da figura, onde aplicar uma força para excitar só os modos 1 e 3?",
+    "alternativas": [
+      "Na massa do meio",
+      "Na massa da esquerda",
+      "Forças opostas nas duas massas das pontas",
+      "Tanto faz: uma força em qualquer massa excita os três modos"
+    ],
+    "resposta": 0,
+    "resolucao": "A força modal é $\\{X\\}^{(i)T}\\{F\\}$. Com a força só na massa do meio, ela vale $X_2^{(i)}F$: $\\sqrt2 F$ no modo 1, zero no modo 2 (o nó) e $-\\sqrt2 F$ no modo 3. Na massa da esquerda, $X_1^{(i)} = 1$ nos três modos, e os três são excitados. Forças opostas nas pontas fazem o contrário: excitam só o modo 2, o antissimétrico."
+  },
+  {
+    "id": "q93",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "tres-massas.svg",
+      "descricao": "Três massas iguais m ligadas por quatro molas iguais k entre duas paredes, e os três modos; no modo 2, a massa do meio fica parada, num nó"
+    },
+    "enunciado": "Nas três massas da figura, com $m = 1\\ \\text{kg}$, os modos são normalizados pela massa, $\\{X\\}^{(i)T}[m]\\{X\\}^{(i)} = 1$. Uma força de $10\\ \\text{N}$ age na massa do meio. Quanto vale a força modal do modo 1?",
+    "resposta": {
+      "valor": 7.071,
+      "unidade": "N",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O modo 1 é $\\{1;\\ \\sqrt2;\\ 1\\}$, e $\\{X\\}^T[m]\\{X\\} = 1 + 2 + 1 = 4$. Normalizado, ele vira $\\{1;\\ \\sqrt2;\\ 1\\}/2 = \\{0{,}5;\\ 0{,}707;\\ 0{,}5\\}$. A força modal é $\\{X\\}^{(1)T}\\{F\\} = 0{,}707 \\times 10 = 7{,}07\\ \\text{N}$. A do modo 2 é zero (nó), e a do modo 3, $-7{,}07\\ \\text{N}$. Essas forças modais são o ponto de partida da análise modal da P3."
+  },
+  {
+    "id": "q94",
+    "nivel": "N4",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tres-massas.svg",
+      "descricao": "Três massas iguais m ligadas por quatro molas iguais k entre duas paredes, e os três modos; no modo 2, a massa do meio fica parada, num nó"
+    },
+    "enunciado": "Nas três massas da figura, acrescenta-se uma mola entre a massa do meio e o chão. O que acontece com as frequências naturais?",
+    "alternativas": [
+      "$\\omega_1$ e $\\omega_3$ sobem, e $\\omega_2$ não muda",
+      "As três sobem",
+      "Só $\\omega_2$ sobe",
+      "As três descem, porque o sistema fica mais pesado"
+    ],
+    "resposta": 0,
+    "resolucao": "Mais rigidez não baixa nenhuma frequência. No modo 2, a massa do meio está parada, e a mola nova não deforma: $\\{1;\\ 0;\\ -1\\}$ continua sendo um modo, com a mesma frequência, $\\sqrt{2k/m}$. Nos modos 1 e 3, a massa do meio se mexe, e a mola nova aumenta a rigidez. Com a mola nova igual às outras, as frequências passam de $0{,}77$, $1{,}41$ e $1{,}85$ para $1{,}00$, $1{,}41$ e $2{,}00$ vezes $\\sqrt{k/m}$."
+  }
+]

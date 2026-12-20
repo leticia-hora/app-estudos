@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" role="img" aria-labelledby="t">
+ <title id="t">Massa e mola na horizontal e massa pendurada numa mola vertical, com a deflexão estática delta est</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="80" x2="20" y2="150"/>
+  <line x1="20" y1="150" x2="180" y2="150"/>
+  <polyline points="20,124 30,124 34,114 42,134 50,114 58,134 66,114 70,124 80,124"/>
+  <line x1="102" y1="78" x2="140" y2="78" stroke-width="1.5"/><polyline points="134,73 140,78 134,83" stroke-width="1.5"/>
+  <line x1="220" y1="16" x2="300" y2="16"/>
+  <polyline points="260,16 260,26 250,32 270,40 250,48 270,56 250,64 270,72 260,78 260,88"/>
+  <line x1="300" y1="62" x2="330" y2="62" stroke-dasharray="4 3" stroke-width="1"/>
+  <line x1="300" y1="88" x2="330" y2="88" stroke-dasharray="4 3" stroke-width="1"/>
+  <line x1="320" y1="62" x2="320" y2="88" stroke-width="1"/><polyline points="316,82 320,88 324,82" stroke-width="1"/>
+  <line x1="226" y1="96" x2="226" y2="132" stroke-width="1.5"/><polyline points="221,126 226,132 231,126" stroke-width="1.5"/>
+ </g>
+ <rect x="80" y="104" width="50" height="44" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="238" y="88" width="44" height="40" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="44" y="104">k</text>
+  <text x="99" y="132">m</text>
+  <text x="146" y="82">x</text>
+  <text x="276" y="44">k</text>
+  <text x="252" y="148">m</text>
+  <text x="212" y="120">x</text>
+  <text x="302" y="56">sem carga</text>
+  <text x="300" y="104">δ</text>
+  <text x="310" y="110" font-size="10">est</text>
+ </g>
+</svg>

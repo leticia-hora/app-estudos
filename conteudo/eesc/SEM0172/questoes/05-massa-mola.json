@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q15",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Num sistema massa-mola, a massa é multiplicada por 4, e a mola não muda. O que acontece com a frequência natural?",
+    "alternativas": [
+      "Fica 4 vezes maior.",
+      "Fica 2 vezes maior.",
+      "Cai pela metade.",
+      "Fica 4 vezes menor."
+    ],
+    "resposta": 2,
+    "resolucao": "$\\omega_n = \\sqrt{k/m}$. Com $4m$, $\\omega_n' = \\sqrt{k/(4m)} = \\omega_n/2$: a frequência cai pela metade, e o período dobra."
+  },
+  {
+    "id": "q16",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola.svg",
+      "descricao": "Massa pendurada numa mola vertical, com a deflexão estática delta est entre a ponta da mola sem carga e o equilíbrio"
+    },
+    "enunciado": "Uma máquina apoiada sobre molas faz as molas encurtarem $5\\ \\text{mm}$. Qual é a frequência natural vertical do conjunto? Dê a resposta em Hz.",
+    "resposta": { "valor": 7.05, "unidade": "Hz", "tolerancia": 0.02 },
+    "resolucao": "$\\omega_n = \\sqrt{g/\\delta_{\\text{est}}} = \\sqrt{9{,}81/0{,}005} = 44{,}29\\ \\text{rad/s}$, e $f_n = \\omega_n/2\\pi \\approx 7{,}05\\ \\text{Hz}$. Não foi preciso saber a massa nem a rigidez."
+  },
+  {
+    "id": "q17",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola.svg",
+      "descricao": "Massa pendurada numa mola vertical; a plataforma da questão se comporta como essa massa sobre a sua rigidez"
+    },
+    "enunciado": "Uma plataforma vibra na vertical com período de $0{,}40\\ \\text{s}$. Quando se põe sobre ela uma carga de $80\\ \\text{kg}$, o período passa a $0{,}50\\ \\text{s}$. Qual é a massa da plataforma? Dê a resposta em kg.",
+    "resposta": { "valor": 142.2, "unidade": "kg", "tolerancia": 0.02 },
+    "resolucao": "Com $\\tau = 2\\pi\\sqrt{m/k}$, a razão dos quadrados dos períodos elimina $k$: $\\left(\\dfrac{0{,}50}{0{,}40}\\right)^2 = 1{,}5625 = \\dfrac{m + 80}{m}$. Então $m = \\dfrac{80}{0{,}5625} \\approx 142{,}2\\ \\text{kg}$, e $k = m(2\\pi/0{,}40)^2 \\approx 35\\,092\\ \\text{N/m}$."
+  },
+  {
+    "id": "q18",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "circuito-rlc.svg",
+      "descricao": "Circuito em série com um indutor L, um resistor R e um capacitor C"
+    },
+    "enunciado": "Um circuito em série tem $L = 0{,}5\\ \\text{H}$, $C = 20\\ \\mu\\text{F}$ e uma resistência tão pequena que pode ser desprezada. Se o circuito for perturbado, com que frequência a carga oscila? Dê a resposta em Hz.",
+    "resposta": { "valor": 50.33, "unidade": "Hz", "tolerancia": 0.02 },
+    "resolucao": "A equação $L\\ddot q + q/C = 0$ tem a forma de $m\\ddot x + kx = 0$, com $L$ no lugar de $m$ e $1/C$ no de $k$. Então $\\omega_n = \\dfrac{1}{\\sqrt{LC}} = \\dfrac{1}{\\sqrt{0{,}5 \\cdot 20 \\cdot 10^{-6}}} = 316{,}2\\ \\text{rad/s}$, e $f_n \\approx 50{,}3\\ \\text{Hz}$. Com resistência, a frequência seria a amortecida, um pouco menor."
+  }
+]

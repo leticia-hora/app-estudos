@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q08",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Uma barra delgada gira primeiro em torno do seu centro e depois em torno de uma das pontas. Quantas vezes o momento de inércia aumenta?",
+    "alternativas": [
+      "2 vezes",
+      "3 vezes",
+      "4 vezes",
+      "12 vezes"
+    ],
+    "resposta": 2,
+    "resolucao": "Pelo centro, $J_G = mL^2/12$. Pela ponta, pelos eixos paralelos, $J_O = J_G + m(L/2)^2 = mL^2/12 + mL^2/4 = mL^2/3$, que é 4 vezes $J_G$."
+  },
+  {
+    "id": "q09",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "polia-bloco.svg",
+      "descricao": "Bloco de massa m pendurado num fio enrolado numa polia de raio r e momento de inércia J, que gira em torno de um eixo fixo"
+    },
+    "enunciado": "Um bloco de $3\\ \\text{kg}$ está pendurado num fio enrolado numa polia de raio $0{,}1\\ \\text{m}$ e momento de inércia $0{,}02\\ \\text{kg}\\cdot\\text{m}^2$. O fio não escorrega. Qual é a massa equivalente do conjunto, vista pelo deslocamento do bloco? Dê a resposta em kg.",
+    "resposta": { "valor": 5, "unidade": "kg", "tolerancia": 0.02 },
+    "resolucao": "A polia gira com $\\dot\\theta = \\dot x/r$. Igualando as energias cinéticas: $m_{eq} = m + \\dfrac{J}{r^2} = 3 + \\dfrac{0{,}02}{0{,}1^2} = 3 + 2 = 5\\ \\text{kg}$."
+  },
+  {
+    "id": "q10",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "placas-fluido.svg",
+      "descricao": "Placa de área A que se move com velocidade v entre duas paredes fixas, com um filme de óleo de espessura h de cada lado"
+    },
+    "enunciado": "Um amortecedor é feito de uma placa de $0{,}05\\ \\text{m}^2$ que se move no meio de um canal com óleo de viscosidade $0{,}3\\ \\text{Pa}\\cdot\\text{s}$, com uma folga de $1{,}5\\ \\text{mm}$ de cada lado. Qual é o coeficiente de amortecimento? Dê a resposta em N·s/m.",
+    "resposta": { "valor": 20, "unidade": "N·s/m", "tolerancia": 0.02 },
+    "resolucao": "Cada face molhada dá $c = \\dfrac{\\mu A}{h} = \\dfrac{0{,}3 \\cdot 0{,}05}{0{,}0015} = 10\\ \\text{N}\\cdot\\text{s/m}$. Com óleo dos dois lados, as duas faces trabalham em paralelo: $c = 20\\ \\text{N}\\cdot\\text{s/m}$."
+  },
+  {
+    "id": "q11",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massas-na-barra.svg",
+      "descricao": "Barra rígida articulada no pino O, com uma massa m1 a uma distância l1 do pino e uma massa m2 na ponta, a uma distância l2"
+    },
+    "enunciado": "Uma barra delgada de $1{,}2\\ \\text{kg}$ e $0{,}9\\ \\text{m}$ gira em torno de uma ponta $O$ e leva uma massa de $0{,}5\\ \\text{kg}$ a $0{,}3\\ \\text{m}$ do pino e outra de $1{,}5\\ \\text{kg}$ na ponta livre. Qual é o momento de inércia do conjunto em relação ao pino? Dê a resposta em kg·m².",
+    "resposta": { "valor": 1.584, "unidade": "kg·m²", "tolerancia": 0.02 },
+    "resolucao": "Barra pela ponta: $\\dfrac{mL^2}{3} = \\dfrac{1{,}2 \\cdot 0{,}9^2}{3} = 0{,}324$. Massas concentradas: $0{,}5 \\cdot 0{,}3^2 = 0{,}045$ e $1{,}5 \\cdot 0{,}9^2 = 1{,}215$. Somando, $J_O = 1{,}584\\ \\text{kg}\\cdot\\text{m}^2$, e a massa equivalente na ponta é $J_O/L^2 \\approx 1{,}96\\ \\text{kg}$."
+  }
+]

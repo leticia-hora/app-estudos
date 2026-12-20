@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 110" role="img" aria-labelledby="t">
+ <title id="t">Uma viga de comprimento l apoiada nas duas pontas, num apoio fixo à esquerda e num apoio móvel à direita, vibrando em flexão; a deflexão w é medida na vertical</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="50" x2="300" y2="50" stroke-width="4"/>
+  <polygon points="40,52 30,72 50,72"/>
+  <polygon points="300,52 290,68 310,68"/>
+  <circle cx="294" cy="72" r="3"/>
+  <circle cx="306" cy="72" r="3"/>
+  <line x1="20" y1="76" x2="60" y2="76"/>
+  <line x1="280" y1="76" x2="320" y2="76"/>
+  <line x1="40" y1="92" x2="300" y2="92" stroke-width="1"/>
+  <line x1="40" y1="86" x2="40" y2="98" stroke-width="1"/>
+  <line x1="300" y1="86" x2="300" y2="98" stroke-width="1"/>
+  <line x1="170" y1="20" x2="170" y2="44" stroke-width="1.5"/><polyline points="165.2,38 170,44 174.8,38" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="164" y="106" font-size="13">l</text>
+  <text x="176" y="30">w</text>
+  <text x="76" y="40" font-size="12">EI, ρA</text>
+ </g>
+</svg>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q34",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um projétil se crava num bloco preso a uma mola e passa a se mover junto com ele. Para achar a velocidade do conjunto logo depois do choque, o que se conserva?",
+    "alternativas": [
+      "A energia cinética.",
+      "A quantidade de movimento.",
+      "A energia potencial da mola.",
+      "A energia cinética e a quantidade de movimento."
+    ],
+    "resposta": 1,
+    "resolucao": "Num choque plástico, em que os corpos seguem juntos, parte da energia vira calor e deformação: a energia cinética não se conserva. Durante o choque, que é muito curto, a mola não age, e não há força externa importante; a quantidade de movimento se conserva: $m_1 v_1 = (m_1 + m_2)\\,v_0$."
+  },
+  {
+    "id": "q35",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "impacto.svg",
+      "descricao": "Projétil que se aproxima de uma massa ligada a uma parede por mola e amortecedor, e a resposta no tempo depois do choque"
+    },
+    "enunciado": "Um projétil de $50\\ \\text{g}$ a $400\\ \\text{m/s}$ se crava num bloco de $4{,}95\\ \\text{kg}$, em repouso e preso a uma mola. Qual é a velocidade do bloco logo depois do choque? Dê a resposta em m/s.",
+    "resposta": { "valor": 4, "unidade": "m/s", "tolerancia": 0.02 },
+    "resolucao": "Pela quantidade de movimento: $0{,}05 \\cdot 400 = (0{,}05 + 4{,}95)\\,v_0$, então $v_0 = 20/5 = 4\\ \\text{m/s}$. É a velocidade inicial da vibração que vem depois, com deslocamento inicial nulo."
+  },
+  {
+    "id": "q36",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "impacto.svg",
+      "descricao": "Resposta no tempo de um sistema massa, mola e amortecedor a partir de deslocamento zero com velocidade inicial"
+    },
+    "enunciado": "Um instrumento de $20\\ \\text{kg}$ vai numa caixa com espuma, que se comporta como uma mola de $8000\\ \\text{N/m}$ com fator de amortecimento de $0{,}1$. A caixa cai e bate no chão a $2\\ \\text{m/s}$, parando ali. Qual é o maior deslocamento do instrumento dentro da caixa? Dê a resposta em mm.",
+    "resposta": { "valor": 86.26, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Depois do choque, o instrumento parte de $x = 0$ com $\\dot x = 2\\ \\text{m/s}$: $\\omega_n = \\sqrt{8000/20} = 20\\ \\text{rad/s}$ e $\\omega_d = 20\\sqrt{0{,}99} = 19{,}90\\ \\text{rad/s}$, e $x(t) = \\dfrac{v_0}{\\omega_d}e^{-\\zeta\\omega_n t}\\operatorname{sen}\\omega_d t$. O máximo vem quando $\\dot x = 0$, ou $\\operatorname{tg}(\\omega_d t) = \\sqrt{1 - \\zeta^2}/\\zeta = 9{,}95$: $t = 0{,}0739\\ \\text{s}$. Então $x_{\\text{máx}} = \\dfrac{2}{19{,}90}\\,e^{-2 \\cdot 0{,}0739}\\operatorname{sen}(1{,}471) \\approx 0{,}0863\\ \\text{m} \\approx 86{,}3\\ \\text{mm}$. Sem amortecimento, seriam $v_0/\\omega_n = 100\\ \\text{mm}$."
+  },
+  {
+    "id": "q37",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "recuo.svg",
+      "descricao": "Lançador sobre um carrinho de massa M que recua na horizontal contra uma mola k e um amortecedor c; o projétil sai com velocidade v a um ângulo alfa da horizontal"
+    },
+    "enunciado": "Um lançador montado num carrinho (massa total de $900\\ \\text{kg}$) dispara um projétil de $8\\ \\text{kg}$ a $200\\ \\text{m/s}$, a $30°$ da horizontal. O carrinho recua na horizontal contra uma mola de $36\\ \\text{kN/m}$ e um amortecedor ajustado para o amortecimento crítico. Qual é o recuo máximo? Dê a resposta em mm.",
+    "resposta": { "valor": 89.55, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Só a componente horizontal conta para o recuo: $900\\,v_0 = 8 \\cdot 200\\cos 30°$, e $v_0 = 1{,}540\\ \\text{m/s}$. Com $\\omega_n = \\sqrt{36\\,000/900} = 6{,}325\\ \\text{rad/s}$ e amortecimento crítico, $x(t) = v_0\\,t\\,e^{-\\omega_n t}$, com o máximo em $t = 1/\\omega_n$: $x_{\\text{máx}} = \\dfrac{v_0}{e\\,\\omega_n} = \\dfrac{1{,}540}{2{,}718 \\cdot 6{,}325} \\approx 0{,}0896\\ \\text{m} \\approx 89{,}6\\ \\text{mm}$."
+  }
+]

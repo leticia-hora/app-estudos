@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" role="img" aria-labelledby="t">
+ <title id="t">Dois vagões de massas m1 e m2, sobre trilhos, ligados por uma mola de engate k, sem nada que os prenda ao chão. Abaixo, os dois modos: no modo 1, os dois andam juntos, a mola não deforma e a frequência é zero; no modo 2, eles vibram em sentidos opostos, o vagão mais leve com o deslocamento maior</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="10" y1="80" x2="330" y2="80"/>
+  <polyline points="130,56 139,56 141.6,63 146.8,49 152,63 157.2,49 162.4,63 167.6,49 172.8,63 178,49 183.2,63 188.4,49 191,56 200,56"/>
+ </g>
+ <rect x="30" y="40" width="100" height="32" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="200" y="40" width="110" height="32" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="50" cy="76" r="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="110" cy="76" r="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="220" cy="76" r="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="290" cy="76" r="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="var(--area-eesc)" stroke-width="2.5" fill="none"><line x1="58" y1="124" x2="102" y2="124"/><polyline points="95,129.6 102,124 95,118.4"/><line x1="233" y1="124" x2="277" y2="124"/><polyline points="270,129.6 277,124 270,118.4"/></g>
+ <g stroke="var(--area-eesc)" stroke-width="2.5" fill="none"><line x1="58" y1="174" x2="103" y2="174"/><polyline points="96,179.6 103,174 96,168.4"/><line x1="285" y1="174" x2="255" y2="174"/><polyline points="262,168.4 255,174 262,179.6"/></g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="70" y="62">m₁</text>
+  <text x="244" y="62">m₂</text>
+  <text x="158" y="42">k</text>
+  <text x="10" y="108">modo 1 · ω₁ = 0: juntos, sem deformar a mola</text>
+  <text x="10" y="158">modo 2 · ω₂: um contra o outro</text>
+ </g>
+</svg>

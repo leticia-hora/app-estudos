@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Barra uniforme horizontal articulada no pino O, com um amortecedor vertical c a uma distância a do pino, e uma mola vertical k e uma massa concentrada m na ponta livre, a uma distância L do pino</title>
+ <polygon points="40,96 30,112 50,112" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="112" x2="60" y2="112"/>
+  <line x1="90" y1="180" x2="290" y2="180"/>
+  <polyline points="130,180 130,166"/><polyline points="120,166 140,166"/>
+  <polyline points="122,162 122,140 138,140 138,162"/><polyline points="130,140 130,96"/>
+  <polyline points="270,180 270,170 260,164 280,156 260,148 280,140 260,132 270,126 270,104"/>
+  <g stroke-width="1"><line x1="40" y1="196" x2="130" y2="196"/><line x1="40" y1="190" x2="40" y2="202"/><line x1="130" y1="190" x2="130" y2="202"/>
+  <line x1="40" y1="60" x2="270" y2="60"/><line x1="40" y1="54" x2="40" y2="66"/><line x1="270" y1="54" x2="270" y2="66"/></g>
+ </g>
+ <rect x="40" y="90" width="230" height="10" fill="var(--area-eesc)"/>
+ <circle cx="270" cy="88" r="12" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="40" cy="96" r="4" fill="currentColor"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="26" y="88">O</text>
+  <text x="144" y="156">c</text>
+  <text x="286" y="150">k</text>
+  <text x="290" y="92">m</text>
+  <text x="80" y="192">a</text>
+  <text x="150" y="54">L</text>
+ </g>
+</svg>

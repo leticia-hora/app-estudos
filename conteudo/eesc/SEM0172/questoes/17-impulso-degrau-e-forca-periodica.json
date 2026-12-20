@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q61",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "impulso-degrau.svg",
+      "descricao": "Resposta a um impulso e resposta a um degrau sem amortecimento, que oscila entre zero e duas vezes a deflexão estática"
+    },
+    "enunciado": "Uma carga constante é posta de repente sobre uma estrutura com amortecimento desprezível. Comparado com a mesma carga posta devagar, qual é o maior deslocamento?",
+    "alternativas": [
+      "O mesmo.",
+      "O dobro.",
+      "A metade.",
+      "Infinito, porque o amortecimento é desprezível."
+    ],
+    "resposta": 1,
+    "resolucao": "A resposta ao degrau sem amortecimento é $x = (F_0/k)(1 - \\cos\\omega_n t)$, que oscila entre 0 e $2F_0/k$: o dobro da deflexão estática. É o fator dinâmico 2 das cargas aplicadas de repente."
+  },
+  {
+    "id": "q62",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "impulso-degrau.svg",
+      "descricao": "Um impulso curto e a resposta, uma oscilação que parte do zero com velocidade inicial"
+    },
+    "enunciado": "Um golpe de $2\\ \\text{N}\\cdot\\text{s}$ atinge uma massa de $5\\ \\text{kg}$ em repouso, presa a uma mola de $2000\\ \\text{N/m}$, sem amortecimento. Qual é o deslocamento máximo da massa? Dê a resposta em mm.",
+    "resposta": { "valor": 20, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "O impulso dá a velocidade inicial: $\\dot x(0) = \\tilde F/m = 2/5 = 0{,}4\\ \\text{m/s}$. Com $\\omega_n = \\sqrt{2000/5} = 20\\ \\text{rad/s}$, a resposta é $x = \\dfrac{0{,}4}{20}\\operatorname{sen} 20t$, e o máximo é $0{,}02\\ \\text{m} = 20\\ \\text{mm}$."
+  },
+  {
+    "id": "q63",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola-forca.svg",
+      "descricao": "Bloco de massa m preso a uma parede por mola e amortecedor, sob uma força periódica"
+    },
+    "enunciado": "Uma força periódica $F(t) = 100\\cos 10t + 50\\cos 30t$ (em N, com $t$ em s) age num bloco de $100\\ \\text{kg}$ preso a uma mola de $40\\ \\text{kN/m}$, sem amortecimento. Qual é a amplitude da parte da resposta permanente na frequência de $30\\ \\text{rad/s}$? Dê a resposta em mm.",
+    "resposta": { "valor": 1, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Pela superposição, cada harmônica dá a sua resposta. $\\omega_n = \\sqrt{40\\,000/100} = 20\\ \\text{rad/s}$. Para $30\\ \\text{rad/s}$: $r = 1{,}5$, $\\delta_{\\text{est}} = 50/40\\,000 = 1{,}25\\ \\text{mm}$, e $|X| = \\dfrac{1{,}25}{|1 - 2{,}25|} = 1{,}0\\ \\text{mm}$, em oposição à força. A parte de $10\\ \\text{rad/s}$ tem $2{,}5/(1 - 0{,}25) = 3{,}33\\ \\text{mm}$."
+  }
+]

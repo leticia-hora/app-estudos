@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" role="img" aria-labelledby="t">
+ <title id="t">Uma máquina de massa m1, apoiada em duas molas de rigidez k1 sobre 2 cada uma, sobre uma base rígida, recebe a força F0 sen omega t. Em cima dela, um absorvedor de massa m2 está preso pela mola k2. Os deslocamentos são x1 e x2</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="210" x2="270" y2="210"/>
+  <line x1="48" y1="210" x2="40" y2="218" stroke-width="1"/>
+  <line x1="60" y1="210" x2="52" y2="218" stroke-width="1"/>
+  <line x1="72" y1="210" x2="64" y2="218" stroke-width="1"/>
+  <line x1="84" y1="210" x2="76" y2="218" stroke-width="1"/>
+  <line x1="96" y1="210" x2="88" y2="218" stroke-width="1"/>
+  <line x1="108" y1="210" x2="100" y2="218" stroke-width="1"/>
+  <line x1="120" y1="210" x2="112" y2="218" stroke-width="1"/>
+  <line x1="132" y1="210" x2="124" y2="218" stroke-width="1"/>
+  <line x1="144" y1="210" x2="136" y2="218" stroke-width="1"/>
+  <line x1="156" y1="210" x2="148" y2="218" stroke-width="1"/>
+  <line x1="168" y1="210" x2="160" y2="218" stroke-width="1"/>
+  <line x1="180" y1="210" x2="172" y2="218" stroke-width="1"/>
+  <line x1="192" y1="210" x2="184" y2="218" stroke-width="1"/>
+  <line x1="204" y1="210" x2="196" y2="218" stroke-width="1"/>
+  <line x1="216" y1="210" x2="208" y2="218" stroke-width="1"/>
+  <line x1="228" y1="210" x2="220" y2="218" stroke-width="1"/>
+  <line x1="240" y1="210" x2="232" y2="218" stroke-width="1"/>
+  <line x1="252" y1="210" x2="244" y2="218" stroke-width="1"/>
+  <line x1="264" y1="210" x2="256" y2="218" stroke-width="1"/>
+  <polyline points="90,160 90,169 83,171 97,175 83,179 97,183 83,187 97,191 83,195 97,199 90,201 90,210"/>
+  <polyline points="210,160 210,169 203,171 217,175 203,179 217,183 203,187 217,191 203,195 217,199 210,201 210,210"/>
+  <polyline points="150,110 150,101 157,99.1 143,95.4 157,91.6 143,87.9 157,84.1 143,80.4 157,76.6 143,72.9 150,71 150,62"/>
+  <line x1="46" y1="150" x2="46" y2="120" stroke-width="1.5"/><polyline points="50.8,126 46,120 41.2,126" stroke-width="1.5"/>
+  <line x1="108" y1="58" x2="108" y2="30" stroke-width="1.5"/><polyline points="112.8,36 108,30 103.2,36" stroke-width="1.5"/>
+  <line x1="254" y1="150" x2="254" y2="118" stroke-width="1.5"/><polyline points="258.8,124 254,118 249.2,124" stroke-width="1.5"/>
+ </g>
+ <rect x="60" y="110" width="180" height="50" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="124" y="32" width="52" height="30" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="140" y="141">m₁</text>
+  <text x="140" y="53">m₂</text>
+  <text x="100" y="192">k₁/2</text>
+  <text x="220" y="192">k₁/2</text>
+  <text x="160" y="92">k₂</text>
+  <text x="24" y="140">x₁</text>
+  <text x="86" y="40">x₂</text>
+  <text x="258" y="132" font-size="13">F₀ sen ωt</text>
+ </g>
+</svg>

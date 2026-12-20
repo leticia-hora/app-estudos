@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q135",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "barra-tres-modos.svg",
+      "descricao": "A forma inicial da barra esticada, uma reta, e as aproximações pela soma de um e de três modos"
+    },
+    "enunciado": "A resposta livre de uma barra engastada e livre é periódica, ao contrário da de um sistema de 2 graus de liberdade qualquer. Por quê?",
+    "alternativas": [
+      "As frequências naturais são múltiplos ímpares da primeira, e a soma se repete a cada período do modo 1",
+      "A barra não tem amortecimento",
+      "Só o primeiro modo é excitado",
+      "A barra tem um modo de corpo rígido"
+    ],
+    "resposta": 0,
+    "resolucao": "Na barra engastada e livre, $\\omega_n = (2n - 1)\\omega_1$: depois de um período do modo 1, $T = 2\\pi/\\omega_1$, todas as parcelas voltam ao começo, juntas. Num sistema de 2 graus de liberdade, a razão $\\omega_2/\\omega_1$ em geral não é um número inteiro, e a soma não se repete (unidade 22)."
+  },
+  {
+    "id": "q136",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra.svg",
+      "descricao": "Barra uniforme de comprimento l, área A, módulo E e densidade rho, engastada à esquerda e livre à direita; u de x e t é o deslocamento axial"
+    },
+    "enunciado": "Uma barra de aço ($c = 5048\\ \\text{m/s}$) de $2\\ \\text{m}$, engastada e livre, é esticada e solta. Qual é o período da vibração livre, em ms?",
+    "resposta": {
+      "valor": 1.585,
+      "unidade": "ms",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As frequências são múltiplos ímpares de $\\omega_1 = \\pi c/(2l)$, e o movimento se repete a cada $T = 2\\pi/\\omega_1 = 4l/c = 8/5048 = 1{,}585 \\times 10^{-3}$ s, ou $1{,}585$ ms: o tempo de a onda ir e voltar pela barra duas vezes."
+  },
+  {
+    "id": "q137",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra-tres-modos.svg",
+      "descricao": "A forma inicial da barra esticada, uma reta, e as aproximações pela soma de um e de três modos"
+    },
+    "enunciado": "Uma barra engastada e livre, esticada por uma força na ponta, é solta do repouso. Que porcentagem do deslocamento inicial da ponta fica na parcela do primeiro modo?",
+    "resposta": {
+      "valor": 81.06,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $u_0 = \\delta x/l$, $C_1 = \\dfrac{2}{l}\\int_0^l \\dfrac{\\delta x}{l}\\operatorname{sen}\\dfrac{\\pi x}{2l}\\,dx = \\dfrac{8\\delta}{\\pi^2}$, e na ponta $U_1(l) = 1$. Então o primeiro modo leva $8/\\pi^2 = 0{,}811$ do deslocamento inicial, ou $81{,}1\\%$. Os modos seguintes levam $1/9$ e $1/25$ disso."
+  },
+  {
+    "id": "q138",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra.svg",
+      "descricao": "Barra uniforme de comprimento l, área A, módulo E e densidade rho, engastada à esquerda e livre à direita; u de x e t é o deslocamento axial"
+    },
+    "enunciado": "Uma barra de aço ($E = 200\\ \\text{GPa}$, $c = 5048\\ \\text{m/s}$) de $2\\ \\text{m}$ e $4\\ \\text{cm}^2$, engastada numa ponta, é esticada por uma força de $40\\ \\text{kN}$ na ponta livre, que é retirada de repente. Com os três primeiros modos, qual é o deslocamento da ponta livre em $t = 0{,}2\\ \\text{ms}$?",
+    "resposta": {
+      "valor": 0.4818,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O alongamento inicial é $\\delta = F_0l/(EA) = 40\\,000 \\times 2/(200 \\times 10^9 \\times 4 \\times 10^{-4}) = 1$ mm, e $\\omega_1 = \\pi c/(2l) = 3964$ rad/s. Com $\\omega_1 t = 0{,}793$ rad, $u(l, t) = 0{,}811\\,(\\cos 0{,}793 + \\cos 2{,}379/9 + \\cos 3{,}964/25) = 0{,}811 \\times (0{,}702 - 0{,}080 - 0{,}027) = 0{,}482$ mm. Com todos os modos, a ponta vai de $+\\delta$ a $-\\delta$ em linha reta em meio período ($0{,}79$ ms), e a conta exata dá $1 - 4t/T = 0{,}495$ mm: três modos já ficam a 3% dela."
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 230" role="img" aria-labelledby="t">
+ <title id="t">Barra delgada pendurada no pino O, com uma mola horizontal k presa a uma distância a do pino e um anel fixado a uma distância y do pino</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="90" y1="20" x2="170" y2="20"/>
+  <line x1="250" y1="70" x2="250" y2="130"/>
+  <polyline points="250,100 236,100 232,92 224,108 216,92 208,108 200,92 196,100 136,100"/>
+  <g stroke-width="1"><line x1="60" y1="24" x2="60" y2="100"/><line x1="54" y1="24" x2="66" y2="24"/><line x1="54" y1="100" x2="66" y2="100"/>
+  <line x1="40" y1="24" x2="40" y2="150"/><line x1="34" y1="150" x2="46" y2="150"/>
+  <line x1="20" y1="24" x2="20" y2="210"/><line x1="14" y1="24" x2="26" y2="24"/><line x1="14" y1="210" x2="26" y2="210"/></g>
+ </g>
+ <rect x="124" y="24" width="12" height="186" fill="var(--area-eesc)"/>
+ <rect x="114" y="140" width="32" height="20" rx="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="130" cy="24" r="5" fill="currentColor"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="142" y="18">O</text>
+  <text x="210" y="86">k</text>
+  <text x="66" y="66">a</text>
+  <text x="46" y="128">y</text>
+  <text x="4" y="120">L</text>
+  <text x="150" y="156">anel</text>
+ </g>
+</svg>

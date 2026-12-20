@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="t">
+ <title id="t">Carro visto de lado, modelado como uma barra rígida de massa m e momento de inércia J em torno do centro de massa G, apoiada na mola k1, a uma distância l1 à frente de G, e na mola k2, a uma distância l2 atrás; x é o deslocamento vertical de G e theta, o ângulo de arfagem</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <path d="M40,60 L40,46 L92,42 L122,20 L226,20 L258,42 L320,46 L320,60" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline points="70,80 70,89 63,91.6 77,96.8 63,102 77,107.2 63,112.4 77,117.6 63,122.8 77,128 63,133.2 77,138.4 70,141 70,150"/>
+  <polyline points="300,80 300,89 293,91.6 307,96.8 293,102 307,107.2 293,112.4 307,117.6 293,122.8 307,128 293,133.2 307,138.4 300,141 300,150"/>
+  <line x1="30" y1="150" x2="340" y2="150"/>
+  <line x1="170" y1="80" x2="170" y2="182" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="70" y1="176" x2="300" y2="176" stroke-width="1"/>
+  <line x1="70" y1="170" x2="70" y2="182" stroke-width="1"/>
+  <line x1="300" y1="170" x2="300" y2="182" stroke-width="1"/>
+ </g>
+ <rect x="40" y="60" width="280" height="20" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="170" cy="70" r="4" fill="currentColor"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="170" y1="58" x2="170" y2="26" stroke-width="1.5"/><polyline points="174.8,32 170,26 165.2,32" stroke-width="1.5"/>
+  <path d="M204,70 A34,34 0 0,0 190,42.5" stroke-width="1.5"/>
+  <polyline points="198.5,42.6 190,42.5 193.2,50.4" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="84" y="120">k₁</text>
+  <text x="314" y="120">k₂</text>
+  <text x="112" y="172">l₁</text>
+  <text x="228" y="172">l₂</text>
+  <text x="158" y="98">G</text>
+  <text x="236" y="75">m, J</text>
+  <text x="176" y="34">x</text>
+  <text x="210" y="46">θ</text>
+ </g>
+</svg>

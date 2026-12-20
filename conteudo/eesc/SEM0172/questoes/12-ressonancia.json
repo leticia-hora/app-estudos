@@ -1,0 +1,40 @@
+[
+  {
+    "id": "q42",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Uma força harmônica age num sistema massa-mola sem amortecimento, com frequência bem acima da frequência natural ($r > 1$). Como a massa se move em relação à força?",
+    "alternativas": [
+      "Em fase com a força, com amplitude maior que a deflexão estática.",
+      "Em oposição à força (fase de $180°$), com amplitude que diminui conforme $r$ cresce.",
+      "Com amplitude que cresce sem limite.",
+      "Parada, porque a força muda de sentido rápido demais."
+    ],
+    "resposta": 1,
+    "resolucao": "Com $X = \\delta_{\\text{est}}/(1 - r^2)$, para $r > 1$ o valor de $X$ é negativo: a massa está sempre do lado oposto ao da força. Conforme $r$ cresce, $|X|$ cai como $1/r^2$, mas não zera de vez. A amplitude sem limite é só em $r = 1$."
+  },
+  {
+    "id": "q43",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola-forca.svg",
+      "descricao": "Bloco de massa m preso a uma parede por uma mola k e um amortecedor c, sob uma força harmônica F0 cos omega t"
+    },
+    "enunciado": "Uma força $300\\cos 30t$ (em N, com $t$ em s) age num bloco de $50\\ \\text{kg}$ preso a uma mola de $20\\ \\text{kN/m}$. O amortecimento é desprezível. Qual é a amplitude da resposta permanente? Dê a resposta em mm.",
+    "resposta": { "valor": 12, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "$\\omega_n = \\sqrt{20\\,000/50} = 20\\ \\text{rad/s}$ e $r = 30/20 = 1{,}5$. $\\delta_{\\text{est}} = 300/20\\,000 = 15\\ \\text{mm}$. Então $|X| = \\dfrac{15}{|1 - 1{,}5^2|} = \\dfrac{15}{1{,}25} = 12\\ \\text{mm}$, em oposição à força, porque $r > 1$."
+  },
+  {
+    "id": "q44",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massas-somadas.svg",
+      "descricao": "Três montagens sobre a mesma mola k e sob a mesma força harmônica F: com um bloco de massa m, com dois blocos iguais e com três"
+    },
+    "enunciado": "Um bloco de massa $m$, sobre uma mola, sofre uma força harmônica e vibra em regime permanente com amplitude de $20\\ \\text{mm}$. Com um segundo bloco igual sobre o primeiro, sob a mesma força, a amplitude passa a $30\\ \\text{mm}$. Nos dois casos, a massa vibra em fase com a força, e o amortecimento é desprezível. Qual será a amplitude com um terceiro bloco igual? Dê a resposta em mm.",
+    "resposta": { "valor": 60, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Com $\\delta_{\\text{est}} = F/k$ (o mesmo nos três casos, porque a força e a mola não mudam) e $r^2 = \\omega^2 m/k$, a razão de frequências ao quadrado cresce com a massa: $r_1^2$, $2r_1^2$ e $3r_1^2$. Em fase, $X = \\delta_{\\text{est}}/(1 - r^2)$: $\\delta_{\\text{est}} = 20(1 - r_1^2) = 30(1 - 2r_1^2)$, e então $40\\,r_1^2 = 10$, $r_1^2 = 0{,}25$ e $\\delta_{\\text{est}} = 15\\ \\text{mm}$. Com três blocos, $r^2 = 0{,}75$, ainda abaixo da ressonância, e $X_3 = \\dfrac{15}{1 - 0{,}75} = 60\\ \\text{mm}$."
+  }
+]

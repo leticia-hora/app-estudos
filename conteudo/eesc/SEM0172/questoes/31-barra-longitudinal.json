@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q131",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Quantas frequências naturais tem uma barra contínua em vibração longitudinal?",
+    "alternativas": [
+      "Infinitas: cada ponto da barra é uma coordenada",
+      "Uma, porque a barra é um corpo só",
+      "Duas: uma para cada ponta",
+      "Tantas quantas forem as seções que se escolher"
+    ],
+    "resposta": 0,
+    "resolucao": "Com a massa e a elasticidade espalhadas, cada ponto se move, e o sistema tem infinitos graus de liberdade. A equação de frequências, como $\\cos(\\omega l/c) = 0$ na barra engastada e livre, tem infinitas raízes, uma para cada modo. Quem escolhe quantas usar é quem modela: na discretização, só as primeiras saem boas."
+  },
+  {
+    "id": "q132",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra.svg",
+      "descricao": "Barra uniforme de comprimento l, área A, módulo E e densidade rho, engastada à esquerda e livre à direita; u de x e t é o deslocamento axial"
+    },
+    "enunciado": "Uma barra de aço ($E = 200\\ \\text{GPa}$, $\\rho = 7850\\ \\text{kg/m}^3$) de $1{,}5\\ \\text{m}$ está engastada numa ponta e livre na outra (figura). Qual é a primeira frequência natural da vibração longitudinal, em Hz?",
+    "resposta": {
+      "valor": 841.3,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A velocidade da onda é $c = \\sqrt{E/\\rho} = \\sqrt{200 \\times 10^9/7850} = 5048$ m/s. Na barra engastada e livre, $\\omega_1 = \\pi c/(2l)$, ou $f_1 = c/(4l) = 5048/6 = 841$ Hz. As próximas são $3f_1$ e $5f_1$."
+  },
+  {
+    "id": "q133",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "modos-barra.svg",
+      "descricao": "Os três primeiros modos de uma barra engastada e livre (um quarto, três quartos e cinco quartos de senoide) e de uma barra livre e livre (meia, uma e uma e meia cossenoides)"
+    },
+    "enunciado": "Uma barra de alumínio ($E = 70\\ \\text{GPa}$, $\\rho = 2700\\ \\text{kg/m}^3$) de $4\\ \\text{m}$, solta no espaço (livre e livre), vibra na direção do eixo. Qual é a segunda frequência natural diferente de zero, em Hz?",
+    "resposta": {
+      "valor": 1272.9,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $c = \\sqrt{70 \\times 10^9/2700} = 5092$ m/s, a barra livre e livre tem $f_n = nc/(2l)$: $f_0 = 0$ (o corpo rígido), $f_1 = 5092/8 = 636$ Hz e $f_2 = 5092/4 = 1273$ Hz. A armadilha é contar a frequência zero como a primeira."
+  },
+  {
+    "id": "q134",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "modos-barra.svg",
+      "descricao": "Os três primeiros modos de uma barra engastada e livre (um quarto, três quartos e cinco quartos de senoide) e de uma barra livre e livre (meia, uma e uma e meia cossenoides)"
+    },
+    "enunciado": "Onde ficam os nós do terceiro modo de uma barra engastada e livre de comprimento $l$, além do engaste?",
+    "alternativas": [
+      "Em $2l/5$ e $4l/5$",
+      "Em $l/3$ e $2l/3$",
+      "Só em $l/2$",
+      "Em $l/4$, $l/2$ e $3l/4$"
+    ],
+    "resposta": 0,
+    "resolucao": "O terceiro modo é $U_3 = \\operatorname{sen}\\dfrac{5\\pi x}{2l}$, que zera quando $5\\pi x/(2l) = \\pi$ e $2\\pi$: em $x = 2l/5$ e $4l/5$. A ponta livre ($x = l$) é um ventre, onde a amplitude é máxima. O modo $n$ tem $n - 1$ nós além do engaste."
+  }
+]
