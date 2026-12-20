@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q12",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Num movimento harmônico $x = A\\operatorname{sen}\\omega t$, como a aceleração se compara ao deslocamento?",
+    "alternativas": [
+      "Está em fase com o deslocamento e tem amplitude $\\omega A$.",
+      "Está $90°$ adiantada e tem amplitude $\\omega A$.",
+      "É oposta ao deslocamento e tem amplitude $\\omega^2 A$.",
+      "É constante, igual a $\\omega^2 A$."
+    ],
+    "resposta": 2,
+    "resolucao": "Derivando duas vezes, $\\ddot x = -\\omega^2 A\\operatorname{sen}\\omega t = -\\omega^2 x$: a aceleração tem amplitude $\\omega^2 A$ e sinal contrário ao do deslocamento, sempre apontando para o equilíbrio. A velocidade é que está $90°$ adiantada, com amplitude $\\omega A$."
+  },
+  {
+    "id": "q13",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um ventilador gira a $900\\ \\text{rpm}$, e o mancal dele vibra na mesma frequência com amplitude de $0{,}5\\ \\text{mm}$. Qual é a aceleração máxima do mancal? Dê a resposta em m/s².",
+    "resposta": { "valor": 4.441, "unidade": "m/s²", "tolerancia": 0.02 },
+    "resolucao": "$\\omega = \\dfrac{2\\pi \\cdot 900}{60} = 94{,}25\\ \\text{rad/s}$. A aceleração máxima é $\\omega^2 A = 94{,}25^2 \\cdot 0{,}0005 \\approx 4{,}44\\ \\text{m/s}^2$."
+  },
+  {
+    "id": "q14",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um sistema vibra com $x(t) = C_1\\cos\\omega t + C_2\\operatorname{sen}\\omega t$, com $\\omega = 100\\ \\text{rad/s}$. Em $t = 0$, $x = 2\\ \\text{mm}$ e $\\dot x = 0{,}3\\ \\text{m/s}$. Qual é a amplitude do movimento? Dê a resposta em mm.",
+    "resposta": { "valor": 3.606, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Em $t = 0$: $x(0) = C_1 = 2\\ \\text{mm}$ e $\\dot x(0) = \\omega C_2$, então $C_2 = 0{,}3/100 = 0{,}003\\ \\text{m} = 3\\ \\text{mm}$. A amplitude é $A = \\sqrt{C_1^2 + C_2^2} = \\sqrt{2^2 + 3^2} \\approx 3{,}61\\ \\text{mm}$."
+  }
+]

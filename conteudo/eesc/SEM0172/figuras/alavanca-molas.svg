@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Barra rígida articulada no pino O, apoiada nas molas k1 a 0,3 m e k2 a 0,6 m; a ponta, a 0,8 m, tem o deslocamento x</title>
+ <polygon points="40,86 30,104 50,104" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="150" x2="300" y2="150"/>
+  <line x1="20" y1="104" x2="60" y2="104"/>
+  <polyline points="130,150 130,142 122,138 138,132 122,126 138,120 122,114 130,110 130,90"/>
+  <polyline points="220,150 220,142 212,138 228,132 212,126 228,120 212,114 220,110 220,90"/>
+  <line x1="290" y1="74" x2="290" y2="44" stroke-width="1.5"/><polyline points="285,50 290,44 295,50" stroke-width="1.5"/>
+  <g stroke-width="1">
+   <line x1="40" y1="166" x2="130" y2="166"/><line x1="40" y1="178" x2="220" y2="178"/><line x1="40" y1="190" x2="280" y2="190"/>
+   <line x1="40" y1="160" x2="40" y2="194"/><line x1="130" y1="160" x2="130" y2="170"/><line x1="220" y1="172" x2="220" y2="182"/><line x1="280" y1="184" x2="280" y2="194"/>
+  </g>
+ </g>
+ <rect x="40" y="80" width="242" height="10" fill="var(--area-eesc)"/>
+ <circle cx="40" cy="86" r="4" fill="currentColor"/>
+ <g fill="currentColor" font-size="13" font-family="inherit">
+  <text x="26" y="78">O</text>
+  <text x="140" y="130">k₁</text>
+  <text x="230" y="130">k₂</text>
+  <text x="298" y="56">x</text>
+  <text x="68" y="164">0,3 m</text>
+  <text x="150" y="176">0,6 m</text>
+  <text x="246" y="188">0,8 m</text>
+ </g>
+</svg>

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "q113",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "dominancia-modal.svg",
+      "descricao": "Amplitude da massa 2 em função da frequência, em escala logarítmica, com as parcelas de cada modo: perto de cada pico, a parcela de um modo é quase a resposta inteira"
+    },
+    "enunciado": "Na figura, perto da primeira frequência natural, a resposta total quase coincide com a parcela do modo 1. Por quê?",
+    "alternativas": [
+      "Na ressonância de um modo, a coordenada principal dele cresce muito, e as dos outros ficam pequenas",
+      "Porque o modo 2 não existe nessa frequência",
+      "Porque o amortecimento do modo 1 é maior",
+      "Porque a força está num nó do modo 2"
+    ],
+    "resposta": 0,
+    "resolucao": "Na ressonância do modo 1, $|q_1| = Q_{10}/(2\\zeta_1\\omega_1^2)$, limitado só pelo amortecimento, enquanto o modo 2 responde quase como a uma carga estática, $Q_{20}/\\omega_2^2$. A resposta fica com a forma do modo 1. No exemplo da unidade 28, só o modo 1 dá 40,0 mm, e a conta completa dá 40,3 mm."
+  },
+  {
+    "id": "q114",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um modo tem $\\omega_i = 20\\ \\text{rad/s}$ e $\\zeta_i = 0{,}05$, e a força modal dele tem amplitude $Q_{i0} = 2\\ \\text{N}$ (com o modo normalizado pela massa). Na ressonância desse modo, qual é a amplitude da coordenada principal?",
+    "resposta": {
+      "valor": 50,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na ressonância, $|q_i| = Q_{i0}/(2\\zeta_i\\omega_i^2) = 2/(2 \\times 0{,}05 \\times 400) = 0{,}05$ m, ou $50\\ \\text{mm}$. É o fator de amplificação da P1, $1/(2\\zeta) = 10$, vezes o deslocamento estático do modo, $Q_{i0}/\\omega_i^2 = 5$ mm."
+  },
+  {
+    "id": "q115",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, $m_1 = m_2 = 1\\ \\text{kg}$ e as três molas têm $100\\ \\text{N/m}$. Parado no equilíbrio, ele recebe uma martelada na massa 1, com impulso de $0{,}5\\ \\text{N}\\cdot\\text{s}$. Qual é a amplitude da parcela do modo 2 no movimento da massa 2?",
+    "resposta": {
+      "valor": 14.43,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Os modos normalizados são $\\{1;\\ 1\\}/\\sqrt2$ e $\\{1;\\ -1\\}/\\sqrt2$, com $\\omega_1 = 10$ e $\\omega_2 = 17{,}32$ rad/s. A martelada dá $\\dot q_2(0) = \\{X\\}^{(2)T}\\{\\hat F\\} = 0{,}5/\\sqrt2 = 0{,}354$ m/s, e $q_2 = (0{,}354/17{,}32)\\operatorname{sen}\\omega_2 t = 0{,}0204\\operatorname{sen}\\omega_2 t$. Na massa 2, a parcela é $X_2^{(2)}q_2 = -(0{,}0204/\\sqrt2)\\operatorname{sen}\\omega_2 t$, com amplitude $0{,}0144$ m, ou $14{,}4\\ \\text{mm}$. A do modo 1 é $0{,}354/(10\\sqrt2) = 25{,}0$ mm."
+  },
+  {
+    "id": "q116",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, sem $k_3$ ($m_1 = 2\\ \\text{kg}$, $m_2 = 1\\ \\text{kg}$, $k_1 = 300\\ \\text{N/m}$ e $k_2 = 200\\ \\text{N/m}$), com $[c] = 0{,}02[k]$, uma força de $1\\ \\text{N}$ age na massa 2 na segunda frequência natural, $\\omega_2 = 19{,}20\\ \\text{rad/s}$. O modo 2 normalizado é $\\{0{,}542;\\ -0{,}643\\}$. Só pelo modo 2, qual é a amplitude da massa 1?",
+    "resposta": {
+      "valor": 2.46,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $[c] = 0{,}02[k]$, $\\zeta_2 = 0{,}02 \\times 19{,}20/2 = 0{,}192$. A força modal é $Q_{20} = -0{,}643$ N, e na ressonância $|q_2| = 0{,}643/(2 \\times 0{,}192 \\times 368{,}6) = 4{,}54$ mm. Na massa 1, $|X_1| \\approx 0{,}542 \\times 4{,}54 = 2{,}46\\ \\text{mm}$. Com $\\zeta_2$ alto, o modo 1 ainda pesa um pouco aqui; a aproximação melhora com menos amortecimento."
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "q125",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "O carro da figura ($m = 1200\\ \\text{kg}$, $J = 1600\\ \\text{kg}\\cdot\\text{m}^2$ e $[k]$ com $55\\,000$, $4000$ e $107\\,200$, em unidades do SI) tem os modos normalizados pela massa $\\{0{,}02861;\\ -0{,}00332\\}$, com $\\omega_1 = 6{,}74\\ \\text{rad/s}$, e $\\{0{,}00383;\\ 0{,}02478\\}$, com $\\omega_2 = 8{,}21\\ \\text{rad/s}$ (o deslocamento em m e o ângulo em rad). Um buraco dá ao carro, parado, um impulso angular de $200\\ \\text{N}\\cdot\\text{m}\\cdot\\text{s}$. Qual é a amplitude da parcela do modo 2 na arfagem, em mrad?",
+    "resposta": {
+      "valor": 14.96,
+      "unidade": "mrad",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com os modos normalizados, o impulso dá a cada coordenada principal a velocidade $\\dot q_i(0) = \\{X\\}^{(i)T}\\{\\hat F\\}$, com $\\{\\hat F\\} = \\{0;\\ 200\\}$: $\\dot q_2(0) = 0{,}02478 \\times 200 = 4{,}956$. Então $q_2 = (4{,}956/8{,}21)\\operatorname{sen}\\omega_2 t = 0{,}604\\operatorname{sen}\\omega_2 t$, e a parcela na arfagem é $0{,}02478 \\times 0{,}604 = 0{,}0150$ rad, ou $15{,}0$ mrad. O impulso, só de rotação, excita também o modo 1, mas pouco: $\\dot q_1(0) = -0{,}00332 \\times 200 = -0{,}664$, e a parcela dele na arfagem tem amplitude de $0{,}33$ mrad."
+  },
+  {
+    "id": "q126",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "tres-massas.svg",
+      "descricao": "Três massas iguais m ligadas por quatro molas iguais k entre duas paredes, e os três modos; no modo 2, a massa do meio fica parada, num nó"
+    },
+    "enunciado": "Nas três massas da figura, com $m = 1\\ \\text{kg}$ e $k = 1000\\ \\text{N/m}$, os modos normalizados são $\\{1;\\ \\sqrt2;\\ 1\\}/2$, $\\{1;\\ 0;\\ -1\\}/\\sqrt2$ e $\\{1;\\ -\\sqrt2;\\ 1\\}/2$, com $\\omega^2 = 585{,}8$, $2000$ e $3414{,}2$. Uma força de $10\\ \\text{N}$, com $\\omega = 30\\ \\text{rad/s}$, age na massa da direita (massa 3). Pela soma dos modos, qual é a amplitude da massa da esquerda (massa 1)?",
+    "resposta": {
+      "valor": 11.51,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A receptância de transferência é $\\alpha_{13} = \\sum X_1^{(i)}X_3^{(i)}/(\\omega_i^2 - \\omega^2)$, com $\\omega^2 = 900$. Os três termos são $0{,}25/(585{,}8 - 900) = -0{,}796$, $-0{,}5/(2000 - 900) = -0{,}455$ e $0{,}25/(3414{,}2 - 900) = 0{,}099$, em mm/N, e a soma é $\\alpha_{13} = -1{,}151$ mm/N. Com 10 N, $|X_1| = 11{,}5\\ \\text{mm}$, em oposição à força. Os modos 1 e 2 somam; o modo 3 desconta um pouco."
+  },
+  {
+    "id": "q127",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "viga-absorvedor.svg",
+      "descricao": "À esquerda, máquina na ponta de uma viga em balanço com um absorvedor de mola e massa; à direita, poste em balanço com uma placa no alto e um pêndulo absorvedor de comprimento l"
+    },
+    "enunciado": "Uma placa de $12\\ \\text{kg}$ está no alto de um poste de aço em balanço (figura, à direita), com $L = 4\\ \\text{m}$, $I = 2 \\times 10^{-7}\\ \\text{m}^4$, $E = 200\\ \\text{GPa}$ e $20\\ \\text{kg}$ de massa. O vento faz o conjunto balançar na frequência natural. Qual deve ser o comprimento do pêndulo absorvedor?",
+    "resposta": {
+      "valor": 87.45,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O poste é a mola: $k = 3EI/L^3 = 3 \\times 200 \\times 10^9 \\times 2 \\times 10^{-7}/64 = 1875$ N/m. A massa equivalente é $33 \\times 20/140 = 4{,}71$ kg, e $m_1 = 16{,}71$ kg. Então $\\omega_n^2 = 1875/16{,}71 = 112{,}2$ (1,69 Hz), e o pêndulo sintonizado tem $l = g/\\omega_n^2 = 9{,}81/112{,}2 = 0{,}0874$ m, ou $87{,}4\\ \\text{mm}$."
+  },
+  {
+    "id": "q128",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "curva-absorvedor.svg",
+      "descricao": "Amplitude da máquina sobre a deflexão estática em função de omega sobre omega 1, sem absorvedor (um pico em 1) e com o absorvedor sintonizado (zero em 1 e dois picos, em 0,89 e 1,12)"
+    },
+    "enunciado": "Uma máquina tem um absorvedor sem amortecimento sintonizado na ressonância dela, com $m_2/m_1 = 0{,}05$ (figura). A força dá uma deflexão estática $F_0/k_1 = 2\\ \\text{mm}$. A máquina passa a trabalhar $10\\%$ acima da rotação de projeto. Qual é a amplitude da máquina?",
+    "resposta": {
+      "valor": 25.61,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com o absorvedor sintonizado na ressonância, $\\omega_a = \\omega_1$, e $g = \\omega/\\omega_1 = 1{,}1$: $X_1/\\delta_{\\text{est}} = (1 - g^2)/[(1 + \\mu - g^2)(1 - g^2) - \\mu] = -0{,}21/[(-0{,}16)(-0{,}21) - 0{,}05] = 12{,}8$, e $|X_1| = 12{,}8 \\times 2 = 25{,}6$ mm. Sem o absorvedor, a 10% da ressonância, seriam $2/|1 - 1{,}21| = 9{,}5$ mm: o absorvedor piorou, porque a ressonância de cima, em $1{,}118\\,\\omega_1$, ficou perto. Ele só serve para uma frequência fixa."
+  },
+  {
+    "id": "q129",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "carrinho-pendulo-forca.svg",
+      "descricao": "Máquina de massa M presa a uma parede pela mola k, num trilho, com a força F0 sen omega t e um pêndulo de massa m e comprimento l pendurado, com o ângulo theta"
+    },
+    "enunciado": "Uma máquina de massa $M = 42\\ \\text{kg}$, presa por uma mola $k = 5000\\ \\text{N/m}$, anda num trilho e recebe a força $F_0\\operatorname{sen}\\omega t$, com $F_0 = 10\\ \\text{N}$ e $\\omega = 9{,}5\\ \\text{rad/s}$. Dela pende um pêndulo de massa $m = 8\\ \\text{kg}$ e comprimento $l$ (figura). Pelas equações de Lagrange, ache as equações do movimento para pequenos ângulos, o comprimento $l$ que deixa a máquina parada e a amplitude do pêndulo nessa condição.",
+    "criterios": [
+      "As energias: $T = \\tfrac12(M + m)\\dot x^2 + ml\\cos\\theta\\,\\dot x\\dot\\theta + \\tfrac12 ml^2\\dot\\theta^2$ e $V = \\tfrac12 kx^2 + mgl(1 - \\cos\\theta)$, com a força $F_0\\operatorname{sen}\\omega t$ como força generalizada de $x$",
+      "As equações linearizadas: $(M + m)\\ddot x + ml\\ddot\\theta + kx = F_0\\operatorname{sen}\\omega t$ e $ml\\ddot x + ml^2\\ddot\\theta + mgl\\theta = 0$",
+      "A máquina para quando $mgl - ml^2\\omega^2$ zera: $l = g/\\omega^2 \\approx 0{,}109\\ \\text{m}$ (o pêndulo sintonizado)",
+      "A amplitude do pêndulo: $\\Theta = -F_0/(ml\\omega^2) \\approx -0{,}127\\ \\text{rad}$ (7,3°), pequena o bastante para a linearização"
+    ],
+    "resolucao": "Com $x$ e $\\theta$, a energia cinética e a potencial são as do carrinho com pêndulo da unidade 19, e a força entra como $Q_x = F_0\\operatorname{sen}\\omega t$. Linearizando: $(M + m)\\ddot x + ml\\ddot\\theta + kx = F_0\\operatorname{sen}\\omega t$ e $ml\\ddot x + ml^2\\ddot\\theta + mgl\\,\\theta = 0$. Com $x = X\\operatorname{sen}\\omega t$ e $\\theta = \\Theta\\operatorname{sen}\\omega t$, a impedância tem $Z_{22} = mgl - ml^2\\omega^2$, e $X = Z_{22}F_0/\\det[Z]$. A máquina para quando $Z_{22} = 0$, ou seja, $\\omega^2 = g/l$: $l = 9{,}81/9{,}5^2 = 0{,}109$ m. Nessa condição, a primeira equação dá $-ml\\omega^2\\Theta = F_0$ (a força do pêndulo cancela a excitação), e $\\Theta = -10/(8 \\times 0{,}109 \\times 90{,}25) = -0{,}127$ rad, ou 7,3°."
+  },
+  {
+    "id": "q130",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl-forca.svg",
+      "descricao": "Duas massas iguais m entre duas paredes, ligadas por três molas iguais k, com a força F0 cos omega t na massa 1"
+    },
+    "enunciado": "No sistema da figura, $m = 1\\ \\text{kg}$, $k = 100\\ \\text{N/m}$, $F_0 = 2\\ \\text{N}$ e $\\omega = 20\\ \\text{rad/s}$, acima das duas ressonâncias. Qual é a amplitude da massa 2?",
+    "resposta": {
+      "valor": 6.667,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $\\omega^2 = 400$: $X_2 = 100F_0/[(100 - \\omega^2)(300 - \\omega^2)] = 200/[(-300)(-100)] = 0{,}00667$ m, ou $6{,}67\\ \\text{mm}$, positiva: em fase com a força. A massa 1 fica com $X_1 = (200 - 400) \\times 2/30\\,000 = -13{,}3$ mm, em oposição. Acima das duas ressonâncias, as massas vão em sentidos opostos, como no modo 2."
+  }
+]

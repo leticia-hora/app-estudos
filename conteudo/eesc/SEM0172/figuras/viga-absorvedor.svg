@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 226" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, uma máquina de massa M na ponta de uma viga em balanço, engastada na parede, com um absorvedor de massa m2 pendurado nela pela mola k2. À direita, um poste vertical engastado no chão, com uma placa no alto e um pêndulo de comprimento l pendurado na placa, como absorvedor</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="24" x2="20" y2="120"/>
+  <line x1="20" y1="28" x2="12" y2="36" stroke-width="1"/>
+  <line x1="20" y1="40" x2="12" y2="48" stroke-width="1"/>
+  <line x1="20" y1="52" x2="12" y2="60" stroke-width="1"/>
+  <line x1="20" y1="64" x2="12" y2="72" stroke-width="1"/>
+  <line x1="20" y1="76" x2="12" y2="84" stroke-width="1"/>
+  <line x1="20" y1="88" x2="12" y2="96" stroke-width="1"/>
+  <line x1="20" y1="100" x2="12" y2="108" stroke-width="1"/>
+  <line x1="20" y1="112" x2="12" y2="120" stroke-width="1"/>
+  <line x1="20" y1="64" x2="160" y2="64" stroke-width="4"/>
+  <polyline points="160,64 160,73 153,75.1 167,79.4 153,83.6 167,87.9 153,92.1 167,96.4 153,100.6 167,104.9 160,107 160,116"/>
+  <line x1="214" y1="206" x2="350" y2="206"/>
+  <line x1="222" y1="206" x2="214" y2="214" stroke-width="1"/>
+  <line x1="234" y1="206" x2="226" y2="214" stroke-width="1"/>
+  <line x1="246" y1="206" x2="238" y2="214" stroke-width="1"/>
+  <line x1="258" y1="206" x2="250" y2="214" stroke-width="1"/>
+  <line x1="270" y1="206" x2="262" y2="214" stroke-width="1"/>
+  <line x1="282" y1="206" x2="274" y2="214" stroke-width="1"/>
+  <line x1="294" y1="206" x2="286" y2="214" stroke-width="1"/>
+  <line x1="306" y1="206" x2="298" y2="214" stroke-width="1"/>
+  <line x1="318" y1="206" x2="310" y2="214" stroke-width="1"/>
+  <line x1="330" y1="206" x2="322" y2="214" stroke-width="1"/>
+  <line x1="342" y1="206" x2="334" y2="214" stroke-width="1"/>
+  <line x1="284" y1="206" x2="284" y2="70" stroke-width="4"/>
+  <line x1="318" y1="58" x2="335.6" y2="119.5"/>
+  <line x1="318" y1="58" x2="318" y2="132" stroke-width="1" stroke-dasharray="3 3"/>
+ </g>
+ <rect x="138" y="40" width="44" height="24" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="146" y="116" width="28" height="22" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="254" y="36" width="60" height="34" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="318" cy="58" r="3" fill="currentColor"/>
+ <circle cx="335.6" cy="119.5" r="8" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="152" y="57">M</text>
+  <text x="152" y="132" font-size="12">m₂</text>
+  <text x="168" y="96">k₂</text>
+  <text x="60" y="84" font-size="13">EI, L</text>
+  <text x="264" y="58" font-size="12">placa</text>
+  <text x="330" y="92">l</text>
+  <text x="232" y="140" font-size="12">poste</text>
+ </g>
+</svg>

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q87",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um modo de um sistema amortecido tem o par de autovalores $\\lambda = \\sigma \\pm i\\,\\omega_d$, com $\\sigma < 0$. O que a parte real $\\sigma$ diz sobre esse modo?",
+    "alternativas": [
+      "Com que rapidez ele some: a amplitude cai com $e^{\\sigma t}$",
+      "A frequência com que ele oscila",
+      "A frequência natural dele",
+      "A forma do modo"
+    ],
+    "resposta": 0,
+    "resolucao": "A parcela do modo é $e^{\\lambda t} = e^{\\sigma t}e^{\\pm i\\omega_d t}$: a parte imaginária dá a oscilação, com $\\omega_d$, e a parte real, a envoltória $e^{\\sigma t}$. Como $\\sigma = -\\zeta\\omega_n$, quanto mais longe do eixo imaginário, mais depressa o modo some. A frequência natural é a distância à origem, $|\\lambda|$."
+  },
+  {
+    "id": "q88",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um modo tem os autovalores $\\lambda = -3 \\pm 24i$ (em 1/s). Qual é o fator de amortecimento desse modo? Dê em %.",
+    "resposta": {
+      "valor": 12.4,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A frequência natural é a distância à origem: $\\omega_n = \\sqrt{3^2 + 24^2} = \\sqrt{585} = 24{,}19\\ \\text{rad/s}$. O fator de amortecimento é $\\zeta = -\\sigma/|\\lambda| = 3/24{,}19 = 0{,}124$, ou $12{,}4\\%$. A conta rápida $3/24$ dá $12{,}5\\%$: com $\\zeta$ pequeno, $\\omega_d \\approx \\omega_n$."
+  },
+  {
+    "id": "q89",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "enunciado": "Um sistema de 3 graus de liberdade tem os autovalores $-0{,}6 \\pm 6{,}0i$, $-1{,}5 \\pm 30i$ e $-2{,}4 \\pm 60i$ (em 1/s). Qual modo tem o menor fator de amortecimento, e qual continua vibrando por mais tempo depois de uma batida?",
+    "alternativas": [
+      "Menor $\\zeta$: o terceiro; dura mais: o primeiro",
+      "Menor $\\zeta$ e dura mais: o terceiro",
+      "Menor $\\zeta$: o primeiro; dura mais: o terceiro",
+      "Menor $\\zeta$ e dura mais: o primeiro"
+    ],
+    "resposta": 0,
+    "resolucao": "Com $\\zeta = -\\sigma/|\\lambda|$: $0{,}6/6{,}03 = 0{,}10$, $1{,}5/30{,}04 = 0{,}050$ e $2{,}4/60{,}05 = 0{,}040$. O menor é o do terceiro modo. Mas a duração depende de $|\\sigma| = \\zeta\\omega_n$, e o primeiro modo tem o menor: $0{,}6$, contra $1{,}5$ e $2{,}4$. Ele cai a 1% em $\\ln 100/0{,}6 = 7{,}68\\ \\text{s}$; o terceiro, em $1{,}92\\ \\text{s}$. Depois da batida, o que sobra é a oscilação do primeiro modo."
+  },
+  {
+    "id": "q90",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um sistema de 2 graus de liberdade tem $\\omega_1 = 10\\ \\text{rad/s}$ e $\\omega_2 = 40\\ \\text{rad/s}$. Quer-se um amortecimento proporcional, $[c] = \\alpha[m] + \\beta[k]$, que dê $\\zeta = 0{,}02$ nos dois modos. Quanto vale $\\alpha$?",
+    "resposta": {
+      "valor": 0.32,
+      "unidade": "1/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Em cada modo, $\\zeta_i = \\tfrac12(\\alpha/\\omega_i + \\beta\\omega_i)$. As duas condições são $\\alpha/10 + 10\\beta = 0{,}04$ e $\\alpha/40 + 40\\beta = 0{,}04$. Multiplicando a primeira por 4 e subtraindo a segunda, $0{,}375\\,\\alpha = 0{,}12$: $\\alpha = 0{,}32\\ \\text{s}^{-1}$. Na primeira, $10\\beta = 0{,}04 - 0{,}032$, e $\\beta = 0{,}0008\\ \\text{s}$. Entre as duas frequências, $\\zeta$ fica um pouco abaixo de 0,02 (em $20\\ \\text{rad/s}$, $0{,}016$); fora delas, sobe: o termo de $\\alpha$ amortece as frequências baixas, e o de $\\beta$, as altas."
+  }
+]

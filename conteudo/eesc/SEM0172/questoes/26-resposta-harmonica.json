@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q105",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um sistema de 2 graus de liberdade sem amortecimento recebe uma força harmônica. Em que frequências a amplitude vai ao infinito?",
+    "alternativas": [
+      "Nas duas frequências naturais, onde $\\det([k] - \\omega^2[m]) = 0$",
+      "Só na frequência natural mais baixa",
+      "Na média das duas frequências naturais",
+      "Em nenhuma: com duas massas, uma sempre segura a outra"
+    ],
+    "resposta": 0,
+    "resolucao": "As amplitudes são $\\{X\\} = [Z]^{-1}\\{F_0\\}$, e a inversa tem $\\det[Z]$ no denominador. Esse determinante zera exatamente nas frequências naturais, as raízes da equação de frequências. Por isso há uma ressonância por modo, a menos que a força esteja num nó dele."
+  },
+  {
+    "id": "q106",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl-forca.svg",
+      "descricao": "Duas massas iguais m entre duas paredes, ligadas por três molas iguais k, com a força F0 cos omega t na massa 1"
+    },
+    "enunciado": "No sistema da figura, $m = 1\\ \\text{kg}$, $k = 100\\ \\text{N/m}$, e a força tem $F_0 = 2\\ \\text{N}$ e $\\omega = 5\\ \\text{rad/s}$. Qual é a amplitude da massa 1?",
+    "resposta": {
+      "valor": 16.97,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $Z_{11} = Z_{22} = 200 - \\omega^2 = 175$ e $Z_{12} = -100$: $\\det[Z] = 175^2 - 100^2 = 20\\,625$, e $X_1 = Z_{22}F_0/\\det[Z] = 175 \\times 2/20\\,625 = 0{,}0170$ m, ou $17{,}0\\ \\text{mm}$, em fase com a força (abaixo da primeira ressonância, em 10 rad/s)."
+  },
+  {
+    "id": "q107",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "aerofolio.svg",
+      "descricao": "Seção de asa presa no eixo elástico E por uma mola vertical kh e uma mola de torção k alfa, com o centro de massa G atrás de E; h é o deslocamento vertical e alfa, o ângulo"
+    },
+    "enunciado": "A seção de asa da figura tem as equações $10\\,\\ddot h + \\ddot\\alpha + 4000\\,h = F(t)$ e $\\ddot h + 0{,}5\\,\\ddot\\alpha + 400\\,\\alpha = 0$ (em unidades do SI). Uma força $F = 100\\cos 25t$ N age no eixo elástico. Qual é a amplitude do deslocamento $h$?",
+    "resposta": {
+      "valor": 14.89,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com $\\omega^2 = 625$: $Z_{11} = 4000 - 10 \\times 625 = -2250$, $Z_{12} = -625$ (o acoplamento inercial vira $-\\omega^2 \\times 1$) e $Z_{22} = 400 - 0{,}5 \\times 625 = 87{,}5$. O determinante é $-2250 \\times 87{,}5 - 625^2 = -587\\,500$. Então $H = Z_{22}F_0/\\det[Z] = 87{,}5 \\times 100/(-587\\,500) = -0{,}0149$ m: amplitude de $14{,}9\\ \\text{mm}$, em oposição à força. O ângulo responde com $-Z_{12}F_0/\\det[Z] = -0{,}106$ rad."
+  },
+  {
+    "id": "q108",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "No carro da figura, $k_1 l_1 = k_2 l_2$. Uma força vertical harmônica age em $G$. O que acontece com a arfagem?",
+    "alternativas": [
+      "Não vibra, em nenhuma frequência",
+      "Vibra só perto da frequência de arfagem",
+      "Vibra com a mesma amplitude da translação",
+      "Vibra em oposição de fase com a translação"
+    ],
+    "resposta": 0,
+    "resolucao": "Com $k_1 l_1 = k_2 l_2$ e $x$ medido em $G$, as duas equações ficam desacopladas: $x$ e $\\theta$ já são as coordenadas principais. A força em $G$ só aparece na equação de $x$, e a força modal do modo de arfagem é zero. Por isso $\\theta$ não responde, nem na frequência de arfagem. Fora de $G$, a força faria um momento, e a arfagem responderia."
+  }
+]

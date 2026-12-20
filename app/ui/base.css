@@ -22,6 +22,8 @@ h1, h2, h3 {
   font-weight: var(--peso-medio);
   line-height: var(--altura-linha-titulo);
   text-wrap: balance;
+  overflow-wrap: break-word;  /* "Transmissibilidade" não cabe inteira no título a 360 px */
+  hyphens: auto;
 }
 h1 { font-size: var(--titulo-lg); }
 h2 { font-size: var(--titulo-sm); }

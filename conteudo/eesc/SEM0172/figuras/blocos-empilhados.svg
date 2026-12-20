@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" role="img" aria-labelledby="t">
+ <title id="t">Um bloco de massa m2 apenas apoiado sobre um bloco de massa m1, que está preso a uma mola vertical k sobre o chão</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="196" x2="200" y2="196"/>
+  <polyline points="120,196 120,186 110,180 130,172 110,164 130,156 110,148 120,142 120,132"/>
+  <line x1="190" y1="80" x2="190" y2="116" stroke-width="1.5"/><polyline points="185,110 190,116 195,110" stroke-width="1.5"/>
+ </g>
+ <rect x="84" y="100" width="72" height="32" fill="var(--area-eesc)"/>
+ <rect x="94" y="72" width="52" height="28" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="108" y="91">m₂</text>
+  <text x="66" y="122">m₁</text>
+  <text x="138" y="170">k</text>
+  <text x="198" y="104">g</text>
+ </g>
+</svg>

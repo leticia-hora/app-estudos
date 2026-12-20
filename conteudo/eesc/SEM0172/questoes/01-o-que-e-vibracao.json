@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q01",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "graus-de-liberdade.svg",
+      "descricao": "Um pêndulo simples (ângulo theta), um bloco preso a uma mola (deslocamento x) e um carro modelado como barra rígida sobre duas molas (deslocamento x e ângulo theta)"
+    },
+    "enunciado": "Um carro visto de lado é modelado como uma barra rígida apoiada em duas molas, uma em cada eixo. A barra pode subir e descer e pode girar no plano da figura. Quantos graus de liberdade tem esse modelo?",
+    "alternativas": [
+      "1, porque a barra é rígida.",
+      "2: o deslocamento vertical do centro de massa e o ângulo de arfagem.",
+      "3: os deslocamentos verticais das duas pontas e o ângulo.",
+      "4: dois por mola."
+    ],
+    "resposta": 1,
+    "resolucao": "A barra rígida no plano, com o movimento horizontal impedido, fica descrita por duas coordenadas independentes, como o deslocamento $x$ do centro de massa e o ângulo $\\theta$. Os deslocamentos das duas pontas também serviriam, mas são duas coordenadas, e não três: o ângulo sai deles."
+  },
+  {
+    "id": "q02",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Uma ponte de pedestres começa a balançar muito quando um grupo marcha num passo cadenciado. Que fenômeno é esse?",
+    "alternativas": [
+      "Vibração livre, porque a ponte vibra sozinha.",
+      "Amortecimento negativo, porque a ponte ganha energia do vento.",
+      "Ressonância: a frequência da força dos passos coincide com uma frequência natural da ponte.",
+      "Vibração aleatória, porque cada pessoa pisa de um jeito."
+    ],
+    "resposta": 2,
+    "resolucao": "É uma vibração forçada: os passos são uma força que se repete. Quando a frequência dessa força coincide com uma frequência natural da estrutura, a amplitude cresce muito, limitada só pelo amortecimento. É a ressonância; por isso tropas quebram o passo ao atravessar pontes."
+  },
+  {
+    "id": "q03",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "enunciado": "Qual destas equações do movimento é **linear**, e portanto admite a superposição das respostas?",
+    "alternativas": [
+      "$m\\ddot x + c\\dot x + kx = F_0\\cos\\omega t$",
+      "$m\\ddot x + a x^3 = 0$",
+      "$ml^2\\ddot\\theta + mgl\\operatorname{sen}\\theta = 0$",
+      "$m\\ddot x + c\\,\\dot x\\,|\\dot x| + kx = 0$"
+    ],
+    "resposta": 0,
+    "resolucao": "Na primeira, $x$ e as derivadas aparecem só elevadas à potência 1 e multiplicadas por constantes: é linear, mesmo com a força do lado direito. As outras têm $x^3$, $\\operatorname{sen}\\theta$ (que só fica linear para ângulos pequenos, com $\\operatorname{sen}\\theta \\approx \\theta$) e um amortecimento quadrático na velocidade."
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-labelledby="t">
+ <title id="t">Barra uniforme de massa m e comprimento L articulada na base A, com uma mola horizontal k presa no topo; a barra gira de theta</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="60" y1="196" x2="240" y2="196"/>
+  <line x1="260" y1="20" x2="260" y2="90"/>
+  <polyline points="260,48 244,48 240,40 232,56 224,40 216,56 208,40 204,48 178,48"/>
+  <line x1="150" y1="30" x2="150" y2="186" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M150,110 A76,76 0 0,1 162,111" stroke-width="1.5"/>
+  <g stroke-width="1"><line x1="100" y1="186" x2="100" y2="48"/><line x1="94" y1="186" x2="106" y2="186"/><line x1="94" y1="48" x2="106" y2="48"/></g>
+ </g>
+ <line x1="150" y1="186" x2="174" y2="48" stroke="var(--area-eesc)" stroke-width="10" stroke-linecap="round"/>
+ <polygon points="150,186 140,196 160,196" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="162" cy="117" r="4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="130" y="182">A</text>
+  <text x="220" y="34">k</text>
+  <text x="172" y="122">G</text>
+  <text x="156" y="102">θ</text>
+  <text x="84" y="120">L</text>
+  <text x="182" y="80">m</text>
+ </g>
+</svg>

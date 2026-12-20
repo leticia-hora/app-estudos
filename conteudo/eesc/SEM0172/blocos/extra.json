@@ -1,0 +1,104 @@
+[
+  {
+    "id": "q143",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra-massa.svg",
+      "descricao": "Barra de comprimento l e área A, engastada à esquerda, com uma massa M presa na ponta livre"
+    },
+    "enunciado": "Uma barra de aço ($E = 200\\ \\text{GPa}$, $\\rho = 7850\\ \\text{kg/m}^3$) de $1\\ \\text{m}$ e $1\\ \\text{cm}^2$, engastada numa ponta, leva uma massa de $20\\ \\text{kg}$ na outra (figura). Pelo modelo de 1 grau de liberdade, com a barra como mola e um terço da massa dela somado à massa da ponta, qual é a frequência natural da vibração longitudinal, em Hz?",
+    "resposta": {
+      "valor": 158.1,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A barra é uma mola de rigidez $k = EA/l = 200 \\times 10^9 \\times 10^{-4}/1 = 20$ MN/m, com massa $\\rho Al = 0{,}785$ kg. Como na massa da mola (unidade 07), $\\omega = \\sqrt{k/(M + m/3)} = \\sqrt{20 \\times 10^6/20{,}26} = 993{,}5$ rad/s, ou $158{,}1$ Hz. A solução contínua, com $\\beta\\tan\\beta = m/M$, dá o mesmo até a quarta casa: com a massa da ponta muito maior que a da barra, o modelo simples basta."
+  },
+  {
+    "id": "q144",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "barra-discreta.svg",
+      "descricao": "Barra engastada e livre de massa m e comprimento l e o modelo de duas massas, m sobre 2 no meio e m sobre 4 na ponta, ligadas por molas de 2EA sobre l"
+    },
+    "enunciado": "No modelo de duas massas da barra engastada e livre (figura), a primeira frequência sai $2{,}55\\%$ abaixo da exata, e a segunda, $21{,}6\\%$ abaixo. Por que a segunda erra tanto?",
+    "alternativas": [
+      "Com dois pontos, o modelo não consegue representar a forma do segundo modo, que é mais ondulada",
+      "Porque a segunda frequência da barra é zero",
+      "Porque o modelo tem amortecimento",
+      "Porque as molas do modelo são mais rígidas que a barra"
+    ],
+    "resposta": 0,
+    "resolucao": "Cada massa concentrada representa um pedaço da barra que se move junto. O primeiro modo, um quarto de senoide, é suave, e dois pontos bastam. O segundo, três quartos de senoide, muda de sinal ao longo da barra, e dois pontos mal o descrevem. Para os modos altos, é preciso cortar a barra em mais trechos: é o que os elementos finitos fazem."
+  },
+  {
+    "id": "q145",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "modos-barra.svg",
+      "descricao": "Os três primeiros modos de uma barra engastada e livre (um quarto, três quartos e cinco quartos de senoide) e de uma barra livre e livre (meia, uma e uma e meia cossenoides)"
+    },
+    "enunciado": "Uma barra de alumínio ($E = 70\\ \\text{GPa}$, $\\rho = 2700\\ \\text{kg/m}^3$) de $9\\ \\text{m}$ está solta, livre nas duas pontas, e vibra na direção do eixo. Ache as condições de contorno, a equação de frequências e as quatro primeiras frequências naturais, esboce os quatro primeiros modos com os nós e diga onde segurar a barra para que o primeiro modo dure mais.",
+    "criterios": [
+      "A equação da barra, $\\partial^2u/\\partial t^2 = c^2\\,\\partial^2u/\\partial x^2$, com $c = \\sqrt{E/\\rho} \\approx 5092\\ \\text{m/s}$",
+      "As pontas livres, sem força: $\\partial u/\\partial x = 0$ em $x = 0$ e em $x = l$, o que dá $U = \\cos(\\omega x/c)$ e a equação de frequências $\\operatorname{sen}(\\omega l/c) = 0$",
+      "As frequências $f_n = nc/(2l)$: $0$ (o modo de corpo rígido), $283$, $566$ e $849\\ \\text{Hz}$",
+      "Os modos $\\cos(n\\pi x/l)$: o primeiro elástico com um nó no meio, o segundo com nós em $l/4$ e $3l/4$, o terceiro com três nós",
+      "Segurar a barra no meio, que é o nó do primeiro modo: ali a mão não tira energia desse modo"
+    ],
+    "resolucao": "A barra obedece a $\\partial^2u/\\partial t^2 = c^2\\,\\partial^2u/\\partial x^2$, com $c = \\sqrt{70 \\times 10^9/2700} = 5092$ m/s. Nas pontas livres, a força $EA\\,\\partial u/\\partial x$ é zero. Com $U = A\\cos(\\omega x/c) + B\\operatorname{sen}(\\omega x/c)$, a ponta $x = 0$ dá $B = 0$, e a ponta $x = l$ dá $\\operatorname{sen}(\\omega l/c) = 0$: $\\omega_n = n\\pi c/l$, ou $f_n = nc/(2l) = n \\times 5092/18 = n \\times 282{,}9$ Hz. As quatro primeiras são $0$, $283$, $566$ e $849$ Hz. A frequência zero é o modo de corpo rígido: a barra anda inteira, sem deformar. Os modos são $U_n = \\cos(n\\pi x/l)$: o primeiro elástico tem um nó em $x = l/2 = 4{,}5$ m; o segundo, em $l/4$ e $3l/4$ (2,25 e 6,75 m); o terceiro, em $l/6$, $l/2$ e $5l/6$. Segurando a barra no meio, a mão fica no nó do primeiro modo e não o amortece: ele soa por mais tempo, como num diapasão."
+  },
+  {
+    "id": "q146",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra-biengastada.svg",
+      "descricao": "Barra uniforme de comprimento l, engastada nas duas pontas, vibrando na direção do eixo"
+    },
+    "enunciado": "Uma barra de aço ($c = 5048\\ \\text{m/s}$) de $2{,}5\\ \\text{m}$ está engastada nas duas pontas (figura). Qual é a primeira frequência natural da vibração longitudinal, em Hz?",
+    "resposta": {
+      "valor": 1009.5,
+      "unidade": "Hz",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com as duas pontas fixas, $U = \\operatorname{sen}(\\omega x/c)$ e $\\operatorname{sen}(\\omega l/c) = 0$: $\\omega_n = n\\pi c/l$, e $f_1 = c/(2l) = 5048/5 = 1010$ Hz. É o dobro da barra engastada e livre de mesmo comprimento, que tem $f_1 = c/(4l)$."
+  },
+  {
+    "id": "q147",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra.svg",
+      "descricao": "Barra uniforme de comprimento l, área A, módulo E e densidade rho, engastada à esquerda e livre à direita; u de x e t é o deslocamento axial"
+    },
+    "enunciado": "Uma barra de aço ($c = 5048\\ \\text{m/s}$) de $2\\ \\text{m}$ anda a $1\\ \\text{m/s}$ na direção do eixo quando uma das pontas é travada de repente, como o engaste da figura. Logo depois, a barra toda ainda tem $1\\ \\text{m/s}$, e a ponta travada fica parada. Qual é a amplitude da parcela do primeiro modo, em mm?",
+    "resposta": {
+      "valor": 0.3212,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Partindo de $u_0 = 0$ e $\\dot u_0 = v_0 = 1$ m/s, os $C_n$ são zero, e $\\omega_1D_1 = \\dfrac{2}{l}\\int_0^l v_0\\operatorname{sen}\\dfrac{\\pi x}{2l}\\,dx = \\dfrac{4v_0}{\\pi}$. Com $\\omega_1 = \\pi c/(2l) = 3964$ rad/s, $D_1 = 4v_0/(\\pi\\omega_1) = 8v_0l/(\\pi^2c) = 16/(9{,}870 \\times 5048) = 3{,}21 \\times 10^{-4}$ m, ou $0{,}321$ mm."
+  },
+  {
+    "id": "q148",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "modos-barra.svg",
+      "descricao": "Os três primeiros modos de uma barra engastada e livre (um quarto, três quartos e cinco quartos de senoide) e de uma barra livre e livre (meia, uma e uma e meia cossenoides)"
+    },
+    "enunciado": "Na barra livre e livre, a equação de frequências tem a raiz $\\omega = 0$. O que ela representa?",
+    "alternativas": [
+      "O movimento de corpo rígido: a barra anda inteira, sem deformar",
+      "Um erro de conta: frequência zero não existe",
+      "O modo mais rígido da barra",
+      "A barra parada, sem nenhum movimento"
+    ],
+    "resposta": 0,
+    "resolucao": "Com as duas pontas livres, nada segura a barra: ela pode andar inteira, sem deformar, como os vagões soltos da unidade 21. É o modo $U_0 = \\cos 0 = 1$, constante, com frequência zero. As frequências elásticas começam em $f_1 = c/(2l)$."
+  }
+]

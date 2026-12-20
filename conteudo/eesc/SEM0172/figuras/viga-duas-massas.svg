@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 130" role="img" aria-labelledby="t">
+ <title id="t">Viga em balanço, engastada na parede à esquerda, com uma massa de 100 kg no meio do vão e outra de 50 kg na ponta; x1 e x2 são os deslocamentos verticais das duas massas</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="30" y1="16" x2="30" y2="104"/>
+  <line x1="30" y1="20" x2="20" y2="30" stroke-width="1"/>
+  <line x1="30" y1="32" x2="20" y2="42" stroke-width="1"/>
+  <line x1="30" y1="44" x2="20" y2="54" stroke-width="1"/>
+  <line x1="30" y1="56" x2="20" y2="66" stroke-width="1"/>
+  <line x1="30" y1="68" x2="20" y2="78" stroke-width="1"/>
+  <line x1="30" y1="80" x2="20" y2="90" stroke-width="1"/>
+  <line x1="30" y1="92" x2="20" y2="102" stroke-width="1"/>
+  <line x1="30" y1="60" x2="300" y2="60" stroke-width="4"/>
+  <line x1="196" y1="30" x2="196" y2="52" stroke-width="1.5"/><polyline points="191.2,46 196,52 200.8,46" stroke-width="1.5"/>
+  <line x1="328" y1="30" x2="328" y2="52" stroke-width="1.5"/><polyline points="323.2,46 328,52 332.8,46" stroke-width="1.5"/>
+  <line x1="30" y1="96" x2="300" y2="96" stroke-width="1"/>
+  <line x1="165" y1="90" x2="165" y2="102" stroke-width="1"/>
+  <line x1="300" y1="90" x2="300" y2="102" stroke-width="1"/>
+  <line x1="30" y1="90" x2="30" y2="102" stroke-width="1"/>
+ </g>
+ <rect x="150" y="34" width="30" height="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="287" y="38" width="26" height="22" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="138" y="26">100 kg</text>
+  <text x="250" y="28">50 kg</text>
+  <text x="202" y="48">x₁</text>
+  <text x="306" y="24">x₂</text>
+  <text x="88" y="116">L/2</text>
+  <text x="222" y="116">L/2</text>
+ </g>
+</svg>

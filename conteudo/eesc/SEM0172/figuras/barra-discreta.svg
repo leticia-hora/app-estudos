@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-labelledby="t">
+ <title id="t">Em cima, uma barra engastada e livre de massa m e comprimento l. Embaixo, o modelo discreto: uma massa m sobre 2 no meio e uma massa m sobre 4 na ponta, ligadas ao engaste e entre si por molas de rigidez 2EA sobre l</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="30" y1="20" x2="30" y2="66"/>
+  <line x1="30" y1="24" x2="22" y2="32" stroke-width="1"/>
+  <line x1="30" y1="34" x2="22" y2="42" stroke-width="1"/>
+  <line x1="30" y1="44" x2="22" y2="52" stroke-width="1"/>
+  <line x1="30" y1="54" x2="22" y2="62" stroke-width="1"/>
+  <line x1="30" y1="104" x2="30" y2="160"/>
+  <line x1="30" y1="108" x2="22" y2="116" stroke-width="1"/>
+  <line x1="30" y1="118" x2="22" y2="126" stroke-width="1"/>
+  <line x1="30" y1="128" x2="22" y2="136" stroke-width="1"/>
+  <line x1="30" y1="138" x2="22" y2="146" stroke-width="1"/>
+  <line x1="30" y1="148" x2="22" y2="156" stroke-width="1"/>
+  <line x1="30" y1="160" x2="320" y2="160"/>
+  <polyline points="30,136 39,136 43.1,143 51.3,129 59.5,143 67.7,129 75.9,143 84.1,129 92.3,143 100.5,129 108.7,143 116.9,129 121,136 130,136"/>
+  <polyline points="174,136 183,136 186.8,143 194.4,129 202,143 209.6,129 217.2,143 224.8,129 232.4,143 240,129 247.6,143 255.2,129 259,136 268,136"/>
+  <line x1="30" y1="76" x2="300" y2="76" stroke-width="1"/>
+ </g>
+ <rect x="30" y="30" width="270" height="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="130" y="116" width="44" height="44" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="268" y="124" width="32" height="36" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="150" y="48">m</text>
+  <text x="160" y="92" font-size="13">l</text>
+  <text x="137" y="142" font-size="12">m/2</text>
+  <text x="270" y="146" font-size="11">m/4</text>
+  <text x="54" y="120" font-size="12">2EA/l</text>
+  <text x="196" y="120" font-size="12">2EA/l</text>
+ </g>
+</svg>

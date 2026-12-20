@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-labelledby="t">
+ <title id="t">Em cima, duas massas ligadas por molas, com as coordenadas físicas x1 e x2 acopladas. Embaixo, depois da troca de coordenadas x igual a X vezes q, dois sistemas separados de massa 1 e rigidez omega ao quadrado: a coordenada principal q1, empurrada pela força modal Q1, e q2, empurrada por Q2</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="20" x2="40" y2="70"/>
+  <line x1="40" y1="70" x2="300" y2="70"/>
+  <polyline points="40,51 49,51 51.6,58 56.9,44 62.1,58 67.4,44 72.6,58 77.9,44 83.1,58 88.4,44 91,51 100,51"/>
+  <polyline points="140,51 149,51 151.6,58 156.9,44 162.1,58 167.4,44 172.6,58 177.9,44 183.1,58 188.4,44 191,51 200,51"/>
+  <line x1="106" y1="22" x2="134" y2="22" stroke-width="1.5"/><polyline points="128,26.8 134,22 128,17.2" stroke-width="1.5"/>
+  <line x1="206" y1="22" x2="234" y2="22" stroke-width="1.5"/><polyline points="228,26.8 234,22 228,17.2" stroke-width="1.5"/>
+  <line x1="170" y1="82" x2="170" y2="122" stroke-width="1.5"/><polyline points="165.2,116 170,122 174.8,116" stroke-width="1.5"/>
+  <line x1="20" y1="140" x2="20" y2="196"/>
+  <line x1="20" y1="196" x2="150" y2="196"/>
+  <polyline points="20,176 29,176 31.6,183 36.9,169 42.1,183 47.4,169 52.6,183 57.9,169 63.1,183 68.4,169 71,176 80,176"/>
+  <line x1="122" y1="176" x2="150" y2="176" stroke-width="1.5"/><polyline points="144,180.8 150,176 144,171.2" stroke-width="1.5"/>
+  <line x1="84" y1="146" x2="112" y2="146" stroke-width="1.5"/><polyline points="106,150.8 112,146 106,141.2" stroke-width="1.5"/>
+  <line x1="192" y1="140" x2="192" y2="196"/>
+  <line x1="192" y1="196" x2="322" y2="196"/>
+  <polyline points="192,176 201,176 203.6,183 208.9,169 214.1,183 219.4,169 224.6,183 229.9,169 235.1,183 240.4,169 243,176 252,176"/>
+  <line x1="294" y1="176" x2="322" y2="176" stroke-width="1.5"/><polyline points="316,180.8 322,176 316,171.2" stroke-width="1.5"/>
+  <line x1="256" y1="146" x2="284" y2="146" stroke-width="1.5"/><polyline points="278,150.8 284,146 278,141.2" stroke-width="1.5"/>
+ </g>
+ <rect x="100" y="32" width="40" height="38" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="200" y="32" width="40" height="38" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="80" y="156" width="40" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="252" y="156" width="40" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="138" y="26">x₁</text>
+  <text x="238" y="26">x₂</text>
+  <text x="246" y="58" font-size="12">acopladas</text>
+  <text x="180" y="107" font-size="13">{x} = [X]{q}</text>
+  <text x="36" y="160">ω₁²</text>
+  <text x="96" y="182">1</text>
+  <text x="116" y="150">q₁</text>
+  <text x="128" y="168">Q₁</text>
+  <text x="208" y="160">ω₂²</text>
+  <text x="268" y="182">1</text>
+  <text x="288" y="150">q₂</text>
+  <text x="300" y="168">Q₂</text>
+ </g>
+</svg>

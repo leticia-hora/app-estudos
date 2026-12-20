@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" role="img" aria-labelledby="t">
+ <title id="t">Um motor de inércia J1, à esquerda, aciona um ventilador de 5 pás, de inércia J2, à direita, por um eixo de rigidez de torção kt apoiado em dois mancais; nada impede o conjunto de girar inteiro</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="96" y1="70" x2="276" y2="70" stroke-width="5"/>
+  <polygon points="132,92 148,92 140,76"/>
+  <polygon points="222,92 238,92 230,76"/>
+  <line x1="124" y1="92" x2="156" y2="92"/>
+  <line x1="214" y1="92" x2="246" y2="92"/>
+ </g>
+ <rect x="30" y="44" width="66" height="52" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <ellipse cx="284" cy="70" rx="10" ry="50" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="52" y="36">J₁</text>
+  <text x="278" y="14">J₂</text>
+  <text x="176" y="58">k<tspan font-size="10" dy="3">t</tspan></text>
+  <text x="42" y="75" font-size="12">motor</text>
+  <text x="248" y="140" font-size="12">ventilador (5 pás)</text>
+ </g>
+</svg>

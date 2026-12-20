@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" role="img" aria-labelledby="t">
+ <title id="t">Reservatório no alto de uma coluna engastada no chão; um cabo puxa o reservatório de lado com uma força P, que desloca o topo de u; depois o cabo é solto e a coluna vibra</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="196" x2="220" y2="196"/>
+  <line x1="188" y1="56" x2="270" y2="56"/><polyline points="262,50 270,56 262,62"/>
+  <line x1="100" y1="24" x2="140" y2="24" stroke-width="1.5"/><polyline points="134,19 140,24 134,29" stroke-width="1.5"/>
+ </g>
+ <rect x="122" y="70" width="16" height="126" fill="var(--area-eesc)"/>
+ <rect x="72" y="34" width="116" height="40" rx="8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="274" y="60">P</text>
+  <text x="146" y="28">u</text>
+  <text x="150" y="140">coluna</text>
+  <text x="88" y="58">reservatório</text>
+ </g>
+</svg>
