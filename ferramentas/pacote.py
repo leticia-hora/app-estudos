@@ -22,7 +22,11 @@ DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # a trilha de projeto (5.3): os marcos, o requisito do plano de cada um e a barreira contra documento interno da Embraer (C04)
 ID_MARCO = re.compile(r"^m\d{2}$")
 REQUISITO = re.compile(r"^R\d{2}$")
-EMBRAER = re.compile(r"\b(DSM|MPA)\b|\bPN\s*\d", re.IGNORECASE)
+# as siglas dos documentos internos da Embraer, em maiúsculas: o MPa (megapascal) das contas de engenharia não é barrado
+EMBRAER = re.compile(r"\b(DSM|MPA)\b|\bPN\s*\d")
+ID_ITEM = re.compile(r"^n\d{2,3}$")
+ID_CARTAO = re.compile(r"^v\d{3,4}$")
+LINGUA = re.compile(r"^[a-z]{2}(-[A-Za-z]{2,4})?$")
 
 
 def _texto(v):
@@ -342,4 +346,126 @@ def conferir_trilha(pasta, area):
                     err(f"trilha.json: prompt {i + 1} do Copilot sem o lugar do nome do documento ({{documento}})")
     if EMBRAER.search(texto):
         err("trilha.json: parece citar um documento interno da Embraer (DSM, MPA ou PN); o app só leva prompts genéricos (C04)")
+    return erros
+
+
+def _inteiro(v, minimo, maximo):
+    return isinstance(v, int) and not isinstance(v, bool) and minimo <= v <= maximo
+
+
+def conferir_idioma(pasta):
+    """Confere conteudo/idiomas/<id>/idioma.json, a trilha de idioma da 5.4: os níveis, o teste de nivelamento (opcional, com
+    pelo menos 3 questões em cada nível), as rotinas por faixa de nível (a última chega ao último nível), os prompts de fala,
+    com o lugar do nível ({nivel}), e o vocabulário, cada cartão com o nível, a frente e o verso."""
+    pasta = Path(pasta)
+    nome = f"conteudo/idiomas/{pasta.name}"
+    erros = []
+    err = lambda msg: erros.append(f"{nome}/idioma.json: {msg}")
+    try:
+        texto = (pasta / "idioma.json").read_text(encoding="utf-8")
+        info = json.loads(texto)
+    except FileNotFoundError:
+        return [f"{nome}: falta idioma.json"]
+    except json.JSONDecodeError as e:
+        return [f"{nome}/idioma.json: JSON inválido ({e})"]
+    if info.get("id") != pasta.name:
+        err(f"'id' tem de ser o nome da pasta ({pasta.name})")
+    if info.get("area") != "idiomas":
+        err("'area' tem de ser idiomas")
+    for campo in ("titulo", "objetivo"):
+        if not _texto(info.get(campo)):
+            err(f"falta '{campo}'")
+    if not isinstance(info.get("lingua"), str) or not LINGUA.match(info["lingua"]):
+        err("'lingua' tem de ser o código da língua estudada (en, zh…)")
+    niveis = info.get("niveis")
+    if not isinstance(niveis, list) or not niveis or not all(_texto(n) for n in niveis) or len(set(niveis)) != len(niveis):
+        err("'niveis' tem de ser uma lista de níveis, sem repetir")
+        niveis = []
+    ordem = {n: i for i, n in enumerate(niveis)}
+
+    teste = info.get("nivelamento")
+    if teste is not None:
+        if not isinstance(teste, list) or not teste:
+            err("'nivelamento' tem de ser uma lista de questões")
+            teste = []
+        vistos = set()
+        for i, q in enumerate(teste):
+            qid = q.get("id") if isinstance(q, dict) else None
+            if not isinstance(qid, str) or not ID_ITEM.match(qid) or qid in vistos:
+                err(f"questão {i + 1} do nivelamento com id inválido ou repetido ({qid!r}); use n01, n02…")
+                continue
+            vistos.add(qid)
+            if q.get("nivel") not in ordem:
+                err(f"questão {qid} com 'nivel' fora de 'niveis'")
+            if not _texto(q.get("enunciado")):
+                err(f"questão {qid} sem 'enunciado'")
+            alt = q.get("alternativas")
+            if not isinstance(alt, list) or not 2 <= len(alt) <= 6 or not all(_texto(a) for a in alt) or len(set(alt)) != len(alt):
+                err(f"questão {qid} precisa de 2 a 6 'alternativas', sem repetir")
+            elif not _inteiro(q.get("resposta"), 0, len(alt) - 1):
+                err(f"questão {qid} com 'resposta' fora das alternativas")
+        for n in niveis:
+            if sum(1 for q in teste if isinstance(q, dict) and q.get("nivel") == n) < 3:
+                err(f"o nivelamento precisa de pelo menos 3 questões no nível {n}")
+
+    rotinas = info.get("rotinas")
+    if not isinstance(rotinas, list) or not rotinas:
+        err("falta a lista 'rotinas'")
+        rotinas = []
+    ultimo = -1
+    for i, r in enumerate(rotinas):
+        if not isinstance(r, dict) or r.get("ate") not in ordem:
+            err(f"rotina {i + 1} com 'ate' fora de 'niveis'")
+            continue
+        if ordem[r["ate"]] <= ultimo:
+            err(f"rotina {i + 1}: os 'ate' vêm em ordem crescente de nível")
+        ultimo = max(ultimo, ordem[r["ate"]])
+        if not _inteiro(r.get("novasPorDia"), 0, 30):
+            err(f"rotina até {r['ate']}: 'novasPorDia' tem de ser um inteiro de 0 a 30")
+        passos = r.get("passos")
+        if not isinstance(passos, list) or not 1 <= len(passos) <= 8:
+            err(f"rotina até {r['ate']} precisa de 1 a 8 'passos'")
+            continue
+        for j, passo in enumerate(passos):
+            if not isinstance(passo, dict) or not _texto(passo.get("titulo")) or not _texto(passo.get("texto")):
+                err(f"rotina até {r['ate']}, passo {j + 1} sem 'titulo' ou sem 'texto'")
+            elif not _inteiro(passo.get("minutos"), 1, 60):
+                err(f"rotina até {r['ate']}, passo {j + 1}: 'minutos' tem de ser um inteiro de 1 a 60")
+            elif passo.get("acao") not in (None, "vocabulario", "fala"):
+                err(f"rotina até {r['ate']}, passo {j + 1}: 'acao' é vocabulario, fala ou nada")
+    if niveis and rotinas and ultimo != len(niveis) - 1:
+        err("a última rotina tem de chegar ao último nível, para todo nível ter rotina")
+
+    fala = info.get("fala")
+    if fala is not None:
+        if not isinstance(fala, list) or not fala:
+            err("'fala' tem de ser uma lista com pelo menos um prompt")
+        else:
+            for i, f in enumerate(fala):
+                if not isinstance(f, dict) or not _texto(f.get("titulo")) or not _texto(f.get("prompt")):
+                    err(f"prompt de fala {i + 1} sem 'titulo' ou sem 'prompt'")
+                elif "{nivel}" not in f["prompt"]:
+                    err(f"prompt de fala {i + 1} sem o lugar do nível ({{nivel}})")
+
+    vocab = info.get("vocabulario")
+    if not isinstance(vocab, list) or not vocab:
+        err("falta a lista 'vocabulario'")
+        vocab = []
+    vistos = set()
+    for i, v in enumerate(vocab):
+        vid = v.get("id") if isinstance(v, dict) else None
+        if not isinstance(vid, str) or not ID_CARTAO.match(vid) or vid in vistos:
+            err(f"cartão {i + 1} com id inválido ou repetido ({vid!r}); use v001, v002…")
+            continue
+        vistos.add(vid)
+        if v.get("nivel") not in ordem:
+            err(f"cartão {vid} com 'nivel' fora de 'niveis'")
+        for campo in ("frente", "verso"):
+            if not _texto(v.get(campo)):
+                err(f"cartão {vid} sem '{campo}'")
+        for campo in ("exemplo", "pronuncia"):
+            if campo in v and not _texto(v[campo]):
+                err(f"cartão {vid} com '{campo}' vazio")
+    if EMBRAER.search(texto):
+        err("parece citar um documento interno da Embraer (DSM, MPA ou PN); o inglês técnico usa só material aberto (C04)")
     return erros

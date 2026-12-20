@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pacote import conferir_pacote, conferir_trilha
+from pacote import conferir_pacote, conferir_trilha, conferir_idioma
 
 RAIZ = Path(__file__).resolve().parent.parent
 IGNORAR = {".git", "node_modules", "_site"}
@@ -86,13 +86,18 @@ else:
             erros.append(f"conteudo/trilhas.json: trilha {i} sem código ou nome")
 
 # 5. Pacotes de conteúdo: o formato da 3.1 (ferramentas/pacote.py) e o verificacao.py (SymPy) passando; e as trilhas de
-# projeto da 5.3 (trilha.json), que podem vir sozinhas na pasta, sem pacote
-pacotes = trilhas_projeto = 0
+# projeto da 5.3 (trilha.json) e as de idioma da 5.4 (idioma.json), que podem vir sozinhas na pasta, sem pacote
+pacotes = trilhas_projeto = trilhas_idioma = 0
 for area in AREAS:
     base = RAIZ / "conteudo" / area
     if not base.exists():
         continue
     for pasta in sorted(p for p in base.iterdir() if p.is_dir()):
+        if (pasta / "idioma.json").exists():
+            trilhas_idioma += 1
+            erros += conferir_idioma(pasta)
+            if not (pasta / "pacote.json").exists():
+                continue
         if (pasta / "trilha.json").exists():
             trilhas_projeto += 1
             erros += conferir_trilha(pasta, area)
@@ -117,4 +122,4 @@ if erros:
     for e in erros:
         print(" -", e)
     sys.exit(1)
-print(f"✅ Validação ok: {len(dados)} arquivos JSON, {pacotes} pacote(s), {trilhas_projeto} trilha(s) de projeto, nenhum arquivo proibido, nenhum segredo.")
+print(f"✅ Validação ok: {len(dados)} arquivos JSON, {pacotes} pacote(s), {trilhas_projeto} trilha(s) de projeto, {trilhas_idioma} trilha(s) de idioma, nenhum arquivo proibido, nenhum segredo.")

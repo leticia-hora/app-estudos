@@ -16,6 +16,7 @@ import { montarDesempenho } from "../features/desempenho/tela.js";
 import { montarResumos } from "../features/desempenho/resumos-tela.js";
 import { montarFoco } from "../features/desempenho/foco-tela.js";
 import { montarArea, montarCertificado } from "../features/areas/tela.js";
+import { montarNivelamento, montarVocabulario } from "../features/idiomas/tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -35,8 +36,10 @@ export const rotas = {
   foco: { titulo: "Tempo de foco ideal", aba: "progresso", montar: montarFoco },  // a duração que rende mais (4.5)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
-  area: { titulo: "Área", aba: "estudar", montar: montarArea },  // #area/aeronautica: as trilhas e a certificação (5.2)
+  area: { titulo: "Área", aba: "estudar", montar: montarArea },  // #area/aeronautica (5.2), #area/softwares (5.3) e #area/idiomas (5.4)
   certificado: { titulo: "Certificado", aba: "estudar", montar: montarCertificado },  // #certificado/aeronautica (5.2)
+  nivelamento: { titulo: "Teste de nivelamento", aba: "estudar", montar: montarNivelamento },  // #nivelamento/ID-1 (5.4)
+  vocabulario: { titulo: "Vocabulário", aba: "estudar", montar: montarVocabulario },  // #vocabulario/ID-1: os cartões de hoje (5.4)
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
   resumo: { titulo: "Resumo do bloco", aba: "estudar", montar: montarResumo },  // #resumo/<CÓDIGO>/<bloco> (3.9)
   lista: { titulo: "Lista do bloco", aba: "estudar", montar: montarLista },  // #lista/<CÓDIGO>/<bloco> (3.9)

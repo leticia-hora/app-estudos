@@ -20,6 +20,8 @@ const dados = {
     { id: 'XYZ0001:mabc56', apagado: true, updatedAt: 18 }],
   projetos: [{ id: 'AER-1', trilha: 'AER-1', feitoEm: 19, link: 'https://github.com/exemplo/aerofolio', updatedAt: 19 }, { id: 'AER-2', apagado: true, updatedAt: 20 }],
   marcos: [{ id: 'SW-1:m01', trilha: 'SW-1', marco: 'm01', feitoEm: 21, updatedAt: 21 }, { id: 'SW-1:m02', apagado: true, updatedAt: 22 }],
+  nivelamentos: [{ id: 'ID-1:mabc', trilha: 'ID-1', nivel: 'B1', acertos: { A1: 5, A2: 4, B1: 3, B2: 1, C1: 0 }, total: 25, em: 23, updatedAt: 23 }],
+  vocabulario: [{ id: 'ID-1:v001:mabd', pacote: 'ID-1', questao: 'v001', acertou: true, em: 24, updatedAt: 24 }, { id: 'ID-1:v002:mabe', apagado: true, updatedAt: 25 }],
 };
 const volta = lerBackup(JSON.stringify(montarBackup(dados, 0)));
 ok(JSON.stringify(volta.dados) === JSON.stringify(dados), 'ida e volta: o arquivo traz de volta os mesmos registros, com a lápide');
@@ -31,6 +33,7 @@ ok(volta.dados.checklist.length === 2 && Array.isArray(semLeitura.dados.checklis
 ok(volta.dados.notas.length === 3 && volta.dados.notas[1].nota === null && Array.isArray(semLeitura.dados.notas) && !semLeitura.dados.notas.length, 'a loja notas (4.1) vai e volta, com a nota que ainda não saiu e a lápide da avaliação apagada; um arquivo de antes dela entra sem notas');
 ok(volta.dados.projetos.length === 2 && Array.isArray(semLeitura.dados.projetos) && !semLeitura.dados.projetos.length, 'a loja projetos (5.2) vai e volta, com a lápide do projeto desmarcado; um arquivo de antes dela entra sem projetos');
 ok(volta.dados.marcos.length === 2 && Array.isArray(semLeitura.dados.marcos) && !semLeitura.dados.marcos.length, 'a loja marcos (5.3) vai e volta, com a lápide do marco desmarcado; um arquivo de antes dela entra sem marcos');
+ok(volta.dados.nivelamentos[0].acertos.B1 === 3 && volta.dados.vocabulario.length === 2 && Array.isArray(semLeitura.dados.nivelamentos) && !semLeitura.dados.nivelamentos.length && Array.isArray(semLeitura.dados.vocabulario) && !semLeitura.dados.vocabulario.length, 'as lojas nivelamentos e vocabulario (5.4) vão e voltam, com a lápide; um arquivo de antes delas entra sem testes e sem cartões');
 ok(volta.resumo.sessoes === 1 && volta.resumo.disciplinas === 1 && volta.resumo.config, 'resumo conta só o que não está apagado');
 
 // mesclagem registro a registro (D17)
