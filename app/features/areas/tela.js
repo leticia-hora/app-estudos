@@ -13,6 +13,7 @@ import { blocosDe, unidadeDoBloco } from "../blocos/blocos.js";
 import { pct } from "../desempenho/desempenho.js";
 import { criterios, certificado, cumpridos, ACERTO_MINIMO } from "./certificacao.js";
 import { montarAreaSoftwares, montarTrilhaProjeto } from "./softwares-tela.js";
+import { montarAreaIdiomas, montarTrilhaIdioma } from "../idiomas/tela.js";
 import { areaDoCodigo } from "../leitor/pacote.js";
 
 const NOMES = { aeronautica: "Aeronáutica" };
@@ -44,9 +45,10 @@ const linhaDisciplina = d => H`<li><a class="linha" href="#estudar/${d.codigo}">
 
 export async function montarArea(tela, [area = "aeronautica"] = []) {
   if (area === "softwares") return montarAreaSoftwares(tela);
+  if (area === "idiomas") return montarAreaIdiomas(tela);
   const voltar = H`<a class="botao-icone" href="#estudar" aria-label="Voltar para Estudar">${raw(ic.voltar)}</a>`;
   if (!Object.hasOwn(NOMES, area)) {
-    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app. Idiomas chega na próxima etapa do Bloco 5.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
+    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
     return;
   }
   const x = await esperar(tela, H`${voltar}<h1>${NOMES[area]}</h1>`, carregarArea(area), "Não consegui abrir a área");
@@ -90,6 +92,7 @@ const secaoProjeto = d => {
 // (#estudar/SW-1) são trilhas de projeto, com marcos (softwares-tela.js)
 export async function montarTrilha(tela, codigo) {
   if (areaDoCodigo(codigo) === "softwares") return montarTrilhaProjeto(tela, codigo);
+  if (areaDoCodigo(codigo) === "idiomas") return montarTrilhaIdioma(tela, codigo);
   const voltar = H`<a class="botao-icone" href="#area/aeronautica" aria-label="Voltar para a área de Aeronáutica">${raw(ic.voltar)}</a>`;
   const x = await esperar(tela, voltar, carregarArea("aeronautica"), "Não consegui abrir a disciplina");
   if (!x) return;

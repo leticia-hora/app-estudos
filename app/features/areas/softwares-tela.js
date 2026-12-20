@@ -4,7 +4,7 @@
 import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
 import { listar, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
-import { segmentos } from "../../ui/componentes.js";
+import { segmentos, copiar } from "../../ui/componentes.js";
 import { carregarTrilhas } from "../disciplinas/catalogo.js";
 import { pastaPacote } from "../leitor/pacote.js";
 import { teoria } from "../leitor/tela.js";
@@ -110,12 +110,8 @@ export async function montarTrilhaProjeto(tela, codigo) {
     documento = campo.value;
     for (const t of tela.querySelectorAll("[data-texto]")) t.textContent = promptCom(trilha.copilot[t.dataset.texto].prompt, documento);
   };
-  // copia dentro do próprio toque, sem await antes, porque o Safari só copia assim (como o "Levar ao Claude", 3.7)
   for (const b of tela.querySelectorAll("[data-copiar]")) b.onclick = () => {
-    const c = trilha.copilot[b.dataset.copiar], texto = promptCom(c.prompt, documento);
-    const falhou = () => { area.value = texto; area.hidden = false; area.focus(); area.select(); aviso.textContent = "Não consegui copiar sozinho. O texto está abaixo, já selecionado: toque e segure para copiar."; };
-    aviso.textContent = ""; area.hidden = true;
-    if (!navigator.clipboard?.writeText) return falhou();
-    navigator.clipboard.writeText(texto).then(() => { aviso.textContent = `Copiado: "${c.titulo}". Cole no Copilot da empresa.`; }, falhou);
+    const c = trilha.copilot[b.dataset.copiar];
+    copiar(promptCom(c.prompt, documento), aviso, area, `Copiado: "${c.titulo}". Cole no Copilot da empresa.`);
   };
 }

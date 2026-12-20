@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from pacote import conferir_pacote, conferir_trilha
+from pacote import conferir_pacote, conferir_trilha, conferir_idioma
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" role="img"><title>t</title><rect fill="var(--area-eesc)" stroke="currentColor"/></svg>'
 
@@ -148,8 +148,6 @@ with tempfile.TemporaryDirectory() as tmp:
             print(f"❌ caso {i + 1}: esperava '{esperado}', veio {erros}")
         shutil.rmtree(raiz)
 
-if falhas:
-    sys.exit(1)
 # a trilha de projeto (5.3): a certa passa, e cada tipo de erro é barrado
 def montar_trilha(raiz):
     p = Path(raiz) / "SW-9"
@@ -182,4 +180,49 @@ with tempfile.TemporaryDirectory() as tmp:
             falhas += 1
             print(f"❌ trilha, caso {i + 1}: esperava '{esperado}', veio {conferir_trilha(p, 'softwares')}")
 
-print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto; a trilha de projeto certa passa, e os {len(casos_trilha)} erros dela são barrados.")
+# a trilha de idioma (5.4): a certa passa, o MPa (megapascal) não é confundido com um documento da Embraer, e cada erro é barrado
+def montar_idioma(raiz):
+    p = Path(raiz) / "ID-9"
+    p.mkdir(parents=True)
+    idioma = {"id": "ID-9", "titulo": "Teste", "area": "idiomas", "lingua": "en", "objetivo": "Algo.", "niveis": ["A1", "A2"],
+              "nivelamento": [{"id": f"n0{i}", "nivel": "A1" if i <= 3 else "A2", "enunciado": "She ___ a student.", "alternativas": ["is", "are"], "resposta": 0} for i in range(1, 7)],
+              "rotinas": [{"ate": "A2", "novasPorDia": 5, "passos": [{"titulo": "Vocabulário", "minutos": 8, "acao": "vocabulario", "texto": "Os cartões."}]}],
+              "fala": [{"titulo": "Conversa", "prompt": "Meu nível é {nivel}."}],
+              "vocabulario": [{"id": "v001", "nivel": "A1", "frente": "borrow", "verso": "pegar emprestado", "exemplo": "Can I borrow it?"}]}
+    (p / "idioma.json").write_text(json.dumps(idioma), encoding="utf-8")
+    return p
+
+casos_idioma = [
+    (lambda p: editar_json(p / "idioma.json", lambda d: d.update(id="ID-8")), "'id' tem de ser o nome da pasta"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d.update(lingua="inglês")), "'lingua' tem de ser o código"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d.update(niveis=["A1", "A1"])), "'niveis' tem de ser uma lista"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["nivelamento"][0].update(resposta=5)), "'resposta' fora das alternativas"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d.update(nivelamento=d["nivelamento"][:5])), "pelo menos 3 questões no nível A2"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["rotinas"][0].update(ate="A1")), "a última rotina tem de chegar ao último nível"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["rotinas"][0]["passos"][0].update(minutos=0)), "'minutos' tem de ser um inteiro"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["rotinas"][0]["passos"][0].update(acao="ler")), "'acao' é vocabulario, fala ou nada"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["fala"][0].update(prompt="Converse comigo.")), "sem o lugar do nível"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["vocabulario"][0].pop("verso")), "sem 'verso'"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["vocabulario"].append(dict(d["vocabulario"][0]))), "id inválido ou repetido"),
+    (lambda p: editar_json(p / "idioma.json", lambda d: d["vocabulario"][0].update(exemplo="Read the MPA 12.")), "documento interno da Embraer"),
+]
+with tempfile.TemporaryDirectory() as tmp:
+    if conferir_idioma(montar_idioma(tmp)):
+        falhas += 1
+        print("❌ a trilha de idioma certa deu erro:", conferir_idioma(montar_idioma(Path(tmp) / "b")))
+    pm = montar_idioma(Path(tmp) / "mpa")
+    editar_json(pm / "idioma.json", lambda d: d["vocabulario"][0].update(exemplo="The yield strength is 250 MPa."))
+    if conferir_idioma(pm):
+        falhas += 1
+        print("❌ o MPa (megapascal) foi barrado como documento da Embraer:", conferir_idioma(pm))
+    for i, (mudar, esperado) in enumerate(casos_idioma):
+        p = montar_idioma(Path(tmp) / f"i{i}")
+        mudar(p)
+        if not any(esperado in e for e in conferir_idioma(p)):
+            falhas += 1
+            print(f"❌ idioma, caso {i + 1}: esperava '{esperado}', veio {conferir_idioma(p)}")
+
+if falhas:
+    sys.exit(1)
+
+print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto; a trilha de projeto certa passa, e os {len(casos_trilha)} erros dela são barrados; a trilha de idioma certa passa, com o MPa, e os {len(casos_idioma)} erros dela são barrados.")

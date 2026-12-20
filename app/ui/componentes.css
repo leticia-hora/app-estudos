@@ -322,6 +322,16 @@ summary.linha::-webkit-details-marker { display: none; }
 .checklist { display: grid; gap: var(--esp-2); margin: 0; padding-inline-start: var(--esp-5); }
 .marco[data-feito] > summary .linha-dir { color: var(--cor-sucesso); font-weight: var(--peso-medio); }
 .prompts .prompt p:not(.rotulo-numero) { overflow-wrap: anywhere; }
+/* Idiomas (5.4): a rotina de hoje, um card por passo, e o cartão de vocabulário, centrado */
+.passo-topo { display: flex; justify-content: space-between; gap: var(--esp-3); }
+.passo-topo span { flex: none; color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.cartao-vocab { gap: var(--esp-4); text-align: center; }
+.cartao-frente { font-family: var(--fonte-titulo); font-size: var(--titulo-lg); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); overflow-wrap: anywhere; }
+.cartao-verso { display: flex; flex-direction: column; gap: var(--esp-2); }
+.cartao-verso:empty { display: none; }
+.cartao-significado { font-size: var(--texto-leitura); font-weight: var(--peso-medio); }
+.cartao-exemplo { color: var(--cor-texto-2); font-style: italic; }
+.cartao-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
 /* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
 .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }
