@@ -1,0 +1,48 @@
+[
+ {
+  "id": "q24",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "quadro-tolerancia.svg",
+   "descricao": "Quadro de tolerância de posição Ø0,1 com máximo material e referências A, B e C, e a zona cilíndrica em volta da posição exata"
+  },
+  "enunciado": "O furo tem tolerância de posição $\\varnothing 0{,}1$ em relação a A, B e C. Até quanto o eixo do furo pode se afastar da posição exata, para qualquer lado?",
+  "resposta": {
+   "valor": 0.05,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "A zona é um cilindro de $0{,}1\\ \\text{mm}$ de diâmetro em volta da posição exata: o eixo pode ficar a até o raio, $0{,}05\\ \\text{mm}$, para qualquer lado."
+ },
+ {
+  "id": "q25",
+  "nivel": "N3",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "quadro-tolerancia.svg",
+   "descricao": "Quadro de tolerância de posição Ø0,1 com máximo material e referências A, B e C, e a zona cilíndrica em volta da posição exata"
+  },
+  "enunciado": "Um furo de $\\varnothing 10{,}0$ a $\\varnothing 10{,}1$ tem posição $\\varnothing 0{,}1$ com o modificador de máximo material. Feito com $\\varnothing 10{,}1$, qual é a tolerância de posição permitida?",
+  "resposta": {
+   "valor": 0.2,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "No máximo material, o furo é o menor, $\\varnothing 10{,}0$, e vale $\\varnothing 0{,}1$. Feito com $\\varnothing 10{,}1$, ganha a diferença como bônus: $0{,}1 + (10{,}1 - 10{,}0) = 0{,}2\\ \\text{mm}$."
+ },
+ {
+  "id": "q26",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Por que a referência A é a face de baixo do suporte?",
+  "alternativas": [
+   "Porque é a face que apoia na estrutura: a peça é posicionada primeiro por ela.",
+   "Porque é a maior face.",
+   "Porque o CATIA começa por ela.",
+   "Porque é a mais lisa."
+  ],
+  "resposta": 0,
+  "resolucao": "As referências imitam a montagem: a peça apoia em A, encosta em B e depois em C. Assim a tolerância mede o que importa para a função."
+ }
+]

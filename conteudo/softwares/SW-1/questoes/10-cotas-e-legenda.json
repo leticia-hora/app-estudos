@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q22",
+  "nivel": "N2",
+  "tipo": "numero",
+  "enunciado": "Numa folha em escala 1:2, quanto mede no papel a nervura de $300\\ \\text{mm}$?",
+  "resposta": {
+   "valor": 150,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em 1:2, cada milímetro da folha vale 2 mm da peça: $300/2 = 150\\ \\text{mm}$. A cota escrita continua sendo 300."
+ },
+ {
+  "id": "q23",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Por que cotar os furos a partir de uma mesma referência, e não um a partir do outro?",
+  "alternativas": [
+   "Para os erros de cada cota não se somarem.",
+   "Para o desenho ter menos cotas.",
+   "Porque o CATIA exige.",
+   "Para a peça ficar mais leve."
+  ],
+  "resposta": 0,
+  "resolucao": "Na cota em cadeia, a posição do último furo carrega a soma das tolerâncias de todas as anteriores; a partir de uma referência, cada furo depende só da própria cota."
+ }
+]

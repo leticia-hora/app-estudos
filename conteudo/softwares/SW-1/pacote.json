@@ -1,0 +1,37 @@
+{
+  "id": "SW-1",
+  "titulo": "CATIA V5",
+  "area": "softwares",
+  "codigo": "SW-1",
+  "ementa": "Modelagem no CATIA V5 em desafios progressivos, um por vez, sem pressupor conhecimento prévio: o esboço com restrições, a peça paramétrica com fórmulas, uma peça estrutural aeronáutica com material e massa, a montagem com restrições, o desenho técnico, as tolerâncias geométricas, a superfície de um trecho de asa com perfil NACA e a documentação do projeto. Só exemplos públicos ou acadêmicos.",
+  "topicos": [
+    { "titulo": "Modelagem paramétrica: suporte e bucha", "unidades": [
+      { "id": "01-interface-e-arvore", "titulo": "A interface, a árvore e os workbenches", "minutos": 7 },
+      { "id": "02-esboco-com-restricoes", "titulo": "Esboço com restrições: do branco ao verde", "minutos": 9 },
+      { "id": "03-suporte-com-pad-e-furo", "titulo": "O suporte: Pad, Hole e Mirror", "minutos": 9 },
+      { "id": "04-parametros-e-formulas", "titulo": "Parâmetros e fórmulas: a bucha que acompanha o suporte", "minutos": 10 }
+    ] },
+    { "titulo": "Peça estrutural aeronáutica", "unidades": [
+      { "id": "05-nervura-de-asa", "titulo": "Uma nervura de asa, com furos de alívio e aba", "minutos": 10 },
+      { "id": "06-material-e-massa", "titulo": "Material, massa e uma árvore que outra pessoa entende", "minutos": 8 }
+    ] },
+    { "titulo": "Montagem", "unidades": [
+      { "id": "07-montagem-com-restricoes", "titulo": "A montagem: fixar, alinhar e encostar", "minutos": 10 },
+      { "id": "08-graus-de-liberdade-e-interferencia", "titulo": "Graus de liberdade e interferência", "minutos": 8 }
+    ] },
+    { "titulo": "Desenho técnico", "unidades": [
+      { "id": "09-vistas-e-cortes", "titulo": "Vistas e cortes no Drafting", "minutos": 9 },
+      { "id": "10-cotas-e-legenda", "titulo": "Cotas, escala e a legenda", "minutos": 8 }
+    ] },
+    { "titulo": "GD&T", "unidades": [
+      { "id": "11-referencias-e-tolerancias", "titulo": "Referências e tolerâncias geométricas", "minutos": 10 }
+    ] },
+    { "titulo": "Superfícies: trecho de asa com perfil NACA", "unidades": [
+      { "id": "12-perfil-naca", "titulo": "O perfil NACA de 4 dígitos, ponto a ponto", "minutos": 10 },
+      { "id": "13-superficie-e-solido", "titulo": "Da superfície entre dois perfis ao sólido", "minutos": 10 }
+    ] },
+    { "titulo": "Documentar o projeto", "unidades": [
+      { "id": "14-documentacao", "titulo": "Números, revisões e o resumo do projeto", "minutos": 7 }
+    ] }
+  ]
+}

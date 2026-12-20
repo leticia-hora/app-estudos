@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q15",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Qual é a diferença entre **Part Number** e **Instance Name**?",
+  "alternativas": [
+   "Nenhuma: são dois nomes para a mesma coisa.",
+   "O Part Number é o código da peça, o mesmo em qualquer montagem; o Instance Name identifica cada ocorrência dela numa montagem.",
+   "O Instance Name é o nome do arquivo.",
+   "O Part Number muda a cada revisão."
+  ],
+  "resposta": 1,
+  "resolucao": "A mesma bucha pode entrar duas vezes num conjunto: o Part Number (BUCHA-001) é o mesmo, e as ocorrências são BUCHA-001.1 e BUCHA-001.2."
+ },
+ {
+  "id": "q16",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Por que fixar o suporte com **Fix Component** no começo da montagem?",
+  "alternativas": [
+   "Para ele virar a referência que não se mexe, e as outras peças se posicionarem em relação a ele.",
+   "Para salvar o arquivo.",
+   "Para ele não aparecer na análise de interferência.",
+   "Para trocar o material."
+  ],
+  "resposta": 0,
+  "resolucao": "Sem uma peça fixa, o conjunto inteiro pode flutuar. O suporte é o que vai preso na estrutura, então é a referência natural."
+ }
+]

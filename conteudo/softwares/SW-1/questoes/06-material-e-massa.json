@@ -1,0 +1,48 @@
+[
+ {
+  "id": "q12",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "conta-massa.svg",
+   "descricao": "A alma da nervura: chapa de 300 por 60 por 2 milímetros com três furos de 30 milímetros"
+  },
+  "enunciado": "Qual é a massa da alma da nervura ($300 \\times 60 \\times 2\\ \\text{mm}$, com três furos de $30\\ \\text{mm}$), em alumínio 2024-T3, com $\\rho = 2780\\ \\text{kg/m}^3$? Desconsidere a aba e o arredondamento.",
+  "resposta": {
+   "valor": 88.3,
+   "unidade": "g",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$V = 300 \\cdot 60 \\cdot 2 - 3\\pi \\cdot 15^2 \\cdot 2 = 36\\,000 - 1350\\pi \\approx 31\\,759\\ \\text{mm}^3$, e $m = 2780 \\cdot 31\\,759 \\times 10^{-9} \\approx 0{,}0883\\ \\text{kg} = 88{,}3\\ \\text{g}$."
+ },
+ {
+  "id": "q13",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "conta-massa.svg",
+   "descricao": "A alma da nervura: chapa de 300 por 60 por 2 milímetros com três furos de 30 milímetros"
+  },
+  "enunciado": "E se a densidade ficasse no valor do alumínio genérico da biblioteca, $2710\\ \\text{kg/m}^3$? Qual seria a massa da mesma alma?",
+  "resposta": {
+   "valor": 86.1,
+   "unidade": "g",
+   "tolerancia": 0.02
+  },
+  "resolucao": "O volume é o mesmo, $31\\,759\\ \\text{mm}^3$: $m = 2710 \\cdot 31\\,759 \\times 10^{-9} \\approx 0{,}0861\\ \\text{kg} = 86{,}1\\ \\text{g}$. A diferença de 2 g mostra por que vale ajustar a densidade da liga."
+ },
+ {
+  "id": "q14",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que deixa a árvore de uma peça legível para outra pessoa?",
+  "alternativas": [
+   "Muitos recursos pequenos, um para cada aresta.",
+   "Nomes que dizem o que cada recurso é, parâmetros nomeados e nada sobrando.",
+   "Os nomes automáticos do CATIA.",
+   "Tudo num recurso só."
+  ],
+  "resposta": 1,
+  "resolucao": "Quem abre a peça entende o projeto pela árvore: Alma, Furo de alívio, Padrão dos furos e Aba contam a história; esboços soltos e recursos desativados só confundem."
+ }
+]

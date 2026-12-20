@@ -1,0 +1,48 @@
+[
+ {
+  "id": "q27",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que dizem os dígitos do perfil NACA 2412?",
+  "alternativas": [
+   "Curvatura máxima de 2% em 40% da corda e espessura de 12%.",
+   "Espessura de 24% e curvatura de 12%.",
+   "Corda de 2412 mm.",
+   "Curvatura de 24% em 12% da corda."
+  ],
+  "resposta": 0,
+  "resolucao": "No NACA MPXX, M é a curvatura em porcentagem da corda, P a posição dela em décimos da corda e XX a espessura em porcentagem da corda: 2, 4 e 12."
+ },
+ {
+  "id": "q28",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "perfil-naca.svg",
+   "descricao": "Perfil NACA com a corda, a linha média e a espessura máxima"
+  },
+  "enunciado": "No NACA 0012 com corda de $200\\ \\text{mm}$, qual é a meia espessura $y_t$ em $x = 0{,}3c$?",
+  "resposta": {
+   "valor": 12.0,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Com $t = 0{,}12$ e $x = 0{,}3$: $0{,}2969\\sqrt{0{,}3} = 0{,}16262$, $0{,}1260 \\cdot 0{,}3 = 0{,}03780$, $0{,}3516 \\cdot 0{,}09 = 0{,}03164$, $0{,}2843 \\cdot 0{,}027 = 0{,}00768$ e $0{,}1015 \\cdot 0{,}0081 = 0{,}00082$. A soma com os sinais dá $0{,}10003$, e $y_t = 5 \\cdot 0{,}12 \\cdot 0{,}10003 \\approx 0{,}0600$, em fração da corda: $0{,}0600 \\cdot 200 = 12{,}0\\ \\text{mm}$."
+ },
+ {
+  "id": "q29",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "perfil-naca.svg",
+   "descricao": "Perfil NACA com a corda, a linha média e a espessura máxima"
+  },
+  "enunciado": "No NACA 2412 com corda de $200\\ \\text{mm}$, quanto a linha média sobe no ponto de curvatura máxima?",
+  "resposta": {
+   "valor": 4,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em $x = p = 0{,}4$, $y_c = \\frac{m}{p^2}(2p \\cdot p - p^2) = m = 0{,}02$, em fração da corda: $0{,}02 \\cdot 200 = 4\\ \\text{mm}$."
+ }
+]

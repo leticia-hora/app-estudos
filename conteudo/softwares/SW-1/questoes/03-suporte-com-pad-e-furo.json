@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q05",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Por que usar **Hole**, e não **Pocket** com um círculo, para o furo da bucha?",
+  "alternativas": [
+   "O Pocket não atravessa a peça.",
+   "O CATIA reconhece o recurso como furo, e o desenho técnico mostra o eixo e a cota certos.",
+   "O Hole deixa a peça mais leve.",
+   "O Pocket só funciona no plano xy."
+  ],
+  "resposta": 1,
+  "resolucao": "Os dois tiram material, mas o Hole guarda que aquilo é um furo (diâmetro, profundidade, rosca), e o desenho e a montagem usam essa informação, como o eixo do furo."
+ },
+ {
+  "id": "q06",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O segundo furo de fixação foi feito com **Mirror** em relação ao plano yz, que passa pelo centro da placa. Se a placa ficar mais comprida e continuar centrada, o furo espelhado:",
+  "alternativas": [
+   "fica onde estava.",
+   "acompanha a mudança, porque é o espelho do primeiro.",
+   "dá erro na árvore.",
+   "some."
+  ],
+  "resposta": 1,
+  "resolucao": "O espelho é recalculado a partir do primeiro furo e do plano: se o primeiro se move com a placa, o espelhado se move junto. Um segundo furo cotado à parte ficaria para trás."
+ }
+]

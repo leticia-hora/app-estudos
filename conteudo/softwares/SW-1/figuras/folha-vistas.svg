@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t">
+ <title id="t">Folha com o desenho do suporte no 1º diedro: a vista de frente, a vista de cima embaixo dela, o corte A-A pelo furo da bucha ao lado e uma perspectiva no canto</title>
+ <rect x="4" y="4" width="312" height="212" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="10" y="10" width="300" height="200" fill="none" stroke="currentColor" stroke-width="1"/>
+ <g fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5">
+  <rect x="30" y="30" width="96" height="16"/>
+  <rect x="30" y="66" width="96" height="64"/>
+  <rect x="160" y="30" width="64" height="16"/>
+ </g>
+ <g fill="none" stroke="currentColor" stroke-width="1.2">
+  <circle cx="78" cy="98" r="16"/><circle cx="43" cy="98" r="5"/><circle cx="113" cy="98" r="5"/>
+  <line x1="62" y1="30" x2="62" y2="46" stroke-dasharray="3 2"/><line x1="94" y1="30" x2="94" y2="46" stroke-dasharray="3 2"/>
+ </g>
+ <g stroke="var(--area-softwares)" stroke-width="1" fill="none">
+  <line x1="170" y1="30" x2="182" y2="46"/><line x1="178" y1="30" x2="190" y2="46"/><line x1="200" y1="30" x2="212" y2="46"/><line x1="208" y1="30" x2="220" y2="46"/>
+ </g>
+ <line x1="22" y1="98" x2="134" y2="98" stroke="currentColor" stroke-width="1" stroke-dasharray="8 3 2 3"/>
+ <g fill="currentColor" font-size="11" font-family="inherit">
+  <text x="44" y="24">vista de frente</text>
+  <text x="44" y="146">vista de cima</text>
+  <text x="166" y="24">corte A-A</text>
+  <text x="14" y="102">A</text><text x="136" y="102">A</text>
+  <text x="246" y="70">perspectiva</text>
+ </g>
+ <path d="M 250 100 L 280 90 L 300 100 L 270 110 Z M 250 100 V 106 L 270 116 V 110 M 270 116 L 300 106 V 100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+ <rect x="200" y="166" width="110" height="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
+ <text x="214" y="192" fill="currentColor" font-size="11" font-family="inherit">legenda</text>
+</svg>

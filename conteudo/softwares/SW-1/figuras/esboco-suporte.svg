@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Esboço do suporte: um retângulo de 60 por 40 milímetros centrado na origem, com as cotas 60 e 40 e a simetria em relação aos eixos H e V; no CATIA, as linhas totalmente definidas ficam verdes</title>
+ <g stroke="currentColor" stroke-width="1" stroke-dasharray="6 3 2 3" fill="none">
+  <line x1="40" y1="100" x2="280" y2="100"/><line x1="160" y1="20" x2="160" y2="180"/>
+ </g>
+ <rect x="100" y="60" width="120" height="80" fill="var(--area-softwares-suave)" stroke="var(--area-softwares)" stroke-width="2.5"/>
+ <circle cx="160" cy="100" r="3" fill="currentColor"/>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="100" y1="50" x2="220" y2="50"/><line x1="100" y1="44" x2="100" y2="58"/><line x1="220" y1="44" x2="220" y2="58"/>
+  <line x1="236" y1="60" x2="236" y2="140"/><line x1="230" y1="60" x2="242" y2="60"/><line x1="230" y1="140" x2="242" y2="140"/>
+ </g>
+ <g fill="currentColor" font-size="13" font-family="inherit">
+  <text x="152" y="44">60</text>
+  <text x="246" y="104">40</text>
+  <text x="284" y="104">H</text>
+  <text x="164" y="22">V</text>
+  <text x="166" y="116" font-size="11">origem</text>
+  <text x="102" y="164" font-size="11">totalmente definido (verde no CATIA)</text>
+ </g>
+</svg>

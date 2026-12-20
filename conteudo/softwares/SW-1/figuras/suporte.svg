@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">O suporte em perspectiva: uma placa de 60 por 40 por 10 milímetros com um furo central de 20 milímetros para a bucha e dois furos de fixação de 6 milímetros perto das bordas menores</title>
+ <path d="M 60 110 L 200 70 L 280 100 L 140 140 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M 60 110 L 60 132 L 140 162 L 140 140 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5" opacity="0.85"/>
+ <path d="M 140 140 L 140 162 L 280 122 L 280 100 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+ <ellipse cx="170" cy="105" rx="24" ry="11" fill="none" stroke="var(--area-softwares)" stroke-width="2"/>
+ <ellipse cx="103" cy="117" rx="7" ry="3.5" fill="none" stroke="var(--area-softwares)" stroke-width="2"/>
+ <ellipse cx="237" cy="93" rx="7" ry="3.5" fill="none" stroke="var(--area-softwares)" stroke-width="2"/>
+ <g fill="currentColor" font-size="12" font-family="inherit">
+  <text x="150" y="36">furo da bucha, Ø20</text>
+  <text x="20" y="96">fixação, Ø6</text>
+  <text x="250" y="80">fixação, Ø6</text>
+  <text x="84" y="182">60 × 40 × 10 mm</text>
+ </g>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="170" y1="40" x2="170" y2="96"/><line x1="70" y1="100" x2="100" y2="114"/><line x1="270" y1="84" x2="242" y2="92"/>
+ </g>
+</svg>

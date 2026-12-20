@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q20",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Que diedro as vistas de um desenho técnico seguem no Brasil?",
+  "alternativas": [
+   "1º diedro (NBR 10067).",
+   "3º diedro.",
+   "Tanto faz.",
+   "O que o CATIA escolher, sem opção."
+  ],
+  "resposta": 0,
+  "resolucao": "A norma brasileira usa o 1º diedro: a vista de cima fica embaixo da vista de frente. No CATIA, isso é o Projection Method First angle standard."
+ },
+ {
+  "id": "q21",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Para que serve o corte A-A pelo furo da bucha?",
+  "alternativas": [
+   "Para mostrar a parede do furo e a espessura da placa, que as vistas não mostram bem.",
+   "Para deixar o desenho mais bonito.",
+   "Para substituir a vista de frente.",
+   "Para mostrar o material."
+  ],
+  "resposta": 0,
+  "resolucao": "Nas vistas, o interior do furo aparece só como linhas ocultas. O corte mostra a parede e a espessura de verdade, o que deixa a cotagem clara."
+ }
+]

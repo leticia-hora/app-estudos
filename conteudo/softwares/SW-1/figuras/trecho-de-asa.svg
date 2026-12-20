@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Trecho de asa em perspectiva: o perfil da raiz, com corda de 200 milímetros, e o da ponta, com 120 milímetros e torcido 2 graus, a 500 milímetros um do outro, ligados por uma superfície contínua</title>
+ <path d="M 30 150 C 30 135 60 128 100 128 C 140 128 170 140 190 152 C 160 156 120 160 90 160 C 55 160 30 158 30 150 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="2"/>
+ <path d="M 180 60 C 180 51 198 46 222 46 C 246 46 262 54 274 61 C 256 64 232 66 214 66 C 193 66 180 65 180 60 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="var(--area-softwares)" stroke-width="1.5" fill="none">
+  <line x1="30" y1="150" x2="180" y2="60"/><line x1="190" y1="152" x2="274" y2="61"/>
+  <line x1="100" y1="128" x2="222" y2="46" stroke-dasharray="4 3"/><line x1="90" y1="160" x2="214" y2="66" stroke-dasharray="4 3"/>
+ </g>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="30" y1="176" x2="190" y2="176"/><line x1="30" y1="170" x2="30" y2="182"/><line x1="190" y1="170" x2="190" y2="182"/>
+  <line x1="180" y1="30" x2="274" y2="30"/><line x1="180" y1="24" x2="180" y2="36"/><line x1="274" y1="24" x2="274" y2="36"/>
+  <line x1="18" y1="132" x2="168" y2="42"/>
+ </g>
+ <g fill="currentColor" font-size="12" font-family="inherit">
+  <text x="70" y="194">raiz: 200 mm</text>
+  <text x="190" y="22">ponta: 120 mm, torção 2°</text>
+  <text x="54" y="84">500 mm</text>
+ </g>
+</svg>

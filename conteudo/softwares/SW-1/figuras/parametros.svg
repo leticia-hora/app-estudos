@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Os parâmetros e as fórmulas da peça: a largura L comanda o diâmetro D do furo, com D igual a L dividido por 3, e D e a espessura e comandam a bucha, com diâmetro interno D menos 4 milímetros e comprimento e</title>
+ <g fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5">
+  <rect x="12" y="30" width="86" height="34" rx="6"/>
+  <rect x="12" y="130" width="86" height="34" rx="6"/>
+  <rect x="124" y="30" width="86" height="34" rx="6"/>
+  <rect x="226" y="80" width="86" height="56" rx="6"/>
+ </g>
+ <g fill="currentColor" font-size="12" font-family="inherit">
+  <text x="22" y="52">L = 60 mm</text>
+  <text x="22" y="152">e = 10 mm</text>
+  <text x="134" y="52">D = L / 3</text>
+  <text x="234" y="98" font-size="11">bucha</text>
+  <text x="234" y="113" font-size="11">Ø ext = D</text>
+  <text x="234" y="128" font-size="11">Ø int = D − 4</text>
+  <text x="124" y="96" font-size="11">furo: Ø D</text>
+  <text x="112" y="176" font-size="11">placa e bucha: comprimento e</text>
+ </g>
+ <g stroke="var(--area-softwares)" stroke-width="2" fill="none">
+  <line x1="98" y1="47" x2="122" y2="47"/><polyline points="116,43 122,47 116,51"/>
+  <line x1="210" y1="47" x2="250" y2="47"/><line x1="250" y1="47" x2="250" y2="78"/><polyline points="246,72 250,78 254,72"/>
+  <line x1="167" y1="64" x2="167" y2="84"/><polyline points="163,78 167,84 171,78"/>
+  <line x1="98" y1="147" x2="268" y2="147"/><line x1="268" y1="147" x2="268" y2="138"/><polyline points="264,144 268,138 272,144"/>
+ </g>
+</svg>

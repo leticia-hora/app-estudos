@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-labelledby="t">
+ <title id="t">Quadro de tolerância do furo da bucha: o símbolo de posição, o diâmetro de 0,1 com o modificador de máximo material e as referências A, B e C; ao lado, a zona de tolerância, um cilindro de 0,1 milímetro de diâmetro em volta da posição exata</title>
+ <g fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5">
+  <rect x="10" y="20" width="36" height="30"/><rect x="46" y="20" width="86" height="30"/><rect x="132" y="20" width="30" height="30"/><rect x="162" y="20" width="30" height="30"/><rect x="192" y="20" width="30" height="30"/>
+ </g>
+ <g fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="28" cy="35" r="8"/><line x1="28" y1="23" x2="28" y2="47"/><line x1="16" y1="35" x2="40" y2="35"/>
+  <circle cx="114" cy="35" r="8"/>
+ </g>
+ <g fill="currentColor" font-family="inherit">
+  <text x="52" y="40" font-size="14">Ø0,1</text>
+  <text x="110" y="39" font-size="10">M</text>
+  <text x="141" y="40" font-size="14">A</text><text x="171" y="40" font-size="14">B</text><text x="201" y="40" font-size="14">C</text>
+  <text x="10" y="76" font-size="11">posição · tolerância · máximo material · referências</text>
+ </g>
+ <g transform="translate(40 92)">
+  <ellipse cx="60" cy="10" rx="30" ry="9" fill="none" stroke="var(--area-softwares)" stroke-width="2"/>
+  <path d="M 30 10 V 60 A 30 9 0 0 0 90 60 V 10" fill="var(--area-softwares-suave)" stroke="var(--area-softwares)" stroke-width="2"/>
+  <line x1="60" y1="-6" x2="60" y2="76" stroke="currentColor" stroke-width="1" stroke-dasharray="6 3"/>
+  <line x1="66" y1="2" x2="62" y2="70" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <g fill="currentColor" font-size="11" font-family="inherit">
+  <text x="140" y="110">zona: cilindro de Ø0,1 mm</text>
+  <text x="140" y="126">em volta da posição exata</text>
+  <text x="140" y="146">o eixo do furo fica dentro dela,</text>
+  <text x="140" y="160">a até 0,05 mm para cada lado</text>
+ </g>
+</svg>

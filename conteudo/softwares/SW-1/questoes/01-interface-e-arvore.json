@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q01",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que a árvore de especificações do CATIA mostra?",
+  "alternativas": [
+   "Só os arquivos abertos no CATIA.",
+   "Os recursos da peça, na ordem em que foram criados.",
+   "As cotas do desenho técnico.",
+   "Os materiais disponíveis na biblioteca."
+  ],
+  "resposta": 1,
+  "resolucao": "A árvore é a receita da peça: cada recurso aparece na ordem em que foi criado e depende dos que vieram antes. Por isso mudar um recurso lá em cima refaz tudo o que vem depois."
+ },
+ {
+  "id": "q02",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Como se gira a vista com o mouse no CATIA V5?",
+  "alternativas": [
+   "Segurando o botão do meio e movendo o mouse.",
+   "Segurando o botão do meio junto com o esquerdo (ou o direito) e movendo o mouse.",
+   "Girando a roda do mouse.",
+   "Dando duplo clique na área 3D."
+  ],
+  "resposta": 1,
+  "resolucao": "Só o botão do meio arrasta a vista; o botão do meio junto com o esquerdo (ou o direito) gira; e o botão do meio com um clique no esquerdo, seguido de um movimento para cima ou para baixo, aproxima."
+ }
+]

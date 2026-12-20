@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t">
+ <title id="t">Montagem explodida: o suporte embaixo, a bucha acima do furo central e o pino acima da bucha, os três alinhados por um mesmo eixo vertical</title>
+ <line x1="160" y1="10" x2="160" y2="210" stroke="currentColor" stroke-width="1" stroke-dasharray="8 3 2 3"/>
+ <path d="M 60 170 L 160 145 L 260 170 L 160 195 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M 60 170 V 180 L 160 205 V 195 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5" opacity="0.8"/>
+ <path d="M 160 195 V 205 L 260 180 V 170 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+ <ellipse cx="160" cy="170" rx="22" ry="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="var(--area-softwares)" stroke-width="2" fill="var(--area-softwares-suave)">
+  <path d="M 138 110 V 128 A 22 8 0 0 0 182 128 V 110"/>
+  <ellipse cx="160" cy="110" rx="22" ry="8"/>
+ </g>
+ <ellipse cx="160" cy="110" rx="16" ry="6" fill="none" stroke="var(--area-softwares)" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="1.5" fill="var(--area-softwares-suave)">
+  <path d="M 144 30 V 80 A 16 6 0 0 0 176 80 V 30"/>
+  <ellipse cx="160" cy="30" rx="16" ry="6"/>
+ </g>
+ <g fill="currentColor" font-size="12" font-family="inherit">
+  <text x="196" y="40">PINO-001</text>
+  <text x="196" y="116">BUCHA-001</text>
+  <text x="196" y="160">SUPORTE-001 (fixo)</text>
+  <text x="18" y="100" font-size="11">eixo comum</text>
+ </g>
+</svg>

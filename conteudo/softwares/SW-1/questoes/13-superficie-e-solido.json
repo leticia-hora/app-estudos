@@ -1,0 +1,48 @@
+[
+ {
+  "id": "q30",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "trecho-de-asa.svg",
+   "descricao": "Trecho de asa com corda de 200 milímetros na raiz, 120 na ponta e 500 de envergadura"
+  },
+  "enunciado": "Qual é a área em planta do trecho de asa com corda de $200\\ \\text{mm}$ na raiz, $120\\ \\text{mm}$ na ponta e $500\\ \\text{mm}$ de envergadura?",
+  "resposta": {
+   "valor": 80000,
+   "unidade": "mm²",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Em planta, o trecho é um trapézio: $S = \\frac{200 + 120}{2} \\cdot 500 = 80\\,000\\ \\text{mm}^2$."
+ },
+ {
+  "id": "q31",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "trecho-de-asa.svg",
+   "descricao": "Trecho de asa com corda de 200 milímetros na raiz, 120 na ponta e 500 de envergadura"
+  },
+  "enunciado": "Qual é o afilamento do trecho, $\\lambda = c_t/c_r$, em porcentagem?",
+  "resposta": {
+   "valor": 60,
+   "unidade": "%",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$\\lambda = 120/200 = 0{,}6$, ou seja, 60%: a corda da ponta tem 60% da corda da raiz."
+ },
+ {
+  "id": "q32",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "A superfície entre os dois perfis saiu torcida em espiral. A causa mais provável é:",
+  "alternativas": [
+   "os pontos de fechamento estarem em lugares diferentes ou em sentidos opostos.",
+   "a corda da ponta ser menor que a da raiz.",
+   "o plano da ponta estar a 500 mm.",
+   "o material estar errado."
+  ],
+  "resposta": 0,
+  "resolucao": "A Multi-sections Surface liga os perfis a partir dos pontos de fechamento: se eles não estão no mesmo lugar (o bordo de fuga) e no mesmo sentido, a superfície gira entre um perfil e outro."
+ }
+]

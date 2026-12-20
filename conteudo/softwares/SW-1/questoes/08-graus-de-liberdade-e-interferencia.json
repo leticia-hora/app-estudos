@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q17",
+  "nivel": "N1",
+  "tipo": "numero",
+  "enunciado": "Quantos graus de liberdade tem um corpo rígido solto no espaço?",
+  "resposta": {
+   "valor": 6,
+   "unidade": "graus de liberdade",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Três translações (nas direções x, y e z) e três rotações (em torno de cada eixo)."
+ },
+ {
+  "id": "q18",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "graus-de-liberdade.svg",
+   "descricao": "A bucha solta, com 6 graus de liberdade, depois com o eixo coincidente e depois com a face coincidente"
+  },
+  "enunciado": "A bucha tem o eixo coincidente com o do furo e a face de cima coincidente com a face de cima do suporte. Quantos graus de liberdade sobram?",
+  "resposta": {
+   "valor": 1,
+   "unidade": "grau de liberdade",
+   "tolerancia": 0.02
+  },
+  "resolucao": "Solta, ela tem 6. O eixo coincidente deixa 2 (girar em torno do eixo e deslizar ao longo dele), e a face coincidente tira o deslizamento: sobra 1, a rotação."
+ },
+ {
+  "id": "q19",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Na análise **Clash**, a bucha de 20 mm dentro do furo de 20 mm aparece como:",
+  "alternativas": [
+   "Clash: as peças se invadem.",
+   "Contact: as peças só encostam.",
+   "Clearance: há folga menor que a pedida.",
+   "Nada: o CATIA não analisa buchas."
+  ],
+  "resposta": 1,
+  "resolucao": "Com os diâmetros iguais, as superfícies se tocam sem se invadir: é contato. Com o furo menor que a bucha, viraria clash."
+ }
+]

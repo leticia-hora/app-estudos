@@ -1,0 +1,48 @@
+[
+ {
+  "id": "q07",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "parametros.svg",
+   "descricao": "Os parâmetros da peça: L comanda o diâmetro D do furo, com D = L/3, e D comanda a bucha, com diâmetro interno D − 4 mm"
+  },
+  "enunciado": "Com a fórmula $D = L/3$, qual é o diâmetro do furo da bucha quando a largura $L$ passa a $75\\ \\text{mm}$?",
+  "resposta": {
+   "valor": 25,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$D = L/3 = 75/3 = 25\\ \\text{mm}$."
+ },
+ {
+  "id": "q08",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "parametros.svg",
+   "descricao": "Os parâmetros da peça: L comanda o diâmetro D do furo, com D = L/3, e D comanda a bucha, com diâmetro interno D − 4 mm"
+  },
+  "enunciado": "A bucha tem diâmetro externo $D$ e interno $D - 4\\ \\text{mm}$, com $D = L/3$. Com $L = 75\\ \\text{mm}$, qual é o diâmetro interno da bucha?",
+  "resposta": {
+   "valor": 21,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "$D = 75/3 = 25\\ \\text{mm}$, e o interno é $25 - 4 = 21\\ \\text{mm}$: a parede continua com 2 mm."
+ },
+ {
+  "id": "q09",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Depois de ligar as cotas aos parâmetros, você muda $L$ e uma das cotas não acompanha. O mais provável é que:",
+  "alternativas": [
+   "essa cota ainda tem um número solto, e não a fórmula.",
+   "o CATIA não aceita fórmulas em esboços.",
+   "o parâmetro L está em polegadas.",
+   "o Pad foi feito antes do esboço."
+  ],
+  "resposta": 0,
+  "resolucao": "Só acompanham o parâmetro as cotas ligadas a ele por fórmula (elas mostram f(x)). Uma cota com o valor digitado fica fixa e quebra o design relacional."
+ }
+]

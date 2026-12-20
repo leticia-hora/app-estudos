@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="t">
+ <title id="t">Perfil NACA 2412: a corda em linha tracejada, do bordo de ataque ao de fuga, a linha média um pouco acima dela, com a curvatura máxima de 2% em 40% da corda, e a espessura de 12% distribuída em volta da linha média</title>
+ <path d="M 20 90 C 20 70 50 58 90 56 C 140 54 220 70 300 88 C 230 96 150 104 100 106 C 60 107 20 104 20 90 Z" fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="2"/>
+ <line x1="20" y1="90" x2="300" y2="90" stroke="currentColor" stroke-width="1" stroke-dasharray="5 3"/>
+ <path d="M 20 90 Q 132 72 300 88" fill="none" stroke="var(--area-softwares)" stroke-width="2" stroke-dasharray="7 3"/>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="132" y1="90" x2="132" y2="81"/>
+  <line x1="20" y1="124" x2="300" y2="124"/><line x1="20" y1="118" x2="20" y2="130"/><line x1="300" y1="118" x2="300" y2="130"/>
+  <line x1="132" y1="118" x2="132" y2="130"/>
+  <line x1="104" y1="55" x2="104" y2="106" stroke-dasharray="2 2"/>
+ </g>
+ <g fill="currentColor" font-size="11" font-family="inherit">
+  <text x="156" y="142">corda c</text>
+  <text x="60" y="142">0,4c</text>
+  <text x="138" y="78">2% c</text>
+  <text x="90" y="40">espessura máxima 12% c</text>
+  <text x="196" y="66">linha média</text>
+  <text x="2" y="84">BA</text>
+  <text x="302" y="84">BF</text>
+ </g>
+</svg>

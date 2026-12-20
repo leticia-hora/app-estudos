@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q33",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O número de uma peça muda quando ela ganha uma revisão?",
+  "alternativas": [
+   "Não: o número fica, e a revisão muda (A, B, C…).",
+   "Sim, sempre.",
+   "Só se mudar o material.",
+   "Só o nome da peça muda."
+  ],
+  "resposta": 0,
+  "resolucao": "O número identifica a peça ao longo da vida dela; a revisão registra cada mudança. Assim os desenhos e as montagens continuam apontando para a mesma peça."
+ },
+ {
+  "id": "q34",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "O que o resumo do projeto precisa ter?",
+  "alternativas": [
+   "O objetivo, as decisões com o motivo, a lista de arquivos com as revisões e os prints.",
+   "Só os prints.",
+   "Só os arquivos do CATIA.",
+   "Os documentos internos da empresa onde a pessoa trabalha."
+  ],
+  "resposta": 0,
+  "resolucao": "O resumo deixa o projeto entendível por outra pessoa. Documento interno de empresa não entra num portfólio público."
+ }
+]

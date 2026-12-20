@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="t">
+ <title id="t">Tela do CATIA V5: a árvore de especificações à esquerda, a área 3D no centro com os três planos de referência, as barras de ferramentas nas bordas e a bússola no canto superior direito</title>
+ <rect x="4" y="4" width="312" height="192" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g fill="currentColor" font-size="10" font-family="inherit">
+  <text x="14" y="24">Part</text>
+  <text x="24" y="40">xy</text><text x="24" y="54">yz</text><text x="24" y="68">zx</text>
+  <text x="24" y="82">PartBody</text>
+  <text x="34" y="96">Base</text>
+ </g>
+ <path d="M 18 30 V 92 M 18 37 H 22 M 18 51 H 22 M 18 65 H 22 M 18 79 H 22 M 28 86 V 93 H 32" fill="none" stroke="currentColor" stroke-width="1"/>
+ <g fill="var(--area-softwares-suave)" stroke="currentColor" stroke-width="1.2">
+  <path d="M 130 120 L 200 100 L 250 125 L 180 145 Z"/>
+  <path d="M 130 120 L 130 60 L 180 85 L 180 145 Z" opacity="0.8"/>
+  <path d="M 180 145 L 180 85 L 250 65 L 250 125 Z" opacity="0.6"/>
+ </g>
+ <g stroke="var(--area-softwares)" stroke-width="2" fill="none">
+  <line x1="180" y1="145" x2="215" y2="135"/><line x1="180" y1="145" x2="150" y2="136"/><line x1="180" y1="145" x2="180" y2="112"/>
+ </g>
+ <g fill="none" stroke="currentColor" stroke-width="1">
+  <rect x="290" y="40" width="16" height="16" rx="2"/><rect x="290" y="62" width="16" height="16" rx="2"/><rect x="290" y="84" width="16" height="16" rx="2"/><rect x="290" y="106" width="16" height="16" rx="2"/>
+  <rect x="110" y="174" width="16" height="14" rx="2"/><rect x="132" y="174" width="16" height="14" rx="2"/><rect x="154" y="174" width="16" height="14" rx="2"/><rect x="176" y="174" width="16" height="14" rx="2"/>
+  <circle cx="262" cy="26" r="12"/><line x1="262" y1="26" x2="262" y2="12"/><line x1="262" y1="26" x2="274" y2="32"/><line x1="262" y1="26" x2="250" y2="32"/>
+ </g>
+ <g fill="currentColor" font-size="10" font-family="inherit">
+  <text x="14" y="130">árvore</text>
+  <text x="150" y="40">área 3D</text>
+  <text x="226" y="160">barras de ferramentas</text>
+  <text x="232" y="52">bússola</text>
+ </g>
+ <line x1="80" y1="6" x2="80" y2="194" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+</svg>

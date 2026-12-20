@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q10",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Para que servem os furos de alívio de uma nervura?",
+  "alternativas": [
+   "Para passar os rebites.",
+   "Para tirar massa onde a chapa trabalha pouco, deixando a nervura mais leve.",
+   "Para a água da chuva escoar.",
+   "Para marcar onde ficam as longarinas."
+  ],
+  "resposta": 1,
+  "resolucao": "No meio da alma a chapa trabalha pouco; os furos tiram essa massa, e a aba nas bordas devolve a rigidez contra a flambagem. Eles também servem de passagem para cabos e tubos."
+ },
+ {
+  "id": "q11",
+  "nivel": "N2",
+  "tipo": "numero",
+  "figura": {
+   "arquivo": "nervura.svg",
+   "descricao": "Nervura de 300 por 60 milímetros com três furos de alívio de 30 milímetros na metade da altura"
+  },
+  "enunciado": "Na nervura de altura $60\\ \\text{mm}$, com furos de alívio de $30\\ \\text{mm}$ centrados na metade da altura, quanto material sobra entre a borda de um furo e a borda de cima da chapa?",
+  "resposta": {
+   "valor": 15,
+   "unidade": "mm",
+   "tolerancia": 0.02
+  },
+  "resolucao": "O centro do furo fica a $30\\ \\text{mm}$ da borda, e o raio é $15\\ \\text{mm}$: sobram $30 - 15 = 15\\ \\text{mm}$."
+ }
+]

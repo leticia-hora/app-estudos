@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q03",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "No Sketcher, com as cores padrão, uma linha verde está:",
+  "alternativas": [
+   "sub-restrita: ainda pode se mexer.",
+   "totalmente definida.",
+   "sobre-restrita: tem cota demais.",
+   "com restrições que se contradizem."
+  ],
+  "resposta": 1,
+  "resolucao": "Verde é o que se quer: a linha tem posição e tamanho fixados. Branco indica que falta restrição, roxo que há restrição demais e vermelho que há restrições contraditórias."
+ },
+ {
+  "id": "q04",
+  "nivel": "N1",
+  "tipo": "escolha",
+  "enunciado": "Você pôs uma cota de 40 mm numa linha cuja altura já estava definida por outra cota, e o esboço ficou roxo. O que fazer?",
+  "alternativas": [
+   "Apagar a cota repetida.",
+   "Mudar a cor nas opções do CATIA.",
+   "Fazer o Pad assim mesmo.",
+   "Trocar o plano do esboço."
+  ],
+  "resposta": 0,
+  "resolucao": "Roxo é restrição demais: a mesma medida foi definida duas vezes. Apagar a cota repetida deixa o esboço verde de novo; um esboço sobre-restrito quebra quando uma das cotas muda."
+ }
+]
