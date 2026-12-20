@@ -63,10 +63,11 @@ summary.linha::-webkit-details-marker { display: none; }
 .erro, .avaliacao { border-radius: var(--raio-md); background: var(--cor-superficie); box-shadow: var(--sombra-card); }
 .erro > summary.linha, .avaliacao > summary.linha { box-shadow: none; }
 .erro-corpo, .avaliacao-corpo { display: flex; flex-direction: column; gap: var(--esp-3); padding: 0 var(--esp-4) var(--esp-4); }
-/* Notas (4.1): a avaliação abre como o item do caderno, com a nota em destaque à direita; o card mostra a média grande */
+/* Notas (4.1): a avaliação abre como o item do caderno, com a nota em destaque à direita; o card mostra a média num número
+   grande, com o rótulo em cima (também no tempo de foco ideal, 4.5) */
 .nota-valor { font-family: var(--fonte-titulo); font-size: var(--titulo-sm); font-weight: var(--peso-medio); white-space: nowrap; }
-.notas-rotulo { color: var(--cor-texto-2); font-size: var(--texto-sm); }
-.notas-media { margin-top: calc(-1 * var(--esp-3)); font-family: var(--fonte-titulo); font-size: var(--titulo-lg); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
+.rotulo-numero { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.numero-grande { margin-top: calc(-1 * var(--esp-3)); font-family: var(--fonte-titulo); font-size: var(--titulo-lg); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
 
 /* Card */
 .card {
