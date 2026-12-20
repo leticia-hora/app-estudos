@@ -7,11 +7,11 @@ App de estudos pessoal da Letícia (Engenharia Mecânica, EESC-USP, com foco em 
 **O que já está pronto:**
 - **Fundação (Bloco 2):** catálogo da EESC e matrícula, cronômetro com foco e interrupções, constância (semana, mês e meta diária), tela Hoje e "Levar meus dados" / "Trazer dados".
 - **Estudo ativo (Bloco 3):** leitor de unidades curtas, com fórmulas e figuras; Teste-se com retorno imediato e grau de confiança, inclusive questões discursivas; Revisões de hoje (1, 3, 7, 14 e 30 dias); prática intercalada e caderno de erros; resumo de fim de sessão; "Levar ao Claude", que copia a questão e a sua resposta para colar numa conversa com o Claude, sem IA dentro do app; árvore da constância; blocos de prova (P1, P2 e P3), com resumo e lista no fim de cada um.
-- **Desempenho e notas (Bloco 4, em andamento):** as notas de cada disciplina, com a média parcial e a nota necessária nas próximas avaliações para chegar à meta; o desempenho nas questões, por disciplina, conteúdo e nível, com a tendência.
+- **Desempenho e notas (Bloco 4, em andamento):** as notas de cada disciplina, com a média parcial e a nota necessária nas próximas avaliações para chegar à meta; o desempenho nas questões, por disciplina, conteúdo e nível, com a tendência; e o resumo do dia, da semana e do mês, com o gráfico da semana e o mapa de calor do mês.
 - **Conteúdo:** SEM0403 Fundamentos da Mecânica dos Fluidos, com 26 unidades, 99 questões de N1 a N4 e 56 figuras, em três blocos de prova.
 - **Cantinho do Vitor:** a área do Vitor, uma biblioteca em pixel art com a trilha de Estruturas de Dados e POO, um cronômetro próprio e música gerada pelo app.
 
-**A seguir:** os pacotes das disciplinas do semestre seguinte; o resto do Bloco 4 (resumos, estudo × nota e tempo de foco ideal); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
+**A seguir:** os pacotes das disciplinas do semestre seguinte; o resto do Bloco 4 (estudo × nota e tempo de foco ideal); trilhas de aeronáutica, softwares e idiomas (Bloco 5). O detalhe está no `ANDAMENTO.md`.
 
 **Endereço:** https://leticia-hora.github.io/app-estudos/
 

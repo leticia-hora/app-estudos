@@ -2,6 +2,26 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
+- Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
+  - **Portal:** o card "Cantinho do Vitor" em **Estudar** leva a `#vitor`. Uma rota com `mundo` põe `data-mundo` no `<body>`: os tokens do app apontam para a paleta do cantinho e a barra das abas some (`app/core/rotas.js`). "Abrir o app no cantinho, neste aparelho" faz o app abrir ali quando não há hash.
+  - **`app/features/cantinho/cena.js`:** a biblioteca em pixel art, um SVG de 180 × 232 pixels só de retângulos. Madeira, a luminária pendente com o cone de luz amarela, a janela em arco com a chuva, a hera, o globo e a trompa, a flauta na parede, a partitura, o clarinete, a luminária verde, os livros deitados, a caneca com vapor e a vitrola. O Nego Nei (frajola) dorme sobre o livro aberto, com a coleira vermelha, a plaquinha dourada e o nome bordado no pano da mesa, a partir dos dados. A estante atrás dele tem uma prateleira por etapa, com a plaquinha do número, e um livro por marco feito; a largura dos livros divide a prateleira pelos marcos da etapa.
+  - **`app/features/cantinho/trilha.js`**, só lógica pura: o progresso (a etapa atual e o próximo marco), a estante, as sessões do cronômetro do cantinho (começar, pausar, encerrar e guardar, com a duração que só diminui) e a conferência do formato.
+  - **`app/features/cantinho/musica.js`:** a música gerada no Web Audio, sem arquivo nem internet: lo-fi (piano elétrico FM, chiado e batida), o Prelúdio em Dó maior, BWV 846, de Bach (compassos 1 a 19, domínio público), um noturno para flauta e uma bossa de violão de nylon (Karplus-Strong), compostos para o app, mais chuva, lareira e ruído marrom; troca suave, volume e `navigator.audioSession.type = "playback"` para o iPhone tocar mesmo no silencioso. Nada toca sozinho, e sair do portal desliga o som.
+  - **`app/features/cantinho/tela.js`:** `#vitor` (a cena com o selo de livros e o crachá com as horas, áreas tocáveis na estante, no gato e na vitrola, o card "Agora" e os atalhos), as folhas da estante, da prateleira (marcos e volumes), do volume e da música; `#vitor/trilha` (as quatro etapas, com as referências, os links e os marcos) e `#vitor/estudar` (o cronômetro do cantinho, que pergunta no fim se algum marco terminou).
+  - **Conteúdo:** `conteudo/cantinhos/vitor/` com o `cantinho.json`, a trilha `EDPOO.json` (4 etapas, 12 referências e 91 marcos, com os links e as edições conferidos em 17/12) e o `fontes.md`.
+  - **Dados:** a loja `cantinho` (banco na versão 4), no "Levar meus dados", separada da constância, da árvore e do Progresso.
+  - **Visual:** a direção "Biblioteca aconchegante" (`docs/DESIGN.md` §8), com os tokens `--vit-*` em `tokens.css` e os estilos em `app/ui/cantinho.css`. O `contraste.py` passou a ler as cores de um valor só e ganhou 18 pares do cantinho (120 combinações).
+  - **Testes:** `cantinho.test.mjs` (34 verificações, com a harmonia do prelúdio conferida compasso a compasso) e a loja nova no `backup.test.mjs`; a casca do `sw.js` ganhou os 7 arquivos, e a varredura, as três telas.
+  - **Conferido:** no Chrome a 360 e a 1280 px, claro e escuro: o fluxo inteiro (portal, estante, três marcos, música, trilha, sessão de 25 min com um marco, crachá e saída do portal) passou, e o Progresso continua sem a sessão do cantinho. Cada música e cada som de fundo, renderizados offline por 10 s: picos de 0,10 a 0,51, sem silêncio no meio e sem valor inválido. A regressão passou (61 verificações), e a varredura achou nas telas novas só alvos de 44 px medidos durante a animação de entrada, que agora não muda mais o tamanho. O WebKit não roda neste ambiente: a conferência no iPhone fica com a Letícia.
+  - Comparado com o pedido da Letícia, o `docs/PLANO.md` e o `docs/DESIGN.md`: a área nova, a paleta própria e o movimento contínuo são decisões dela, registradas na D45.
+- Decisões:
+  - D45.
+  - O estudo do cantinho fica no mundo dele: não entra na constância, na árvore nem no Progresso.
+  - A música é gerada pelo app, em vez de arquivos de áudio: não pesa no repositório, abre offline e não tem direitos autorais. Como "MPB sem direitos" não existe, a bossa é uma composição original no estilo.
+  - A marca do Nego Nei, por enquanto, é a coleira vermelha com a plaquinha dourada e o nome bordado no pano; se o Nego Nei de verdade tiver outra marca, a troca é só no desenho.
+- Próximo passo: o Vitor aprovou o PR #96 em 17/12; a Letícia faz o merge e confere no iPhone (passo 7 dela). O colega segue com a 3.7 (#42).
+
 ### 13/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (livros, provas, blocos, Raio-X e figuras)
 - Feito: as decisões da Letícia sobre de onde vem o conteúdo dos pacotes e como ele se organiza.
   - **De onde veio a teoria da SEM0403:** do conhecimento geral do modelo, na ordem do programa do Júpiter, com o livro só como referência de capítulo no `fontes.md`; o N4 calibrado pelo Raio-X.

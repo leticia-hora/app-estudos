@@ -1,5 +1,5 @@
 /* tela.js — Progresso: a árvore da constância (3.8), a semana e o mês de estudo, sem punição (D12, D22), o desempenho
-   nas questões (4.2), a meta diária e as sessões recentes */
+   nas questões (4.2), os resumos do dia, da semana e do mês (4.3), a meta diária e as sessões recentes */
 import { H, plural, dur, hora, dataCurta, diaKey, deDia, esperar } from "../../core/util.js";
 import { ler, gravar, listar } from "../../core/dados.js";
 import { semana, mes, metaDoDia, novaMeta } from "../../core/calc.js";
@@ -7,6 +7,7 @@ import { anel, semana as dias } from "../../ui/componentes.js";
 import { dadosDoEstudo } from "../cronometro/tela.js";
 import { cartaoArvore, medidasDe } from "../arvore/tela.js";
 import { painel, resumoGeral } from "../desempenho/desempenho.js";
+import { intervalo, resumo } from "../desempenho/resumos.js";
 
 const NOMES = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 const fMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
@@ -24,6 +25,7 @@ export async function montarProgresso(tela) {
   if (!x) return;
   const hoje = diaKey(), m = mes(x.sessoes, x.metas, hoje), meta = metaDoDia(x.metas, hoje);
   const titulo = fMes.format(deDia(hoje)), recentes = [...x.sessoes].sort((p, q) => q.inicio - p.inicio).slice(0, 20);
+  const r = resumo({ sessoes: x.sessoes, tentativas: x.tentativas, metas: x.metas }, intervalo("semana", hoje, hoje));
   tela.innerHTML = H`
     <h1>Progresso</h1>
     <h2>Sua árvore</h2>
@@ -37,6 +39,8 @@ export async function montarProgresso(tela) {
     </section>
     <h2>Questões</h2>
     <a class="linha" href="#desempenho"><span class="linha-texto"><span class="linha-titulo">Desempenho nas questões</span><span class="linha-sub">${resumoGeral(painel(x.tentativas).geral)}</span></span></a>
+    <h2>Resumos</h2>
+    <a class="linha" href="#resumos"><span class="linha-texto"><span class="linha-titulo">Resumo do dia, da semana e do mês</span><span class="linha-sub">Esta semana: ${dur(r.seg)}, ${plural(r.sessoes, "sessão", "sessões")} e ${plural(r.questoes.n, "questão", "questões")}</span></span></a>
     <h2>Meta diária</h2>
     <form novalidate>
       <label class="campo">Minutos por dia<input name="min" type="number" inputmode="numeric" min="5" max="600" step="5" value="${meta}"></label>

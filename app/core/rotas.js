@@ -13,6 +13,7 @@ import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js
 import { montarArvore } from "../features/arvore/tela.js";
 import { montarNotas } from "../features/notas/tela.js";
 import { montarDesempenho } from "../features/desempenho/tela.js";
+import { montarResumos } from "../features/desempenho/resumos-tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -28,6 +29,7 @@ export const rotas = {
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
   arvore: { titulo: "Sua árvore", aba: "progresso", montar: montarArvore },  // a árvore da constância (3.8)
   desempenho: { titulo: "Desempenho", aba: "progresso", montar: montarDesempenho },  // o acerto nas questões (4.2)
+  resumos: { titulo: "Resumos", aba: "progresso", montar: montarResumos },  // #resumos/<dia|semana|mes>/<data> (4.3)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
