@@ -1,17 +1,16 @@
 /* softwares-tela.js — a área de Softwares (5.3, R25 a R36, AD03): as trilhas de projeto (#area/softwares), cada uma com os
    marcos (checklist, critério de validação e evidência) e, na trilha CATIA, os prompts genéricos do Copilot. A página de cada
    trilha abre pelo #estudar/SW-1, como as de Aeronáutica (areas/tela.js). */
-import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
+import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar, linkSeguro } from "../../core/util.js";
 import { listar, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
-import { segmentos } from "../../ui/componentes.js";
+import { segmentos, copiar } from "../../ui/componentes.js";
 import { carregarTrilhas } from "../disciplinas/catalogo.js";
 import { pastaPacote } from "../leitor/pacote.js";
 import { teoria } from "../leitor/tela.js";
 import { progresso, registroMarco, idMarco, promptCom } from "./projeto.js";
 
 const data = t => dataCurta(diaKey(t));
-const linkSeguro = u => typeof u === "string" && /^https?:\/\/\S+$/.test(u) ? u : null;
 const carregarTrilha = async cod => { const r = await fetch(pastaPacote(cod) + "trilha.json"); return r.ok ? r.json() : null; };
 let documento = "";  // o nome do documento do Copilot: só na memória desta visita, nunca no banco nem no backup (C04)
 
@@ -110,12 +109,8 @@ export async function montarTrilhaProjeto(tela, codigo) {
     documento = campo.value;
     for (const t of tela.querySelectorAll("[data-texto]")) t.textContent = promptCom(trilha.copilot[t.dataset.texto].prompt, documento);
   };
-  // copia dentro do próprio toque, sem await antes, porque o Safari só copia assim (como o "Levar ao Claude", 3.7)
   for (const b of tela.querySelectorAll("[data-copiar]")) b.onclick = () => {
-    const c = trilha.copilot[b.dataset.copiar], texto = promptCom(c.prompt, documento);
-    const falhou = () => { area.value = texto; area.hidden = false; area.focus(); area.select(); aviso.textContent = "Não consegui copiar sozinho. O texto está abaixo, já selecionado: toque e segure para copiar."; };
-    aviso.textContent = ""; area.hidden = true;
-    if (!navigator.clipboard?.writeText) return falhou();
-    navigator.clipboard.writeText(texto).then(() => { aviso.textContent = `Copiado: "${c.titulo}". Cole no Copilot da empresa.`; }, falhou);
+    const c = trilha.copilot[b.dataset.copiar];
+    copiar(promptCom(c.prompt, documento), aviso, area, `Copiado: "${c.titulo}". Cole no Copilot da empresa.`);
   };
 }

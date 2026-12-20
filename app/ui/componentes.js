@@ -30,6 +30,15 @@ export const semana = (dias, vazios = 0) => H`<ol class="dias">${Array.from({ le
 const FOCO = ["muito disperso", "disperso", "ok", "bom", "foco total"];
 export const escolhaFoco = (valor = 0) => H`<fieldset class="escolha"><legend>Como foi o foco?</legend><div class="escolha-opcoes">${FOCO.map((r, i) => H`<label><input type="radio" name="foco" value="${i + 1}" aria-label="${i + 1}, ${r}"${i + 1 === valor ? raw(" checked") : ""}><span aria-hidden="true">${i + 1}</span></label>`)}</div><p class="escolha-legenda" aria-hidden="true"><span>1 muito disperso</span><span>5 foco total</span></p></fieldset>`;
 
+// copia `texto` dentro do próprio toque, sem await antes, porque o Safari só copia assim (como o "Levar ao Claude", 3.7). Se não
+// der, o texto aparece já selecionado em `area` (o textarea .levar-texto) e `aviso` explica; deu certo, `aviso` diz `ok`
+export function copiar(texto, aviso, area, ok) {
+  const falhou = () => { area.value = texto; area.hidden = false; area.focus(); area.select(); aviso.textContent = "Não consegui copiar sozinho. O texto está abaixo, já selecionado: toque e segure para copiar."; };
+  aviso.textContent = ""; area.hidden = true;
+  if (!navigator.clipboard?.writeText) return falhou();
+  navigator.clipboard.writeText(texto).then(() => { aviso.textContent = ok; }, falhou);
+}
+
 // página de conferência do design: cada componente com dados de exemplo, fora das abas
 const DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 // os oito estágios da árvore da constância (3.8), com folhas, flores e frutos de exemplo
@@ -137,6 +146,15 @@ export function vitrine(tela) {
     <h2>Softwares: marco e prompt (5.3)</h2>
     <ul class="lista"><li><details class="avaliacao marco" open><summary class="linha"><span class="linha-texto"><span class="linha-titulo">Modelagem paramétrica: suporte e bucha</span><span class="linha-sub">R27</span></span><span class="linha-dir">a fazer</span></summary><div class="avaliacao-corpo"><ul class="checklist"><li>Desenhar o esboço com restrições completas</li><li>Ligar o furo da bucha ao suporte por uma fórmula</li></ul><p><strong>Está pronto quando:</strong> mudar um parâmetro atualiza as duas peças.</p><p><strong>Guarde:</strong> o arquivo e um print da árvore.</p></div></details></li></ul>
     <ul class="lista prompts"><li class="card prompt"><p class="rotulo-numero">Visão geral do documento</p><p>Resuma o documento [nome do documento] em tópicos.</p><button type="button" class="botao-2">Copiar prompt</button></li></ul>
+    <h2>Mapa de competências (5.5)</h2>
+    <section class="card"><ul class="competencias">
+      <li class="competencia" data-area="eesc"><details open><summary class="competencia-topo"><span class="eixo-titulo"><span>Fundamentos de engenharia</span><span class="eixo-valor">38%</span></span>${barra(0.375)}</summary><ul class="fontes"><li><p class="fonte-topo"><strong>Vibrações Mecânicas</strong><span>50%</span></p><p class="nota">SEM0172 · 2 de 4 unidades lidas e 3 de 6 questões com a última resposta certa</p></li></ul></details></li>
+      <li class="competencia" data-area="aeronautica" data-vazia><details><summary class="competencia-topo"><span class="eixo-titulo"><span>Aerodinâmica</span><span class="eixo-valor">em preparação</span></span>${barra(0)}</summary></details></li>
+      <li class="competencia" data-area="softwares"><details><summary class="competencia-topo"><span class="eixo-titulo"><span>CATIA</span><span class="eixo-valor">29%</span></span>${barra(2 / 7)}</summary></details></li>
+    </ul></section>
+    <h2>Idiomas: rotina e cartão de vocabulário (5.4)</h2>
+    <ol class="lista rotina"><li class="card passo"><p class="passo-topo"><strong>Vocabulário</strong><span>8 min</span></p><p>As revisões de hoje e as palavras novas do dia.</p><p class="nota">4 revisões e 5 palavras novas.</p><a class="botao-2" href="#componentes">Estudar os 9 cartões de hoje</a></li></ol>
+    <div class="card cartao-vocab"><p class="rotulo-numero">B1</p><p class="cartao-frente" lang="en">deadline</p><div class="cartao-verso"><p class="cartao-significado">prazo final</p><p class="cartao-exemplo" lang="en">The deadline for the project is next Friday.</p></div><div class="cartao-botoes"><button type="button" class="botao-2">Esqueci</button><button type="button" class="botao">Lembrei</button></div></div>
     <h2>Aeronáutica e certificado (5.2)</h2>
     <ul class="lista">
       <li class="linha criterio" data-ok><span class="linha-texto"><span class="linha-titulo">Teoria estudada</span><span class="linha-sub">12 de 12 unidades lidas</span></span><span class="linha-dir">feito</span></li>

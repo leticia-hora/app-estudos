@@ -2,11 +2,11 @@
    (a teoria estudada, o acerto mínimo nas questões N3 e N4 e o projeto aplicado) e o certificado, que só sai com todos os
    critérios das disciplinas obrigatórias cumpridos. A AER-7 (Compósitos) é opcional (D31). Lógica pura, sem DOM e sem rede. */
 
-export const ACERTO_MINIMO = 0.7;  // proposto na 5.2 e confirmado pela Letícia no PR (D31)
+export const ACERTO_MINIMO = 0.7;  // a proposta da 5.2, que vale até a Letícia decidir o valor (D31)
 export const obrigatoria = trilha => !/\(opcional\)/i.test(trilha.nome);
 
-// a última resposta de cada questão
-function ultimas(tentativas) {
+// a última resposta de cada questão (o mapa de competências, 5.5, usa também)
+export function ultimas(tentativas) {
   const m = new Map();
   for (const t of tentativas) if (!m.has(t.questao) || t.em > m.get(t.questao).em) m.set(t.questao, t);
   return [...m.values()];

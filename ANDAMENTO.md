@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a 5.2 (Aeronáutica e certificado, PR #112) e a 5.3 (Softwares e prompts do Copilot, PR #113) também entraram no ar em 19/12
+Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a 5.2 (Aeronáutica e certificado, PR #112) e a 5.3 (Softwares e prompts do Copilot, PR #113) também entraram no ar em 19/12; a 5.4 (Idiomas) está no PR #116, a 5.5 (mapa de competências), no #118, e a 5.6 (sincronização automática), no #119, esperando revisão; a playlist da SEM0172 está no #117
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -36,6 +36,9 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 - **Vídeos (5.1, #55, PR #111, no ar desde 19/12):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 é o próximo passo do colega.
 - **Aeronáutica e certificado (5.2, #56, PR #112, no ar desde 19/12):** em **Estudar**, a seção "Áreas" leva à Aeronáutica (`#area/aeronautica`): as 8 disciplinas da D31, com quantos dos três critérios cada uma cumpriu, e o card do certificado. A página de cada trilha abre pelo `#estudar/AER-1`, com os critérios (a teoria com todas as unidades lidas, o acerto de 70% na última resposta de cada questão N3 e N4, com todas respondidas, e o projeto aplicado, que a pessoa marca como feito, com um link opcional), o projeto e a teoria. O certificado (`#certificado/aeronautica`) só sai com as 7 disciplinas obrigatórias concluídas (a AER-7 é opcional), leva o nome que a pessoa escreve e imprime sem a navegação. Os pacotes das trilhas ficam na pasta da área (`conteudo/aeronautica/AER-1/`), e o `pacote.json` de Aeronáutica precisa do `projeto`. Os projetos feitos ficam na loja `projetos` (banco na versão 7). Os 70% são a proposta da D31, para a Letícia confirmar (passo 12 dela); o app segue com eles até lá.
 - **Softwares e prompts do Copilot (5.3, #57, PR #113, no ar desde 19/12):** em **Estudar → Áreas**, a linha de Softwares leva às 5 trilhas de projeto (`#area/softwares`), com o progresso de cada uma. Cada trilha fica em `conteudo/softwares/SW-n/trilha.json`, conferido pela validação: os marcos, um para cada objetivo do plano original, cada um com o checklist, o critério de validação e a evidência para guardar. A página da trilha (`#estudar/SW-1`) mostra os marcos em cartões que abrem (o próximo já vem aberto), e a pessoa marca cada um como feito, com um link opcional da evidência; os marcos feitos ficam na loja `marcos` (banco na versão 8). Na CATIA, os prompts genéricos para o Copilot da empresa (AD03): a pessoa escreve o nome do documento, que entra nos prompts na hora, nunca é guardado, e copia cada um. Nada da Embraer entra no app: a validação barra DSM, MPA e números de peça (C04).
+- **Idiomas (5.4, #58, PR #116, aguardando revisão):** em **Estudar → Áreas**, a linha de Idiomas leva às trilhas (`#area/idiomas`). Cada trilha fica em `conteudo/idiomas/ID-n/idioma.json`, conferido pela validação: os níveis, o teste de nivelamento (opcional), a rotina de cada faixa de nível, os prompts de fala e o vocabulário. O inglês (ID-1) começa pelo teste de nivelamento (C09, `#nivelamento/ID-1`): 25 questões do A1 ao C1, com "Não sei" em cada uma; o nível é o mais alto em que a pessoa acerta 60% das questões, contando do A1 sem pular nenhum. Com o nível, a página da trilha (`#estudar/ID-1`) mostra a rotina de hoje (de 23 a 30 minutos, com o vocabulário, a escuta, a leitura, a escrita e a conversa, conforme o nível), os prompts de fala com o nível, para colar no Claude no computador (C03), e o vocabulário do dia (`#vocabulario/ID-1`): um cartão por vez, com as revisões na escada da 3.4 e as palavras novas do nível para cima (5, 8 ou 10 por dia). Os testes ficam na loja `nivelamentos` e as respostas aos cartões, na `vocabulario` (banco na versão 9). O vocabulário inicial tem 40 palavras; o pacote ID-1 (#75) traz as unidades e amplia o vocabulário.
+- **Mapa de competências (5.5, #59, PR #118, aguardando revisão):** em **Progresso**, a linha "Mapa de competências" abre `#competencias`: as 10 competências da issue (fundamentos de engenharia, aerodinâmica, estruturas, CATIA, FEA, CFD, Python, MATLAB, inglês e mandarim) num só gráfico, cada uma com a porcentagem e a barra na cor da área; ao tocar, as fontes de onde a conta vem. Num pacote de disciplina, vale a média entre as unidades lidas e as questões com a última resposta certa; numa trilha de projeto, os marcos feitos; numa trilha de idioma com teste, o nível do último teste e, sem teste, as palavras que já chegaram aos 14 dias nas revisões. A competência é a média das fontes que já estão no app; sem nenhuma, fica "em preparação". Fundamentos de engenharia junta as disciplinas da EESC que a pessoa cursa ou já estudou. A ligação de cada trilha a uma competência fica em `conteudo/competencias.json`, conferido pela validação. Nada novo é gravado.
+- **Sincronização automática (5.6, #60, PR #119, aguardando revisão; D17 e D36):** em **Progresso → Seus dados**, a seção "Sincronização automática" conecta o aparelho a um repositório privado só de dados, no GitHub da Letícia, com um token de acesso só a ele, guardado só no aparelho (fora do banco e de "Levar meus dados"). Cada rodada lê o arquivo de lá, mistura aqui registro a registro, como o "Trazer dados", e grava a mistura de volta só quando há algo que lá não tem; se o outro aparelho gravou no meio, o GitHub recusa, e o app lê de novo, mistura e grava. A sincronização roda sozinha ao abrir o app, quando ele vai para o fundo e quando a internet volta; há também "Sincronizar agora" e "Desconectar este aparelho". Um repositório público é recusado. Sem repositório configurado, o app não fala com o GitHub.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -55,7 +58,10 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 11. A 5.1 (vídeos) está no ar desde 19/12 (PR #111): abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube.
 12. A 5.2 (Aeronáutica e certificado) está no ar desde 19/12 (PR #112). Decida o acerto mínimo nas questões N3 e N4 (a D31 pede que você confirme o valor): o app usa 70%, a proposta do colega, e a troca é uma linha. Abra **Estudar → Aeronáutica** e uma disciplina: os pacotes das 8 disciplinas ainda vão ser escritos (#63 a #69 e #79), por isso elas aparecem como "pacote em preparação".
 13. A 5.3 (Softwares e prompts do Copilot) está no ar desde 19/12 (PR #113). Os marcos de cada trilha saíram dos objetivos do plano: veja se eles fazem sentido para você e se os prompts do Copilot servem para os documentos que você estuda (a troca é no `trilha.json` de cada trilha). Abra **Estudar → Softwares → CATIA V5**, escreva o nome de um documento e copie um prompt para o Copilot.
-14. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
+14. A 5.4 (Idiomas) está no PR #116. No PR, confira o teste de nivelamento, as rotinas de cada nível e os prompts de fala, e decida a escolha dos botões do cartão de vocabulário (o app segue a opção A até lá). Depois do merge, no iPhone: **Estudar → Idiomas → Inglês geral → Fazer o teste de nivelamento**; com o resultado, veja a rotina de hoje e estude os cartões. A conversa por voz é no computador: copie um prompt da prática de fala e cole no app do Claude para computador ou no claude.ai, no Chrome.
+15. A 5.5 (mapa de competências) está no PR #118, empilhado sobre o #116. No PR, confira a conta de cada competência e decida a escolha das trilhas de Aeronáutica que não cabem nas 10 competências (Propulsão, Projeto conceitual e Regulamentação); o app segue a opção A até lá. Depois dos merges, abra **Progresso → Mapa de competências** e toque numa competência para ver de onde vem a porcentagem.
+16. A 5.6 (sincronização automática) está no PR #119, empilhado sobre o #118. Depois dos merges, configure uma vez só, com o passo a passo de **Progresso → Seus dados → Sincronização automática → Como configurar**: crie no GitHub um repositório **privado** e vazio (como `app-estudos-dados`) e um token "fine-grained" com acesso só a ele e a permissão "Contents: Read and write"; cole o repositório e o token no iPhone e, com outro token, no computador. Não mande o token a ninguém, nem ao colega.
+17. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
@@ -68,14 +74,115 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 3. #55 5.1 Vídeos (no ar desde 19/12): falta a playlist da SEM0172, conferida, ou `nenhuma`, com o motivo.
 4. #56 5.2 Aeronáutica e certificação (no ar desde 19/12, PR #112), depois #63 a #69 e #79 (AER-1 a AER-8, D31; esperam os livros de base, passo 13 da Letícia).
 5. #57 5.3 Softwares e prompts do Copilot (no ar desde 19/12, PR #113), depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32), que completam cada trilha com os desafios detalhados e o apoio visual sobre os marcos da 5.3.
-6. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
-7. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
+6. #58 5.4 Idiomas (PR #116, aguardando revisão), depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33), que trazem as unidades por nível e ampliam o vocabulário sobre o formato da 5.4.
+7. #59 5.5 Mapa de competências (PR #118, aguardando revisão) · #60 5.6 Sincronização automática (D36; PR #119, aguardando revisão) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
 
 ## Bloqueios
 - Nenhuma decisão em aberto: todas as issues de decisão foram respondidas em 10/12. Seguem abertos dois insumos da Letícia, que não travam etapas: #31 (datas de prova, para a ordem dos pacotes) e #32 (Raio-X: as seis disciplinas publicadas em 11/12; desde a D44, os próximos Raio-X são do colega).
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 20/12/2026 · Colega, com o Claude Code (5.6, sincronização automática)
+- Feito: Bloco 5.6, a sincronização automática entre o iPhone e o computador (issue #60, D17 e D36).
+  - **`app/core/sincronia.js`:**
+    - a configuração deste aparelho (o repositório e o token) no `localStorage`, fora do banco e de "Levar meus dados";
+    - o cliente da API de conteúdo do GitHub para o arquivo `app-estudos.json`: confere que o repositório é privado e que o token pode gravar, lê o arquivo (acima de 1 MB, o conteúdo vem à parte) e grava com o `sha` lido, e o GitHub recusa a gravação se o outro aparelho gravou no meio; as respostas de erro viram frases em português, inclusive a falta de internet;
+    - a rodada: lê o arquivo de lá, mistura aqui com o `importar` do "Trazer dados" (registro a registro, vale o mais novo, com as lápides) e grava a mistura de volta só quando há algo que lá não tem, para não encher o repositório de versões iguais; recusada, lê de novo e repete, até 3 vezes;
+    - a sincronização automática: ao abrir o app, quando ele vai para o fundo e quando a internet volta, no máximo uma vez a cada 30 s, e uma rodada de cada vez.
+  - **Tela** (`app/features/dados/tela.js`): em Seus dados, a seção "Sincronização automática". Sem conexão: o texto, o passo a passo recolhido ("Como configurar (uma vez só)", com 6 passos) e o formulário (o repositório, que aceita o endereço colado, e o token, num campo de senha). Conectado: o repositório, a última sincronização (ou o motivo da última tentativa que não deu certo), "Sincronizar agora" e "Desconectar este aparelho".
+  - **Quando chegam dados do outro aparelho:** as telas que só mostram dados (Hoje, Estudar, Progresso e as do desempenho, por exemplo) são desenhadas de novo, sem mexer numa tela com um campo em uso (`remontar`, em `app/core/rotas.js`).
+  - **Também:** o módulo na `CASCA` do `sw.js`, o `docs/DESIGN.md` §5, o README e o `testes/LEIAME.md`. A validação já barrava tokens do GitHub (`ghp_` e `github_pat_`) em qualquer arquivo.
+  - **Testes:** `sincronia.test.mjs` (21 verificações, com um GitHub de mentira e dois aparelhos simulados): o arquivo em base64 (acentos, emoji e um arquivo grande), o cliente (a recusa com um `sha` velho, o arquivo acima de 1 MB, o repositório público, o token sem escrita, o token errado e o repositório sem acesso), a convergência (com a edição e a lápide), a gravação cruzada, em que o GitHub recusa a de um aparelho e ele mistura e grava de novo, e o token, que nunca vai no arquivo.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, com dois aparelhos (dois contextos do navegador) e um GitHub de mentira interceptado na rede, em 126 verificações:
+    - os avisos do formulário, o token errado, o repositório público (recusado, sem guardar nada) e a conexão com o endereço colado;
+    - o aparelho B recebe a sessão do A e manda a sua; o A, ao abrir o app de novo, recebe a do B sozinho; "Sincronizar agora" com tudo igual não grava nada;
+    - o token fora de "Levar meus dados" e do arquivo do repositório; a falta de internet, com a frase em português; desconectar, com o token saindo do aparelho; e um aparelho sem configuração, que não faz nenhum pedido ao GitHub;
+    - alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; o foco visível pelo teclado e nenhuma animação com o movimento reduzido, em Seus dados.
+
+    A validação, o contraste, o teste do validador e os 28 arquivos de teste passam. A regressão passou nas 219 verificações. A varredura, nas 456 combinações (com Seus dados e o passo a passo aberto), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com D17, D36, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O token fica no `localStorage`, e não no banco, para nunca ir em "Levar meus dados"; desconectar apaga o token do aparelho, e ele continua valendo no GitHub até a Letícia apagá-lo lá.
+  - Um repositório público é recusado, porque os dados de estudo são pessoais (D36).
+  - A gravação só acontece quando há algo novo, então o histórico do repositório de dados guarda uma versão por mudança, e não uma por abertura do app.
+  - Esta branch saiu da `feat/competencias` (#118), por causa do `ANDAMENTO.md`.
+- Próximo passo: a Letícia revisa o #119, depois do #116 e do #118, e configura os dois aparelhos depois dos merges (passo 16 dela). O colega segue com a 5.7 (#61).
+
+### 20/12/2026 · Colega, com o Claude Code (5.5, mapa de competências, e a playlist da SEM0172)
+- Feito: Bloco 5.5, o mapa de competências (issue #59, AD01), e a playlist da SEM0172, que faltava na 5.1 (PR #117).
+  - **`conteudo/competencias.json`:** as 10 competências da issue, na ordem da tela, cada uma com a área (a cor da barra) e as fontes: `eesc` (as disciplinas da EESC que a pessoa cursa ou já estudou, com pacote) ou o código de uma trilha. Aerodinâmica junta a AER-1, a AER-2 e a AER-5; Estruturas, a AER-3 e a AER-7; cada software, a trilha dele; Inglês, a ID-1 e a ID-2; Mandarim, a ID-3. A validação confere que cada fonte existe no `conteudo/trilhas.json`.
+  - **`app/features/competencias/competencias.js`**, só lógica pura, com a fração de cada fonte e a frase de onde ela vem:
+    - um pacote de disciplina: a média entre as unidades lidas e as questões com a última resposta certa (sem questões, só a teoria);
+    - uma trilha de projeto: os marcos feitos;
+    - uma trilha de idioma com teste: o nível do último teste (o último nível vale 100%); sem teste, as palavras que a escada já levou aos 14 dias;
+    - a competência é a média das fontes que já estão no app; sem nenhuma, "em preparação". Fundamentos de engenharia fica em 0% enquanto a pessoa não cursa nem estudou nenhuma disciplina com pacote, porque o conteúdo existe e só falta começar.
+  - **Tela** (`app/features/competencias/tela.js`): em Progresso, a linha "Mapa de competências"; a página `#competencias`, com um card de linhas que abrem (o nome, a porcentagem e a barra fina na cor da área) e, abaixo, "Como a conta é feita". Ao abrir, as fontes, recuadas com um fio na cor suave da área, cada uma com o nome, a porcentagem e a frase. O valor está sempre escrito, então a cor nunca carrega a informação sozinha.
+  - **Também:** o `ultimas` da certificação e o `questoesDo` da área de Aeronáutica passaram a ser exportados e reaproveitados; os módulos e o `competencias.json` na `CASCA` do `sw.js`; o exemplo na vitrine; o `docs/DESIGN.md` §5; o `conteudo/LEIAME.md`; o README; a tela na varredura.
+  - **Testes:** `competencias.test.mjs` (17 verificações, com as contas feitas à mão: o pacote com 2 de 4 unidades lidas e 3 de 6 questões certas dá 50%; a trilha com 2 de 7 marcos; o inglês no B1, 60%; 1 de 4 palavras firmes, 25%; e as médias).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 70 verificações:
+    - a linha em Progresso; o mapa num aparelho limpo, com 0% onde há conteúdo e "em preparação" onde não há, e o texto de como as disciplinas entram em Fundamentos;
+    - com dados gravados (2 unidades lidas e 1 questão certa na SEM0403, 2 marcos da CATIA e o teste de inglês no B1): Fundamentos com (2/26 + 1/99) / 2 = 4%, CATIA com 29%, Inglês com 60% (a ID-2, em preparação, fica fora da média) e a fonte da SEM0403 com a frase;
+    - a cor de cada barra pela área, alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; o mapa offline, no Chromium;
+    - o foco visível pelo teclado e nenhuma animação com o movimento reduzido, no Progresso e no mapa.
+
+    A validação (agora com o `competencias.json`), o contraste, o teste do validador e os 27 arquivos de teste passam. A regressão passou nas 219 verificações. A varredura, nas 456 combinações (57 telas, com o mapa), achou só o link "Júpiter Web", que já era permitido.
+  - **Playlist da SEM0172 (PR #117, saiu da `main`):** "Vibrações Mecânicas", um curso de graduação aula a aula, aberto e em português, conferido pelo oEmbed do YouTube em 20/12. Ele cobre a P1, a P2 e a P3, com o isolamento e os absorvedores de vibração; não cobre os sistemas contínuos da Parte extra, o que a nota da playlist diz. Foi escolhido entre as playlists abertas da busca do YouTube, lidas no navegador local: das outras com um curso inteiro, uma cobre os sistemas contínuos mas não o absorvedor, e as demais não têm nem um nem outro. Sem o nome do canal, que é o de uma pessoa. Conferido no navegador em 24 verificações. O PR mexe só nas três linhas do `ANDAMENTO.md` que davam a playlist como pendente; esta entrada é a passagem de bastão dele.
+  - Comparado com AD01, R19, R25, o `docs/PLANO.md` e o `docs/DESIGN.md`: uma escolha para a Letícia, no PR (as trilhas de Aeronáutica que não cabem nas 10 competências).
+- Decisões:
+  - A conta de cada fonte é uma fração simples, para dar para refazer à mão; a competência é a média das fontes, e uma fonte em preparação não puxa a média para baixo.
+  - No idioma com teste, vale o nível, e não o vocabulário: um vocabulário pequeno, todo revisado, inflaria o inglês.
+  - A linha do Progresso não faz a conta, para a tela abrir sem carregar os pacotes; o mapa carrega só os pacotes das disciplinas que a pessoa cursa ou estudou e os das trilhas citadas.
+  - Esta branch saiu da `feat/idiomas-nivelamento` (#116), porque a 5.5 usa as trilhas de idioma da 5.4.
+- Próximo passo: a Letícia revisa o #116 e depois o #118, e o #117, e decide as escolhas. O colega segue com a 5.6 (#60).
+
+### 20/12/2026 · Colega, com o Claude Code (5.4, Idiomas)
+- Feito: Bloco 5.4, a área de Idiomas, com o teste de nivelamento, a rotina por nível, o vocabulário com a escada das Revisões e a prática de fala no computador (issue #58, R37 a R39, C03, C09).
+  - **Formato da trilha de idioma** (`conteudo/LEIAME.md`): `conteudo/idiomas/ID-n/idioma.json`, que pode vir sem pacote, com a `lingua`, os `niveis`, o `nivelamento` (opcional, com pelo menos 3 questões por nível), as `rotinas` (uma por faixa de nível, com as palavras novas por dia e os passos, cada um com os minutos e, no vocabulário e na fala, a ação), a `fala` (os prompts, com `{nivel}`) e o `vocabulario` (a frente, o verso e, opcionais, o exemplo e a pronúncia, para o pinyin do mandarim).
+  - **Validação** (`ferramentas/pacote.py` e `validar.py`):
+    - confere a trilha de idioma; o `validar.py` passou a contar as trilhas de idioma, e o `validar_teste.py` barra 12 erros dela;
+    - a busca de referência da Embraer passou a olhar só as siglas em maiúsculas, para o MPa (megapascal), comum no inglês técnico, não ser barrado;
+    - o `validar_teste.py` passou a terminar com erro quando um caso das trilhas falha: a saída com erro vinha antes desses casos.
+  - **A trilha de inglês (ID-1)**, escrita por nós:
+    - o teste de nivelamento: 25 questões de gramática, vocabulário e leitura, 5 por nível, do A1 ao C1;
+    - as rotinas: até o A2, 23 minutos (o vocabulário, a escuta, repetir em voz alta e a conversa no computador); no B1 e no B2, 30 minutos, com a leitura e a escrita; no C1, 30 minutos, com as questões no formato do Duolingo English Test (meta 115, D30);
+    - 4 prompts de fala: o dia a dia, uma entrevista de estágio, explicar um conceito de engenharia e a fala no formato do DET;
+    - um vocabulário inicial de 40 palavras, do A2 ao C1, cada uma com um exemplo.
+  - **`app/features/idiomas/idiomas.js`**, só lógica pura:
+    - o nível do teste: o mais alto em que a pessoa acerta 60%, contando do primeiro nível sem pular nenhum, para um chute lá em cima não contar;
+    - o registro do teste, o teste mais recente e a rotina do nível;
+    - o vocabulário de hoje: as revisões vencidas, com a escada da 3.4 (`cartoes` e `paraHoje`), e as palavras novas do nível para cima, até a cota do dia.
+  - **Telas** (`app/features/idiomas/tela.js`):
+    - a área (`#area/idiomas`), com o nível e os cartões de hoje de cada trilha; a ID-2 e a ID-3 aparecem em preparação;
+    - a página da trilha (`#estudar/ID-1`): "Seu nível" (antes do teste, só o convite, e a rotina e a fala esperam o resultado), "Rotina de hoje" e "Prática de fala, no computador";
+    - o teste (`#nivelamento/ID-1`), nos cards do Teste-se, com "Não sei", o aviso das questões em branco (com o foco na primeira) e o resultado com os acertos de cada nível. O leitor de tela lê a lacuna como "lacuna", e o inglês leva `lang="en"`;
+    - o vocabulário (`#vocabulario/ID-1`): um cartão por vez, com "Mostrar o significado", "Esqueci" e "Lembrei". Cada resposta é gravada na hora, então sair no meio e voltar continua de onde parou.
+  - **Dados:** as lojas `nivelamentos` e `vocabulario` (banco na versão 9), no "Levar meus dados". As respostas aos cartões ficam longe das questões, para não entrarem nas Revisões, no desempenho nem na árvore.
+  - **Também:**
+    - a cópia do prompt passou para `app/ui/componentes.js` (`copiar`), usada pela 5.3 e pela 5.4;
+    - o ícone do balão de fala, os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README;
+    - as quatro telas na varredura, que trata o 404 do `idioma.json` como o do `pacote.json` (a trilha ainda sem arquivo);
+    - os dois achados da revisão do #112 e do #113: o `linkSeguro` num lugar só (`app/core/util.js`) e o comentário dos 70% sem a confirmação que ainda não veio.
+  - **Testes:** `idiomas.test.mjs` (25 verificações) e as lojas novas no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 224 verificações:
+    - a linha de Idiomas e a área; a trilha antes do teste e o vocabulário à espera do teste;
+    - o teste: em branco ("Faltam 25 questões", com o foco na primeira), com uma em branco ("Falta 1 questão") e o resultado B1, com 18 de 25 acertos e os níveis, gravado na loja;
+    - a trilha depois do teste: o nível, a rotina do B1 (30 minutos, 5 passos e 8 palavras novas), os 4 prompts com o nível, a cópia e a cópia recusada;
+    - os cartões: mostrar, "Lembrei" e "Esqueci", a recarga no meio (continua com os 6 que faltam), o fim com o resumo e a próxima revisão, as 8 respostas gravadas e a trilha e a área atualizadas;
+    - alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; a trilha e o teste offline, no Chromium;
+    - o foco visível pelo teclado e nenhuma animação com o movimento reduzido, nas quatro telas, antes e depois do teste.
+
+    A validação (com os 2 pacotes, as 5 trilhas de projeto e a trilha de idioma), o contraste, o teste do validador e os 26 arquivos de teste passam. A regressão passou nas 219 verificações. A varredura, nas 448 combinações (56 telas, com as quatro novas e as da SEM0172, e a trilha e o vocabulário já com um teste feito), achou só o link "Júpiter Web", que já era permitido. Na primeira rodada, uma combinação de cada largura teve uma busca que o servidor local deixou de responder (no certificado e na página da SEM0403, telas que a 5.4 não toca); a rodada seguinte passou limpa.
+  - Comparado com R37 a R39, C03, C09, C12, D30, o `docs/PLANO.md` e o `docs/DESIGN.md`: uma escolha para a Letícia, no PR (os botões do cartão de vocabulário, diante da nota de confiança do plano).
+- Decisões:
+  - O nível conta do primeiro sem pular nenhum, com 60% de acerto (3 de 5), e cada questão tem "Não sei", para o chute não inflar o resultado.
+  - Antes do teste, a rotina, a fala e as palavras novas esperam o resultado. Uma trilha sem teste (como a de mandarim, do zero) começa no primeiro nível.
+  - O vocabulário usa a escada da 3.4, numa loja própria.
+  - "Não lembrei" virou "Esqueci", porque quebrava em duas linhas a 360 px.
+  - As etapas do Bloco 5 (5.5 a 5.7) vêm antes dos pacotes das trilhas (SW-1 a SW-5 e ID-1 a ID-3): cada pacote se apoia no formato da etapa dele, e assim a Letícia revisa os formatos antes dos conteúdos.
+  - Esta branch saiu da `main`, depois do merge do #104 ao #113. A primeira versão, sobre a `feat/softwares`, ficou sem PR e foi refeita aqui, só com o commit da etapa.
+  - O PR #115 (a janela da Letícia, D46), que a revisão do Claude do Projeto deixou para o colega, já estava aprovado pela conta do Vitor.
+- Próximo passo: a Letícia revisa o PR #116 e decide a escolha. O colega segue com a 5.5 (#59).
 
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão e merge do #112 e do #113)
 - Feito: a revisão do #112 (5.2, Aeronáutica e certificado) e do #113 (5.3, Softwares e prompts do Copilot), que o colega abriu enquanto os nove anteriores eram revistos, e o merge dos dois, a pedido da Letícia.
@@ -239,75 +346,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - A única mudança no app é a correção do seletor; o resto do PR são testes e documentação. Ele cita a #49 sem fechá-la, como o #101 fez com a #43.
   - Esta branch saiu da `feat/foco` (#109).
 - Próximo passo: a Letícia revisa do #104 ao #110 e testa no iPhone com o passo a passo da #49. O colega segue com o Bloco 5, a começar pela 5.1 (#55); a auditoria dos pacotes entra quando a outra sessão terminar o #50 a #54.
-
-### 19/12/2026 · Colega, com o Claude Code (4.5, tempo de foco ideal)
-- Feito: Bloco 4.5, a duração de sessão em que o foco e o acerto rendem mais (issue #48).
-  - **`app/features/desempenho/foco.js`**, só lógica pura:
-    - o rendimento de cada sessão vai de 0 a 1: a nota de foco do fim (1 a 5) e, com 3 respostas ou mais durante a sessão, a média dela com o acerto;
-    - as sessões com nota de foco ficam em seis faixas de duração, com o rendimento médio e o erro-padrão de cada uma;
-    - a partir de 15 sessões, a estimativa aponta a faixa de maior rendimento entre as que têm 3 sessões ou mais e a faixa provável: da menor à maior faixa que não dá para distinguir da melhor (a diferença cabe em 2,58 erros-padrão combinados, os 95% corrigidos para as 5 comparações);
-    - quando todas as faixas comparáveis empatam, nenhuma se destaca; com uma só comparável, a tela diz que não há com o que comparar.
-  - **O critério foi escolhido por simulação** (30 sementes, com 40 e com 80 sessões). Com 2 erros-padrão e só as faixas vizinhas, os dados sem pico davam uma faixa estreita e enganosa. Com 2,58:
-    - com o pico montado em 47 min, a faixa provável contém os 47 min em todas as rodadas e nunca diz que nenhuma se destaca;
-    - sem pico, todas empatam em 21 de 30 rodadas com 40 sessões e em 27 de 30 com 80.
-  - **Tela:**
-    - em Progresso, a linha "Seu tempo de foco ideal", com a estimativa numa frase;
-    - a página `#foco`, com a faixa que rende mais em número grande, a faixa provável, as seis faixas nos eixos do desempenho ("a melhor" escrito no nome da faixa; "poucas para comparar" nas que têm menos de 3 sessões) e o texto que lembra que é uma estimativa das próprias sessões, e não uma regra.
-  - **Também:** as classes do número grande com o rótulo ganharam nomes genéricos (`.numero-grande` e `.rotulo-numero`), porque as notas e o tempo de foco usam; os módulos na `CASCA` do `sw.js`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
-  - **Testes:** `foco.test.mjs` (20 verificações, com sessões simuladas por um gerador de semente fixa).
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 64 verificações:
-    - sem sessões, faltam 15;
-    - com 40 sessões simuladas e o pico em 47 min, a estimativa "40 a 55 min" na linha do Progresso e no card, uma faixa marcada como a melhor e as faixas com as sessões, o foco e o acerto;
-    - com 80 sessões sem pico, "nenhuma duração se destaca", sem número grande;
-    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console; o offline, no Chromium.
-
-    A validação, o contraste, o teste do validador e os 22 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 272 combinações (com a tela nova), achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com R06, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. O mínimo de 15 sessões é o proposto na issue.
-- Decisões:
-  - A estimativa usa as faixas de duração, e não uma curva, para ser fácil de explicar e de conferir.
-  - O critério da faixa provável é 2,58 erros-padrão, escolhido por simulação.
-  - Esta branch saiu da `feat/estudo-nota` (#108). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa na ordem #104 a #109. O colega segue com o ponto de controle do Bloco 4 (#49), na parte que não depende dos pacotes do semestre seguinte (#50 a #54, com a outra sessão do colega).
-
-### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
-- Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
-  - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
-  - **Tela:** na página de notas, a seção "Estudo antes de cada avaliação", com uma tabela de verdade (a avaliação com a data, o estudo com os dias, o acerto com as respostas e a nota), que acompanha a edição das avaliações. O texto abaixo explica a janela e diz que os números ficam lado a lado para perceber padrões, mas não provam que um causou o outro. Sem avaliação com data, um convite para dar a data.
-  - **Também:** a tabela no `componentes.css`, o módulo na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README.
-  - **Testes:** `estudo-nota.test.mjs` (8 verificações, com as contas à mão).
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 46 verificações, com o relógio fixo em 19/12, 6 sessões, 6 respostas e 4 avaliações sintéticas (P1 em 10/12: 3 h em 3 dias e 50% em 2 respostas; P2 e Trabalho em 18/12: 2 h em 1 dia e 50% em 4 respostas; P3 em 20/01, ainda sem estudo):
-    - a tabela vazia e cheia, a legenda e os cabeçalhos com `scope`, o texto sem causa e efeito e a tabela que muda quando a P3 ganha nota;
-    - nenhuma rolagem lateral, a tabela dentro do card e nenhum erro no console; o offline, no Chromium.
-
-    A validação, o contraste, o teste do validador e os 21 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 264 combinações, achou só o link "Júpiter Web", que já era permitido; numa rodada, a primeira tela teve um erro de conexão com o servidor local, que não se repetiu na rodada seguinte.
-  - Comparado com R12, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
-- Decisões:
-  - A tabela fica na página de notas de cada disciplina, junto das avaliações.
-  - O dia da prova não entra no estudo dela nem no da seguinte.
-  - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
-
-### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
-- Feito: Bloco 4.3, os resumos de cada período (issue #46).
-  - **`app/features/desempenho/resumos.js`**, só lógica pura:
-    - `intervalo`: o dia, a semana de segunda a domingo e o mês pedidos na rota, com o anterior e o seguinte (que some enquanto o período não começa), a data inválida ou no futuro trocada por hoje e o título ("Semana de 14 a 20 de dezembro");
-    - `resumo`: o tempo, as sessões, os dias de estudo com a meta da época (D12), o tempo por disciplina, as questões, as revisões (as tentativas com origem "revisao") e os conteúdos (as unidades lidas ou respondidas), contados no dia do aparelho.
-  - **`app/ui/graficos.js`:** as barras da semana, com a meta de cada dia tracejada, e o mapa de calor do mês, com o número do dia e cinco tons (sem estudo, até metade da meta, abaixo da meta, meta cumprida e o dobro), o hoje com contorno e os dias por vir só com o contorno. SVG próprio, só com classes; o texto para o leitor de tela fica no `aria-label`.
-  - **Tela:** em Progresso, a linha "Resumo do dia, da semana e do mês" ("Esta semana: 1 h 55, 4 sessões e 4 questões"); a página `#resumos/<dia|semana|mes>/<data>`, com a escolha do período, as setas, os números, o gráfico, o tempo por disciplina e os conteúdos, cada um com o link para a unidade ou a lista do bloco. Período vazio: "Nada registrado neste período. Pausas fazem parte." (D22).
-  - **Também:**
-    - o ícone de avançar em `app/core/util.js`;
-    - um par novo no `contraste.py` (o número do dia no tom mais forte do mapa; 128 combinações);
-    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e as três telas na varredura.
-  - **Testes:** `resumos.test.mjs` (24 verificações, com as contas à mão, a virada do ano, fevereiro bissexto e a resposta das 23:30 no dia certo).
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 106 verificações, com o relógio fixo em 19/12 e 5 sessões, 4 respostas e 1 leitura sintéticas:
-    - a linha do Progresso; a semana (1 h 55, 4 sessões, 2 dias de estudo de 7, 4 questões com 2 certas e 2 revisões com 1 certa), sem a seta da semana seguinte, com 3 barras e 7 metas, o tempo por disciplina e os 2 conteúdos com os links;
-    - a semana anterior, o dia de hoje (15 min, sem gráfico), o dia vazio com a frase sem culpa e o mês (2 h 15, 5 sessões e o mapa com 31 dias, 12 por vir e o hoje marcado);
-    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
-
-    A validação, o contraste, o teste do validador e os 20 arquivos de teste passam. A regressão passou nas 186 verificações; a da prática intercalada passou a esperar as questões, que entram depois do título (numa rodada, ela leu a lista ainda vazia). A varredura, nas 264 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com R05, R10, D22, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
-- Decisões:
-  - A semana vai de segunda a domingo, como no resto do app, e a sessão conta no dia em que começou.
-  - Os gráficos ficam em `app/ui/graficos.js`, como a árvore em `app/ui/arvore.js`, para a vitrine mostrá-los sem import circular.
-  - Esta branch saiu da `feat/desempenho` (#106). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa na ordem #104, #105, #106 e #107. O colega segue com a 4.4 (#47).
