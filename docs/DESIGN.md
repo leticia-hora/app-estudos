@@ -1,6 +1,8 @@
-# Design · Direção B, "Pastel sereno"
+# Design · Direção B, com a paleta dos Raio-X (D46)
 
-Um app que dá vontade de abrir todo dia: calmo, claro e sem bagunça. Fundo quase branco com um toque de lavanda, uma cor pastel por área, cantos arredondados e uma única ação forte por tela. À noite, o mesmo desenho num fundo berinjela escuro.
+Um app que dá vontade de abrir todo dia: calmo, claro, sem bagunça e com a cara da Letícia. Papel claro e tinta azul-marinho, como nos Raio-X dela, caixas em azul-gelo, uma cor pastel por área, cantos arredondados e uma única ação forte por tela. À noite, o mesmo desenho num voo noturno, azul-escuro. No topo da tela Hoje, a janela de um avião, com chuva ou acima das nuvens (§9).
+
+A direção B (D19) continua valendo na tipografia, no espaço e no movimento; as cores são as da D46, tiradas dos Raio-X que a Letícia já usa para estudar.
 
 Os valores ficam em `app/ui/tokens.css`. Use só esses tokens; nada de cor, fonte ou medida fixa no código. Quem muda o design é a dona de `app/ui/` (Letícia), por pull request, rodando `python3 ferramentas/contraste.py`.
 
@@ -27,28 +29,28 @@ Cada token é `light-dark(claro, escuro)`. O tema segue o aparelho, ou o `data-t
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `--cor-fundo` | #FCFBFE | #16131D | fundo da página |
-| `--cor-superficie` | #FFFFFF | #201C29 | cards |
-| `--cor-superficie-2` | #F4F2F8 | #2A2535 | campos, áreas neutras |
-| `--cor-linha` | #ECE8F4 | #2E2839 | divisórias |
-| `--cor-texto` | #2B2536 | #EEEAF5 | texto principal |
-| `--cor-texto-2` | #6A6478 | #ABA4BA | texto secundário |
-| `--cor-primaria` | #5B4FCF | #B9ADFF | a ação principal da tela |
-| `--cor-primaria-texto` | #FFFFFF | #16131D | texto sobre a primária |
-| `--cor-primaria-suave` | #EFEBFD | #2C2645 | fundo de destaque leve |
-| `--cor-sucesso` / `-suave` | #1F6F4E / #E2F5EC | #8FE0BC / #173329 | resposta certa |
-| `--cor-atencao` / `-suave` | #8A5A1F / #FFF1E0 | #F2C08A / #3A2A1A | "ainda não" e avisos; nunca vermelho |
+| `--cor-fundo` | #F6F8FB | #0E1A2B | fundo da página (o papel dos Raio-X; no escuro, o céu de um voo noturno) |
+| `--cor-superficie` | #FFFFFF | #15243A | cards |
+| `--cor-superficie-2` | #EDF2F8 | #1C2F4A | campos, áreas neutras (o azul-gelo das caixas dos Raio-X) |
+| `--cor-linha` | #E1E8F1 | #253C5C | divisórias |
+| `--cor-texto` | #1A2B42 | #E7EEF7 | texto principal (a tinta azul-marinho) |
+| `--cor-texto-2` | #55667D | #A9B9CD | texto secundário |
+| `--cor-primaria` | #1F4E79 | #9DC3EC | a ação principal da tela (o azul dos títulos dos Raio-X) |
+| `--cor-primaria-texto` | #FFFFFF | #0E1A2B | texto sobre a primária |
+| `--cor-primaria-suave` | #E4EDF7 | #1E3758 | fundo de destaque leve |
+| `--cor-sucesso` / `-suave` | #1A6E42 / #E4F3EA | #8FD9B2 / #163628 | resposta certa |
+| `--cor-atencao` / `-suave` | #8A560E / #FAF0DF | #F0C47F / #3A2C17 | "ainda não" e avisos; nunca vermelho |
 
 **Cores por área** (pistas de memória, sempre com o nome da área escrito ao lado; a cor nunca é o único sinal). O nome do token é o mesmo código de área dos dados (`conteudo/trilhas.json`), então o código pode usar `var(--area-${area})`.
 
 | Área | Ponto ou barra | Fundo suave | Texto sobre o fundo |
 |---|---|---|---|
-| `eesc` (disciplinas) | #8B7BE8 · #A99BF5 | #EFEBFD · #2C2645 | #4B3FB0 · #CFC6FA |
-| `aeronautica` | #3F86D1 · #8DBFF0 | #E3F0FC · #1F3247 | #245A92 · #BFDDF8 |
-| `softwares` | #2F9470 · #7FD3AE | #E2F5EC · #1E3B30 | #1F6F4E · #A9E5CA |
-| `idiomas` | #C9703A · #F2B08A | #FFEBDD · #43301F | #8A4A1F · #F8D2BA |
+| `eesc` (disciplinas) | #8C6BBF · #BBA5E3 | #F0EAF7 · #2B2548 | #5B3E8A · #DCCFF5 |
+| `aeronautica` | #3A86C4 · #8EC3EE | #E3EFF9 · #1A3352 | #1F5C91 · #C4E0F8 |
+| `softwares` | #33936A · #84D4AB | #E4F3EA · #183A2B | #1A6E42 · #AFE6C9 |
+| `idiomas` | #B9822B · #E9C07A | #FAF0DF · #3B2E17 | #87530E · #F5DDB1 |
 
-Formato: claro · escuro. Tokens: `--area-<área>`, `--area-<área>-suave`, `--area-<área>-texto`.
+Formato: claro · escuro. Tokens: `--area-<área>`, `--area-<área>-suave`, `--area-<área>-texto`. São as cores das caixas dos Raio-X (lilás, azul-céu, menta e ocre), em tons pastel; o vermelho das caixas de "erros que custam pontos" fica de fora, como sempre.
 
 ## 3. Tipografia
 - Títulos: **Fraunces** 600 (`--fonte-titulo`). Texto: **Figtree** 400, 600 e 700 (`--fonte-texto`). As duas são servidas pelo app (`app/vendor/fonts/`, licença OFL).
@@ -85,6 +87,9 @@ Os componentes prontos ficam em `app/ui/componentes.css`; os que pedem marcaçã
 - **Desempenho (4.2):** em Progresso, a linha "Desempenho nas questões", com o acerto geral e a tendência. Na página, cards com eixos (o nome, a porcentagem em Fraunces, a barra na cor da área e "8 certas em 10 respostas"): o geral, por nível e por disciplina; em cada disciplina, os conteúdos (os tópicos do pacote, com as listas dos blocos no fim) e a linha do caderno de erros, com fundo `--cor-primaria-suave`. A tendência vem escrita, com a seta: "subindo 20 pontos" em `--cor-sucesso`, "caindo 10 pontos" em `--cor-atencao` (nunca vermelho) e "estável" em texto secundário.
 - **Resumos (4.3):** a escolha do período (Dia, Semana e Mês) numa pílula `--cor-superficie-2`, com a opção atual em `--cor-superficie` e texto `--cor-primaria`; abaixo, o título do período entre as setas do anterior e do seguinte. Os números em Fraunces, com o detalhe em texto secundário embaixo ("12 certas"). Os gráficos são SVG próprio, só com classes (`app/ui/graficos.js`): na semana, as barras do tempo em `--cor-primaria`, com a meta de cada dia tracejada em `--cor-texto-2`; no mês, o mapa de calor numa grade de segunda a domingo, com o número do dia e cinco tons (sem estudo em `--cor-superficie-2`, até metade da meta e abaixo da meta em `--cor-primaria` translúcida, meta cumprida em `--cor-primaria` e o dobro em `--area-eesc-texto`), o hoje com contorno e os dias que ainda não chegaram só com o contorno. Dia sem estudo é neutro, nunca vermelho (D22).
 - **Resumo de fim de sessão:** duas ou três linhas positivas e concretas (tempo, unidades, próxima revisão). Sem confete.
+- **A janela na tela Hoje (D46):** card com a cena da janela (§9) de ponta a ponta, com o canto de 24 px, e, embaixo, a legenda tocável "Sons para estudar" (ou "Tocando: Voo noturno") em `--cor-primaria`, com o ícone de som e a seta. Leva à página da janela.
+- **A página da janela (D46):** a janela de perto, num card de até 380 px; a chave "Chuva na janela" (um interruptor de 52 × 32 px, em `--cor-texto-2` desligado e em `--cor-primaria` ligado, com a explicação embaixo); e a caixa "Sons para estudar", no estilo das caixas dos Raio-X: a faixa de título em `--cor-primaria`, com o texto em Fraunces `--cor-primaria-texto`, e o corpo claro. Dentro dela, as misturas prontas em 2 × 2 (a escolhida com borda e fundo da primária suave), o botão Tocar/Pausar, o volume geral e um volume por som (o zero desliga; o som ligado ganha o fundo `--cor-primaria-suave`), com o nome, o valor à direita e uma linha de explicação. As ondas binaurais trazem a escolha da diferença entre os ouvidos em pílulas 2 × 2 e as duas notas: a do fone, com o que a pesquisa diz, e a de que os sons são do app.
+- **O tocador pequeno (D46):** uma pílula sobre as abas, à direita da coluna de leitura, com o ícone de som, o nome da mistura e o botão de pausa; só aparece enquanto um som toca e a pessoa está fora da página da janela. Some dentro do Cantinho do Vitor.
 - **Árvore da constância (D39):** desenho em SVG (`app/ui/arvore.js`) com tronco e galhos em `--area-idiomas-texto`, chão em `--area-idiomas-suave`, copa em `--area-softwares-suave`, folhas em `--area-softwares`, flores em `--area-eesc` e frutos em `--area-idiomas`. Oito estágios; o enquadramento abre conforme ela cresce, com o chão sempre no mesmo lugar. Card com a árvore, o nome do estágio em Fraunces, os quatro números e quanto falta para o próximo estágio. Na página, cada eixo tem uma barra na cor da parte que faz crescer. Nunca murcha; o crescimento é um movimento suave, sem confete.
 
 ## 6. Escrita
@@ -105,3 +110,13 @@ Um outro mundo dentro do app: uma biblioteca em pixel art, à noite, de madeira 
 - **Componentes:** o selo de livros e o crachá com as horas sobre a cena; o card "Agora", com a etapa, o próximo marco e o botão; folhas (diálogos) com cabeçalho e fechar; linhas com a barra da cor da referência; a lista de músicas com ícone e a marca dourada.
 - **Movimento:** a chuva desce, o vapor da caneca sobe, o gato respira, os "z" flutuam e o disco gira quando a música toca; a entrada pelo portal clareia a tela em 500 ms. Tudo desliga com `prefers-reduced-motion`. É a exceção ao "uma animação por tela" do §4, porque o cantinho é um ambiente.
 - **Som:** a música é gerada no Web Audio, só depois de um toque; nada toca ao abrir, e sair do portal desliga o som.
+
+## 9. A janela da Letícia (D46): direção "Raio-X e janela"
+O resto do app com a personalidade da Letícia, como o cantinho tem a do Vitor (§8): as cores dos Raio-X dela (§2), os aviões e a chuva de que ela gosta e sons para estudar. A cena é a única coisa ousada; em volta, o app fica quieto, com papel claro, tinta azul-marinho e pouca cor de uma vez.
+
+- **A cena** (`app/ui/janela.js`): a vista do assento na janela de um jato executivo, num SVG de 320 × 200 (a parede da cabine com a janela no meio) ou de perto, só a janela. A asa esquerda aparece de cima, larga na raiz e afinando até a ponta, onde o winglet sobe; na ponta, a luz vermelha de navegação e, no alto do winglet, o strobe branco, que pisca duas vezes. Dois tempos: chovendo no pátio do aeroporto (o terminal com as janelas acesas, a torre de controle com o farol, a cauda de um avião no portão, a pista molhada com as luzes azuis da pista de táxi e os reflexos, as gotas paradas e as que escorrem no vidro e a chuva lá fora) e em voo, acima das nuvens (o mar de nuvens em duas camadas, o sol, a lua ou as estrelas). O céu segue a hora do aparelho: madrugada (4 h), manhã (6 h), tarde (11 h), fim de tarde (16 h) e noite (19 h). Em cima do vidro, a cortina meio baixada e um reflexo leve.
+- **Cores:** as `--jan-*` de `tokens.css`. A cabine (parede, moldura e cortina) segue o tema; o lado de fora segue a hora e o tempo, por isso tem um valor só, como a noite do cantinho. O `janela.css` escolhe as do período e do tempo: o céu e as nuvens de cada período em voo, o céu, a pista e o terminal de dia, no crepúsculo e à noite na chuva, e a asa e o brilho das luzes por período. Nenhum texto fica sobre a cena.
+- **Movimento:** as nuvens andam para trás, a chuva cai, as gotas escorrem, o strobe e as luzes piscam e, de vez em quando, um avião passa ao longe (em voo) ou decola (no pátio). Tudo desliga com `prefers-reduced-motion`, e aí os aviões ao longe não aparecem. Como o cantinho, é um ambiente: a exceção ao "uma animação por tela" do §4.
+- **Som** (`app/features/janela/som.js`): gerado no Web Audio, sem arquivo e sem internet, e só depois de um toque. Cinco sons, cada um com o seu volume: chuva (o chiado ao longe e as gotas no vidro), cabine do avião (o ronco grave, o sopro do ar e o zumbido baixo dos motores), ruído marrom, lo-fi (quatro acordes em fá maior, piano elétrico, baixo, bateria suave e o chiado do vinil, compostos para o app) e ondas binaurais (um tom em cada ouvido, em torno de 200 Hz, com a diferença de 6, 10, 15 ou 40 Hz). Quatro misturas prontas: Voo noturno, Chuva na janela, Foco profundo e Só lo-fi. O som continua quando a pessoa troca de tela (o tocador pequeno, §5) e pausa ao entrar no cantinho. No iPhone, toca mesmo com a chave do silencioso.
+- **Sem neuromito (§1):** a tela não promete que as ondas binaurais melhoram a concentração; diz que elas pedem fone e que os estudos ainda não chegaram a um acordo.
+- **Preferências:** a mistura, os volumes, a onda binaural e a chuva na janela ficam neste aparelho (`localStorage`), fora do "Levar meus dados", porque não são dados de estudo.
