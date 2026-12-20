@@ -14,7 +14,9 @@
 // a meta da média fica no registro da disciplina (notaMinima)
 // projetos: o projeto aplicado de cada trilha com certificação (5.2, D31), marcado como feito:
 // { id: "<trilha>", trilha, feitoEm, link }; desmarcar grava a lápide
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist", "notas", "projetos"];
+// marcos: os marcos feitos das trilhas de projeto de Softwares (5.3): { id: "<trilha>:<marco>", trilha, marco, feitoEm, link };
+// desmarcar grava a lápide. O nome do documento do Copilot nunca é gravado (C04)
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist", "notas", "projetos", "marcos"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);

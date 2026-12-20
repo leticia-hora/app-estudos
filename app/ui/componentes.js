@@ -134,6 +134,9 @@ export function vitrine(tela) {
     <section class="fim-bloco" aria-labelledby="ex-fim"><h2 id="ex-fim">Fim da P1</h2><p>Antes de seguir, junte o bloco no resumo e treine com a lista, que mistura os assuntos como a prova.</p></section>
     <h2>Resumo de fim de sessão</h2>
     <section class="card resumo"><p><strong>42 min</strong> de Fundamentos da Mecânica dos Fluidos. Hoje são 1 h 10, e a meta de 30 min está cumprida.</p><p>Você leu 2 unidades e respondeu 6 questões, 4 certas.</p><p>Próxima revisão: amanhã (sáb, 12 de dez).</p></section>
+    <h2>Softwares: marco e prompt (5.3)</h2>
+    <ul class="lista"><li><details class="avaliacao marco" open><summary class="linha"><span class="linha-texto"><span class="linha-titulo">Modelagem paramétrica: suporte e bucha</span><span class="linha-sub">R27</span></span><span class="linha-dir">a fazer</span></summary><div class="avaliacao-corpo"><ul class="checklist"><li>Desenhar o esboço com restrições completas</li><li>Ligar o furo da bucha ao suporte por uma fórmula</li></ul><p><strong>Está pronto quando:</strong> mudar um parâmetro atualiza as duas peças.</p><p><strong>Guarde:</strong> o arquivo e um print da árvore.</p></div></details></li></ul>
+    <ul class="lista prompts"><li class="card prompt"><p class="rotulo-numero">Visão geral do documento</p><p>Resuma o documento [nome do documento] em tópicos.</p><button type="button" class="botao-2">Copiar prompt</button></li></ul>
     <h2>Aeronáutica e certificado (5.2)</h2>
     <ul class="lista">
       <li class="linha criterio" data-ok><span class="linha-texto"><span class="linha-titulo">Teoria estudada</span><span class="linha-sub">12 de 12 unidades lidas</span></span><span class="linha-dir">feito</span></li>

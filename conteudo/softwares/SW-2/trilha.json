@@ -1,0 +1,32 @@
+{
+ "id": "SW-2",
+ "titulo": "FEA no Ansys Mechanical",
+ "area": "softwares",
+ "objetivo": "Dimensionar uma estrutura simples à mão e no Ansys Mechanical e saber justificar por que a tensão encontrada é coerente, por que a malha foi escolhida e se as condições de contorno representam a realidade (R29).",
+ "marcos": [
+  { "id": "m01", "titulo": "Dimensionar uma estrutura simples", "requisito": "R30",
+    "checklist": ["Escolher a estrutura: uma viga em balanço ou uma cantoneira de fixação", "Definir o material, as cargas e o critério de falha", "Escrever as hipóteses (pequenas deformações, material linear e elástico)", "Estimar a ordem de grandeza da tensão antes de qualquer conta"],
+    "validacao": "O problema está definido por escrito: a geometria, o material, as cargas, as hipóteses e o critério de falha.",
+    "evidencia": "A folha (ou o arquivo) com a definição do problema e as hipóteses." },
+  { "id": "m02", "titulo": "Cálculos analíticos", "requisito": "R30",
+    "checklist": ["Calcular as reações, o momento fletor e a tensão máxima", "Calcular a deflexão máxima", "Conferir a flambagem, se houver compressão", "Conferir as contas com um script (SymPy ou Python)"],
+    "validacao": "A tensão e a deflexão analíticas estão calculadas e conferidas por um script.",
+    "evidencia": "As contas à mão (foto ou PDF) e o script da conferência." },
+  { "id": "m03", "titulo": "Modelar no Ansys Mechanical", "requisito": "R30",
+    "checklist": ["Preparar a geometria e simplificar o que não muda o resultado", "Escolher o tipo de elemento (sólido, casca ou viga) e dizer por quê", "Aplicar o material com as propriedades certas", "Gerar uma primeira malha e conferir a qualidade dos elementos"],
+    "validacao": "O modelo roda, e a escolha do tipo de elemento está justificada por escrito.",
+    "evidencia": "O arquivo do projeto do Ansys (ou prints do modelo) e a justificativa do elemento." },
+  { "id": "m04", "titulo": "Carregamentos e restrições", "requisito": "R30",
+    "checklist": ["Aplicar as restrições como a peça está presa na realidade", "Aplicar as cargas na região e no sentido certos", "Conferir as reações de apoio contra as do cálculo à mão", "Escrever por que cada condição de contorno representa a realidade"],
+    "validacao": "As reações do Ansys batem com as do cálculo à mão, e cada condição de contorno tem uma justificativa.",
+    "evidencia": "Um print das condições de contorno e a comparação das reações." },
+  { "id": "m05", "titulo": "Refinar a malha", "requisito": "R30",
+    "checklist": ["Rodar com três ou mais tamanhos de elemento", "Registrar a tensão máxima e a deflexão de cada malha", "Fazer o gráfico do resultado contra o tamanho do elemento", "Escolher a malha em que o resultado para de mudar e dizer por quê"],
+    "validacao": "Há um estudo de convergência, e a malha escolhida está justificada por ele.",
+    "evidencia": "A tabela e o gráfico de convergência." },
+  { "id": "m06", "titulo": "Comparar o analítico e o numérico", "requisito": "R30",
+    "checklist": ["Pôr lado a lado a tensão e a deflexão do cálculo e do Ansys", "Calcular a diferença percentual", "Explicar a diferença (concentração de tensão, hipóteses e malha)", "Dizer se a estrutura aguenta e com qual margem"],
+    "validacao": "A diferença entre os dois resultados está explicada, e a conclusão sobre a estrutura tem margem de segurança.",
+    "evidencia": "Um relatório de uma ou duas páginas com a comparação e a conclusão." }
+ ]
+}

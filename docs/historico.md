@@ -2,6 +2,61 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
+- Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
+  - **`app/features/desempenho/desempenho.js`**, só lógica pura:
+    - `acerto` e `tendencia`: a tendência compara as últimas k respostas com as k anteriores (k = 10, ou a metade com menos de 20; nada com menos de 8) e sobe ou cai a partir de 10 pontos;
+    - `painel`: o geral, por nível e por disciplina (a estudada mais recentemente primeiro), com os conteúdos na ordem do pacote (os tópicos e, no fim, as listas dos blocos) e as pendentes do caderno de erros;
+    - cada resposta conta, inclusive as repetidas nas Revisões, porque é nelas que a evolução aparece.
+  - **Tela:**
+    - em Progresso, a linha "Desempenho nas questões" ("60% de acerto em 10 respostas · subindo 40 pontos");
+    - a página `#desempenho`, com os eixos (a porcentagem, a barra e as respostas) e a tendência escrita com a seta, em verde quando sobe e em âmbar quando cai; em cada disciplina, a linha do caderno de erros dela.
+  - **Caderno de erros:** `#erros/<CÓDIGO>` abre na disciplina.
+  - **Também:**
+    - o `barra` da árvore passou para `app/ui/componentes.js`, para as duas telas usarem;
+    - dois pares novos no `contraste.py` (a tendência sobre o card; 126 combinações);
+    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `desempenho.test.mjs` (22 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 98 verificações. Os dados foram 10 respostas sintéticas na SEM0403, com as contas à mão: 6 de 10, subindo 40 pontos; N2 com 25%; "Fluidos e suas propriedades" com 80%, "Estática dos fluidos" com 33% e a "Lista da P1" com 50%; 1 pendente e 2 corrigidas no caderno.
+    - o Progresso e o desempenho, vazios e cheios; as barras, a tendência e o caderno aberto pela disciplina;
+    - alvos de 44 px, foco visível pelo teclado (no Chromium: no Safari, a tecla Tab só passa pelos links com Option+Tab), nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    Com uma disciplina só, a página do caderno é curta e não chega a rolar até ela; a rolagem aparece quando houver erros em mais de uma disciplina. A validação, o contraste, o teste do validador e os 19 arquivos de teste passam. A regressão passou nas 186 verificações, e a varredura, nas 240 combinações, achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R02, R09, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O conteúdo é o tópico do pacote; as questões só de um bloco ficam em "Lista da P1".
+  - Nada novo é gravado: o painel sai da loja `tentativas`.
+  - Esta branch saiu da `feat/notas-e-media` (#105), que saiu da `fix/regressao-no-ar` (#104). Depois de cada merge, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104, #105 e #106. O colega segue com a 4.3 (#46).
+
+### 19/12/2026 · Colega, com o Claude Code (4.1, notas e média)
+- Feito: Bloco 4.1, as notas e a média com a nota necessária (issue #44). A SEM0172 segue na outra sessão do colega (PR #103), e esta pegou o Bloco 4, para as duas não se cruzarem.
+  - **`app/features/notas/notas.js`**, só lógica pura:
+    - `situacao`: a média ponderada das avaliações com nota; nas que faltam, a nota necessária (igual em todas) para a média final chegar à meta e a maior média possível, com 10 em todas;
+    - `frases`: a frase do card e a linha curta da página da disciplina, sem culpa quando a meta já não dá para alcançar;
+    - a média nunca aparece maior do que é (corta na segunda casa), e a nota necessária nunca aparece menor (sobe na primeira casa);
+    - `lerAvaliacao`: lê o formulário (número com vírgula, nota em branco até sair, data opcional) e diz o que corrigir.
+  - **Tela:**
+    - na página da disciplina, a linha "Notas e média", com a situação numa frase ("Média parcial 5,0 · precisa de 5,0 na próxima");
+    - a página `#notas/<CÓDIGO>`: a média em número grande, a frase da nota necessária, as avaliações (cada uma abre para editar ou apagar), "Adicionar avaliação" e a meta, que grava ao sair do campo.
+  - **Dados:** a loja `notas` (banco na versão 6), no "Levar meus dados". A meta fica no registro da disciplina (`notaMinima`), e o `juntar` do catálogo passa a trazê-la.
+  - **Também:**
+    - o aviso da página da disciplina, que ainda dizia que as questões e as revisões chegavam no Bloco 3, agora fala só dos vídeos (Bloco 5);
+    - os dois módulos na `CASCA` do `sw.js`, o exemplo na vitrine `#componentes`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `notas.test.mjs` (29 verificações, com o exemplo feito à mão: P1 = 4,0 e P2 = 6,0, de peso 3, pedem 5,0 na P3, de peso 4) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 124 verificações:
+    - três avaliações, uma sem nota; a meta 7 (precisa de 10,0), a 8 (fora de alcance) e uma inválida; a nota 11 barrada;
+    - editar, apagar e recarregar; a cópia com as notas, a lápide e a meta; a linha da disciplina;
+    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste (122 combinações), o teste do validador e os 18 arquivos de teste passam. A regressão passou em 185 das 186 verificações: a que falhou é a da prática intercalada que o #104 corrige (a unidade 01 aparecia 4 vezes em 6, e a repetição era inevitável). A varredura, a 360 e a 1280 px, achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R08, R12, o `docs/PLANO.md` e o `docs/DESIGN.md`: uma escolha para a Letícia, no PR (a página de notas no lugar de uma aba).
+- Decisões:
+  - A meta é de cada disciplina, com o padrão 5,0.
+  - A média é ponderada pelos pesos. Uma regra com condição (como a nota dos trabalhos só entrar com a média das provas acima de 5) fica de fora até uma disciplina pedir.
+  - Esta branch saiu da `fix/regressao-no-ar` (#104), por causa do `ANDAMENTO.md` e do `docs/historico.md`. Depois do merge do #104, ela é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa o #104 e depois este PR, e decide a escolha. O colega segue com a 4.2 (#45).
+
 ### 19/12/2026 · Colega, com o Claude Code (regressão no ar e SEM0172: Raio-X e blocos P1 e P2)
 - Feito: o passo 1 da fila (a regressão e a varredura no site no ar) e as duas primeiras partes da #50, a SEM0172 Vibrações Mecânicas.
   - **No site no ar**, depois do merge do #100, do #101 e do #102:

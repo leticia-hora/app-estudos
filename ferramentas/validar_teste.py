@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from pacote import conferir_pacote
+from pacote import conferir_pacote, conferir_trilha
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" role="img"><title>t</title><rect fill="var(--area-eesc)" stroke="currentColor"/></svg>'
 
@@ -150,4 +150,36 @@ with tempfile.TemporaryDirectory() as tmp:
 
 if falhas:
     sys.exit(1)
-print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto.")
+# a trilha de projeto (5.3): a certa passa, e cada tipo de erro é barrado
+def montar_trilha(raiz):
+    p = Path(raiz) / "SW-9"
+    p.mkdir(parents=True)
+    trilha = {"id": "SW-9", "titulo": "Teste", "area": "softwares", "objetivo": "Algo.",
+              "marcos": [{"id": "m01", "titulo": "Um", "requisito": "R27", "checklist": ["Passo."], "validacao": "Pronto quando.", "evidencia": "O arquivo."}],
+              "copilot": [{"titulo": "Resumo", "prompt": "Resuma o documento {documento}."}]}
+    (p / "trilha.json").write_text(json.dumps(trilha), encoding="utf-8")
+    return p
+
+casos_trilha = [
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.update(id="SW-8")), "'id' tem de ser o nome da pasta"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.pop("objetivo")), "falta 'objetivo'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.update(marcos=[])), "falta a lista 'marcos'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(id="1")), "com id inválido"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].pop("validacao")), "sem 'validacao'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(checklist=[])), "1 a 10 itens no 'checklist'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(requisito="27")), "fora do formato R00"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["copilot"][0].update(prompt="Resuma o documento.")), "sem o lugar do nome do documento"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["copilot"][0].update(prompt="Resuma o DSM 123 de {documento}.")), "documento interno da Embraer"),
+]
+with tempfile.TemporaryDirectory() as tmp:
+    if conferir_trilha(montar_trilha(tmp), "softwares"):
+        falhas += 1
+        print("❌ a trilha certa deu erro:", conferir_trilha(montar_trilha(Path(tmp) / "b"), "softwares"))
+    for i, (mudar, esperado) in enumerate(casos_trilha):
+        p = montar_trilha(Path(tmp) / f"t{i}")
+        mudar(p)
+        if not any(esperado in e for e in conferir_trilha(p, "softwares")):
+            falhas += 1
+            print(f"❌ trilha, caso {i + 1}: esperava '{esperado}', veio {conferir_trilha(p, 'softwares')}")
+
+print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto; a trilha de projeto certa passa, e os {len(casos_trilha)} erros dela são barrados.")

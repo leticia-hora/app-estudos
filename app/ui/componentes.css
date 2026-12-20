@@ -318,6 +318,10 @@ summary.linha::-webkit-details-marker { display: none; }
   #abas, #faixa, .sem-impressao, #tela > .botao-icone { display: none !important; }
   .certificado { border-color: currentColor; }
 }
+/* Softwares (5.3): o checklist de cada marco, o "feito" em verde e os prompts do Copilot em cards */
+.checklist { display: grid; gap: var(--esp-2); margin: 0; padding-inline-start: var(--esp-5); }
+.marco[data-feito] > summary .linha-dir { color: var(--cor-sucesso); font-weight: var(--peso-medio); }
+.prompts .prompt p:not(.rotulo-numero) { overflow-wrap: anywhere; }
 /* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
 .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }

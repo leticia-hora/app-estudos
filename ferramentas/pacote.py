@@ -1,7 +1,7 @@
-"""Confere um pacote de conteúdo no formato da 3.1 (conteudo/LEIAME.md). Usado pelo validar.py.
+"""Confere um pacote de conteúdo no formato da 3.1 e uma trilha de projeto da 5.3 (conteudo/LEIAME.md). Usado pelo validar.py.
 
-conferir_pacote(pasta, area) devolve a lista de erros, vazia se o pacote está certo. Não roda o verificacao.py
-(isso fica no validar.py) nem compila as fórmulas (testes/pacotes.test.mjs).
+conferir_pacote(pasta, area) e conferir_trilha(pasta, area) devolvem a lista de erros, vazia se está tudo certo. Não roda o
+verificacao.py (isso fica no validar.py) nem compila as fórmulas (testes/pacotes.test.mjs).
 """
 import json
 import re
@@ -19,6 +19,10 @@ ITEM = re.compile(r"^- \[(\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)\]\s+\S")
 # a playlist da disciplina (5.1, D05): só playlists do YouTube, e a data em que foi conferida
 URL_PLAYLIST = re.compile(r"^https://www\.youtube\.com/playlist\?list=[A-Za-z0-9_-]{10,64}$")
 DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# a trilha de projeto (5.3): os marcos, o requisito do plano de cada um e a barreira contra documento interno da Embraer (C04)
+ID_MARCO = re.compile(r"^m\d{2}$")
+REQUISITO = re.compile(r"^R\d{2}$")
+EMBRAER = re.compile(r"\b(DSM|MPA)\b|\bPN\s*\d", re.IGNORECASE)
 
 
 def _texto(v):
@@ -282,3 +286,60 @@ def _conferir_resumo(md, onde, unidades_do_bloco, pasta, usadas, err):
             err(f"{onde}: o item do 'Sei fazer?' aponta para {m.group(1)}, que não é unidade deste bloco")
     if "## Sei fazer?" in texto and not itens:
         err(f"{onde}: o 'Sei fazer?' precisa de pelo menos um item")
+
+
+def conferir_trilha(pasta, area):
+    """Confere conteudo/<area>/<id>/trilha.json, a trilha de projeto da 5.3: os marcos, cada um com o checklist, o critério de
+    validação e a evidência, e os prompts genéricos do Copilot, com o lugar do nome do documento ({documento})."""
+    pasta = Path(pasta)
+    nome = f"conteudo/{area}/{pasta.name}"
+    erros = []
+    err = lambda msg: erros.append(f"{nome}/{msg}")
+    try:
+        texto = (pasta / "trilha.json").read_text(encoding="utf-8")
+        info = json.loads(texto)
+    except FileNotFoundError:
+        return [f"{nome}: falta trilha.json"]
+    except json.JSONDecodeError as e:
+        return [f"{nome}/trilha.json: JSON inválido ({e})"]
+    if info.get("id") != pasta.name:
+        err(f"trilha.json: 'id' tem de ser o nome da pasta ({pasta.name})")
+    if info.get("area") != area:
+        err(f"trilha.json: 'area' tem de ser a pasta da área ({area})")
+    for campo in ("titulo", "objetivo"):
+        if not _texto(info.get(campo)):
+            err(f"trilha.json: falta '{campo}'")
+    marcos = info.get("marcos")
+    if not isinstance(marcos, list) or not marcos:
+        err("trilha.json: falta a lista 'marcos'")
+        marcos = []
+    vistos = set()
+    for i, m in enumerate(marcos):
+        mid = m.get("id") if isinstance(m, dict) else None
+        if not isinstance(mid, str) or not ID_MARCO.match(mid):
+            err(f"trilha.json: marco {i + 1} com id inválido ({mid!r}); use m01, m02…")
+            continue
+        if mid in vistos:
+            err(f"trilha.json: marco repetido ({mid})")
+        vistos.add(mid)
+        for campo in ("titulo", "validacao", "evidencia"):
+            if not _texto(m.get(campo)):
+                err(f"trilha.json: marco {mid} sem '{campo}'")
+        if m.get("requisito") is not None and not (isinstance(m["requisito"], str) and REQUISITO.match(m["requisito"])):
+            err(f"trilha.json: marco {mid} com 'requisito' fora do formato R00")
+        ck = m.get("checklist")
+        if not isinstance(ck, list) or not 1 <= len(ck) <= 10 or not all(_texto(x) for x in ck):
+            err(f"trilha.json: marco {mid} precisa de 1 a 10 itens no 'checklist'")
+    copilot = info.get("copilot")
+    if copilot is not None:
+        if not isinstance(copilot, list) or not copilot:
+            err("trilha.json: 'copilot' tem de ser uma lista com pelo menos um prompt")
+        else:
+            for i, c in enumerate(copilot):
+                if not isinstance(c, dict) or not _texto(c.get("titulo")) or not _texto(c.get("prompt")):
+                    err(f"trilha.json: prompt {i + 1} do Copilot sem 'titulo' ou sem 'prompt'")
+                elif "{documento}" not in c["prompt"]:
+                    err(f"trilha.json: prompt {i + 1} do Copilot sem o lugar do nome do documento ({{documento}})")
+    if EMBRAER.search(texto):
+        err("trilha.json: parece citar um documento interno da Embraer (DSM, MPA ou PN); o app só leva prompts genéricos (C04)")
+    return erros

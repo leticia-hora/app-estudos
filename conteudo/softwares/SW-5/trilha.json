@@ -1,0 +1,32 @@
+{
+ "id": "SW-5",
+ "titulo": "MATLAB e Simulink",
+ "area": "softwares",
+ "objetivo": "Fazer cálculos, análise de dados, modelagem matemática e algoritmos no MATLAB, e modelar sistemas dinâmicos e de controle por blocos no Simulink (R36).",
+ "marcos": [
+  { "id": "m01", "titulo": "Cálculos e modelagem matemática", "requisito": "R36",
+    "checklist": ["Escrever scripts e funções com vetores e matrizes", "Montar e resolver o sistema de um problema de vibração de 2 graus de liberdade", "Calcular as frequências naturais e os modos com eig"],
+    "validacao": "As frequências naturais batem com as de um caso resolvido à mão.",
+    "evidencia": "Os scripts e a comparação com o caso à mão." },
+  { "id": "m02", "titulo": "Análise de dados", "requisito": "R36",
+    "checklist": ["Importar um conjunto de dados de ensaio", "Filtrar o ruído e calcular as grandezas de interesse", "Ajustar um modelo e desenhar os gráficos com legendas e unidades"],
+    "validacao": "A análise roda do arquivo bruto aos gráficos finais, sem passo manual.",
+    "evidencia": "O script, os dados de origem citados e os gráficos." },
+  { "id": "m03", "titulo": "Algoritmos", "requisito": "R36",
+    "checklist": ["Implementar o método de Newton para um sistema não linear", "Implementar uma otimização simples e comparar com fminsearch", "Medir a convergência de cada algoritmo"],
+    "validacao": "Os algoritmos convergem e batem com as funções prontas do MATLAB.",
+    "evidencia": "O código e a comparação." },
+  { "id": "m04", "titulo": "Simulink: sistema dinâmico por blocos", "requisito": "R36",
+    "checklist": ["Montar um massa-mola-amortecedor por blocos", "Simular a resposta livre e a forçada", "Comparar com a solução analítica"],
+    "validacao": "A resposta do Simulink coincide com a solução analítica.",
+    "evidencia": "O modelo .slx e o gráfico da comparação." },
+  { "id": "m05", "titulo": "Simulink: controle", "requisito": "R36",
+    "checklist": ["Fechar a malha de um sistema de segunda ordem com um PID", "Ajustar os ganhos para um sobressinal e um tempo de acomodação definidos", "Conferir a estabilidade e a resposta ao degrau"],
+    "validacao": "A resposta ao degrau atende às especificações escolhidas.",
+    "evidencia": "O modelo .slx, os ganhos e a resposta ao degrau." },
+  { "id": "m06", "titulo": "Um sistema mais complexo", "requisito": "R36",
+    "checklist": ["Escolher um sistema, como a dinâmica longitudinal simplificada de uma aeronave ou um pêndulo invertido", "Modelar no Simulink, com os subsistemas organizados", "Projetar um controlador e simular perturbações", "Documentar as hipóteses e os limites do modelo"],
+    "validacao": "O modelo roda, o controlador estabiliza o sistema, e as hipóteses estão escritas.",
+    "evidencia": "O modelo .slx e um relatório curto." }
+ ]
+}
