@@ -2,6 +2,49 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
+- Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
+  - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
+  - **Tela:** na página de notas, a seção "Estudo antes de cada avaliação", com uma tabela de verdade (a avaliação com a data, o estudo com os dias, o acerto com as respostas e a nota), que acompanha a edição das avaliações. O texto abaixo explica a janela e diz que os números ficam lado a lado para perceber padrões, mas não provam que um causou o outro. Sem avaliação com data, um convite para dar a data.
+  - **Também:** a tabela no `componentes.css`, o módulo na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README.
+  - **Testes:** `estudo-nota.test.mjs` (8 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 46 verificações, com o relógio fixo em 19/12, 6 sessões, 6 respostas e 4 avaliações sintéticas (P1 em 10/12: 3 h em 3 dias e 50% em 2 respostas; P2 e Trabalho em 18/12: 2 h em 1 dia e 50% em 4 respostas; P3 em 20/01, ainda sem estudo):
+    - a tabela vazia e cheia, a legenda e os cabeçalhos com `scope`, o texto sem causa e efeito e a tabela que muda quando a P3 ganha nota;
+    - nenhuma rolagem lateral, a tabela dentro do card e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 21 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 264 combinações, achou só o link "Júpiter Web", que já era permitido; numa rodada, a primeira tela teve um erro de conexão com o servidor local, que não se repetiu na rodada seguinte.
+  - Comparado com R12, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A tabela fica na página de notas de cada disciplina, junto das avaliações.
+  - O dia da prova não entra no estudo dela nem no da seguinte.
+  - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
+
+### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
+- Feito: Bloco 4.3, os resumos de cada período (issue #46).
+  - **`app/features/desempenho/resumos.js`**, só lógica pura:
+    - `intervalo`: o dia, a semana de segunda a domingo e o mês pedidos na rota, com o anterior e o seguinte (que some enquanto o período não começa), a data inválida ou no futuro trocada por hoje e o título ("Semana de 14 a 20 de dezembro");
+    - `resumo`: o tempo, as sessões, os dias de estudo com a meta da época (D12), o tempo por disciplina, as questões, as revisões (as tentativas com origem "revisao") e os conteúdos (as unidades lidas ou respondidas), contados no dia do aparelho.
+  - **`app/ui/graficos.js`:** as barras da semana, com a meta de cada dia tracejada, e o mapa de calor do mês, com o número do dia e cinco tons (sem estudo, até metade da meta, abaixo da meta, meta cumprida e o dobro), o hoje com contorno e os dias por vir só com o contorno. SVG próprio, só com classes; o texto para o leitor de tela fica no `aria-label`.
+  - **Tela:** em Progresso, a linha "Resumo do dia, da semana e do mês" ("Esta semana: 1 h 55, 4 sessões e 4 questões"); a página `#resumos/<dia|semana|mes>/<data>`, com a escolha do período, as setas, os números, o gráfico, o tempo por disciplina e os conteúdos, cada um com o link para a unidade ou a lista do bloco. Período vazio: "Nada registrado neste período. Pausas fazem parte." (D22).
+  - **Também:**
+    - o ícone de avançar em `app/core/util.js`;
+    - um par novo no `contraste.py` (o número do dia no tom mais forte do mapa; 128 combinações);
+    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e as três telas na varredura.
+  - **Testes:** `resumos.test.mjs` (24 verificações, com as contas à mão, a virada do ano, fevereiro bissexto e a resposta das 23:30 no dia certo).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 106 verificações, com o relógio fixo em 19/12 e 5 sessões, 4 respostas e 1 leitura sintéticas:
+    - a linha do Progresso; a semana (1 h 55, 4 sessões, 2 dias de estudo de 7, 4 questões com 2 certas e 2 revisões com 1 certa), sem a seta da semana seguinte, com 3 barras e 7 metas, o tempo por disciplina e os 2 conteúdos com os links;
+    - a semana anterior, o dia de hoje (15 min, sem gráfico), o dia vazio com a frase sem culpa e o mês (2 h 15, 5 sessões e o mapa com 31 dias, 12 por vir e o hoje marcado);
+    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 20 arquivos de teste passam. A regressão passou nas 186 verificações; a da prática intercalada passou a esperar as questões, que entram depois do título (numa rodada, ela leu a lista ainda vazia). A varredura, nas 264 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R05, R10, D22, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A semana vai de segunda a domingo, como no resto do app, e a sessão conta no dia em que começou.
+  - Os gráficos ficam em `app/ui/graficos.js`, como a árvore em `app/ui/arvore.js`, para a vitrine mostrá-los sem import circular.
+  - Esta branch saiu da `feat/desempenho` (#106). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104, #105, #106 e #107. O colega segue com a 4.4 (#47).
+
 ### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
 - Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
   - **`app/features/desempenho/desempenho.js`**, só lógica pura:

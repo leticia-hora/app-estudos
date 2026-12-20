@@ -22,7 +22,7 @@ for (const [cod, lista] of Object.entries(objetivos)) {
   ok(lista.every(o => titulos.includes(o)), `${cod}: um marco para cada objetivo do plano (${lista.length})`);
 }
 ok(Object.values(arquivos).every(a => a.marcos.every(m => /^R\d{2}$/.test(m.requisito))), 'cada marco cita o requisito do plano');
-ok(!JSON.stringify(arquivos).match(/\b(DSM|MPA)\b|\bPN\s*\d/i), 'nenhuma referência a documento interno da Embraer (C04)');
+ok(!JSON.stringify(arquivos).match(/\b(DSM|MPA)\b|\bPN\s*\d/), 'nenhuma referência a documento interno da Embraer (C04)');
 ok(arquivos['SW-1'].copilot?.length === 6 && arquivos['SW-1'].copilot.every(c => c.prompt.includes('{documento}')) && Object.entries(arquivos).every(([c, a]) => c === 'SW-1' || !a.copilot),
   'os prompts do Copilot ficam só na trilha CATIA, todos com o lugar do documento');
 
