@@ -2,6 +2,35 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (4.5, tempo de foco ideal)
+- Feito: Bloco 4.5, a duração de sessão em que o foco e o acerto rendem mais (issue #48).
+  - **`app/features/desempenho/foco.js`**, só lógica pura:
+    - o rendimento de cada sessão vai de 0 a 1: a nota de foco do fim (1 a 5) e, com 3 respostas ou mais durante a sessão, a média dela com o acerto;
+    - as sessões com nota de foco ficam em seis faixas de duração, com o rendimento médio e o erro-padrão de cada uma;
+    - a partir de 15 sessões, a estimativa aponta a faixa de maior rendimento entre as que têm 3 sessões ou mais e a faixa provável: da menor à maior faixa que não dá para distinguir da melhor (a diferença cabe em 2,58 erros-padrão combinados, os 95% corrigidos para as 5 comparações);
+    - quando todas as faixas comparáveis empatam, nenhuma se destaca; com uma só comparável, a tela diz que não há com o que comparar.
+  - **O critério foi escolhido por simulação** (30 sementes, com 40 e com 80 sessões). Com 2 erros-padrão e só as faixas vizinhas, os dados sem pico davam uma faixa estreita e enganosa. Com 2,58:
+    - com o pico montado em 47 min, a faixa provável contém os 47 min em todas as rodadas e nunca diz que nenhuma se destaca;
+    - sem pico, todas empatam em 21 de 30 rodadas com 40 sessões e em 27 de 30 com 80.
+  - **Tela:**
+    - em Progresso, a linha "Seu tempo de foco ideal", com a estimativa numa frase;
+    - a página `#foco`, com a faixa que rende mais em número grande, a faixa provável, as seis faixas nos eixos do desempenho ("a melhor" escrito no nome da faixa; "poucas para comparar" nas que têm menos de 3 sessões) e o texto que lembra que é uma estimativa das próprias sessões, e não uma regra.
+  - **Também:** as classes do número grande com o rótulo ganharam nomes genéricos (`.numero-grande` e `.rotulo-numero`), porque as notas e o tempo de foco usam; os módulos na `CASCA` do `sw.js`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `foco.test.mjs` (20 verificações, com sessões simuladas por um gerador de semente fixa).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 64 verificações:
+    - sem sessões, faltam 15;
+    - com 40 sessões simuladas e o pico em 47 min, a estimativa "40 a 55 min" na linha do Progresso e no card, uma faixa marcada como a melhor e as faixas com as sessões, o foco e o acerto;
+    - com 80 sessões sem pico, "nenhuma duração se destaca", sem número grande;
+    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 22 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 272 combinações (com a tela nova), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R06, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. O mínimo de 15 sessões é o proposto na issue.
+- Decisões:
+  - A estimativa usa as faixas de duração, e não uma curva, para ser fácil de explicar e de conferir.
+  - O critério da faixa provável é 2,58 erros-padrão, escolhido por simulação.
+  - Esta branch saiu da `feat/estudo-nota` (#108). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #109. O colega segue com o ponto de controle do Bloco 4 (#49), na parte que não depende dos pacotes do semestre seguinte (#50 a #54, com a outra sessão do colega).
+
 ### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
 - Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
   - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
