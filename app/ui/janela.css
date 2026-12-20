@@ -1,0 +1,175 @@
+/* janela.css · A janela da Letícia (D46, docs/DESIGN.md §9): a cena de app/ui/janela.js, a página #janela com os sons para
+   estudar e o tocador pequeno, que fica sobre as abas enquanto um som toca. Só tokens (as --jan-* e as do app). */
+
+.janela { display: block; width: 100%; height: auto; }
+
+/* O período e o tempo escolhem as cores do lado de fora: a asa e as luzes seguem o período (dia, crepúsculo e noite) */
+.janela {
+  --j-asa: var(--jan-asa-dia); --j-asa-luz: var(--jan-asa-luz-dia); --j-asa-sombra: var(--jan-asa-sombra-dia); --j-asa-linha: var(--jan-asa-linha-dia);
+  --j-luzes: .5; --j-janelas: .35;
+}
+.janela[data-periodo="madrugada"], .janela[data-periodo="entardecer"] {
+  --j-asa: var(--jan-asa-crepusculo); --j-asa-luz: var(--jan-asa-luz-crepusculo); --j-asa-sombra: var(--jan-asa-sombra-crepusculo); --j-asa-linha: var(--jan-asa-linha-crepusculo);
+  --j-luzes: .85; --j-janelas: .75;
+}
+.janela[data-periodo="noite"] {
+  --j-asa: var(--jan-asa-noite); --j-asa-luz: var(--jan-asa-luz-noite); --j-asa-sombra: var(--jan-asa-sombra-noite); --j-asa-linha: var(--jan-asa-linha-noite);
+  --j-luzes: 1; --j-janelas: 1;
+}
+/* em voo: o céu e as nuvens de cada período */
+.janela[data-tempo="ceu"][data-periodo="madrugada"] { --j-ceu-1: var(--jan-ceu-madrugada-1); --j-ceu-2: var(--jan-ceu-madrugada-2); --j-ceu-3: var(--jan-ceu-madrugada-3); --j-nuvem: var(--jan-nuvem-madrugada); --j-nuvem-luz: var(--jan-nuvem-luz-madrugada); --j-nuvem-longe: var(--jan-nuvem-longe-madrugada); }
+.janela[data-tempo="ceu"][data-periodo="manha"] { --j-ceu-1: var(--jan-ceu-manha-1); --j-ceu-2: var(--jan-ceu-manha-2); --j-ceu-3: var(--jan-ceu-manha-3); --j-nuvem: var(--jan-nuvem-manha); --j-nuvem-luz: var(--jan-nuvem-luz-manha); --j-nuvem-longe: var(--jan-nuvem-longe-manha); }
+.janela[data-tempo="ceu"][data-periodo="tarde"] { --j-ceu-1: var(--jan-ceu-tarde-1); --j-ceu-2: var(--jan-ceu-tarde-2); --j-ceu-3: var(--jan-ceu-tarde-3); --j-nuvem: var(--jan-nuvem-tarde); --j-nuvem-luz: var(--jan-nuvem-luz-tarde); --j-nuvem-longe: var(--jan-nuvem-longe-tarde); }
+.janela[data-tempo="ceu"][data-periodo="entardecer"] { --j-ceu-1: var(--jan-ceu-entardecer-1); --j-ceu-2: var(--jan-ceu-entardecer-2); --j-ceu-3: var(--jan-ceu-entardecer-3); --j-nuvem: var(--jan-nuvem-entardecer); --j-nuvem-luz: var(--jan-nuvem-luz-entardecer); --j-nuvem-longe: var(--jan-nuvem-longe-entardecer); }
+.janela[data-tempo="ceu"][data-periodo="noite"] { --j-ceu-1: var(--jan-ceu-noite-1); --j-ceu-2: var(--jan-ceu-noite-2); --j-ceu-3: var(--jan-ceu-noite-3); --j-nuvem: var(--jan-nuvem-noite); --j-nuvem-luz: var(--jan-nuvem-luz-noite); --j-nuvem-longe: var(--jan-nuvem-longe-noite); }
+/* no pátio, chovendo: o céu fechado, a pista molhada e o terminal, de dia, no crepúsculo e à noite */
+.janela[data-tempo="chuva"] { --j-ceu-1: var(--jan-chuva-dia-1); --j-ceu-2: var(--jan-chuva-dia-2); --j-ceu-3: var(--jan-chuva-dia-3); --j-pista-1: var(--jan-pista-dia-1); --j-pista-2: var(--jan-pista-dia-2); --j-terminal: var(--jan-terminal-dia); }
+.janela[data-tempo="chuva"][data-periodo="madrugada"], .janela[data-tempo="chuva"][data-periodo="entardecer"] { --j-ceu-1: var(--jan-chuva-crepusculo-1); --j-ceu-2: var(--jan-chuva-crepusculo-2); --j-ceu-3: var(--jan-chuva-crepusculo-3); --j-pista-1: var(--jan-pista-crepusculo-1); --j-pista-2: var(--jan-pista-crepusculo-2); --j-terminal: var(--jan-terminal-crepusculo); }
+.janela[data-tempo="chuva"][data-periodo="noite"] { --j-ceu-1: var(--jan-chuva-noite-1); --j-ceu-2: var(--jan-chuva-noite-2); --j-ceu-3: var(--jan-chuva-noite-3); --j-pista-1: var(--jan-pista-noite-1); --j-pista-2: var(--jan-pista-noite-2); --j-terminal: var(--jan-terminal-noite); }
+
+/* A cabine */
+.jan-parede-1 { stop-color: var(--jan-parede-1); }
+.jan-parede-2 { stop-color: var(--jan-parede-2); }
+.jan-emenda { stroke: var(--jan-emenda); }
+.jan-moldura-sombra { fill: var(--jan-moldura-sombra); }
+.jan-moldura { fill: var(--jan-moldura); }
+.jan-moldura-2 { fill: var(--jan-moldura-2); }
+.jan-borda-vidro { stroke: var(--jan-borda-vidro); }
+.jan-cortina { fill: var(--jan-cortina); }
+.jan-cortina-borda { stroke: var(--jan-cortina-borda); }
+/* O lado de fora */
+.jan-ceu-1 { stop-color: var(--j-ceu-1); }
+.jan-ceu-2 { stop-color: var(--j-ceu-2); }
+.jan-ceu-3 { stop-color: var(--j-ceu-3); }
+.jan-pista-1 { stop-color: var(--j-pista-1); }
+.jan-pista-2 { stop-color: var(--j-pista-2); }
+.jan-nuvem { fill: var(--j-nuvem); }
+.jan-nuvem-luz { fill: var(--j-nuvem-luz); }
+.jan-nuvem-longe { fill: var(--j-nuvem-longe); }
+.jan-terminal, .jan-cauda { fill: var(--j-terminal); }
+.jan-luz-quente, .jan-torre-vidro { fill: var(--jan-luz-quente); opacity: var(--j-janelas); }
+.jan-asa { fill: var(--j-asa); }
+.jan-asa-luz { fill: var(--j-asa-luz); }
+.jan-asa-sombra { fill: var(--j-asa-sombra); }
+.jan-asa-linha { stroke: var(--j-asa-linha); stroke-linecap: round; }
+.jan-luz-vermelha { fill: var(--jan-luz-vermelha); }
+.jan-luz-branca { fill: var(--jan-luz-branca); }
+.jan-luz-azul { fill: var(--jan-luz-azul); }
+.jan-farol { fill: var(--jan-farol); }
+.jan-halo { opacity: var(--j-luzes); }
+.jan-hc-vermelha { stop-color: var(--jan-luz-vermelha); }
+.jan-hc-branca { stop-color: var(--jan-luz-branca); }
+.jan-hc-azul { stop-color: var(--jan-luz-azul); }
+.jan-hc-sol { stop-color: var(--jan-sol); }
+.jan-hc-lua { stop-color: var(--jan-lua); }
+.jan-sol { fill: var(--jan-sol); }
+.jan-lua { fill: var(--jan-lua); }
+.jan-lua-sombra { fill: var(--j-ceu-1); }
+.jan-estrela { fill: var(--jan-estrela); }
+.jan-gota { fill: var(--jan-gota); }
+.jan-gota-rastro { stroke: var(--jan-gota); opacity: .14; stroke-linecap: round; }
+.jan-chuva-fora path { stroke: var(--jan-chuva-fora); opacity: .45; stroke-linecap: round; }
+.jan-reflexo { stroke: var(--jan-luz-azul); opacity: .2; stroke-linecap: round; }
+.jan-reflexo-vidro { fill: var(--jan-luz-branca); opacity: .05; }
+.jan-aviao-longe { fill: var(--jan-aviao-longe); }
+.jan-rastro { stroke: var(--jan-rastro); opacity: .7; stroke-linecap: round; }
+.jan-longe, .jan-decola { opacity: 0; }  /* sem movimento, os aviões ao longe não aparecem */
+
+/* O movimento: as nuvens andam para trás, a chuva cai, o strobe pisca duas vezes, as luzes piscam, um avião passa ao
+   longe (em voo) ou decola (no pátio) e as gotas escorrem pelo vidro. É um ambiente, como o cantinho (§4 e §9) */
+@media (prefers-reduced-motion: no-preference) {
+  .jan-anda { animation: jan-anda 70s linear infinite; }
+  .jan-anda-devagar { animation: jan-anda 150s linear infinite; }
+  .jan-cai { animation: jan-cai 1.2s linear infinite; }
+  .jan-strobe { animation: jan-strobe 2.6s linear infinite; }
+  .jan-pisca { animation: jan-pisca 3.6s ease-in-out infinite; }
+  .jan-pisca-rapido { animation: jan-piscada 1.3s steps(1) infinite; }
+  .jan-pisca-lento { animation: jan-piscada 2.2s steps(1) infinite; }
+  .jan-farol-gira { animation: jan-farol 2.4s steps(1) infinite; }
+  .jan-escorre { animation: jan-escorre var(--dur) linear var(--atraso) infinite; }
+  .jan-longe { animation: jan-longe 52s linear infinite; }
+  .jan-decola { animation: jan-decola 44s linear infinite; }
+}
+@keyframes jan-anda { to { transform: translateX(-160px); } }
+@keyframes jan-cai { from { transform: translate(0, 0); } to { transform: translate(-44.8px, 160px); } }
+@keyframes jan-strobe { 0%, 13%, 100% { opacity: 0; } 2%, 4% { opacity: 1; } 6% { opacity: 0; } 8%, 10% { opacity: 1; } }
+@keyframes jan-pisca { 50% { opacity: .35; } }
+@keyframes jan-piscada { 50% { opacity: 0; } }
+@keyframes jan-farol { 50% { fill: var(--jan-luz-branca); } }
+@keyframes jan-escorre { from { transform: translate(0, -24px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { transform: translate(-5px, 150px); opacity: 0; } }
+@keyframes jan-longe { 0% { transform: translate(236px, 99px); opacity: 0; } 2% { opacity: 1; } 34% { opacity: 1; } 36% { transform: translate(90px, 93px); opacity: 0; } 100% { transform: translate(90px, 93px); opacity: 0; } }
+@keyframes jan-decola { 0% { transform: translate(226px, 121px); opacity: 0; } 2% { opacity: 1; } 18% { transform: translate(176px, 118px); } 30% { opacity: 1; } 32% { transform: translate(112px, 92px); opacity: 0; } 100% { transform: translate(112px, 92px); opacity: 0; } }
+
+/* O card da tela Hoje: a cena e, embaixo, a legenda que leva aos sons */
+.janela-cartao {
+  display: block; overflow: hidden; border-radius: var(--raio-xl); background: var(--cor-superficie); box-shadow: var(--sombra-card);
+  color: var(--cor-primaria); text-decoration: none;
+}
+.janela-legenda {
+  display: flex; align-items: center; gap: var(--esp-2); min-height: var(--alvo-min); padding: var(--esp-2) var(--esp-4);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio);
+}
+.janela-legenda > span { flex: 1; }
+.janela-legenda svg, .som-mini-nome svg { width: var(--esp-5); height: var(--esp-5); flex: none; }
+
+/* A página: a janela de perto, a chave da chuva e a caixa dos sons, no estilo das caixas dos Raio-X (a faixa azul com o
+   título em cima e o corpo claro embaixo) */
+.janela-vista { width: 100%; max-width: 380px; margin: 0 auto; overflow: hidden; border-radius: var(--raio-xl); box-shadow: var(--sombra-card); }
+.janela-chave { display: flex; align-items: center; gap: var(--esp-3); min-height: var(--alvo-min); padding: var(--esp-2) 0; cursor: pointer; }
+.janela-chave input {
+  flex: none; appearance: none; -webkit-appearance: none; width: 52px; height: 32px; margin: 0; border-radius: var(--raio-pilula);
+  background: radial-gradient(circle at 16px 50%, var(--cor-superficie) 11px, transparent 12px), var(--cor-texto-2);
+  transition: background-color var(--mov-padrao) var(--curva); cursor: pointer;
+}
+.janela-chave input:checked { background: radial-gradient(circle at 36px 50%, var(--cor-primaria-texto) 11px, transparent 12px), var(--cor-primaria); }
+.janela-chave-texto { display: grid; }
+.janela-chave-titulo { font-weight: var(--peso-medio); }
+.janela-chave-sub { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+
+.janela-caixa { overflow: hidden; border-radius: var(--raio-lg); background: var(--cor-superficie); box-shadow: var(--sombra-card); }
+.janela-caixa-titulo { margin: 0; padding: var(--esp-3) var(--esp-4); background: var(--cor-primaria); color: var(--cor-primaria-texto); font-size: var(--titulo-sm); }
+.janela-caixa-corpo { display: grid; gap: var(--esp-4); padding: var(--esp-4); }
+.janela-caixa-corpo .botao svg { width: var(--esp-5); height: var(--esp-5); }
+.janela-misturas, .janela-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-2); }
+.janela-mistura {
+  min-height: var(--alvo-min); padding: var(--esp-2); border: 1.5px solid var(--cor-linha); border-radius: var(--raio-sm);
+  background: var(--cor-superficie); color: var(--cor-texto); font: inherit; font-weight: var(--peso-medio); cursor: pointer;
+}
+.janela-mistura[aria-pressed="true"] { border-color: var(--cor-primaria); background: var(--cor-primaria-suave); color: var(--cor-primaria); }
+.janela-faixa { display: grid; gap: 2px; }
+.janela-faixa-nome { display: flex; justify-content: space-between; gap: var(--esp-2); font-weight: var(--peso-medio); }
+.janela-faixa-valor { color: var(--cor-texto-2); font-size: var(--texto-sm); font-weight: var(--peso-normal); }
+.janela-faixa-sub { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.janela-faixa input { width: 100%; min-height: var(--alvo-min); margin: 0; accent-color: var(--cor-primaria); cursor: pointer; }
+.janela-canais { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.janela-canais > li { padding: var(--esp-3) var(--esp-3) var(--esp-1); border-radius: var(--raio-md); background: var(--cor-superficie-2); transition: background-color var(--mov-padrao) var(--curva); }
+.janela-canais > li.janela-canal-ligado { background: var(--cor-primaria-suave); }
+.janela-binaural { margin: var(--esp-1) 0 var(--esp-2); padding: 0; border: 0; }
+.janela-binaural legend { margin-bottom: var(--esp-2); padding: 0; color: var(--cor-texto-2); font-size: var(--texto-sm); }
+.janela-opcao {
+  position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--alvo-min); padding: 0 var(--esp-2);
+  border: 1.5px solid var(--cor-linha); border-radius: var(--raio-pilula); background: var(--cor-superficie); font-size: var(--texto-sm); cursor: pointer;
+}
+.janela-opcao input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.janela-opcao:has(input:checked) { border-color: var(--cor-primaria); background: var(--cor-primaria); color: var(--cor-primaria-texto); font-weight: var(--peso-medio); }
+.janela-opcao:has(input:focus-visible) { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+
+/* O tocador pequeno, sobre as abas, à direita da coluna de leitura */
+.som-mini {
+  position: sticky; bottom: calc(var(--altura-abas, 72px) + var(--esp-2)); z-index: 2;
+  display: flex; justify-content: flex-end; width: 100%; max-width: var(--largura-leitura); margin: 0 auto; padding: 0 var(--esp-6) var(--esp-2);
+  pointer-events: none;
+}
+.som-mini[hidden] { display: none; }
+.som-mini-pilula {
+  display: flex; align-items: center; gap: var(--esp-1); padding: 0 0 0 var(--esp-4); border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-pilula); background: var(--cor-superficie); box-shadow: var(--sombra-card); pointer-events: auto;
+}
+.som-mini-nome { display: flex; align-items: center; gap: var(--esp-2); min-height: var(--alvo-min); color: var(--cor-primaria); font-size: var(--texto-sm); font-weight: var(--peso-medio); text-decoration: none; }
+[data-mundo] .som-mini { display: none; }
+
+/* Na vitrine (#componentes): as dez cenas e o tocador pequeno fora do lugar */
+.janelas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+.janelas li { display: grid; gap: var(--esp-1); color: var(--cor-texto-2); font-size: var(--texto-xs); }
+.janelas .janela { border-radius: var(--raio-md); }
+.som-mini-exemplo { width: fit-content; }
