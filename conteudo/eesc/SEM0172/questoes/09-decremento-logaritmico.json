@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q30",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "decremento.svg",
+      "descricao": "Vibração livre amortecida com os picos x1, x2 e x3 cada vez menores, separados pelo período amortecido"
+    },
+    "enunciado": "Numa vibração livre com amortecimento viscoso, o que se pode dizer da razão entre dois picos consecutivos, $x_1/x_2$, $x_2/x_3$, $x_3/x_4$…?",
+    "alternativas": [
+      "Diminui a cada ciclo, porque a amplitude diminui.",
+      "É sempre a mesma, e só depende do fator de amortecimento.",
+      "Depende da amplitude inicial.",
+      "É igual a $\\zeta$."
+    ],
+    "resposta": 1,
+    "resolucao": "A amplitude cai pelo fator $e^{-\\zeta\\omega_n t}$, e dois picos vizinhos estão separados por $\\tau_d$. A razão é $e^{\\zeta\\omega_n\\tau_d}$, a mesma em qualquer ciclo. O logaritmo dela é o decremento, $\\delta = 2\\pi\\zeta/\\sqrt{1 - \\zeta^2}$, que só depende de $\\zeta$."
+  },
+  {
+    "id": "q31",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "decremento.svg",
+      "descricao": "Vibração livre amortecida com picos cada vez menores sob uma envoltória exponencial"
+    },
+    "enunciado": "Numa vibração livre, a amplitude cai de $12\\ \\text{mm}$ para $3\\ \\text{mm}$ em 5 ciclos completos. Qual é o fator de amortecimento? Dê a resposta em %.",
+    "resposta": { "valor": 4.408, "unidade": "%", "tolerancia": 0.02 },
+    "resolucao": "Em 5 ciclos, $\\delta = \\dfrac{1}{5}\\ln\\dfrac{12}{3} = \\dfrac{\\ln 4}{5} = 0{,}2773$. Então $\\zeta = \\dfrac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}} = \\dfrac{0{,}2773}{6{,}289} \\approx 0{,}0441$, ou 4,4%. A aproximação $\\delta/2\\pi$ dá quase o mesmo."
+  },
+  {
+    "id": "q32",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "massa-mola-amortecedor.svg",
+      "descricao": "Bloco de massa m preso a uma parede por uma mola k e um amortecedor c"
+    },
+    "enunciado": "Um sistema tem $m = 0{,}5\\ \\text{kg}$, $k = 800\\ \\text{N/m}$ e $c = 2\\ \\text{N}\\cdot\\text{s/m}$. Ele é solto com um deslocamento inicial de $20\\ \\text{mm}$. Quanto tempo leva para as oscilações ficarem abaixo de $2\\ \\text{mm}$? Dê a resposta em s.",
+    "resposta": { "valor": 1.151, "unidade": "s", "tolerancia": 0.02 },
+    "resolucao": "A envoltória da resposta é $x_0 e^{-\\zeta\\omega_n t}$, com $\\zeta\\omega_n = \\dfrac{c}{2m} = \\dfrac{2}{2 \\cdot 0{,}5} = 2\\ \\text{s}^{-1}$. A amplitude cai a um décimo quando $e^{-2t} = 0{,}1$: $t = \\dfrac{\\ln 10}{2} \\approx 1{,}15\\ \\text{s}$. ($\\zeta = 2/40 = 0{,}05$, então o sistema oscila.)"
+  },
+  {
+    "id": "q33",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "ensaio-coluna.svg",
+      "descricao": "Reservatório no alto de uma coluna engastada; um cabo puxa o reservatório de lado com a força P, que desloca o topo de u"
+    },
+    "enunciado": "Para identificar um reservatório no alto de uma coluna, um cabo puxa o topo de lado com $P = 500\\ \\text{N}$, e o topo se desloca $4\\ \\text{mm}$. Depois o cabo é cortado, e a vibração livre é registrada: ao fim de 3 ciclos completos, o tempo é de $1{,}5\\ \\text{s}$, e o deslocamento do topo, $1{,}5\\ \\text{mm}$. Modelando o conjunto com 1 grau de liberdade, qual é a massa efetiva? Dê a resposta em kg.",
+    "resposta": { "valor": 789.5, "unidade": "kg", "tolerancia": 0.02 },
+    "resolucao": "Rigidez, pelo ensaio estático: $k = P/u = 500/0{,}004 = 125\\,000\\ \\text{N/m}$. Amortecimento, pelos 3 ciclos: $\\delta = \\dfrac{1}{3}\\ln\\dfrac{4}{1{,}5} = 0{,}3269$ e $\\zeta = \\dfrac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}} = 0{,}0520$. Período: $\\tau_d = 1{,}5/3 = 0{,}5\\ \\text{s}$, $\\omega_d = 12{,}57\\ \\text{rad/s}$ e $\\omega_n = \\omega_d/\\sqrt{1 - \\zeta^2} = 12{,}58\\ \\text{rad/s}$. Massa: $m = k/\\omega_n^2 \\approx 789\\ \\text{kg}$. O deslocamento inicial de $4\\ \\text{mm}$ é o primeiro pico."
+  }
+]

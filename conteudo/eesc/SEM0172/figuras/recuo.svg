@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" role="img" aria-labelledby="t">
+ <title id="t">Lançador sobre um carrinho que recua na horizontal contra uma mola k e um amortecedor c; o projétil sai com velocidade v a um ângulo alfa da horizontal</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="40" x2="20" y2="160"/>
+  <line x1="20" y1="160" x2="320" y2="160"/>
+  <polyline points="20,96 34,96 38,88 46,104 54,88 62,104 66,96 90,96"/>
+  <polyline points="20,134 46,134"/><polyline points="46,122 46,146"/>
+  <polyline points="40,124 66,124 66,144 40,144"/><polyline points="66,134 90,134"/>
+  <line x1="236" y1="64" x2="300" y2="30"/><polyline points="290,30 300,30 295,39"/>
+  <line x1="236" y1="64" x2="300" y2="64" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M276,64 A40,40 0 0,0 272,46" stroke-width="1.2"/>
+  <line x1="120" y1="40" x2="80" y2="40" stroke-width="1.5"/><polyline points="86,35 80,40 86,45" stroke-width="1.5"/>
+ </g>
+ <rect x="90" y="84" width="140" height="60" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <line x1="160" y1="96" x2="236" y2="64" stroke="var(--area-eesc)" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="112" cy="150" r="9" fill="currentColor"/><circle cx="208" cy="150" r="9" fill="currentColor"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="40" y="80">k</text>
+  <text x="48" y="118">c</text>
+  <text x="300" y="24">v</text>
+  <text x="282" y="58">α</text>
+  <text x="124" y="124">M</text>
+  <text x="124" y="44">recuo</text>
+ </g>
+</svg>

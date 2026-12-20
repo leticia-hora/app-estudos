@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-labelledby="t">
+ <title id="t">Dois pêndulos iguais, de massa m e comprimento l, pendurados lado a lado e ligados por uma mola k presa a uma distância a dos pinos; os ângulos theta1 e theta2 são medidos a partir da vertical</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="50" y1="20" x2="250" y2="20"/>
+  <line x1="100" y1="20" x2="136.3" y2="165.5"/>
+  <line x1="200" y1="20" x2="215.7" y2="169.2"/>
+  <line x1="100" y1="20" x2="100" y2="186" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="200" y1="20" x2="200" y2="186" stroke-width="1" stroke-dasharray="4 4"/>
+  <polyline points="114.5,78.2 123.5,78.4 127.1,85.4 134.7,71.5 141.8,85.7 149.4,71.8 156.6,85.9 164.2,72 171.3,86.1 178.9,72.2 186.1,86.4 193.7,72.5 197.3,79.5 206.3,79.7"/>
+  <path d="M100,46 A26,26 0 0,0 106.3,45.2" stroke-width="1.5"/>
+  <path d="M200,46 A26,26 0 0,0 202.7,45.9" stroke-width="1.5"/>
+  <line x1="86" y1="20" x2="86" y2="78.2" stroke-width="1"/>
+  <line x1="81" y1="78.2" x2="91" y2="78.2" stroke-width="1"/>
+ </g>
+ <circle cx="100" cy="20" r="3.5" fill="currentColor"/>
+ <circle cx="200" cy="20" r="3.5" fill="currentColor"/>
+ <circle cx="136.3" cy="165.5" r="10" fill="var(--area-eesc)"/>
+ <circle cx="215.7" cy="169.2" r="10" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="150" y="70">k</text>
+  <text x="72" y="56">a</text>
+  <text x="106" y="120">l</text>
+  <text x="102" y="60">θ₁</text>
+  <text x="203" y="60">θ₂</text>
+  <text x="150.3" y="170.5">m</text>
+  <text x="229.7" y="174.2">m</text>
+ </g>
+</svg>

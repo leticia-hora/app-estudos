@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q73",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "carrinho-pendulo.svg",
+      "descricao": "Carrinho de massa M preso a uma parede pela mola k, com o deslocamento x, levando um pêndulo de massa m e comprimento l, com o ângulo theta"
+    },
+    "enunciado": "No carrinho com pêndulo da figura, as equações linearizadas são acopladas. Onde está o acoplamento?",
+    "alternativas": [
+      "Na matriz de massa, pelo termo $ml$",
+      "Na matriz de rigidez, pelo termo $mgl$",
+      "Nas duas matrizes",
+      "Não há acoplamento: são duas equações independentes"
+    ],
+    "resposta": 0,
+    "resolucao": "A energia cinética tem o termo cruzado $ml\\cos\\theta\\,\\dot x\\dot\\theta$, que linearizado vira $ml\\,\\dot x\\dot\\theta$: ele dá $m_{12} = ml$. A energia potencial, $\\tfrac12 kx^2 + mgl(1 - \\cos\\theta)$, não mistura $x$ e $\\theta$, e a matriz de rigidez é diagonal. O acoplamento é inercial: acelerar o carrinho faz o pêndulo balançar."
+  },
+  {
+    "id": "q74",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "A energia potencial de um sistema de 2 graus de liberdade, para pequenos deslocamentos, é $V = 200x_1^2 - 150x_1x_2 + 75x_2^2$, com $V$ em joules e $x$ em metros. Quanto vale o termo $k_{11}$ da matriz de rigidez?",
+    "resposta": {
+      "valor": 400,
+      "unidade": "N/m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As matrizes são as derivadas segundas da energia: $k_{11} = \\partial^2 V/\\partial x_1^2 = 400\\ \\text{N/m}$, $k_{12} = \\partial^2 V/\\partial x_1\\partial x_2 = -150\\ \\text{N/m}$ e $k_{22} = 150\\ \\text{N/m}$. A armadilha é ler o coeficiente de $x_1^2$ direto: como $V = \\tfrac12\\{x\\}^T[k]\\{x\\}$, o termo da diagonal é o dobro dele. Já o coeficiente do termo cruzado é o próprio $k_{12}$, porque ele aparece duas vezes na conta."
+  },
+  {
+    "id": "q75",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "carrinho-pendulo.svg",
+      "descricao": "Carrinho de massa M preso a uma parede pela mola k, com o deslocamento x, levando um pêndulo de massa m e comprimento l, com o ângulo theta"
+    },
+    "enunciado": "Sem linearizar, qual é a equação do pêndulo (a coordenada $\\theta$) no carrinho da figura?",
+    "alternativas": [
+      "$ml^2\\ddot\\theta + ml\\cos\\theta\\,\\ddot x + mgl\\operatorname{sen}\\theta = 0$",
+      "$ml^2\\ddot\\theta + ml\\,\\ddot x + mgl\\,\\theta = 0$",
+      "$ml^2\\ddot\\theta + ml\\cos\\theta\\,\\ddot x - 2ml\\operatorname{sen}\\theta\\,\\dot x\\dot\\theta + mgl\\operatorname{sen}\\theta = 0$",
+      "$ml^2\\ddot\\theta - ml\\operatorname{sen}\\theta\\,\\ddot x + mgl\\cos\\theta = 0$"
+    ],
+    "resposta": 0,
+    "resolucao": "Com $T = \\tfrac12(M + m)\\dot x^2 + ml\\cos\\theta\\,\\dot x\\dot\\theta + \\tfrac12 ml^2\\dot\\theta^2$ e $V = \\tfrac12 kx^2 + mgl(1 - \\cos\\theta)$: a derivada no tempo de $\\partial T/\\partial\\dot\\theta$ é $ml\\cos\\theta\\,\\ddot x - ml\\operatorname{sen}\\theta\\,\\dot x\\dot\\theta + ml^2\\ddot\\theta$, $\\partial T/\\partial\\theta = -ml\\operatorname{sen}\\theta\\,\\dot x\\dot\\theta$ e $\\partial V/\\partial\\theta = mgl\\operatorname{sen}\\theta$. Os dois termos com $\\dot x\\dot\\theta$ se cancelam, e sobra $ml^2\\ddot\\theta + ml\\cos\\theta\\,\\ddot x + mgl\\operatorname{sen}\\theta = 0$. A segunda alternativa é a versão linearizada, que só vale para ângulos pequenos."
+  }
+]

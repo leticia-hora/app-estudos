@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-labelledby="t">
+ <title id="t">Cilindro de massa m e raio R que rola sem escorregar, preso pelo eixo a uma mola k; o eixo se desloca x</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="40" x2="20" y2="150"/>
+  <line x1="20" y1="150" x2="300" y2="150"/>
+  <polyline points="20,100 40,100 46,90 58,110 70,90 82,110 94,90 106,110 112,100 170,100"/>
+  <line x1="170" y1="100" x2="210" y2="70" stroke-width="1"/>
+  <line x1="196" y1="34" x2="240" y2="34" stroke-width="1.5"/><polyline points="234,29 240,34 234,39" stroke-width="1.5"/>
+  <path d="M146,58 A44,44 0 0,1 194,58" stroke-width="1.5"/><polyline points="187,52 194,58 186,62" stroke-width="1.5"/>
+ </g>
+ <circle cx="170" cy="100" r="50" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="170" cy="100" r="5" fill="var(--area-eesc)"/>
+ <line x1="170" y1="100" x2="210" y2="70" stroke="currentColor" stroke-width="1"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="70" y="82">k</text>
+  <text x="194" y="94">R</text>
+  <text x="160" y="134">m</text>
+  <text x="246" y="38">x</text>
+ </g>
+</svg>

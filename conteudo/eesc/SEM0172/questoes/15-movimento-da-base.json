@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q52",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um sismômetro mede o deslocamento do solo pelo movimento relativo entre a sua massa interna e a caixa presa ao chão. Como deve ser a frequência natural do instrumento em relação às frequências que ele mede?",
+    "alternativas": [
+      "Bem mais alta, para responder rápido.",
+      "Igual, para aproveitar a ressonância.",
+      "Bem mais baixa, para a massa ficar quase parada no espaço.",
+      "Tanto faz, desde que o amortecimento seja crítico."
+    ],
+    "resposta": 2,
+    "resolucao": "Com $Z/Y = r^2/\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}$, para $r \\gg 1$ o movimento relativo $Z$ fica igual ao da base, $Y$: a massa quase não se move, e a caixa se move com o solo. Por isso o sismômetro tem frequência natural baixa. O acelerômetro é o contrário: frequência natural alta."
+  },
+  {
+    "id": "q53",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "carro-pista.svg",
+      "descricao": "Carro modelado como massa m sobre mola e amortecedor presos a uma roda que segue uma pista senoidal de comprimento de onda lambda e amplitude Y"
+    },
+    "enunciado": "Um carro de $1000\\ \\text{kg}$ tem suspensão com $k = 250\\ \\text{kN/m}$ e $\\zeta = 0{,}3$. Ele anda a $54\\ \\text{km/h}$ numa pista ondulada com comprimento de onda de $6\\ \\text{m}$ e amplitude de $25\\ \\text{mm}$. Qual é a amplitude da vibração vertical do carro? Dê a resposta em mm.",
+    "resposta": { "valor": 48.82, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "$\\omega = 2\\pi v/\\lambda = 2\\pi \\cdot 15/6 = 15{,}71\\ \\text{rad/s}$ e $\\omega_n = \\sqrt{250\\,000/1000} = 15{,}81\\ \\text{rad/s}$: $r = 0{,}9935$, quase na ressonância. $X = Y\\,\\dfrac{\\sqrt{1 + (2\\zeta r)^2}}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}} = 25 \\cdot \\dfrac{1{,}164}{0{,}596} \\approx 48{,}8\\ \\text{mm}$, quase o dobro da ondulação da pista."
+  },
+  {
+    "id": "q54",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "base.svg",
+      "descricao": "Massa sobre mola e amortecedor presos a uma base que se move com y igual a Y sen omega t"
+    },
+    "enunciado": "Um instrumento sísmico tem frequência natural de $2\\ \\text{Hz}$ e fator de amortecimento de $0{,}6$. Preso numa estrutura que vibra a $8\\ \\text{Hz}$, ele marca um movimento relativo de $1{,}2\\ \\text{mm}$ de amplitude. Qual é a amplitude da vibração da estrutura? Dê a resposta em mm.",
+    "resposta": { "valor": 1.181, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "O instrumento mede $Z$, o movimento relativo. Com $r = 8/2 = 4$: $\\dfrac{Z}{Y} = \\dfrac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}} = \\dfrac{16}{\\sqrt{225 + 23{,}04}} = 1{,}016$. Então $Y = 1{,}2/1{,}016 \\approx 1{,}18\\ \\text{mm}$: com $r = 4$, o instrumento já lê quase o deslocamento da estrutura."
+  },
+  {
+    "id": "q55",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "elastico-base.svg",
+      "descricao": "Massa m pendurada por um cordão elástico num suporte que oscila na vertical com amplitude Y"
+    },
+    "enunciado": "Uma massa de $50\\ \\text{g}$ está pendurada por um cordão elástico de rigidez $20\\ \\text{N/m}$ num suporte que oscila na vertical com amplitude de $30\\ \\text{mm}$. O cordão só puxa: se afrouxar, ele não empurra a massa. Desprezando o amortecimento, qual é a maior frequência de oscilação do suporte para o cordão não afrouxar em regime permanente? Dê a resposta em rad/s.",
+    "resposta": { "valor": 13.41, "unidade": "rad/s", "tolerancia": 0.02 },
+    "resolucao": "Em repouso, o cordão já está esticado de $\\delta_{\\text{est}} = mg/k = 0{,}05 \\cdot 9{,}81/20 = 24{,}5\\ \\text{mm}$. Ele afrouxa quando o movimento relativo entre a massa e o suporte passa disso: $Z \\le \\delta_{\\text{est}}$. Sem amortecimento e abaixo da ressonância, $Z = Y r^2/(1 - r^2)$. Então $r^2 \\le \\dfrac{\\delta_{\\text{est}}}{Y + \\delta_{\\text{est}}} = \\dfrac{24{,}5}{54{,}5} = 0{,}4498$, e $r \\le 0{,}6707$. Com $\\omega_n = \\sqrt{20/0{,}05} = 20\\ \\text{rad/s}$, a frequência máxima é $\\approx 13{,}4\\ \\text{rad/s}$. Acima da ressonância, $Z$ seria maior que $Y = 30\\ \\text{mm}$, e o cordão afrouxaria sempre."
+  }
+]

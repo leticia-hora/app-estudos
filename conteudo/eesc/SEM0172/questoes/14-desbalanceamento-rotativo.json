@@ -1,0 +1,40 @@
+[
+  {
+    "id": "q49",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Uma máquina de massa total $M$ tem um rotor com desbalanceamento $me$. Ela trabalha numa rotação muito acima da frequência natural do apoio. A que valor tende a amplitude da vibração?",
+    "alternativas": [
+      "A zero, como na força harmônica de amplitude constante.",
+      "A $me/M$.",
+      "A $me/(2\\zeta M)$.",
+      "Cresce sem limite, porque a força cresce com $\\omega^2$."
+    ],
+    "resposta": 1,
+    "resolucao": "A força cresce com $\\omega^2$, e o fator $r^2/\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}$ tende a 1 para $r$ grande. Então $MX/(me) \\to 1$ e $X \\to me/M$. A máquina e a massa desbalanceada giram em torno do centro de massa comum, que fica parado. $me/(2\\zeta M)$ é o valor na ressonância."
+  },
+  {
+    "id": "q50",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "desbalanceamento.svg",
+      "descricao": "Máquina de massa total M sobre mola e amortecedor, guiada na vertical, com uma massa desbalanceada m girando a uma distância e do eixo"
+    },
+    "enunciado": "Uma máquina de $80\\ \\text{kg}$ tem um desbalanceamento de $0{,}02\\ \\text{kg}\\cdot\\text{m}$ e está sobre um apoio com fator de amortecimento de $0{,}05$. Que amplitude ela atinge quando a rotação passa pela frequência natural do apoio? Dê a resposta em mm.",
+    "resposta": { "valor": 2.5, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Em $r = 1$, $\\dfrac{MX}{me} = \\dfrac{1}{2\\zeta} = 10$. Então $X = 10 \\cdot \\dfrac{0{,}02}{80} = 10 \\cdot 0{,}25\\ \\text{mm} = 2{,}5\\ \\text{mm}$."
+  },
+  {
+    "id": "q51",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "motor-viga.svg",
+      "descricao": "Motor com rotor desbalanceado montado no meio de uma viga biapoiada de comprimento L"
+    },
+    "enunciado": "Um motor de $40\\ \\text{kg}$ está no meio de uma viga biapoiada de $2\\ \\text{m}$, com $EI = 1{,}2 \\cdot 10^5\\ \\text{N}\\cdot\\text{m}^2$ e massa desprezível. O rotor tem um desbalanceamento de $0{,}02\\ \\text{kg}\\cdot\\text{m}$ e gira a $1200\\ \\text{rpm}$; o fator de amortecimento é $0{,}05$. Qual é a amplitude da vibração do motor? Dê a resposta em mm.",
+    "resposta": { "valor": 2.842, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "A viga biapoiada com a carga no meio é a mola: $k = \\dfrac{48EI}{L^3} = \\dfrac{48 \\cdot 1{,}2 \\cdot 10^5}{8} = 720\\,000\\ \\text{N/m}$. Então $\\omega_n = \\sqrt{720\\,000/40} = 134{,}2\\ \\text{rad/s}$, $\\omega = 125{,}7\\ \\text{rad/s}$ e $r = 0{,}937$. $X = \\dfrac{me}{M}\\,\\dfrac{r^2}{\\sqrt{(1 - r^2)^2 + (2\\zeta r)^2}} = 0{,}5\\ \\text{mm} \\cdot \\dfrac{0{,}8773}{0{,}1544} \\approx 2{,}84\\ \\text{mm}$. Perto da ressonância, a amplitude é quase 6 vezes $me/M$."
+  }
+]

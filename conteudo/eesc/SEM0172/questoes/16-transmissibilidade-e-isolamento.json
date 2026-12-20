@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q56",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "curva-transmissibilidade.svg",
+      "descricao": "Transmissibilidade em função da razão de frequências para três amortecimentos, com a região de isolamento acima de r igual a raiz de 2"
+    },
+    "enunciado": "Para que um apoio de molas reduza a força que uma máquina transmite ao piso, como deve ser a razão entre a frequência de trabalho da máquina e a frequência natural do apoio?",
+    "alternativas": [
+      "Menor que 1, com o apoio bem rígido.",
+      "Igual a 1.",
+      "Maior que $\\sqrt2$, com o apoio macio.",
+      "Qualquer uma, desde que haja bastante amortecimento."
+    ],
+    "resposta": 2,
+    "resolucao": "A transmissibilidade só fica menor que 1 para $r > \\sqrt2$: o apoio precisa ser macio, com frequência natural bem abaixo da frequência de trabalho. Abaixo de $\\sqrt2$, o apoio amplifica a força. E, acima de $\\sqrt2$, mais amortecimento transmite mais força, e não menos."
+  },
+  {
+    "id": "q57",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "isolamento.svg",
+      "descricao": "Máquina sobre um bloco de inércia apoiado em molas e amortecedores sobre a fundação, com a força aplicada e a força transmitida"
+    },
+    "enunciado": "Uma máquina trabalha numa frequência 3 vezes maior que a frequência natural do seu apoio, que tem fator de amortecimento de $0{,}1$. Que porcentagem da força da máquina chega à fundação? Dê a resposta em %.",
+    "resposta": { "valor": 14.54, "unidade": "%", "tolerancia": 0.02 },
+    "resolucao": "Com $r = 3$ e $\\zeta = 0{,}1$: $T_f = \\dfrac{\\sqrt{1 + (2 \\cdot 0{,}1 \\cdot 3)^2}}{\\sqrt{(1 - 9)^2 + 0{,}6^2}} = \\dfrac{\\sqrt{1{,}36}}{\\sqrt{64{,}36}} = \\dfrac{1{,}166}{8{,}022} \\approx 0{,}145$, ou 14,5%. Sem amortecimento, seriam $1/(9 - 1) = 12{,}5\\%$."
+  },
+  {
+    "id": "q58",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "isolamento.svg",
+      "descricao": "Máquina sobre um apoio de molas sobre a fundação"
+    },
+    "enunciado": "Uma máquina gira a $1200\\ \\text{rpm}$ e vai sobre um apoio de molas sem amortecimento que deve isolar 80% da força. Qual deve ser a deflexão estática das molas sob o peso da máquina? Dê a resposta em mm.",
+    "resposta": { "valor": 3.727, "unidade": "mm", "tolerancia": 0.02 },
+    "resolucao": "Isolar 80% é $T_f = 0{,}2 = \\dfrac{1}{r^2 - 1}$, então $r^2 = 6$. Com $\\omega = 125{,}7\\ \\text{rad/s}$: $\\omega_n^2 = \\omega^2/6 = 2632\\ \\text{rad}^2/\\text{s}^2$. A deflexão estática é $\\delta_{\\text{est}} = g/\\omega_n^2 = 9{,}81/2632 \\approx 3{,}73\\ \\text{mm}$. Não foi preciso saber a massa: a deflexão estática fixa a frequência natural."
+  },
+  {
+    "id": "q59",
+    "nivel": "N4",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "isolamento.svg",
+      "descricao": "Máquina sobre um apoio de molas e amortecedores sobre a fundação"
+    },
+    "enunciado": "Um compressor de $300\\ \\text{kg}$ trabalha a $1500\\ \\text{rpm}$, sobre um apoio com fator de amortecimento de $0{,}12$, qualquer que seja a rigidez. Qual é a maior rigidez do apoio que deixa passar para a fundação no máximo 15% da força do compressor? Dê a resposta em kN/m.",
+    "resposta": { "valor": 803.2, "unidade": "kN/m", "tolerancia": 0.02 },
+    "resolucao": "O isolamento pede $r > \\sqrt2$. Com $T_f = 0{,}15$: $1 + (2\\zeta r)^2 = 0{,}15^2\\left[(1 - r^2)^2 + (2\\zeta r)^2\\right]$, com $(2\\zeta)^2 = 0{,}0576$. Em $u = r^2$: $0{,}0225\\,u^2 - 0{,}1013\\,u - 0{,}9775 = 0$, e $u = 9{,}216$, $r = 3{,}036$. Com $\\omega = 157{,}1\\ \\text{rad/s}$: $\\omega_n = \\omega/r = 51{,}74\\ \\text{rad/s}$, e $k = m\\omega_n^2 \\approx 803\\ \\text{kN/m}$. Uma rigidez menor isola mais."
+  },
+  {
+    "id": "q60",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "isolamento.svg",
+      "descricao": "Máquina sobre um bloco de inércia apoiado em molas k e amortecedores c sobre a fundação"
+    },
+    "enunciado": "Uma máquina e o seu bloco de inércia somam $800\\ \\text{kg}$ e trabalham a $15\\ \\text{Hz}$. O apoio deve cumprir três condições ao mesmo tempo: transmitir à fundação no máximo 10% da força na operação; deixar o bloco afundar no máximo $50\\ \\text{mm}$ sob o peso; e, ao passar pela ressonância, transmitir no máximo 5 vezes a força. Ache o menor fator de amortecimento, a menor rigidez e, com esse amortecimento, a maior rigidez que cumprem as condições.",
+    "criterios": [
+      "Na ressonância, $T_f = \\sqrt{1 + 4\\zeta^2}/(2\\zeta) \\le 5$, o que dá $\\zeta \\ge 1/\\sqrt{96} \\approx 0{,}102$",
+      "Deflexão estática: $mg/k \\le 0{,}05\\ \\text{m}$, então $k \\ge 157\\ \\text{kN/m}$",
+      "Isolamento com o $\\zeta$ mínimo: $T_f(r) = 0{,}1$ dá $r \\approx 3{,}67$",
+      "Maior rigidez: $k = m\\omega^2/r^2 \\approx 527\\ \\text{kN/m}$",
+      "Faixa: $157 \\le k \\le 527\\ \\text{kN/m}$ com $\\zeta \\approx 0{,}102$; mais amortecimento estreita a faixa"
+    ],
+    "resolucao": "**Amortecimento:** na ressonância, $T_f = \\sqrt{1 + 4\\zeta^2}/(2\\zeta) \\le 5$, ou $1 + 4\\zeta^2 \\le 100\\zeta^2$, e $\\zeta \\ge 1/\\sqrt{96} \\approx 0{,}102$. **Deflexão estática:** $mg/k \\le 0{,}05$, então $k \\ge 800 \\cdot 9{,}81/0{,}05 \\approx 157\\ \\text{kN/m}$. **Isolamento:** com $\\zeta = 0{,}102$, $T_f = 0{,}1$ dá, em $u = r^2$, $u^2 - 6{,}125\\,u - 99 = 0$, e $u = 13{,}47$, $r \\approx 3{,}67$. Com $\\omega = 2\\pi \\cdot 15 = 94{,}25\\ \\text{rad/s}$, $\\omega_n = \\omega/r = 25{,}68\\ \\text{rad/s}$ e $k \\le m\\omega_n^2 \\approx 527\\ \\text{kN/m}$. **Faixa:** $157 \\le k \\le 527\\ \\text{kN/m}$, com $\\zeta \\approx 0{,}102$. Com mais amortecimento, o isolamento piora, e a rigidez máxima cai."
+  }
+]

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="t">
+ <title id="t">Disco na ponta de um eixo que torce, pêndulo simples de comprimento l e pêndulo composto com o centro de massa G a uma distância d do pino O</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="16" x2="100" y2="16"/>
+  <line x1="60" y1="16" x2="60" y2="120" stroke-width="5"/>
+  <path d="M90,150 A30,8 0 0,1 30,150" stroke-width="1.5"/><polyline points="36,145 30,150 37,154" stroke-width="1.5"/>
+  <line x1="140" y1="16" x2="220" y2="16"/>
+  <line x1="180" y1="16" x2="204" y2="120"/>
+  <line x1="180" y1="16" x2="180" y2="130" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M180,56 A40,40 0 0,0 189,55" stroke-width="1.5"/>
+  <line x1="300" y1="16" x2="300" y2="150" stroke-dasharray="4 4" stroke-width="1"/>
+ </g>
+ <ellipse cx="60" cy="132" rx="36" ry="12" fill="var(--area-eesc)"/>
+ <circle cx="204" cy="120" r="10" fill="var(--area-eesc)"/>
+ <path d="M300,30 L330,150 Q320,176 296,168 L280,40 Z" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="300" cy="30" r="5" fill="currentColor"/>
+ <circle cx="306" cy="104" r="4" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="68" y="70">l</text>
+  <text x="54" y="178">θ</text>
+  <text x="18" y="132">J</text>
+  <text x="196" y="70">l</text>
+  <text x="184" y="80">θ</text>
+  <text x="214" y="124">m</text>
+  <text x="310" y="34">O</text>
+  <text x="312" y="110">G</text>
+  <text x="284" y="70">d</text>
+  <text x="44" y="198">torção</text>
+  <text x="150" y="198">pêndulo simples</text>
+  <text x="256" y="198">pêndulo composto</text>
+ </g>
+</svg>

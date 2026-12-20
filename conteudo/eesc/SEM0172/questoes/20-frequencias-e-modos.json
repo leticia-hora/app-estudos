@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q76",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um sistema de 3 graus de liberdade, sem amortecimento, tem quantas frequências naturais, e o que é um modo de vibrar?",
+    "alternativas": [
+      "Três; o modo é a forma do movimento, com todas as coordenadas na mesma frequência, definida a menos de um fator",
+      "Três; o modo é a amplitude de cada massa, que depende das condições iniciais",
+      "Uma; os modos são as harmônicas dessa frequência",
+      "Seis; uma frequência para cada massa e uma para cada mola"
+    ],
+    "resposta": 0,
+    "resolucao": "A equação de frequências, $\\det([k] - \\omega^2[m]) = 0$, é um polinômio de grau 3 em $\\omega^2$: três frequências naturais. Para cada uma, o sistema $([k] - \\omega_i^2[m])\\{X\\} = \\{0\\}$ dá a forma do modo, mas não a escala, porque as equações não são independentes. A amplitude de verdade sai das condições iniciais (unidade 22)."
+  },
+  {
+    "id": "q77",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "dois-gdl.svg",
+      "descricao": "Duas massas, m1 e m2, num piso sem atrito, ligadas à parede da esquerda pela mola k1, entre si pela mola k2 e à parede da direita pela mola k3"
+    },
+    "enunciado": "No sistema da figura, $m_1 = m_2 = 1\\ \\text{kg}$ e as três molas têm $k = 100\\ \\text{N/m}$. Quanto vale a segunda frequência natural?",
+    "resposta": {
+      "valor": 17.32,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As matrizes são $[m] = [I]$ e $[k]$ com $200$ na diagonal e $-100$ fora dela. A equação de frequências, $(200 - \\omega^2)^2 - 100^2 = 0$, dá $200 - \\omega^2 = \\pm 100$: $\\omega_1^2 = 100$ e $\\omega_2^2 = 300$. Então $\\omega_1 = 10\\ \\text{rad/s}$, com o modo $\\{1;\\ 1\\}$ (a mola do meio não deforma), e $\\omega_2 = \\sqrt{300} = 17{,}32\\ \\text{rad/s}$, com o modo $\\{1;\\ -1\\}$."
+  },
+  {
+    "id": "q78",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "carrinho-pendulo.svg",
+      "descricao": "Carrinho de massa M preso a uma parede pela mola k, com o deslocamento x, levando um pêndulo de massa m e comprimento l, com o ângulo theta"
+    },
+    "enunciado": "No carrinho da figura, $M = 4\\ \\text{kg}$, $m = 1\\ \\text{kg}$, $l = 0{,}5\\ \\text{m}$ e $k = 200\\ \\text{N/m}$. Quanto vale a primeira frequência natural?",
+    "resposta": {
+      "valor": 4.132,
+      "unidade": "rad/s",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Pela unidade 19, $[m]$ tem $M + m = 5$, $ml = 0{,}5$ e $ml^2 = 0{,}25$, e $[k] = \\operatorname{diag}(200;\\ 4{,}905)$. O determinante de $[k] - \\omega^2[m]$ dá $(200 - 5\\omega^2)(4{,}905 - 0{,}25\\omega^2) - 0{,}25\\,\\omega^4 = 0$, ou $\\omega^4 - 74{,}53\\,\\omega^2 + 981 = 0$. As raízes são $\\omega^2 = 17{,}08$ e $57{,}45$: $\\omega_1 = 4{,}13\\ \\text{rad/s}$ e $\\omega_2 = 7{,}58\\ \\text{rad/s}$. Sozinhos, o pêndulo teria $\\sqrt{g/l} = 4{,}43$ e o carrinho, $\\sqrt{k/(M + m)} = 6{,}32\\ \\text{rad/s}$: o acoplamento afasta as duas frequências."
+  },
+  {
+    "id": "q79",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "carro-arfagem.svg",
+      "descricao": "Carro como uma barra rígida de massa m e inércia J em torno de G, sobre a mola k1, a l1 à frente de G, e a mola k2, a l2 atrás; x é o deslocamento vertical de G e theta, a arfagem"
+    },
+    "enunciado": "Um carro tem $m = 1200\\ \\text{kg}$ e $J = 1600\\ \\text{kg}\\cdot\\text{m}^2$ em torno do centro de massa $G$, com $k_1 = 30\\ \\text{kN/m}$ a $l_1 = 1{,}2\\ \\text{m}$ à frente de $G$ e $k_2 = 25\\ \\text{kN/m}$ a $l_2 = 1{,}6\\ \\text{m}$ atrás (figura). Ache as frequências naturais e os modos, diga onde fica o ponto parado (o nó) de cada modo e descreva os dois movimentos.",
+    "criterios": [
+      "As matrizes: $[m] = \\operatorname{diag}(1200;\\ 1600)$ e $[k]$ com $k_{11} = 55\\,000\\ \\text{N/m}$, $k_{12} = 4000\\ \\text{N}$ e $k_{22} = 107\\,200\\ \\text{N}\\cdot\\text{m/rad}$",
+      "A equação de frequências, $\\omega^4 - 112{,}8\\,\\omega^2 + 3062{,}5 = 0$, e as frequências $\\omega_1 \\approx 6{,}74\\ \\text{rad/s}$ e $\\omega_2 \\approx 8{,}21\\ \\text{rad/s}$ (1,07 e 1,31 Hz)",
+      "Os modos: $\\Theta/X \\approx -0{,}116\\ \\text{rad/m}$ no modo 1 e $\\approx 6{,}47\\ \\text{rad/m}$ no modo 2",
+      "O nó, a $X/\\Theta$ à frente de $G$: cerca de 8,6 m atrás de $G$ no modo 1 e 0,155 m à frente no modo 2",
+      "A leitura: o modo 1 é quase só subir e descer, e o modo 2, quase só arfar em torno de um ponto perto de $G$"
+    ],
+    "resolucao": "Com $x$ para cima em $G$ e $\\theta$ no sentido em que a frente desce, a mola 1 deforma $x - l_1\\theta$ e a mola 2, $x + l_2\\theta$. Então $k_{11} = k_1 + k_2 = 55\\,000\\ \\text{N/m}$, $k_{12} = k_2 l_2 - k_1 l_1 = 4000\\ \\text{N}$ e $k_{22} = k_1 l_1^2 + k_2 l_2^2 = 107\\,200\\ \\text{N}\\cdot\\text{m/rad}$. O determinante de $[k] - \\omega^2[m]$, dividido por $1200 \\times 1600$, dá $\\omega^4 - 112{,}8\\,\\omega^2 + 3062{,}5 = 0$, com as raízes $\\omega^2 = 45{,}45$ e $67{,}39$: $\\omega_1 = 6{,}74\\ \\text{rad/s}$ ($1{,}07\\ \\text{Hz}$) e $\\omega_2 = 8{,}21\\ \\text{rad/s}$ ($1{,}31\\ \\text{Hz}$). Pela primeira linha, $\\Theta/X = -(55\\,000 - 1200\\,\\omega^2)/4000$: $-0{,}116\\ \\text{rad/m}$ no modo 1 e $6{,}47\\ \\text{rad/m}$ no modo 2. Um ponto a uma distância $s$ à frente de $G$ anda $X - s\\Theta$, que zera em $s = X/\\Theta$: $-8{,}6\\ \\text{m}$ no modo 1 (8,6 m atrás, fora do carro) e $0{,}155\\ \\text{m}$ no modo 2. O modo 1 é quase uma translação pura: o carro sobe e desce. O modo 2 é quase uma arfagem pura, em torno de um ponto a 15,5 cm de $G$. As frequências ficam perto das que o carro teria sem o acoplamento, $\\sqrt{55\\,000/1200} = 6{,}77$ e $\\sqrt{107\\,200/1600} = 8{,}19\\ \\text{rad/s}$, porque o acoplamento é pequeno."
+  }
+]

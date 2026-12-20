@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200" role="img" aria-labelledby="t">
+ <title id="t">Carro modelado com 1 grau de liberdade: massa m sobre mola k e amortecedor c, presos a uma roda sem massa que segue uma pista senoidal de comprimento de onda lambda e amplitude Y, com velocidade v</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="110,116 110,108 100,102 120,96 100,90 120,84 110,80 110,72"/>
+  <polyline points="170,116 170,104"/><polyline points="160,104 180,104"/>
+  <polyline points="162,100 162,82 178,82 178,100"/><polyline points="170,82 170,72"/>
+  <line x1="96" y1="116" x2="184" y2="116"/>
+  <line x1="140" y1="116" x2="140" y2="132"/>
+  <line x1="236" y1="40" x2="286" y2="40" stroke-width="1.5"/><polyline points="280,35 286,40 280,45" stroke-width="1.5"/>
+ </g>
+ <path d="M10,150 C35,150 45,124 70,124 S105,150 130,150 S165,124 190,124 S225,150 250,150 S285,124 310,124" fill="none" stroke="var(--area-eesc)" stroke-width="3"/>
+ <circle cx="140" cy="140" r="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="90" y="36" width="100" height="36" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="1" fill="none">
+  <line x1="70" y1="176" x2="190" y2="176"/><line x1="70" y1="170" x2="70" y2="182"/><line x1="190" y1="170" x2="190" y2="182"/>
+  <line x1="296" y1="124" x2="296" y2="150"/><line x1="290" y1="124" x2="302" y2="124"/><line x1="290" y1="150" x2="302" y2="150"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="84" y="96">k</text>
+  <text x="184" y="96">c</text>
+  <text x="134" y="60">m</text>
+  <text x="290" y="44">v</text>
+  <text x="124" y="194">λ</text>
+  <text x="306" y="142">2Y</text>
+ </g>
+</svg>

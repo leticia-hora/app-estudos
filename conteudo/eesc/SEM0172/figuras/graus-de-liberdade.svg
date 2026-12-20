@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" role="img" aria-labelledby="t">
+ <title id="t">Graus de liberdade: o pêndulo simples (θ) e o bloco com mola (x) têm 1; o carro sobre duas molas, que sobe e gira (x e θ), tem 2</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="22" y1="20" x2="78" y2="20"/>
+  <line x1="50" y1="20" x2="74" y2="96"/>
+  <line x1="50" y1="20" x2="50" y2="104" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M50,50 A30,30 0 0,0 59,48" stroke-width="1.5"/>
+  <line x1="122" y1="60" x2="122" y2="110"/>
+  <line x1="122" y1="110" x2="232" y2="110"/>
+  <polyline points="122,90 130,90 134,82 140,98 146,82 152,98 158,82 162,90 170,90"/>
+  <line x1="196" y1="50" x2="226" y2="50" stroke-width="1.5"/><polyline points="220,45 226,50 220,55" stroke-width="1.5"/>
+  <line x1="246" y1="128" x2="352" y2="128"/>
+  <polyline points="262,128 262,120 254,116 270,110 254,104 270,98 262,94 262,86"/>
+  <polyline points="336,128 336,120 328,116 344,110 328,104 344,98 336,94 336,86"/>
+  <line x1="299" y1="78" x2="299" y2="48" stroke-width="1.5"/><polyline points="294,54 299,48 304,54" stroke-width="1.5"/>
+  <path d="M318,70 A20,20 0 0,1 318,94" stroke-width="1.5"/><polyline points="313,90 318,94 322,89" stroke-width="1.5"/>
+ </g>
+ <circle cx="74" cy="96" r="9" fill="var(--area-eesc)"/>
+ <rect x="170" y="74" width="40" height="34" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="250" y="76" width="98" height="10" fill="var(--area-eesc)"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="56" y="64">θ</text>
+  <text x="230" y="44">x</text>
+  <text x="285" y="46">x</text>
+  <text x="326" y="76">θ</text>
+  <text x="26" y="150">1 GDL</text>
+  <text x="152" y="150">1 GDL</text>
+  <text x="276" y="150">2 GDL</text>
+ </g>
+</svg>
