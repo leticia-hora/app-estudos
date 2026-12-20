@@ -55,6 +55,8 @@ const CASCA = [
   "app/features/idiomas/tela.js",
   "app/features/competencias/competencias.js",
   "app/features/competencias/tela.js",
+  "app/features/disciplinas/minhas.js",
+  "app/features/disciplinas/minhas-tela.js",
   "app/features/blocos/blocos.js",
   "app/features/blocos/tela.js",
   "app/features/questoes/teste.js",

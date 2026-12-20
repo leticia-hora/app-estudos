@@ -4,6 +4,7 @@ import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { segAtivos, emPausa, metaDoDia, total } from "../../core/calc.js";
 import { escolhaFoco } from "../../ui/componentes.js";
 import { carregar, carregarTrilhas, juntar } from "../disciplinas/catalogo.js";
+import { escolhidas } from "../disciplinas/minhas.js";
 import { nova, pausar, retomar, fechar, concluir, registroManual } from "./sessao.js";
 import { lerAtiva, gravarAtiva, limparAtiva } from "./ativa.js";
 import { resumo, linhas } from "./resumo.js";
@@ -13,7 +14,7 @@ import { linhaArvore, medidasDe } from "../arvore/tela.js";
 export async function dadosDoEstudo() {
   const [cat, tr, regs, sessoes, config] = await Promise.all([carregar(), carregarTrilhas(), listar("disciplinas"), listar("sessoes"), ler("config", "config")]);
   const lista = juntar(cat.disciplinas, regs);
-  return { lista, trilhas: tr.trilhas, sessoes, metas: config?.metas || [], nomes: new Map([...lista, ...tr.trilhas].map(d => [d.codigo, d.nome])) };
+  return { lista, trilhas: tr.trilhas, minhas: escolhidas(tr.trilhas, config), sessoes, metas: config?.metas || [], nomes: new Map([...lista, ...tr.trilhas].map(d => [d.codigo, d.nome])) };
 }
 
 // seletor: as matriculadas, as trilhas e as outras disciplinas; sem escolha, a da última sessão ou a primeira matriculada
@@ -21,7 +22,8 @@ function seletor(x, sel) {
   sel ||= [...x.sessoes].sort((p, q) => q.inicio - p.inicio)[0]?.disciplina || x.lista.find(d => d.matriculada)?.codigo;
   const op = d => H`<option value="${d.codigo}"${d.codigo === sel ? raw(" selected") : ""}>${d.area ? d.nome : `${d.codigo} · ${d.nome}`}</option>`;
   const mats = x.lista.filter(d => d.matriculada), outras = x.lista.filter(d => !d.matriculada);
-  return H`<label class="campo">Disciplina ou trilha<select name="disciplina">${mats.length ? H`<optgroup label="Matriculadas">${mats.map(op)}</optgroup>` : ""}<optgroup label="Trilhas">${x.trilhas.map(op)}</optgroup><optgroup label="Outras disciplinas">${outras.map(op)}</optgroup></select></label>`;
+  const trilhas = x.trilhas.filter(t => x.minhas.includes(t) || t.codigo === sel);  // as de Minhas trilhas (5.7), mais a que já vem escolhida
+  return H`<label class="campo">Disciplina ou trilha<select name="disciplina">${mats.length ? H`<optgroup label="Matriculadas">${mats.map(op)}</optgroup>` : ""}${trilhas.length ? H`<optgroup label="Trilhas">${trilhas.map(op)}</optgroup>` : ""}<optgroup label="Outras disciplinas">${outras.map(op)}</optgroup></select></label>`;
 }
 const nomeDe = (x, cod) => x.nomes.get(cod) || cod;
 const falhou = e => `Não salvou (${e?.message || "erro"}).`;

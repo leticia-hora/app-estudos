@@ -15,6 +15,7 @@ import { criterios, certificado, cumpridos, ACERTO_MINIMO } from "./certificacao
 import { montarAreaSoftwares, montarTrilhaProjeto } from "./softwares-tela.js";
 import { montarAreaIdiomas, montarTrilhaIdioma } from "../idiomas/tela.js";
 import { areaDoCodigo } from "../leitor/pacote.js";
+import { escolhidas } from "../disciplinas/minhas.js";
 
 const NOMES = { aeronautica: "Aeronáutica" };
 const minimo = pct(ACERTO_MINIMO);
@@ -53,19 +54,21 @@ export async function montarArea(tela, [area = "aeronautica"] = []) {
   const x = await esperar(tela, H`${voltar}<h1>${NOMES[area]}</h1>`, carregarArea(area), "Não consegui abrir a área");
   if (!x) return;
   document.title = `${NOMES[area]} · App de Estudos`;
-  const { disciplinas, cert } = x, feitas = cert.obrigatorias - cert.faltam.length;
+  const { cert } = x, feitas = cert.obrigatorias - cert.faltam.length;
+  // só as escolhidas em Minhas trilhas (5.7); o certificado continua contando as obrigatórias, escolhidas ou não
+  const disciplinas = escolhidas(x.disciplinas, x.config), semEscolha = x.disciplinas.some(d => d.obrigatoria && !disciplinas.includes(d));
   tela.innerHTML = H`${voltar}
     <span class="pilula-area" data-area="${area}">${NOMES[area]}</span>
     <h1>${NOMES[area]}</h1>
     <p>A certificação autodidata em ênfase aeronáutica: cada disciplina se conclui com a teoria estudada, o acerto mínimo de ${minimo} nas questões N3 e N4 e um projeto aplicado. O certificado sai quando as ${cert.obrigatorias} disciplinas obrigatórias estiverem concluídas.</p>
-    <section class="card" data-area="${area}">
+    ${semEscolha ? H`<p class="nota">O certificado pede as ${cert.obrigatorias} disciplinas obrigatórias. Para acompanhá-lo aqui, marque todas em Minhas trilhas.</p><a class="botao-2" href="#trilhas">Minhas trilhas</a>` : H`<section class="card" data-area="${area}">
       <p class="rotulo-numero">Certificado</p>
       ${segmentos(cert.obrigatorias, feitas)}
       <p>${cert.liberado ? "Todas as disciplinas obrigatórias estão concluídas." : `${feitas} de ${plural(cert.obrigatorias, "disciplina obrigatória concluída", "disciplinas obrigatórias concluídas")}.`}</p>
       <a class="${cert.liberado ? "botao" : "botao-2"}" href="#certificado/${area}">${cert.liberado ? "Ver o certificado" : "Como o certificado sai"}</a>
-    </section>
+    </section>`}
     <h2>Disciplinas</h2>
-    <ul class="lista" data-area="${area}">${disciplinas.map(linhaDisciplina)}</ul>`.s;
+    ${disciplinas.length ? H`<ul class="lista" data-area="${area}">${disciplinas.map(linhaDisciplina)}</ul>` : H`<p>Nenhuma disciplina desta área está entre as suas trilhas.</p>`}`.s;
 }
 
 // um critério de conclusão: o nome, a situação escrita e "feito" ou "falta"

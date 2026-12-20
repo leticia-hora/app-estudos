@@ -2,13 +2,14 @@
    marcos (checklist, critério de validação e evidência) e, na trilha CATIA, os prompts genéricos do Copilot. A página de cada
    trilha abre pelo #estudar/SW-1, como as de Aeronáutica (areas/tela.js). */
 import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar, linkSeguro } from "../../core/util.js";
-import { listar, gravar, apagar } from "../../core/dados.js";
+import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
 import { segmentos, copiar } from "../../ui/componentes.js";
 import { carregarTrilhas } from "../disciplinas/catalogo.js";
 import { pastaPacote } from "../leitor/pacote.js";
 import { teoria } from "../leitor/tela.js";
 import { progresso, registroMarco, idMarco, promptCom } from "./projeto.js";
+import { escolhidas } from "../disciplinas/minhas.js";
 
 const data = t => dataCurta(diaKey(t));
 const carregarTrilha = async cod => { const r = await fetch(pastaPacote(cod) + "trilha.json"); return r.ok ? r.json() : null; };
@@ -27,13 +28,15 @@ const resumoTrilha = x => !x.p ? "trilha em preparação" : `${x.p.feitos} de ${
 
 export async function montarAreaSoftwares(tela) {
   const voltar = H`<a class="botao-icone" href="#estudar" aria-label="Voltar para Estudar">${raw(ic.voltar)}</a>`;
-  const lista = await esperar(tela, H`${voltar}<h1>Softwares</h1>`, carregarSoftwares(), "Não consegui abrir a área");
-  if (!lista) return;
+  const x = await esperar(tela, H`${voltar}<h1>Softwares</h1>`, Promise.all([carregarSoftwares(), ler("config", "config")]), "Não consegui abrir a área");
+  if (!x) return;
+  const lista = escolhidas(x[0], x[1]);  // só as escolhidas em Minhas trilhas (5.7)
   document.title = "Softwares · App de Estudos";
   tela.innerHTML = H`${voltar}
     <span class="pilula-area" data-area="softwares">Softwares</span>
     <h1>Softwares</h1>
     <p>Trilhas de projeto: cada objetivo do plano é um marco, com o checklist, o critério para dizer que está pronto e a evidência para guardar no portfólio.</p>
+    ${!lista.length && H`<p>Nenhuma trilha desta área está entre as suas. Escolha em Minhas trilhas.</p>`}
     <ul class="lista" data-area="softwares">${lista.map(x => H`<li><a class="linha" href="#estudar/${x.codigo}"><span class="linha-texto"><span class="linha-titulo">${x.nome}</span><span class="linha-sub">${x.codigo} · ${resumoTrilha(x)}</span></span>${x.p?.completa && H`<span class="linha-dir">concluída</span>`}</a></li>`)}</ul>`.s;
 }
 

@@ -2,13 +2,14 @@
    a rotina de hoje e a prática de fala no computador (C03); o teste de nivelamento (#nivelamento/ID-1), que devolve o nível
    (C09); e o vocabulário de hoje, um cartão por vez, com a escada das Revisões (#vocabulario/ID-1). */
 import { H, raw, ic, esc, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
-import { listar, gravar } from "../../core/dados.js";
+import { listar, ler, gravar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
 import { segmentos, copiar } from "../../ui/componentes.js";
 import { carregarTrilhas } from "../disciplinas/catalogo.js";
 import { pastaPacote } from "../leitor/pacote.js";
 import { teoria } from "../leitor/tela.js";
 import { quando } from "../revisoes/escada.js";
+import { escolhidas } from "../disciplinas/minhas.js";
 import { ACERTO_NIVEL, nivelDoTeste, registroNivel, ultimoTeste, rotinaDo, tentativaCartao, vocabularioDeHoje, promptFala } from "./idiomas.js";
 
 const carregarIdioma = async cod => { const r = await fetch(pastaPacote(cod) + "idioma.json"); return r.ok ? r.json() : null; };
@@ -35,12 +36,14 @@ const resumoIdioma = x => !x.idioma ? "trilha em preparação" : x.semTeste ? "f
 
 export async function montarAreaIdiomas(tela) {
   const voltar = H`<a class="botao-icone" href="#estudar" aria-label="Voltar para Estudar">${raw(ic.voltar)}</a>`;
-  const lista = await esperar(tela, H`${voltar}<h1>Idiomas</h1>`, carregarIdiomas(), "Não consegui abrir a área");
-  if (!lista) return;
+  const x = await esperar(tela, H`${voltar}<h1>Idiomas</h1>`, Promise.all([carregarIdiomas(), ler("config", "config")]), "Não consegui abrir a área");
+  if (!x) return;
+  const lista = escolhidas(x[0], x[1]);  // só as escolhidas em Minhas trilhas (5.7)
   document.title = "Idiomas · App de Estudos";
   tela.innerHTML = H`${voltar}${pilula}
     <h1>Idiomas</h1>
     <p>Uma rotina curta por dia, do seu nível: o vocabulário com a mesma escada das Revisões, a escuta, a leitura, a escrita e a conversa por voz no computador.</p>
+    ${!lista.length && H`<p>Nenhuma trilha desta área está entre as suas. Escolha em Minhas trilhas.</p>`}
     <ul class="lista" data-area="idiomas">${lista.map(x => H`<li><a class="linha" href="#estudar/${x.codigo}"><span class="linha-texto"><span class="linha-titulo">${x.nome}</span><span class="linha-sub">${x.codigo} · ${resumoIdioma(x)}</span></span></a></li>`)}</ul>`.s;
 }
 

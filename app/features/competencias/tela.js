@@ -1,7 +1,7 @@
 /* tela.js — o mapa de competências (5.5, AD01, #competencias): as competências-chave num só gráfico, cada uma com o nome, a
    porcentagem e a barra na cor da área, e, ao tocar, as fontes de onde a porcentagem vem. */
 import { H, raw, ic, esperar } from "../../core/util.js";
-import { listar } from "../../core/dados.js";
+import { listar, ler } from "../../core/dados.js";
 import { barra } from "../../ui/componentes.js";
 import { carregarTrilhas } from "../disciplinas/catalogo.js";
 import { carregarPacote } from "../leitor/tela.js";
@@ -9,15 +9,17 @@ import { areaDoCodigo, pastaPacote } from "../leitor/pacote.js";
 import { questoesDo } from "../areas/tela.js";
 import { pct } from "../desempenho/desempenho.js";
 import { fontePacote, fonteProjeto, fonteIdioma, fonteVazia, mapa } from "./competencias.js";
+import { competenciasEscolhidas } from "../disciplinas/minhas.js";
 
 const json = async url => { const r = await fetch(url); return r.ok ? r.json() : null; };
 
 // as competências com as fontes de cada uma: da EESC, as disciplinas matriculadas ou já estudadas (com leitura ou resposta)
 // que têm pacote; as trilhas de Aeronáutica, Softwares e Idiomas citadas no conteudo/competencias.json
 async function carregar() {
-  const [def, tr, leituras, tentativas, marcos, testes, vocabulario, disciplinas] = await Promise.all([json("conteudo/competencias.json"), carregarTrilhas(),
-    listar("leitura"), listar("tentativas"), listar("marcos"), listar("nivelamentos"), listar("vocabulario"), listar("disciplinas")]);
-  if (!def) throw new Error("faltou o conteudo/competencias.json");
+  const [def0, tr, leituras, tentativas, marcos, testes, vocabulario, disciplinas, config] = await Promise.all([json("conteudo/competencias.json"), carregarTrilhas(),
+    listar("leitura"), listar("tentativas"), listar("marcos"), listar("nivelamentos"), listar("vocabulario"), listar("disciplinas"), ler("config", "config")]);
+  if (!def0) throw new Error("faltou o conteudo/competencias.json");
+  const def = competenciasEscolhidas(def0, tr.trilhas, config);  // só as trilhas escolhidas em Minhas trilhas (5.7)
   const nomes = new Map(tr.trilhas.map(t => [t.codigo, t.nome]));
   const doPacote = async (cod, nome) => {
     const pacote = await carregarPacote(cod).catch(() => null);

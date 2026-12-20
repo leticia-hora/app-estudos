@@ -25,7 +25,7 @@ const rotas = [
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
   ['notas', '#notas/SEM0403'], ['desempenho', '#desempenho'], ['resumos-dia', '#resumos/dia'], ['resumos-semana', '#resumos'], ['resumos-mes', '#resumos/mes'], ['foco', '#foco'],  // Bloco 4
   ['area', '#area/aeronautica'], ['trilha', '#estudar/AER-1'], ['certificado', '#certificado/aeronautica'], ['softwares', '#area/softwares'], ['trilha-catia', '#estudar/SW-1'],  // Bloco 5
-  ['idiomas', '#area/idiomas'], ['trilha-ingles', '#estudar/ID-1'], ['nivelamento', '#nivelamento/ID-1'], ['vocabulario', '#vocabulario/ID-1'], ['competencias', '#competencias'],
+  ['idiomas', '#area/idiomas'], ['trilha-ingles', '#estudar/ID-1'], ['nivelamento', '#nivelamento/ID-1'], ['vocabulario', '#vocabulario/ID-1'], ['competencias', '#competencias'], ['minhas-trilhas', '#trilhas'],
 ];
 const alvos = [
   ['wk360', webkit, { ...devices['iPhone 13'], viewport: { width: 360, height: 740 } }],

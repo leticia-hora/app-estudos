@@ -18,6 +18,7 @@ import { montarFoco } from "../features/desempenho/foco-tela.js";
 import { montarArea, montarCertificado } from "../features/areas/tela.js";
 import { montarNivelamento, montarVocabulario } from "../features/idiomas/tela.js";
 import { montarCompetencias } from "../features/competencias/tela.js";
+import { montarMinhasTrilhas } from "../features/disciplinas/minhas-tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -38,6 +39,7 @@ export const rotas = {
   competencias: { titulo: "Mapa de competências", aba: "progresso", montar: montarCompetencias },  // as competências-chave num só gráfico (5.5)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
+  trilhas: { titulo: "Minhas trilhas", aba: "estudar", montar: montarMinhasTrilhas },  // as trilhas que aparecem no app (5.7)
   area: { titulo: "Área", aba: "estudar", montar: montarArea },  // #area/aeronautica (5.2), #area/softwares (5.3) e #area/idiomas (5.4)
   certificado: { titulo: "Certificado", aba: "estudar", montar: montarCertificado },  // #certificado/aeronautica (5.2)
   nivelamento: { titulo: "Teste de nivelamento", aba: "estudar", montar: montarNivelamento },  // #nivelamento/ID-1 (5.4)
