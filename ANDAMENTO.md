@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110; o Bloco 5 começou pela 5.1 (vídeos), no #111, e pela 5.2 (Aeronáutica e certificado), no #112
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelo bloco P1, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110; o Bloco 5 começou pela 5.1 (vídeos), no #111, pela 5.2 (Aeronáutica e certificado), no #112, e pela 5.3 (Softwares e prompts do Copilot), no #113
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -35,6 +35,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Ponto de controle do Bloco 4 (#49), em parte (PR #110):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
 - **Vídeos (5.1, #55, PR #111, aguardando revisão):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 entra depois do merge do #103.
 - **Aeronáutica e certificado (5.2, #56, PR #112, aguardando revisão):** em **Estudar**, a seção "Áreas" leva à Aeronáutica (`#area/aeronautica`): as 8 disciplinas da D31, com quantos dos três critérios cada uma cumpriu, e o card do certificado. A página de cada trilha abre pelo `#estudar/AER-1`, com os critérios (a teoria com todas as unidades lidas, o acerto de 70% na última resposta de cada questão N3 e N4, com todas respondidas, e o projeto aplicado, que a pessoa marca como feito, com um link opcional), o projeto e a teoria. O certificado (`#certificado/aeronautica`) só sai com as 7 disciplinas obrigatórias concluídas (a AER-7 é opcional), leva o nome que a pessoa escreve e imprime sem a navegação. Os pacotes das trilhas ficam na pasta da área (`conteudo/aeronautica/AER-1/`), e o `pacote.json` de Aeronáutica precisa do `projeto`. Os projetos feitos ficam na loja `projetos` (banco na versão 7). Os 70% são a proposta da D31, para a Letícia confirmar no PR.
+- **Softwares e prompts do Copilot (5.3, #57, PR #113, aguardando revisão):** em **Estudar → Áreas**, a linha de Softwares leva às 5 trilhas de projeto (`#area/softwares`), com o progresso de cada uma. Cada trilha fica em `conteudo/softwares/SW-n/trilha.json`, conferido pela validação: os marcos, um para cada objetivo do plano original, cada um com o checklist, o critério de validação e a evidência para guardar. A página da trilha (`#estudar/SW-1`) mostra os marcos em cartões que abrem (o próximo já vem aberto), e a pessoa marca cada um como feito, com um link opcional da evidência; os marcos feitos ficam na loja `marcos` (banco na versão 8). Na CATIA, os prompts genéricos para o Copilot da empresa (AD03): a pessoa escreve o nome do documento, que entra nos prompts na hora, nunca é guardado, e copia cada um. Nada da Embraer entra no app: a validação barra DSM, MPA e números de peça (C04).
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -53,7 +54,8 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104, e os testes do ponto de controle estão no #110: aprove na ordem, do #104 ao #110. Depois dos merges, siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi.
 11. A 5.1 (vídeos) está no PR #111, empilhado sobre o #110: aprove a lista de playlists do PR (por ora, a das aulas da SEM0403, que você indicou). Depois do merge, abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 12. A 5.2 (Aeronáutica e certificado) está no PR #112, empilhado sobre o #111: confirme no PR o acerto mínimo de 70% nas questões N3 e N4 (a D31 pede que você confirme o valor). Depois do merge, abra **Estudar → Aeronáutica** e uma disciplina: os pacotes das 8 disciplinas ainda vão ser escritos (#63 a #69 e #79), por isso elas aparecem como "pacote em preparação".
-13. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
+13. A 5.3 (Softwares e prompts do Copilot) está no PR #113, empilhado sobre o #112. Os marcos de cada trilha saíram dos objetivos do plano: confira no PR se eles fazem sentido para você e se os prompts do Copilot servem para os documentos que você estuda. Depois do merge, abra **Estudar → Softwares → CATIA V5**, escreva o nome de um documento e copie um prompt para o Copilot.
+14. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
@@ -65,7 +67,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos (PR #111, aguardando revisão; a playlist da SEM0172 entra depois do merge do #103).
 4. #56 5.2 Aeronáutica e certificação (PR #112, aguardando revisão), depois #63 a #69 e #79 (AER-1 a AER-8, D31; esperam os livros de base, passo 13 da Letícia).
-5. #57 5.3 Softwares e prompts do Copilot, depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32).
+5. #57 5.3 Softwares e prompts do Copilot (PR #113, aguardando revisão), depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32), que completam cada trilha com os desafios detalhados e o apoio visual sobre os marcos da 5.3.
 6. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
 7. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
 
@@ -74,6 +76,38 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (5.3, Softwares e prompts do Copilot)
+- Feito: Bloco 5.3, a área de Softwares com as trilhas de projeto e os prompts do Copilot (issue #57, AD03).
+  - **Formato da trilha de projeto** (`conteudo/LEIAME.md`): `conteudo/softwares/SW-n/trilha.json`, que pode vir sem pacote, com o `objetivo` e os `marcos`. Cada marco tem o `requisito` do plano, o `checklist` (de 1 a 10 passos), a `validacao` (quando está pronto) e a `evidencia` (o que guardar). A CATIA tem também `copilot`, os prompts genéricos com `{documento}` no lugar do nome do documento.
+  - **Validação** (`ferramentas/pacote.py` e `validar.py`): confere a trilha e barra referência a documento interno da Embraer (DSM, MPA e números de peça, C04). O `validar.py` passou a contar as trilhas de projeto, e o `validar_teste.py` barra 9 erros de trilha.
+  - **As 5 trilhas**, com um marco para cada objetivo do plano original:
+    - SW-1 CATIA V5: os 6 objetivos do R27, mais as superfícies do R26, num trecho de asa com perfil NACA, com o Desafio 01 (suporte e bucha com design relacional, C10) como o primeiro marco (7 marcos);
+    - SW-2 FEA: os 6 objetivos do R30, com o diferencial do R29 (justificar a tensão, a malha e as condições de contorno);
+    - SW-3 CFD: os 6 objetivos do R32, do XFLR5 ao SimScale ou OpenFOAM (C07), com as limitações do método de painéis (C08);
+    - SW-4 Python: os objetivos do R34 e do R35;
+    - SW-5 MATLAB e Simulink: os do R36.
+  - **`app/features/areas/projeto.js`**, só lógica pura: o progresso de cada trilha (os feitos, o próximo marco e a trilha completa), o registro do marco feito e o prompt com o nome do documento.
+  - **Telas** (`app/features/areas/softwares-tela.js`):
+    - a área (`#area/softwares`), com as 5 trilhas e o progresso;
+    - a página da trilha (`#estudar/SW-1`): os segmentos, os marcos em cartões que abrem (o próximo já aberto), com o checklist, "Está pronto quando:", "Guarde:" e "Marcar como feito", com o link opcional da evidência;
+    - na CATIA, os prompts do Copilot: o campo do nome do documento, que atualiza os prompts na hora e fica só na memória da tela (não vai para o banco, para o backup nem para o armazenamento do navegador), e "Copiar prompt", que copia dentro do toque, como o "Levar ao Claude".
+  - **Dados:** a loja `marcos` (banco na versão 8), no "Levar meus dados".
+  - **Também:** a linha de Softwares em Estudar, o ícone de código em `app/core/util.js`, os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e as duas telas na varredura.
+  - **Testes:** `projeto.test.mjs` (15 verificações: um marco para cada objetivo do plano, o requisito de cada marco, nada da Embraer, os prompts só na CATIA, o progresso e o prompt com o nome) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 124 verificações:
+    - a área e as 5 trilhas; a CATIA, com 7 marcos e o m01 aberto, o link fora do formato barrado, o m01 marcado (o m02 passa a vir aberto, e a área mostra 1 de 7) e desmarcado;
+    - os 6 prompts, com o nome do documento entrando em todos na hora, a cópia com o aviso e a cópia recusada, com o texto selecionado;
+    - o nome do documento fora do banco, do backup e do armazenamento do navegador, e o campo vazio depois de recarregar;
+    - a FEA sem prompts; alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; a CATIA offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 25 arquivos de teste passam. A regressão passou nas 219 verificações. Numa rodada anterior, a do offline do Bloco 3 no Chromium acusou um recurso que falhou sem rede, sem dizer qual, e isso não se repetiu nas duas rodadas seguintes; a regressão passou a mostrar o endereço de cada recurso que falha e a tolerar offline só a falha de um arquivo de pacote ainda fora do cache (um arquivo da casca que falhe continua sendo erro). A varredura, nas 312 combinações (com as duas telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R25 a R36, AD03, C04, C07, C08, C10, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O nome do documento do Copilot não é guardado: ele só existe na tela, para nenhum nome de documento interno sair do aparelho num backup (C04).
+  - Os marcos são a primeira versão de cada trilha, tirada dos objetivos do plano; os pacotes #70 a #74 completam cada uma com os desafios detalhados e o apoio visual.
+  - Esta branch saiu da `feat/aeronautica` (#112).
+- Próximo passo: a Letícia revisa o PR #113, depois da pilha. O colega segue com a 5.4 (#58).
 
 ### 19/12/2026 · Colega, com o Claude Code (5.2, Aeronáutica e certificado)
 - Feito: Bloco 5.2, a área de Aeronáutica com a certificação autodidata (issue #56, D31).
@@ -307,12 +341,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O pacote da SEM0172 cresce bloco a bloco na mesma branch: a validação pede que todo bloco tenha unidades, então os tópicos 5 a 8 entram junto com as unidades deles.
   - O isolamento fica na P1, junto da vibração forçada de 1 grau de liberdade, e o absorvedor dinâmico vai para a P3, como cobram as provas.
 - Próximo passo: a Letícia aprova este PR. O colega segue no #103 com a P2, a P3 e a Parte extra e tira o PR do rascunho no fim. O Raio-X completo vai para a pasta do Drive quando o colega confirmar.
-
-### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (ponto de controle do Bloco 3 concluído)
-- Feito: o fechamento do ponto de controle do Bloco 3.
-  - **Teste no iPhone:** a Letícia testou com o passo a passo da #43 e contou que funcionou. A #43 foi fechada, e os critérios de aceite da #42 e da #43 foram marcados.
-  - **D04:** a Letícia escolheu a opção A, que o app já seguia: as questões que o Claude cria ficam na conversa de lá. A confirmação entrou na D20, que já substituía a D04, e o passo 9 dela saiu da lista.
-  - **README:** o "A seguir" ficou sem o teste do ponto de controle.
-  - Este `ANDAMENTO.md`: a fase passa a ser a dos pacotes do semestre seguinte; o passo 3 da Letícia lembra a parte do Dia 2 do roteiro, e o passo 1 do colega fica só com a regressão no site no ar.
-- Decisões: a opção A da D04, da Letícia.
-- Próximo passo: o colega revisa e aprova este PR, roda a regressão e a varredura no site no ar e segue com a SEM0172 (#50).

@@ -2,6 +2,15 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (ponto de controle do Bloco 3 concluído)
+- Feito: o fechamento do ponto de controle do Bloco 3.
+  - **Teste no iPhone:** a Letícia testou com o passo a passo da #43 e contou que funcionou. A #43 foi fechada, e os critérios de aceite da #42 e da #43 foram marcados.
+  - **D04:** a Letícia escolheu a opção A, que o app já seguia: as questões que o Claude cria ficam na conversa de lá. A confirmação entrou na D20, que já substituía a D04, e o passo 9 dela saiu da lista.
+  - **README:** o "A seguir" ficou sem o teste do ponto de controle.
+  - Este `ANDAMENTO.md`: a fase passa a ser a dos pacotes do semestre seguinte; o passo 3 da Letícia lembra a parte do Dia 2 do roteiro, e o passo 1 do colega fica só com a regressão no site no ar.
+- Decisões: a opção A da D04, da Letícia.
+- Próximo passo: o colega revisa e aprova este PR, roda a regressão e a varredura no site no ar e segue com a SEM0172 (#50).
+
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão do #99, do #100 e do #101)
 - Feito: a revisão e o merge dos três PRs do colega, a pedido da Letícia, procurando inconsistências antes de aprovar.
   - **Conferido:** a validação, o contraste, o teste do validador e os 17 testes; a regressão nova inteira no Chrome a 1280 px (os fluxos do Bloco 2 e do Bloco 3, com o offline); a varredura nas 28 telas a 360, 390 e 1280 px, claro e escuro, que achou só o link "Júpiter Web", já permitido; e o "Levar ao Claude" à mão a 360 px, claro e escuro. Nenhum erro no app.
