@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelos blocos P1 e P2, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelos blocos P1 e P2, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110; o Bloco 5 começou pela 5.1 (vídeos), no #111
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -33,6 +33,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Estudo × nota (4.4, #47, PR #108, aguardando revisão):** na página de notas de cada disciplina, a tabela "Estudo antes de cada avaliação": para cada avaliação com data, o tempo de estudo da disciplina (com os dias), o acerto nas questões e a nota, lado a lado. O estudo de cada avaliação vai do dia seguinte à anterior até a véspera; o dia da prova não entra. O texto abaixo diz que os números não provam causa e efeito.
 - **Tempo de foco ideal (4.5, #48, PR #109, aguardando revisão):** em **Progresso**, a linha "Seu tempo de foco ideal" abre `#foco`: as sessões do cronômetro ficam em faixas de duração (até 25 min, 25 a 40, 40 a 55, 55 a 75, 75 a 100 e mais de 100), cada uma com o rendimento (a nota de foco e, com 3 respostas ou mais durante a sessão, o acerto), as sessões, o foco médio e o acerto. A partir de 15 sessões com nota de foco, a estimativa mostra a faixa que rende mais e a faixa provável (as que não dá para distinguir da melhor, com 2,58 erros-padrão). Quando nenhuma se destaca, a tela diz isso. Nada novo é gravado.
 - **Ponto de controle do Bloco 4 (#49), em parte (PR #110):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
+- **Vídeos (5.1, #55, PR #111, aguardando revisão):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 entra depois do merge do #103.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -48,7 +49,8 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 e a P2 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
-10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104, e os testes do ponto de controle estão no #110: aprove na ordem, do #104 ao #110. Depois dos merges, siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104, e os testes do ponto de controle estão no #110: aprove na ordem, do #104 ao #110. Depois dos merges, siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi.
+11. A 5.1 (vídeos) está no PR #111, empilhado sobre o #110: aprove a lista de playlists do PR (por ora, a das aulas da SEM0403, que você indicou). Depois do merge, abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
@@ -58,7 +60,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota (PR #108, aguardando revisão) · #48 4.5 Tempo de foco ideal (PR #109, aguardando revisão) · #49 Ponto de controle do Bloco 4 (em parte no PR #110; esperam a auditoria dos pacotes #50 a #54 e o teste da Letícia no iPhone).
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
-3. #55 5.1 Vídeos.
+3. #55 5.1 Vídeos (PR #111, aguardando revisão; a playlist da SEM0172 entra depois do merge do #103).
 4. #56 5.2 Aeronáutica e certificação, depois #63 a #69 e #79 (AER-1 a AER-8, D31).
 5. #57 5.3 Softwares e prompts do Copilot, depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32).
 6. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
@@ -69,6 +71,29 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (5.1, vídeos)
+- Feito: Bloco 5.1, os vídeos com playlists conferidas (issue #55).
+  - **Formato do pacote** (`conteudo/LEIAME.md`): o campo `playlist` do `pacote.json`, opcional. Ou é a playlist conferida, com `titulo`, `url` (só `https://www.youtube.com/playlist?list=...`), `conferidaEm` e `nota` opcional, ou é `nenhuma`, com o motivo e a data, quando não há uma boa playlist em português: o aviso no lugar de uma fraca. Sem o nome do canal quando ele for o nome de uma pessoa, porque o repositório é público.
+  - **Validação** (`ferramentas/pacote.py`): confere o campo. O `validar_teste.py` passou de 40 para 45 erros barrados (vídeo solto no lugar da playlist, sem título, data fora do formato, os dois campos juntos e o motivo vazio).
+  - **`app/features/videos/videos.js`:** decide o que mostrar e desenha a seção "Vídeos", que entra antes da Teoria na página da disciplina com pacote, para assistir antes das questões (R18). A playlist fica numa linha com o ícone de play, que abre no YouTube, fora do app (`target="_blank"` e `rel="noopener"`). A tela confere o link de novo e nunca mostra um que não seja de playlist do YouTube. Sem o campo, diz que a playlist ainda não foi escolhida.
+  - **SEM0403:** a playlist "Mecânica dos Fluidos - Graduação EESC - USP", das aulas gravadas da disciplina, que a Letícia indicou em 18/12 (comentário da #55). Ela foi conferida em 19/12 pelo oEmbed do YouTube: existe e está aberta. Fica no `pacote.json` e no `fontes.md`, sem o nome do canal.
+  - **Também:** o aviso da página da disciplina sem pacote passou a citar os vídeos e some quando a disciplina tem pacote; o módulo na `CASCA` do `sw.js`, o exemplo na vitrine e o `docs/DESIGN.md` §5.
+  - **Testes:** `videos.test.mjs` (13 verificações: o que a tela mostra, os links recusados, o escape do título, o link que abre fora do app e as playlists dos pacotes do repositório).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 58 verificações:
+    - "Vídeos" antes da Teoria, o link e a linha da playlist, com alvo de 44 px, e o aviso que some;
+    - a disciplina sem pacote, com o aviso novo;
+    - nenhuma requisição ao YouTube, nenhuma rolagem lateral e nenhum erro no console;
+    - a seção aparece offline (no Chromium); o vídeo em si precisa de internet.
+
+    A validação, o contraste, o teste do validador e os 23 arquivos de teste passam. A regressão passou nas 219 verificações. A varredura, nas 272 combinações, achou só o link "Júpiter Web", que já era permitido.
+  - **Ponto de atenção (não é desta etapa):** num aparelho limpo, se a rede cai nos primeiros segundos depois da primeira instalação do service worker, o `pacote.json` pode sumir do cache e a disciplina não abrir offline. Isso aconteceu em 1 de 10 rodadas de um diagnóstico. Depois que o app assenta (uma recarga e alguns segundos), abriu offline nas 10 rodadas. Ler a resposta inteira antes de guardar no cache não resolveu, então o `sw.js` ficou como estava. No iPhone da Letícia, com o app já instalado, não deve aparecer.
+  - Comparado com R18, D05, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. A "aba de vídeos" segue a mesma escolha das notas (#105): uma seção da página da disciplina.
+- Decisões:
+  - O campo é opcional, para não quebrar o #103; a playlist da SEM0172 entra depois do merge dele, combinado com a outra sessão.
+  - Sem o número de vídeos: o oEmbed não informa e ele muda com o tempo.
+  - Esta branch saiu da `test/ponto-controle-4` (#110).
+- Próximo passo: a Letícia aprova a lista de playlists no PR #111, depois da pilha do Bloco 4. O colega segue com a 5.2 (#56).
 
 ### 19/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 4, em parte)
 - Feito: a parte do ponto de controle do Bloco 4 (issue #49) que não depende dos pacotes do semestre seguinte.
@@ -271,34 +296,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - **#99 (README):** ganhou o "Levar ao Claude" e o Cantinho do Vitor no que já está pronto, o "A seguir" sem a 3.7, os testes no "Como contribuir" e o endereço e o iPhone em parágrafos separados.
 - Decisões: o #101 entrou antes do teste no iPhone, a pedido da Letícia; por isso o PR passou a citar a #43 sem fechá-la.
 - Próximo passo: a Letícia testa no iPhone com o roteiro da #43 e decide a D04 (passo 9 dela). O colega corrige o que ela apontar e segue com a SEM0172 (#50).
-
-### 18/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 3)
-- Feito: o ponto de controle do Bloco 3 (issue #43).
-  - **`testes/regressao.mjs`:** a função `estudo`, num aparelho limpo, com o pacote da SEM0403 e o relógio fixo às 10:00 de 1/12 a 3/12:
-    - a Teoria em três blocos;
-    - uma sessão do cronômetro em que a pessoa lê a unidade 01, responde três questões (uma errada), usa o "Levar ao Claude" antes e depois de conferir, marca um item do "Sei fazer?" e responde uma questão da lista;
-    - o card "Sessão salva", com os números batendo com os registros, e "Sua árvore cresceu";
-    - no dia seguinte, a linha das Revisões em Hoje, as 4 questões com a escada (a errada amanhã e as outras em 3 dias), a prática intercalada, o caderno com a pendente e a corrigida e o "Levar ao Claude" no caderno;
-    - o portal do cantinho, que esconde as abas e não mexe na semana;
-    - a cópia num aparelho limpo, com a mesma fila em 3/12, o "Sei fazer?" marcado, a leitura e a árvore;
-    - 8 telas do Bloco 3 abrindo offline.
-
-    A regressão grava também uma cópia sintética do Bloco 3, com leituras e tentativas da véspera.
-  - **`testes/varredura.mjs`:** importa essa cópia depois da v0.5, para as Revisões, a prática, o caderno e a árvore aparecerem cheios nas 28 telas.
-  - **`testes/LEIAME.md`:** descreve os fluxos novos.
-  - **Conferido:**
-    - a regressão passou nas 186 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (119 do Bloco 2 e 67 do Bloco 3);
-    - a varredura, em 224 combinações, achou só o link "Júpiter Web", que já era permitido;
-    - a validação, o contraste e os 17 testes passam.
-
-    O offline fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline.
-  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), item por item, num comentário da #43 e no PR:
-    - o Bloco 3 cobre o que prometia;
-    - o que falta tem etapa marcada nos Blocos 4 e 5 e nos pacotes.
-  - **Passo a passo do iPhone:** num comentário da #43.
-- Decisões:
-  - Os fluxos do Bloco 3 rodam num aparelho limpo, separados dos do Bloco 2, para as contas da escada e do resumo serem feitas à mão.
-  - Nenhuma mudança no app: o PR só traz testes e documentação.
-  - Divergência nova, no PR, para a Letícia decidir: a D04 previa que as questões geradas pelo Claude entrassem no app com o selo "não verificada"; desde a D20, elas ficam na conversa do Claude.
-  - Esta branch saiu da `feat/copiar-prompt` (#100), porque a regressão confere o "Levar ao Claude".
-- Próximo passo: a Letícia pediu o merge do #99, do #100 e deste PR em 19/12, antes do teste no iPhone; a #43 fica aberta até ela testar com o passo a passo e contar como foi. O colega corrige o que ela apontar, roda a regressão no site no ar e segue com a SEM0172 (#50).

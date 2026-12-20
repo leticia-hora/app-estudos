@@ -2,6 +2,37 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 18/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 3)
+- Feito: o ponto de controle do Bloco 3 (issue #43).
+  - **`testes/regressao.mjs`:** a função `estudo`, num aparelho limpo, com o pacote da SEM0403 e o relógio fixo às 10:00 de 1/12 a 3/12:
+    - a Teoria em três blocos;
+    - uma sessão do cronômetro em que a pessoa lê a unidade 01, responde três questões (uma errada), usa o "Levar ao Claude" antes e depois de conferir, marca um item do "Sei fazer?" e responde uma questão da lista;
+    - o card "Sessão salva", com os números batendo com os registros, e "Sua árvore cresceu";
+    - no dia seguinte, a linha das Revisões em Hoje, as 4 questões com a escada (a errada amanhã e as outras em 3 dias), a prática intercalada, o caderno com a pendente e a corrigida e o "Levar ao Claude" no caderno;
+    - o portal do cantinho, que esconde as abas e não mexe na semana;
+    - a cópia num aparelho limpo, com a mesma fila em 3/12, o "Sei fazer?" marcado, a leitura e a árvore;
+    - 8 telas do Bloco 3 abrindo offline.
+
+    A regressão grava também uma cópia sintética do Bloco 3, com leituras e tentativas da véspera.
+  - **`testes/varredura.mjs`:** importa essa cópia depois da v0.5, para as Revisões, a prática, o caderno e a árvore aparecerem cheios nas 28 telas.
+  - **`testes/LEIAME.md`:** descreve os fluxos novos.
+  - **Conferido:**
+    - a regressão passou nas 186 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (119 do Bloco 2 e 67 do Bloco 3);
+    - a varredura, em 224 combinações, achou só o link "Júpiter Web", que já era permitido;
+    - a validação, o contraste e os 17 testes passam.
+
+    O offline fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline.
+  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), item por item, num comentário da #43 e no PR:
+    - o Bloco 3 cobre o que prometia;
+    - o que falta tem etapa marcada nos Blocos 4 e 5 e nos pacotes.
+  - **Passo a passo do iPhone:** num comentário da #43.
+- Decisões:
+  - Os fluxos do Bloco 3 rodam num aparelho limpo, separados dos do Bloco 2, para as contas da escada e do resumo serem feitas à mão.
+  - Nenhuma mudança no app: o PR só traz testes e documentação.
+  - Divergência nova, no PR, para a Letícia decidir: a D04 previa que as questões geradas pelo Claude entrassem no app com o selo "não verificada"; desde a D20, elas ficam na conversa do Claude.
+  - Esta branch saiu da `feat/copiar-prompt` (#100), porque a regressão confere o "Levar ao Claude".
+- Próximo passo: a Letícia pediu o merge do #99, do #100 e deste PR em 19/12, antes do teste no iPhone; a #43 fica aberta até ela testar com o passo a passo e contar como foi. O colega corrige o que ela apontar, roda a regressão no site no ar e segue com a SEM0172 (#50).
+
 ### 18/12/2026 · Colega, com o Claude Code (3.7 e README)
 - Feito: Bloco 3.7, o "Copiar prompt" (issue #42), e o README atualizado (PR #99).
   - **`app/features/questoes/prompt.js`**, só lógica pura: `montarPrompt` escreve o texto para colar no Claude:
