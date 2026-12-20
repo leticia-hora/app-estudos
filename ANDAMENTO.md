@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a 5.2 (Aeronáutica e certificado, PR #112) e a 5.3 (Softwares e prompts do Copilot, PR #113) também entraram no ar em 19/12; a 5.4 (Idiomas) está no PR #116, a 5.5 (mapa de competências), no #118, e a 5.6 (sincronização automática), no #119, esperando revisão; a playlist da SEM0172 está no #117
+Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a 5.2 (Aeronáutica e certificado, PR #112) e a 5.3 (Softwares e prompts do Copilot, PR #113) também entraram no ar em 19/12; a 5.4 (Idiomas) está no PR #116, a 5.5 (mapa de competências), no #118, a 5.6 (sincronização automática), no #119, e a 5.7 ("Minhas trilhas"), no #120, esperando revisão; a playlist da SEM0172 está no #117
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -39,6 +39,7 @@ Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 - **Idiomas (5.4, #58, PR #116, aguardando revisão):** em **Estudar → Áreas**, a linha de Idiomas leva às trilhas (`#area/idiomas`). Cada trilha fica em `conteudo/idiomas/ID-n/idioma.json`, conferido pela validação: os níveis, o teste de nivelamento (opcional), a rotina de cada faixa de nível, os prompts de fala e o vocabulário. O inglês (ID-1) começa pelo teste de nivelamento (C09, `#nivelamento/ID-1`): 25 questões do A1 ao C1, com "Não sei" em cada uma; o nível é o mais alto em que a pessoa acerta 60% das questões, contando do A1 sem pular nenhum. Com o nível, a página da trilha (`#estudar/ID-1`) mostra a rotina de hoje (de 23 a 30 minutos, com o vocabulário, a escuta, a leitura, a escrita e a conversa, conforme o nível), os prompts de fala com o nível, para colar no Claude no computador (C03), e o vocabulário do dia (`#vocabulario/ID-1`): um cartão por vez, com as revisões na escada da 3.4 e as palavras novas do nível para cima (5, 8 ou 10 por dia). Os testes ficam na loja `nivelamentos` e as respostas aos cartões, na `vocabulario` (banco na versão 9). O vocabulário inicial tem 40 palavras; o pacote ID-1 (#75) traz as unidades e amplia o vocabulário.
 - **Mapa de competências (5.5, #59, PR #118, aguardando revisão):** em **Progresso**, a linha "Mapa de competências" abre `#competencias`: as 10 competências da issue (fundamentos de engenharia, aerodinâmica, estruturas, CATIA, FEA, CFD, Python, MATLAB, inglês e mandarim) num só gráfico, cada uma com a porcentagem e a barra na cor da área; ao tocar, as fontes de onde a conta vem. Num pacote de disciplina, vale a média entre as unidades lidas e as questões com a última resposta certa; numa trilha de projeto, os marcos feitos; numa trilha de idioma com teste, o nível do último teste e, sem teste, as palavras que já chegaram aos 14 dias nas revisões. A competência é a média das fontes que já estão no app; sem nenhuma, fica "em preparação". Fundamentos de engenharia junta as disciplinas da EESC que a pessoa cursa ou já estudou. A ligação de cada trilha a uma competência fica em `conteudo/competencias.json`, conferido pela validação. Nada novo é gravado.
 - **Sincronização automática (5.6, #60, PR #119, aguardando revisão; D17 e D36):** em **Progresso → Seus dados**, a seção "Sincronização automática" conecta o aparelho a um repositório privado só de dados, no GitHub da Letícia, com um token de acesso só a ele, guardado só no aparelho (fora do banco e de "Levar meus dados"). Cada rodada lê o arquivo de lá, mistura aqui registro a registro, como o "Trazer dados", e grava a mistura de volta só quando há algo que lá não tem; se o outro aparelho gravou no meio, o GitHub recusa, e o app lê de novo, mistura e grava. A sincronização roda sozinha ao abrir o app, quando ele vai para o fundo e quando a internet volta; há também "Sincronizar agora" e "Desconectar este aparelho". Um repositório público é recusado. Sem repositório configurado, o app não fala com o GitHub.
+- **"Minhas trilhas" (5.7, #61, PR #120, aguardando revisão; D18 e D35):** em **Estudar**, a linha "Minhas trilhas" abre `#trilhas`: as trilhas do `conteudo/trilhas.json`, por área, cada uma com uma caixa de marcar que grava na hora, no registro `config` (que vai em "Levar meus dados" e na sincronização). As áreas em Estudar, as páginas das áreas, o mapa de competências e o seletor do cronômetro mostram só as escolhidas; sem escolha gravada, valem todas, e o app fica como sempre foi. O certificado de Aeronáutica continua contando as 7 obrigatórias: se alguma não estiver escolhida, o card dá lugar a uma nota com o caminho para "Minhas trilhas". As disciplinas da EESC continuam pela matrícula, no Catálogo.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -61,7 +62,8 @@ Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 14. A 5.4 (Idiomas) está no PR #116. No PR, confira o teste de nivelamento, as rotinas de cada nível e os prompts de fala, e decida a escolha dos botões do cartão de vocabulário (o app segue a opção A até lá). Depois do merge, no iPhone: **Estudar → Idiomas → Inglês geral → Fazer o teste de nivelamento**; com o resultado, veja a rotina de hoje e estude os cartões. A conversa por voz é no computador: copie um prompt da prática de fala e cole no app do Claude para computador ou no claude.ai, no Chrome.
 15. A 5.5 (mapa de competências) está no PR #118, empilhado sobre o #116. No PR, confira a conta de cada competência e decida a escolha das trilhas de Aeronáutica que não cabem nas 10 competências (Propulsão, Projeto conceitual e Regulamentação); o app segue a opção A até lá. Depois dos merges, abra **Progresso → Mapa de competências** e toque numa competência para ver de onde vem a porcentagem.
 16. A 5.6 (sincronização automática) está no PR #119, empilhado sobre o #118. Depois dos merges, configure uma vez só, com o passo a passo de **Progresso → Seus dados → Sincronização automática → Como configurar**: crie no GitHub um repositório **privado** e vazio (como `app-estudos-dados`) e um token "fine-grained" com acesso só a ele e a permissão "Contents: Read and write"; cole o repositório e o token no iPhone e, com outro token, no computador. Não mande o token a ninguém, nem ao colega.
-17. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
+17. A 5.7 ("Minhas trilhas") está no PR #120, empilhado sobre o #119. Sem escolha, o app mostra todas as trilhas, como agora; depois dos merges, abra **Estudar → Minhas trilhas** se quiser esconder alguma.
+18. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
@@ -75,13 +77,40 @@ Atualizado em 20/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 4. #56 5.2 Aeronáutica e certificação (no ar desde 19/12, PR #112), depois #63 a #69 e #79 (AER-1 a AER-8, D31; esperam os livros de base, passo 13 da Letícia).
 5. #57 5.3 Softwares e prompts do Copilot (no ar desde 19/12, PR #113), depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32), que completam cada trilha com os desafios detalhados e o apoio visual sobre os marcos da 5.3.
 6. #58 5.4 Idiomas (PR #116, aguardando revisão), depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33), que trazem as unidades por nível e ampliam o vocabulário sobre o formato da 5.4.
-7. #59 5.5 Mapa de competências (PR #118, aguardando revisão) · #60 5.6 Sincronização automática (D36; PR #119, aguardando revisão) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
+7. #59 5.5 Mapa de competências (PR #118, aguardando revisão) · #60 5.6 Sincronização automática (D36; PR #119, aguardando revisão) · #61 5.7 "Minhas trilhas" (D35; PR #120, aguardando revisão) · #62 Ponto de controle final e versão 1.0.
 
 ## Bloqueios
 - Nenhuma decisão em aberto: todas as issues de decisão foram respondidas em 10/12. Seguem abertos dois insumos da Letícia, que não travam etapas: #31 (datas de prova, para a ordem dos pacotes) e #32 (Raio-X: as seis disciplinas publicadas em 11/12; desde a D44, os próximos Raio-X são do colega).
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 20/12/2026 · Colega, com o Claude Code (5.7, "Minhas trilhas")
+- Feito: Bloco 5.7, "Minhas trilhas", para cada pessoa escolher as trilhas que aparecem no app (issue #61, D18 e D35).
+  - **`app/features/disciplinas/minhas.js`**, só lógica pura: as trilhas escolhidas (sem escolha gravada, todas), a configuração com uma trilha marcada ou desmarcada (a primeira mudança parte de "todas" e mantém o resto do `config`, como as metas), as áreas com alguma trilha escolhida e o mapa de competências só com as fontes escolhidas.
+  - **Tela** (`app/features/disciplinas/minhas-tela.js`): `#trilhas`, com a nota de que as disciplinas da EESC se escolhem pela matrícula e um grupo por área, com uma caixa de marcar por trilha (o nome, o código e a base), que grava na hora. A configuração muda já no toque, antes de gravar, para toques muito rápidos não perderem marcas.
+  - **O resto do app mostra só as escolhidas:**
+    - em Estudar, só as áreas com alguma trilha escolhida, e a linha "Minhas trilhas" no fim delas;
+    - nas páginas da Aeronáutica, de Softwares e de Idiomas, só as trilhas escolhidas (sem nenhuma, uma frase diz isso). Na Aeronáutica, o certificado continua contando as 7 obrigatórias: se alguma não estiver escolhida, o card dá lugar a uma nota com o botão "Minhas trilhas";
+    - no mapa de competências, só as fontes escolhidas, e a competência que fica sem fonte some (Fundamentos de engenharia fica sempre, pelas disciplinas da EESC);
+    - no seletor do cronômetro, só as trilhas escolhidas, mais a que já vem escolhida (o "Estudar agora" de uma trilha que não está na lista).
+  - **A página de uma trilha** continua abrindo pelo endereço, escolhida ou não: a escolha só filtra as listas.
+  - **Também:** o módulo e a tela na `CASCA` do `sw.js`, o `docs/DESIGN.md` §5, o README, o `testes/LEIAME.md` e a tela na varredura.
+  - **Testes:** `minhas.test.mjs` (10 verificações, com as trilhas do repositório e duas configurações sintéticas).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, com duas pessoas (dois contextos do navegador), cada uma marcando as próprias trilhas pela tela, em 136 verificações:
+    - sem escolha: as três áreas em Estudar e todas as caixas marcadas;
+    - a pessoa 1 (AER-1, AER-3, CATIA e inglês): a escolha continua depois de recarregar; a Aeronáutica com as duas disciplinas e a nota do certificado; Softwares e Idiomas com uma trilha cada; o mapa com Fundamentos, Aerodinâmica, Estruturas, CATIA e Inglês; e o cronômetro com as 4 trilhas;
+    - a pessoa 2 (Python e mandarim), com as 14 mudanças no mesmo instante, sem perder nenhuma marca (a versão sem a correção perdia, conferido); Estudar sem a Aeronáutica; a Aeronáutica pelo endereço, com a frase e o botão; o mapa com Fundamentos, Python e Mandarim; o "Estudar agora" de uma trilha não escolhida, que entra no seletor; e a escolha de uma pessoa sem mexer na da outra;
+    - alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; "Minhas trilhas" offline, no Chromium; o foco visível pelo teclado e nenhuma animação com o movimento reduzido, em Minhas trilhas e em Estudar.
+
+    A validação, o contraste, o teste do validador e os 29 arquivos de teste passam. A regressão passou nas 219 verificações. A varredura, nas 464 combinações (58 telas, com Minhas trilhas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com D18, D35, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A escolha fica no registro `config`, e não no aparelho, para ir junto em "Levar meus dados" e na sincronização.
+  - Sem escolha gravada, valem todas: a Letícia não precisa fazer nada para o app continuar igual.
+  - O certificado não muda com a escolha: ele é a certificação da D31, com as 7 obrigatórias.
+  - Esta branch saiu da `feat/sincronizacao` (#119), por causa do `ANDAMENTO.md`.
+- Próximo passo: a Letícia revisa o #120, depois do #116, do #118 e do #119. Com a 5.7, as etapas do Bloco 5 estão todas em PR; o colega segue com os pacotes das trilhas (SW-1 a SW-5 e ID-1 a ID-3; os de Aeronáutica esperam os livros) e, depois, com o ponto de controle final (#62).
 
 ### 20/12/2026 · Colega, com o Claude Code (5.6, sincronização automática)
 - Feito: Bloco 5.6, a sincronização automática entre o iPhone e o computador (issue #60, D17 e D36).
@@ -325,24 +354,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Sem o número de vídeos: o oEmbed não informa e ele muda com o tempo.
   - Esta branch saiu da `test/ponto-controle-4` (#110).
 - Próximo passo: a Letícia aprova a lista de playlists no PR #111, depois da pilha do Bloco 4. O colega segue com a 5.2 (#56).
-
-### 19/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 4, em parte)
-- Feito: a parte do ponto de controle do Bloco 4 (issue #49) que não depende dos pacotes do semestre seguinte.
-  - **`testes/regressao.mjs`:** a função `bloco4`, num aparelho limpo, com o relógio fixo em 19/12, às 10:00:
-    - uma cópia sintética trazida pelo "Trazer dados": 20 sessões com nota de foco, 10 respostas e as avaliações da SEM0403;
-    - as notas: a linha da disciplina, a média parcial 5,0, a nota necessária de 5,0 na P3 e, com uma lista nova pela tela, a média 5,57 e 4,0 na P3;
-    - o estudo antes de cada prova: P1 com 8 h 17 em 10 dias, P2 com 5 h 23 em 7 dias e 60% em 10 respostas, P3 com 1 h 35;
-    - o desempenho, com 60% de acerto subindo 40 pontos, os conteúdos e o caderno; a semana (6 h, 6 sessões e 5 dias de estudo) e dezembro (16 h 20, 19 sessões e 15 dias de estudo) nos resumos; o tempo de foco ideal em 40 a 55 min;
-    - a cópia levada a um aparelho limpo, com a mesma média, a mesma tabela e o mesmo tempo de foco;
-    - as 5 telas do Bloco 4 offline (no Chromium).
-  - **`testes/varredura.mjs`:** importa também a cópia do Bloco 4, para as notas, o desempenho e o tempo de foco aparecerem cheios; a tela de notas passou a ser a da SEM0403.
-  - **`testes/LEIAME.md`:** descreve os fluxos novos.
-  - **Correção achada pela varredura:** no cronômetro e na sessão nova, com uma disciplina de nome longo escolhida no seletor (a SEM0403, a da última sessão), a página rolava 43 px de lado no WebKit a 360 px, apesar do `overflow-x: clip` do `body`: o texto da opção vazava do campo. `contain: paint` no `<select>` resolve, sem cortar o contorno de foco. O defeito era antigo e só apareceu agora, com a cópia do Bloco 4.
-  - **Conferido:** a regressão passou nas 219 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (33 do Bloco 4); o offline do Bloco 4 fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline. A varredura, nas 272 combinações, achou só o link "Júpiter Web", que já era permitido, depois da correção do seletor. A validação, o contraste e os testes passam.
-  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), num comentário da #49 e no PR: com o Bloco 4, ficam feitos R02, R06, R08, R09, R10, R12 e R19; o que falta tem etapa marcada no Bloco 5 e nos pacotes.
-  - **Passo a passo do iPhone:** num comentário da #49.
-- Decisões:
-  - Os fluxos do Bloco 4 rodam num aparelho limpo, com uma cópia sintética, para as contas serem feitas à mão.
-  - A única mudança no app é a correção do seletor; o resto do PR são testes e documentação. Ele cita a #49 sem fechá-la, como o #101 fez com a #43.
-  - Esta branch saiu da `feat/foco` (#109).
-- Próximo passo: a Letícia revisa do #104 ao #110 e testa no iPhone com o passo a passo da #49. O colega segue com o Bloco 5, a começar pela 5.1 (#55); a auditoria dos pacotes entra quando a outra sessão terminar o #50 a #54.
