@@ -28,6 +28,7 @@ const CASCA = [
   "app/features/desempenho/tela.js",
   "app/features/desempenho/resumos.js",
   "app/features/desempenho/resumos-tela.js",
+  "app/features/desempenho/estudo-nota.js",
   "conteudo/catalogos/eesc-18063.json",
   "conteudo/trilhas.json",
   "app/features/cronometro/sessao.js",

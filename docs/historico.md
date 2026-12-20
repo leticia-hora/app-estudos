@@ -2,6 +2,34 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 18/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (3.9)
+- Feito: a 3.9, os blocos de prova (issue #92, D41 e D43). A Letícia trouxe o acervo da disciplina e pediu a aba da SEM0403 feita a partir dele; a 3.9 vem primeiro, porque a #93 usa o formato.
+  - **Formato** (`conteudo/LEIAME.md`): `blocos` no `pacote.json` (`id`, `titulo`, `nome` e os números dos `topicos`); o resumo em `blocos/<id>.md`, com as seções "O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas" e "Sei fazer?", nesta ordem, e os itens `- [<unidade>] texto`; as questões só do bloco em `blocos/<id>.json`; e o campo `figura` (`arquivo` e `descricao`) em qualquer questão.
+  - **`app/features/blocos/blocos.js`**, só lógica pura: os blocos do pacote, o bloco de cada unidade, o resumo em seções e os itens do "Sei fazer?" (com uma chave estável, FNV-1a do texto), a marca na loja `checklist`, as candidatas da lista e a seção do bloco na Teoria. As questões só do bloco gravam a unidade `bloco-<id>` e aparecem como "Lista da P1" nas Revisões, na prática e no caderno.
+  - **`app/features/blocos/tela.js`:** `#resumo/<CÓDIGO>/<bloco>` e `#lista/<CÓDIGO>/<bloco>`. A lista usa a `sessao` da 3.5 (primeiro as erradas da última vez, sem a mesma unidade em seguida), 6 de cada vez, com origem `"lista"`.
+  - **Também:**
+    - a Teoria agrupada por bloco e o card "Fim da P1" no leitor (`leitor/tela.js`);
+    - o `pastaPacote` passou para `leitor/pacote.js`, e o desenho das figuras, para `leitor/figuras.js`, que as questões também usam;
+    - o `baixarPacote` baixa os resumos, as questões dos blocos e as figuras das questões, para abrir offline;
+    - a loja `checklist` (banco na versão 5) no backup;
+    - os três módulos na `CASCA` do `sw.js`; um par novo no `contraste.py` (122 combinações);
+    - exemplos na vitrine `#componentes`; o `docs/DESIGN.md` §5.
+  - **Validação** (`ferramentas/pacote.py`): os blocos (todo tópico em um bloco só), o resumo (as cinco seções na ordem, as figuras e os itens apontando para unidades do bloco), as questões só do bloco e as figuras das questões. O `validar_teste.py` passou de 27 para 40 erros barrados e confere também o pacote sem blocos.
+  - **Testes:** `blocos.test.mjs` (16 verificações); a loja nova no `backup.test.mjs`; o `pacotes.test.mjs` compila também as fórmulas dos blocos.
+  - **Conferido:** no Chrome a 360 px (claro e escuro) e a 1280 px, com um pacote sintético (a SEM0403 com blocos só na resposta do servidor):
+    - a Teoria em três blocos com os links;
+    - o resumo com as cinco seções, as fórmulas e a figura;
+    - o "Sei fazer?" marcando, voltando marcado e desmarcando;
+    - a lista com 10 questões, a do bloco com figura, a resposta gravada como `bloco-p1` com origem `lista` e "Mais 4";
+    - o "Fim da P1" na última unidade da P1;
+    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console.
+  - Comparado com a D21, a D22, a D27, a D41, a D43 e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O resumo é um arquivo por bloco, `blocos/<id>.md`, com as seções fixas, para o colega escrever no mesmo Markdown das unidades e a validação conferir a ordem.
+  - O "Sei fazer?" guarda as marcas numa loja nova, e não no aparelho, para irem junto no backup.
+  - A lista mostra 6 questões de cada vez, como a prática, e não o bloco inteiro numa página.
+- Próximo passo: o Vitor aprovou este PR em 18/12, e o merge entrou junto com o da #93.
+
 ### 17/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (Cantinho do Vitor)
 - Feito: o Cantinho do Vitor (issue #95, D45), a pedido da Letícia: uma área do Vitor como um apêndice, em que se entra como por um portal para outro mundo, com a personalidade dele (calmo, sereno e quieto), leitura, música e o gato, o Nego Nei.
   - **Portal:** o card "Cantinho do Vitor" em **Estudar** leva a `#vitor`. Uma rota com `mundo` põe `data-mundo` no `<body>`: os tokens do app apontam para a paleta do cantinho e a barra das abas some (`app/core/rotas.js`). "Abrir o app no cantinho, neste aparelho" faz o app abrir ali quando não há hash.
