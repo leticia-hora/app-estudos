@@ -85,6 +85,28 @@ else:
         if not t.get("codigo") or not t.get("nome"):
             erros.append(f"conteudo/trilhas.json: trilha {i} sem código ou nome")
 
+# 4b. Competências (5.5, AD01): cada uma com id, nome e fontes; cada fonte é "eesc" (as disciplinas da EESC) ou o código de
+# uma trilha do conteudo/trilhas.json
+comp = dados.get("conteudo/competencias.json")
+if comp is None:
+    erros.append("conteudo/competencias.json: arquivo ausente")
+else:
+    codigos = {t.get("codigo") for t in (trilhas or {}).get("trilhas", [])}
+    ids = set()
+    for i, c in enumerate(comp.get("competencias", [])):
+        if not c.get("id") or not c.get("nome") or c.get("id") in ids:
+            erros.append(f"conteudo/competencias.json: competência {i} sem id ou nome, ou com id repetido")
+        ids.add(c.get("id"))
+        if c.get("area") not in AREAS:
+            erros.append(f"conteudo/competencias.json: competência {c.get('id')} com área inválida ({c.get('area')})")
+        fontes = c.get("fontes")
+        if not isinstance(fontes, list) or not fontes:
+            erros.append(f"conteudo/competencias.json: competência {c.get('id')} sem fontes")
+            continue
+        for f in fontes:
+            if f != "eesc" and f not in codigos:
+                erros.append(f"conteudo/competencias.json: a fonte {f} da competência {c.get('id')} não está no conteudo/trilhas.json")
+
 # 5. Pacotes de conteúdo: o formato da 3.1 (ferramentas/pacote.py) e o verificacao.py (SymPy) passando; e as trilhas de
 # projeto da 5.3 (trilha.json) e as de idioma da 5.4 (idioma.json), que podem vir sozinhas na pasta, sem pacote
 pacotes = trilhas_projeto = trilhas_idioma = 0

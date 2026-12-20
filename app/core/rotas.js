@@ -17,6 +17,7 @@ import { montarResumos } from "../features/desempenho/resumos-tela.js";
 import { montarFoco } from "../features/desempenho/foco-tela.js";
 import { montarArea, montarCertificado } from "../features/areas/tela.js";
 import { montarNivelamento, montarVocabulario } from "../features/idiomas/tela.js";
+import { montarCompetencias } from "../features/competencias/tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -34,6 +35,7 @@ export const rotas = {
   desempenho: { titulo: "Desempenho", aba: "progresso", montar: montarDesempenho },  // o acerto nas questões (4.2)
   resumos: { titulo: "Resumos", aba: "progresso", montar: montarResumos },  // #resumos/<dia|semana|mes>/<data> (4.3)
   foco: { titulo: "Tempo de foco ideal", aba: "progresso", montar: montarFoco },  // a duração que rende mais (4.5)
+  competencias: { titulo: "Mapa de competências", aba: "progresso", montar: montarCompetencias },  // as competências-chave num só gráfico (5.5)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   area: { titulo: "Área", aba: "estudar", montar: montarArea },  // #area/aeronautica (5.2), #area/softwares (5.3) e #area/idiomas (5.4)

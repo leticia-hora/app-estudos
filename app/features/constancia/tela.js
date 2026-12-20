@@ -46,6 +46,8 @@ export async function montarProgresso(tela) {
     <a class="linha" href="#resumos"><span class="linha-texto"><span class="linha-titulo">Resumo do dia, da semana e do mês</span><span class="linha-sub">Esta semana: ${dur(r.seg)}, ${plural(r.sessoes, "sessão", "sessões")} e ${plural(r.questoes.n, "questão", "questões")}</span></span></a>
     <h2>Foco</h2>
     <a class="linha" href="#foco"><span class="linha-texto"><span class="linha-titulo">Seu tempo de foco ideal</span><span class="linha-sub">${fraseFoco(focoIdeal(x.sessoes, x.tentativas))}</span></span></a>
+    <h2>Competências</h2>
+    <a class="linha" href="#competencias"><span class="linha-texto"><span class="linha-titulo">Mapa de competências</span><span class="linha-sub">As competências-chave num só gráfico, a partir do que você estudou e acertou</span></span></a>
     <h2>Meta diária</h2>
     <form novalidate>
       <label class="campo">Minutos por dia<input name="min" type="number" inputmode="numeric" min="5" max="600" step="5" value="${meta}"></label>

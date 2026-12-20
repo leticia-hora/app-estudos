@@ -21,7 +21,7 @@ const minimo = pct(ACERTO_MINIMO);
 const data = t => dataCurta(diaKey(t));
 
 // as questões do pacote ({ id, nivel }), das unidades e dos blocos; [] sem pacote
-async function questoesDo(codigo, pacote) {
+export async function questoesDo(codigo, pacote) {
   if (!pacote) return [];
   const pasta = pastaPacote(codigo), us = [...unidades(pacote).map(u => u.id), ...(blocosDe(pacote) ?? []).map(b => unidadeDoBloco(b.id))];
   const listas = await Promise.all(us.map(u => carregarQuestoes(pasta, u).catch(() => [])));

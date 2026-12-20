@@ -332,6 +332,14 @@ summary.linha::-webkit-details-marker { display: none; }
 .cartao-significado { font-size: var(--texto-leitura); font-weight: var(--peso-medio); }
 .cartao-exemplo { color: var(--cor-texto-2); font-style: italic; }
 .cartao-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
+/* Mapa de competências (5.5): cada competência abre para mostrar as fontes; a barra leva a cor da área (data-area) */
+.competencias { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.competencia-topo { display: grid; gap: var(--esp-2); min-height: 44px; padding-block: var(--esp-2); cursor: pointer; list-style: none; }
+.competencia-topo::-webkit-details-marker { display: none; }
+.competencia[data-vazia] .eixo-valor { color: var(--cor-texto-2); font-family: var(--fonte-texto); font-size: var(--texto-sm); font-weight: var(--peso-normal); }
+.competencia-topo .eixo-titulo { align-items: baseline; }
+.fontes { display: grid; gap: var(--esp-3); margin: 0 0 var(--esp-3); padding: 0 0 0 var(--esp-3); border-inline-start: 2px solid var(--area-suave); list-style: none; }
+.fonte-topo { display: flex; justify-content: space-between; gap: var(--esp-2); font-size: var(--texto-sm); }
 /* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
 .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }

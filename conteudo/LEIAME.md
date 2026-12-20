@@ -2,6 +2,7 @@
 
 - `catalogos/eesc-18063.json`: as 63 disciplinas obrigatórias do currículo 18063 da Mecânica EESC, conferidas item por item com o Júpiter Web no Bloco 1 (D11).
 - `trilhas.json`: as trilhas de Aeronáutica, Softwares e Idiomas. Arquivo compartilhado: só a dona muda (Letícia).
+- `competencias.json` (5.5, AD01): as competências do mapa de competências, na ordem da tela, cada uma com `id`, `nome`, `area` (a cor da barra) e `fontes`: `eesc` (as disciplinas da EESC que a pessoa cursa ou já estudou, com pacote) ou o código de uma trilha do `trilhas.json`. A validação confere as fontes. A ligação de cada trilha a uma competência é decisão da Letícia.
 - Pacotes: uma pasta por disciplina ou trilha, dentro da área: `eesc/`, `aeronautica/`, `softwares/`, `idiomas/`. O nome da área é o mesmo dos dados e das cores do design.
 - `cantinhos/`: o Cantinho do Vitor (D45), uma pasta por pessoa. O formato está no fim deste arquivo.
 
