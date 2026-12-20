@@ -24,6 +24,7 @@ const rotas = [
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
   ['notas', '#notas/SEM0403'], ['desempenho', '#desempenho'], ['resumos-dia', '#resumos/dia'], ['resumos-semana', '#resumos'], ['resumos-mes', '#resumos/mes'], ['foco', '#foco'],  // Bloco 4
+  ['janela', '#janela'],  // a janela da Letícia e os sons para estudar (D46)
 ];
 const alvos = [
   ['wk360', webkit, { ...devices['iPhone 13'], viewport: { width: 360, height: 740 } }],
