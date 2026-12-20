@@ -1,4 +1,6 @@
-/* tokens.css · Direção visual B, "Pastel sereno" (decisão D19).
+/* tokens.css · A paleta da Letícia (decisão D46), a partir das cores dos Raio-X dela: tinta azul-marinho sobre papel,
+   caixas em azul-gelo e as cores das áreas em tons pastel, com pouca cor de uma vez. No escuro, um voo noturno.
+   Substitui as cores da direção B (D19); tipografia, espaço e movimento continuam os da D19.
    Fonte da verdade: docs/DESIGN.md. Use só estas variáveis; nenhuma cor fixa no código.
    Cada cor é light-dark(claro, escuro): o tema segue o aparelho ou o data-tema do <html>.
    Depois de mudar uma cor, rode: python3 ferramentas/contraste.py */
@@ -6,42 +8,43 @@
 :root {
   color-scheme: light dark;
 
-  /* Superfícies e texto */
-  --cor-fundo: light-dark(#FCFBFE, #16131D);
-  --cor-superficie: light-dark(#FFFFFF, #201C29);
-  --cor-superficie-2: light-dark(#F4F2F8, #2A2535);
-  --cor-linha: light-dark(#ECE8F4, #2E2839);
-  --cor-texto: light-dark(#2B2536, #EEEAF5);
-  --cor-texto-2: light-dark(#6A6478, #ABA4BA);
+  /* Superfícies e texto: o papel e a tinta dos Raio-X */
+  --cor-fundo: light-dark(#F6F8FB, #0E1A2B);
+  --cor-superficie: light-dark(#FFFFFF, #15243A);
+  --cor-superficie-2: light-dark(#EDF2F8, #1C2F4A);
+  --cor-linha: light-dark(#E1E8F1, #253C5C);
+  --cor-texto: light-dark(#1A2B42, #E7EEF7);
+  --cor-texto-2: light-dark(#55667D, #A9B9CD);
 
-  /* Ação principal: só onde está a próxima ação */
-  --cor-primaria: light-dark(#5B4FCF, #B9ADFF);
-  --cor-primaria-texto: light-dark(#FFFFFF, #16131D);
-  --cor-primaria-suave: light-dark(#EFEBFD, #2C2645);
-  --cor-foco: light-dark(#5B4FCF, #B9ADFF);
+  /* Ação principal: o azul dos títulos dos Raio-X, só onde está a próxima ação */
+  --cor-primaria: light-dark(#1F4E79, #9DC3EC);
+  --cor-primaria-texto: light-dark(#FFFFFF, #0E1A2B);
+  --cor-primaria-suave: light-dark(#E4EDF7, #1E3758);
+  --cor-foco: light-dark(#1F4E79, #9DC3EC);
 
-  /* Retorno das respostas: verde calmo para acerto, âmbar para "ainda não"; nunca vermelho */
-  --cor-sucesso: light-dark(#1F6F4E, #8FE0BC);
-  --cor-sucesso-suave: light-dark(#E2F5EC, #173329);
-  --cor-atencao: light-dark(#8A5A1F, #F2C08A);
-  --cor-atencao-suave: light-dark(#FFF1E0, #3A2A1A);
+  /* Retorno das respostas: verde calmo para acerto, ocre para "ainda não"; nunca vermelho */
+  --cor-sucesso: light-dark(#1A6E42, #8FD9B2);
+  --cor-sucesso-suave: light-dark(#E4F3EA, #163628);
+  --cor-atencao: light-dark(#8A560E, #F0C47F);
+  --cor-atencao-suave: light-dark(#FAF0DF, #3A2C17);
 
-  /* Cores por área (pistas de memória): ponto ou barra, fundo suave e texto sobre o fundo suave */
-  --area-eesc: light-dark(#8B7BE8, #A99BF5);
-  --area-eesc-suave: light-dark(#EFEBFD, #2C2645);
-  --area-eesc-texto: light-dark(#4B3FB0, #CFC6FA);
-  --area-aeronautica: light-dark(#3F86D1, #8DBFF0);
-  --area-aeronautica-suave: light-dark(#E3F0FC, #1F3247);
-  --area-aeronautica-texto: light-dark(#245A92, #BFDDF8);
-  --area-softwares: light-dark(#2F9470, #7FD3AE);
-  --area-softwares-suave: light-dark(#E2F5EC, #1E3B30);
-  --area-softwares-texto: light-dark(#1F6F4E, #A9E5CA);
-  --area-idiomas: light-dark(#C9703A, #F2B08A);
-  --area-idiomas-suave: light-dark(#FFEBDD, #43301F);
-  --area-idiomas-texto: light-dark(#8A4A1F, #F8D2BA);
+  /* Cores por área (pistas de memória), as das caixas dos Raio-X: lilás, azul-céu, menta e ocre.
+     Ponto ou barra, fundo suave e texto sobre o fundo suave */
+  --area-eesc: light-dark(#8C6BBF, #BBA5E3);
+  --area-eesc-suave: light-dark(#F0EAF7, #2B2548);
+  --area-eesc-texto: light-dark(#5B3E8A, #DCCFF5);
+  --area-aeronautica: light-dark(#3A86C4, #8EC3EE);
+  --area-aeronautica-suave: light-dark(#E3EFF9, #1A3352);
+  --area-aeronautica-texto: light-dark(#1F5C91, #C4E0F8);
+  --area-softwares: light-dark(#33936A, #84D4AB);
+  --area-softwares-suave: light-dark(#E4F3EA, #183A2B);
+  --area-softwares-texto: light-dark(#1A6E42, #AFE6C9);
+  --area-idiomas: light-dark(#B9822B, #E9C07A);
+  --area-idiomas-suave: light-dark(#FAF0DF, #3B2E17);
+  --area-idiomas-texto: light-dark(#87530E, #F5DDB1);
 
   /* Sombra suave só no claro */
-  --sombra-cor: light-dark(rgba(43, 37, 54, .06), transparent);
+  --sombra-cor: light-dark(rgba(26, 43, 66, .07), transparent);
   --sombra-card: 0 1px 2px var(--sombra-cor), 0 6px 18px var(--sombra-cor);
 
   /* Tipografia: duas famílias (as fórmulas usam a fonte do KaTeX) */
@@ -166,4 +169,100 @@
   --cor-primaria-suave: var(--vit-primaria-suave);
   --cor-foco: var(--vit-foco);
   --sombra-cor: transparent;
+}
+
+/* A janela da Letícia (D46, docs/DESIGN.md §9): a vista do assento na janela de um jato executivo. A cabine em volta
+   (parede, moldura e cortina) segue o tema; o lado de fora segue a hora e o tempo, por isso tem um valor só.
+   As --jan-* desenham a cena de app/ui/janela.js; app/ui/janela.css escolhe as do período e do tempo. */
+:root {
+  /* A cabine */
+  --jan-parede-1: light-dark(#E8EDF3, #1B2A40);
+  --jan-parede-2: light-dark(#D9E1EB, #142135);
+  --jan-emenda: light-dark(#CDD7E3, #22344F);
+  --jan-moldura: light-dark(#F5F8FB, #2A3E5A);
+  --jan-moldura-2: light-dark(#E3E9F0, #213350);
+  --jan-moldura-sombra: light-dark(#C3CEDB, #0C1626);
+  --jan-borda-vidro: light-dark(#B4C1D1, #0A1322);
+  --jan-cortina: light-dark(#EEF2F7, #2D4260);
+  --jan-cortina-borda: light-dark(#C9D3DF, #3B5475);
+
+  /* Em voo: o céu de cada período (do alto ao horizonte) e as nuvens */
+  --jan-ceu-madrugada-1: #29386A;
+  --jan-ceu-madrugada-2: #8D7FB0;
+  --jan-ceu-madrugada-3: #F2B8A8;
+  --jan-ceu-manha-1: #7DB7E8;
+  --jan-ceu-manha-2: #B9DAF4;
+  --jan-ceu-manha-3: #E8F3FB;
+  --jan-ceu-tarde-1: #5FA6E0;
+  --jan-ceu-tarde-2: #9CCAF0;
+  --jan-ceu-tarde-3: #D7EBFA;
+  --jan-ceu-entardecer-1: #5D6FB8;
+  --jan-ceu-entardecer-2: #C59AC0;
+  --jan-ceu-entardecer-3: #F7C49A;
+  --jan-ceu-noite-1: #0A1430;
+  --jan-ceu-noite-2: #16264D;
+  --jan-ceu-noite-3: #2C3F70;
+  --jan-nuvem-madrugada: #B9A7C9;
+  --jan-nuvem-luz-madrugada: #F4CDBF;
+  --jan-nuvem-longe-madrugada: #8E86B4;
+  --jan-nuvem-manha: #EAF2FA;
+  --jan-nuvem-luz-manha: #FFFFFF;
+  --jan-nuvem-longe-manha: #CFE2F3;
+  --jan-nuvem-tarde: #E3EEF9;
+  --jan-nuvem-luz-tarde: #FFFFFF;
+  --jan-nuvem-longe-tarde: #C3DBF1;
+  --jan-nuvem-entardecer: #D7B3C6;
+  --jan-nuvem-luz-entardecer: #FAD7BE;
+  --jan-nuvem-longe-entardecer: #A797C4;
+  --jan-nuvem-noite: #24365F;
+  --jan-nuvem-luz-noite: #3A5283;
+  --jan-nuvem-longe-noite: #1A2A50;
+
+  /* No pátio, chovendo: o céu fechado, a pista molhada e o terminal, de dia, no crepúsculo e à noite */
+  --jan-chuva-dia-1: #8D9CB3;
+  --jan-chuva-dia-2: #A9B6C8;
+  --jan-chuva-dia-3: #C3CDDA;
+  --jan-chuva-crepusculo-1: #4E5A80;
+  --jan-chuva-crepusculo-2: #7D7F9E;
+  --jan-chuva-crepusculo-3: #B39CA6;
+  --jan-chuva-noite-1: #0C1427;
+  --jan-chuva-noite-2: #18233D;
+  --jan-chuva-noite-3: #2A3550;
+  --jan-pista-dia-1: #7A8699;
+  --jan-pista-dia-2: #5A6577;
+  --jan-pista-crepusculo-1: #4A5068;
+  --jan-pista-crepusculo-2: #333A52;
+  --jan-pista-noite-1: #1A2338;
+  --jan-pista-noite-2: #0F1626;
+  --jan-terminal-dia: #6C788C;
+  --jan-terminal-crepusculo: #3E4560;
+  --jan-terminal-noite: #121A2D;
+
+  /* A asa, com o winglet: de dia, no crepúsculo e à noite */
+  --jan-asa-dia: #E9EEF4;
+  --jan-asa-luz-dia: #FFFFFF;
+  --jan-asa-sombra-dia: #BAC5D3;
+  --jan-asa-linha-dia: #8F9CAF;
+  --jan-asa-crepusculo: #B9B8CC;
+  --jan-asa-luz-crepusculo: #DCD2DE;
+  --jan-asa-sombra-crepusculo: #8A8AA6;
+  --jan-asa-linha-crepusculo: #6E7090;
+  --jan-asa-noite: #2C3B58;
+  --jan-asa-luz-noite: #3C4F72;
+  --jan-asa-sombra-noite: #1D2940;
+  --jan-asa-linha-noite: #4A5E82;
+
+  /* As luzes, o sol, a lua, as estrelas, a chuva e o avião ao longe */
+  --jan-luz-vermelha: #FF4D5A;
+  --jan-luz-branca: #FFFFFF;
+  --jan-luz-azul: #5AA8FF;
+  --jan-luz-quente: #FFD38A;
+  --jan-farol: #8CFFB0;
+  --jan-sol: #FFE6A8;
+  --jan-lua: #F2EEDC;
+  --jan-estrela: #F4F1E0;
+  --jan-gota: #FFFFFF;
+  --jan-chuva-fora: #DDE6F2;
+  --jan-aviao-longe: #5B6B85;
+  --jan-rastro: #FFFFFF;
 }

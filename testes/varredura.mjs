@@ -24,6 +24,7 @@ const rotas = [
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
   ['notas', '#notas/SEM0403'], ['desempenho', '#desempenho'], ['resumos-dia', '#resumos/dia'], ['resumos-semana', '#resumos'], ['resumos-mes', '#resumos/mes'], ['foco', '#foco'],  // Bloco 4
+  ['janela', '#janela'],  // a janela da Letícia e os sons para estudar (D46)
   ['area', '#area/aeronautica'], ['trilha', '#estudar/AER-1'], ['certificado', '#certificado/aeronautica'], ['softwares', '#area/softwares'], ['trilha-catia', '#estudar/SW-1'],  // Bloco 5
 ];
 const alvos = [

@@ -27,7 +27,7 @@ data-driven so it can be added in 5.7.
 - `app/core/`: router, storage, backup, sync, pure logic.
 - `app/ui/`: `tokens.css` (design tokens), `fontes.css`, `base.css`, components.
 - `app/features/<feature>/`: one folder per feature (hoje, cronometro, constancia, disciplinas, leitor, areas,
-  questoes, revisoes, blocos, notas, desempenho, idiomas, competencias, dados, arvore, cantinho).
+  questoes, revisoes, blocos, notas, desempenho, idiomas, competencias, dados, arvore, cantinho, janela).
 - `conteudo/`: `catalogos/`, `trilhas.json`, `cantinhos/` (the Cantinho do Vitor, D45: one folder per person, with the
   corner and one file per discipline track), and one folder per pack in `eesc/`, `aeronautica/`, `softwares/`,
   `idiomas/`. `conteudo/indice.json` is generated at deploy; never commit it.
@@ -75,8 +75,9 @@ data-driven so it can be added in 5.7.
 - Verify every formula and numeric answer with SymPy before it enters content: each pack has a
   `verificacao.py` that asserts its results; CI runs it.
 - Mobile-first: test at 360 px and on desktop, light and dark; 44 px tap targets; `prefers-reduced-motion`.
-- Use only tokens from `app/ui/tokens.css` (spec in docs/DESIGN.md); no hard-coded colors or fonts. The Cantinho do Vitor
-  (D45) has its own palette, the `--vit-*` tokens, and its own direction (docs/DESIGN.md §8).
+- Use only tokens from `app/ui/tokens.css` (spec in docs/DESIGN.md); no hard-coded colors or fonts. The app's colors are
+  Letícia's Raio-X palette (D46). The Cantinho do Vitor (D45) has its own palette, the `--vit-*` tokens, and its own direction
+  (docs/DESIGN.md §8); the window scene and the study sounds (D46) use the `--jan-*` tokens (docs/DESIGN.md §9).
   Run `python3 ferramentas/contraste.py` after any color change (WCAG AA).
 - Learning features follow docs/PLANO.md: "Teste-se" before the answer, immediate feedback, confidence rating,
   "Revisões de hoje" (1, 3, 7, 14, 30 days; a miss resets to 1), interleaved sets, a figure next to each key
