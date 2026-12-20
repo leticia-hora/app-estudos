@@ -25,7 +25,7 @@ async function contexto(b, opcoes) {
   const ctx = await b.newContext({ ...opcoes, timezoneId: 'America/Sao_Paulo', locale: 'pt-BR', acceptDownloads: true });
   const p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push('pageerror: ' + e));
-  p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
+  p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text() + (x.text().startsWith('Failed to load resource') ? ' ' + x.location().url : '')));  // o 404 do pacote.json é a disciplina ainda sem pacote
   await p.clock.setFixedTime(T0);
   // vai para a rota e espera a tela montar (sem o "Carregando…")
   const ir = async hash => {
@@ -433,8 +433,12 @@ async function estudo(nome, bt, opcoes) {
       ok(await p.locator('.questao[data-q="q01"]').count() === 1, `offline (${sw}): ${telas.length} telas do Bloco 3 abrem`);
     } catch (x) { console.log(`⚠️  [${nome}] offline do Bloco 3 não conferido aqui (${x.message.slice(0, 80)})`); }
     await ctx.setOffline(false); await p.waitForTimeout(500);
-    // o WebKit do Playwright às vezes não recarrega offline: o erro dessa tentativa não é do app
-    for (let i = erros.length - 1; i >= antes; i--) if (erros[i].includes('WebKit encountered an internal error')) erros.splice(i, 1);
+    // offline, falhar ao baixar um arquivo de pacote que ainda não estava no cache é esperado (o pacote baixa em segundo
+    // plano), e o WebKit do Playwright às vezes não recarrega: esses avisos ficam no registro, sem contar como erro; um
+    // arquivo da casca que falhe e uma exceção da página contam
+    const semRede = [];
+    for (let i = erros.length - 1; i >= antes; i--) if (/Failed to load resource.*\/conteudo\/|WebKit encountered an internal error/.test(erros[i])) semRede.unshift(...erros.splice(i, 1));
+    if (semRede.length) console.log(`   [${nome} · Bloco 3] offline, ainda fora do cache: ${semRede.join(' | ')}`);
   } else console.log(`⚠️  [${nome}] este navegador não tem service worker; offline não conferido aqui`);
   ok(!erros.length, 'sem erros no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
   await b.close();
@@ -548,7 +552,12 @@ async function bloco4(nome, bt, opcoes) {
       ok(await texto(p, '.numero-grande') === '40 a 55 min', `offline (${sw}): ${telas.length} telas do Bloco 4 abrem`);
     } catch (x) { console.log(`⚠️  [${nome}] offline do Bloco 4 não conferido aqui (${x.message.slice(0, 80)})`); }
     await ctx.setOffline(false); await p.waitForTimeout(500);
-    for (let i = erros.length - 1; i >= antes; i--) if (erros[i].includes('WebKit encountered an internal error')) erros.splice(i, 1);
+    // offline, falhar ao baixar um arquivo de pacote que ainda não estava no cache é esperado (o pacote baixa em segundo
+    // plano), e o WebKit do Playwright às vezes não recarrega: esses avisos ficam no registro, sem contar como erro; um
+    // arquivo da casca que falhe e uma exceção da página contam
+    const semRede = [];
+    for (let i = erros.length - 1; i >= antes; i--) if (/Failed to load resource.*\/conteudo\/|WebKit encountered an internal error/.test(erros[i])) semRede.unshift(...erros.splice(i, 1));
+    if (semRede.length) console.log(`   [${nome} · Bloco 4] offline, ainda fora do cache: ${semRede.join(' | ')}`);
   }
   ok(!erros.length, 'sem erros no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
   await b.close();
