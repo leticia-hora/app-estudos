@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a janela da Letícia (D46: as cores dos Raio-X, a cena com aviões e chuva e os sons para estudar) está no PR #115, para o colega revisar
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -34,9 +34,10 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 - **Tempo de foco ideal (4.5, #48, PR #109, no ar desde 19/12):** em **Progresso**, a linha "Seu tempo de foco ideal" abre `#foco`: as sessões do cronômetro ficam em faixas de duração (até 25 min, 25 a 40, 40 a 55, 55 a 75, 75 a 100 e mais de 100), cada uma com o rendimento (a nota de foco e, com 3 respostas ou mais durante a sessão, o acerto), as sessões, o foco médio e o acerto. A partir de 15 sessões com nota de foco, a estimativa mostra a faixa que rende mais e a faixa provável (as que não dá para distinguir da melhor, com 2,58 erros-padrão). Quando nenhuma se destaca, a tela diz isso. Nada novo é gravado.
 - **Ponto de controle do Bloco 4 (#49), em parte (PR #110, no ar desde 19/12):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
 - **Vídeos (5.1, #55, PR #111, no ar desde 19/12):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 é o próximo passo do colega.
+- **A janela da Letícia (D46, #114, PR #115, aguardando a revisão do colega):** as cores do app passam a ser as dos Raio-X da Letícia (tinta azul-marinho sobre papel claro, caixas em azul-gelo e as áreas em tons pastel; no escuro, um voo noturno). No topo da tela Hoje, a janela de um jato executivo, com a asa e o winglet, chovendo no pátio do aeroporto ou acima das nuvens, com o céu da hora do aparelho. A página `#janela` traz os sons para estudar, gerados no Web Audio: chuva, cabine do avião, ruído marrom, lo-fi e ondas binaurais, com volumes e misturas prontas; o som continua pelo app, num tocador pequeno sobre as abas, e pausa ao entrar no cantinho. As preferências de som ficam no aparelho, fora do "Levar meus dados".
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
-- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
+- Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D46. Detalhes em `docs/DECISOES.md`.
 
 ## Próximos passos
 ### Letícia (revisa, aprova e decide)
@@ -51,8 +52,11 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 9. A SEM0172 está no ar desde 19/12: abrir **Estudar → Vibrações Mecânicas** no iPhone (se não aparecer, fechar o app e abrir de novo) e olhar os quatro blocos. As duas escolhas do PR #103 (o bloco "Parte extra" e a 5ª edição do Rao) ficam com você: o app segue a opção A de cada uma até você decidir. No Drive, o índice e o "texto completo para o Claude" já estão com a edição 2 da SEM0172, que ganhou também um PDF (19/12).
 10. O Bloco 4 está no ar desde 19/12 (PRs #105 a #110): siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 11. A 5.1 (vídeos) está no ar desde 19/12 (PR #111): abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube.
+12. A sua janela (D46) está no PR #115, que o colega revisa. Depois do merge, abra o app no iPhone (se não mudar, feche e abra de novo): olhe a tela Hoje no claro e no escuro, toque na janela, ligue e desligue a chuva, toque "Voo noturno" e as outras misturas, com e sem fone e com e sem a chave do silencioso, e passe para outra tela com o som tocando. Depois diga o que fica e o que muda: a cena, as cores, os sons ou as misturas.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
+**Antes da fila:** revisar e aprovar o PR #115 (a janela da Letícia, D46), que é da conta dela.
+
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um. Na SEM0172, o Raio-X diz 21 provas, e as contas por linha (14 da linha A e 8 da linha B) somam 22: conferir e corrigir onde estiver (a #50, o Drive e este arquivo).
 
@@ -71,6 +75,18 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (a janela da Letícia, D46)
+- Feito: o resto do app com a cara da Letícia (issue #114, PR #115), como o cantinho tem a do Vitor; o cantinho continua igual.
+  - **As cores (D46):** as dos Raio-X dela, tiradas dos PDFs: a tinta azul-marinho e o azul dos títulos sobre papel claro, caixas em azul-gelo e as áreas em tons pastel (lilás, azul-céu, menta e ocre); no escuro, um voo noturno. Só os valores dos tokens mudaram, e as 128 combinações do `contraste.py` passam.
+  - **A janela** (`app/ui/janela.js` e `app/ui/janela.css`): a vista do assento na janela de um jato executivo, com a asa e o winglet, a luz vermelha e o strobe; chovendo no pátio do aeroporto (a torre, as luzes azuis da pista de táxi e as gotas no vidro) ou em voo, acima das nuvens; o céu da hora do aparelho, em cinco períodos; as cores nos tokens `--jan-*`.
+  - **Na tela Hoje,** a janela no topo, com a legenda "Sons para estudar". **A página `#janela`:** a janela de perto, a chave "Chuva na janela" e a caixa "Sons para estudar", no estilo das caixas dos Raio-X.
+  - **Os sons** (`app/features/janela/som.js`), gerados no Web Audio: chuva, cabine do avião, ruído marrom, lo-fi e ondas binaurais (6, 10, 15 e 40 Hz), com volumes e quatro misturas prontas. A tela diz que as ondas binaurais pedem fone e que os estudos ainda não chegaram a um acordo sobre o efeito delas. O som continua pelo app, num tocador pequeno sobre as abas, e pausa ao entrar no cantinho.
+  - **Testes:** `janela.test.mjs` (83 verificações) e a página na varredura.
+  - **Conferido:** a validação, o contraste, o teste do validador e os 24 testes; a regressão, nas 112 verificações do Chrome a 1280 px; a varredura, nas 48 telas a 360, 390 e 1280 px, claro e escuro, com só o "Júpiter Web", já permitido; e o fluxo dos sons no Chrome a 360 px, sem erro no console.
+  - O D46 no `docs/DECISOES.md`, as cores e a seção §9 no `docs/DESIGN.md`, o apêndice no `docs/PLANO.md`, o README e o `CLAUDE.md`.
+- Decisões: D46, da Letícia. As cores da direção B (D19) dão lugar às dos Raio-X; a tipografia, o espaço e o movimento continuam os da D19.
+- Próximo passo: o colega revisa e aprova o PR #115. Depois do merge, a Letícia testa no iPhone (passo 12 dela) e diz o que fica e o que muda.
 
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão e merge do #103 ao #111)
 - Feito: a revisão dos nove PRs do colega, procurando inconsistências, e o merge de todos, a pedido da Letícia.
@@ -287,39 +303,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - A média é ponderada pelos pesos. Uma regra com condição (como a nota dos trabalhos só entrar com a média das provas acima de 5) fica de fora até uma disciplina pedir.
   - Esta branch saiu da `fix/regressao-no-ar` (#104), por causa do `ANDAMENTO.md` e do `docs/historico.md`. Depois do merge do #104, ela é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
 - Próximo passo: a Letícia revisa o #104 e depois este PR, e decide a escolha. O colega segue com a 4.2 (#45).
-
-### 19/12/2026 · Colega, com o Claude Code (regressão no ar e SEM0172: Raio-X e blocos P1 e P2)
-- Feito: o passo 1 da fila (a regressão e a varredura no site no ar) e as duas primeiras partes da #50, a SEM0172 Vibrações Mecânicas.
-  - **No site no ar**, depois do merge do #100, do #101 e do #102:
-    - a regressão passou em 184 das 186 verificações na primeira rodada. As duas falhas eram do próprio teste:
-      - a Teoria lida antes de chegar pela rede;
-      - a prática intercalada cobrada sem repetir a unidade, mesmo quando a questão sorteada da lista deixava só duas unidades e a repetição era inevitável;
-    - corrigidas no `testes/regressao.mjs` (este PR), a regressão passou nas 186;
-    - a varredura, a 360 e a 1280 px, achou só o link "Júpiter Web", que já era permitido.
-  - **SEM0172, no PR #103, em rascunho:**
-    - **Fontes (D40 e D44), todas fora do projeto:** o Rao, *Mechanical Vibrations*, 5ª ed., e a pasta de Vibrações do acervo "Ciclo final" que a Letícia trouxe.
-    - **Raio-X, edição 2:** feito sobre 21 provas das duas linhas de professor, de 2007 a 2025, mais a lista, o projeto e o formulário. O público está na #50; o completo, fora do repositório, vai para a pasta do Drive (D42). Achados novos:
-      - a linha mais recente é a do primeiro semestre, com duas ou três provas;
-      - o absorvedor dinâmico está em 4 das 6 segundas e terceiras provas dessa linha;
-      - dois arquivos do acervo estavam na pasta da outra linha.
-    - **Bloco P1 (1 grau de liberdade), tópicos 1 a 4:**
-      - 17 unidades, 69 questões (3 discursivas) e 41 figuras;
-      - o resumo e a lista da P1;
-      - o `fontes.md` e o `verificacao.py`, que confere no SymPy 172 contas escritas e as 47 respostas numéricas.
-    - **Bloco P2 (N graus de liberdade, vibração livre), tópico 5, a partir dos cap. 5 e 6 do Rao:**
-      - 7 unidades: as equações do movimento e o acoplamento, Lagrange, as frequências e os modos, o modo de corpo rígido, a resposta livre com a ortogonalidade, os autovalores complexos e o amortecimento proporcional, e o que os modos dizem (nós, excitação e medição);
-      - 31 questões (2 discursivas) e 13 figuras novas;
-      - o resumo e a lista da P2;
-      - o `verificacao.py` passou a conferir também a P2: as matrizes tiradas das energias, a equação do pêndulo sem linearizar, a ortogonalidade, o sistema solto, os autovalores complexos e o amortecimento proporcional. Agora são 222 contas escritas, 63 respostas numéricas e 5 discursivas.
-    - **App:** os títulos passam a quebrar palavras longas (`overflow-wrap` e `hyphens` no `base.css`), porque "Transmissibilidade" não cabia no título a 360 px.
-    - **Conferido:**
-      - no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 161 verificações, nas 24 unidades e nos resumos e listas dos dois blocos: as fórmulas, as figuras, as questões, nenhuma rolagem lateral, uma resposta gravada e o offline;
-      - toda fórmula destacada cabe em 360 px;
-      - a validação, o contraste e os testes passam; na branch do #103, a regressão passou nas 186 verificações, e a varredura, com 35 telas, achou só o link "Júpiter Web".
-  - Comparado com o `docs/PLANO.md`, os requisitos (R13, R16, R17 e R19) e as D40 a D44: sem divergências. Duas escolhas da SEM0172 ficam no PR #103.
-- Decisões:
-  - A correção da regressão vai num PR à parte, para entrar logo. O #103 fica só com a SEM0172.
-  - A passagem de bastão desta sessão vai neste PR, porque o #103 ainda vai ficar em rascunho por algumas sessões.
-  - O pacote da SEM0172 cresce bloco a bloco na mesma branch: a validação pede que todo bloco tenha unidades, então os tópicos 6 a 8 entram junto com as unidades deles.
-  - O isolamento fica na P1, junto da vibração forçada de 1 grau de liberdade, e o absorvedor dinâmico vai para a P3, como cobram as provas.
-- Próximo passo: a Letícia aprova este PR. O colega segue no #103 com a P3 e a Parte extra e tira o PR do rascunho no fim. O Raio-X completo vai para a pasta do Drive quando o colega confirmar.
