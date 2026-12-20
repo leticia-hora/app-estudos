@@ -57,6 +57,9 @@ Algumas provas da disciplina escrevem $\Omega$ para a frequência da força (a u
 - 32 Resposta livre da barra: 8.3 (a resposta pela soma dos modos e a barra esticada e solta).
 - 33 Vigas em flexão, Rayleigh e discretização: 8.5 (a viga biapoiada e a viga em balanço), 8.7 (o método de Rayleigh) e 6.2 (o contínuo como N graus de liberdade).
 
+## Vídeos (5.1, D05)
+A playlist "Vibrações Mecânicas", de um curso de graduação dado por um professor de engenharia, aula a aula: https://www.youtube.com/playlist?list=PLLn67v0IZ_Tru8K0hnIrTbBADszEG8_Kn. Conferida em 20/12/2026: está aberta (o oEmbed do YouTube responde) e em português, e as aulas cobrem a P1 (a vibração livre e a forçada de 1 grau de liberdade, a excitação de base e o desbalanceamento rotativo), a P2 (2 graus de liberdade, os autovalores e a análise modal, também com amortecimento) e a P3 (a análise modal da vibração forçada, o isolamento e os absorvedores de vibração, com e sem amortecimento). Não cobre os sistemas contínuos da Parte extra. Foi escolhida entre as playlists abertas em português da busca do YouTube: das outras com um curso inteiro, uma cobre os sistemas contínuos mas não o absorvedor dinâmico, e as demais não têm nem um nem outro; uma série completa que apareceu na busca é exclusiva para membros pagantes de um canal. O app só aponta para ela; nenhum vídeo é copiado.
+
 ## Blocos de prova (D41)
 Pelo Raio-X da disciplina (edição 2, de 19/12/2026, sobre 21 provas das duas linhas de professor), a P1 é de 1 grau de liberdade (os tópicos 1 a 4), a P2, de N graus de liberdade em vibração livre (o tópico 5), e a P3, de vibração forçada de N graus de liberdade e do absorvedor dinâmico (os tópicos 6 e 7). Os sistemas contínuos (o tópico 8) ficam no bloco "Parte extra", porque só uma das linhas os cobra.
 
