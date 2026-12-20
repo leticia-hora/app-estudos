@@ -3,6 +3,7 @@
   "titulo": "Vibrações Mecânicas",
   "area": "eesc",
   "codigo": "SEM0172",
+  "playlist": { "titulo": "Vibrações Mecânicas", "url": "https://www.youtube.com/playlist?list=PLLn67v0IZ_Tru8K0hnIrTbBADszEG8_Kn", "conferidaEm": "2026-12-20", "nota": "Um curso de graduação, aula a aula: 1 grau de liberdade, 2 graus de liberdade com a análise modal, o isolamento e os absorvedores de vibração. Não cobre os sistemas contínuos da Parte extra." },
   "ementa": "Fundamentos e classificação das vibrações; vibração livre de sistemas com 1 grau de liberdade, com e sem amortecimento, e estabilidade; vibração forçada de 1 grau de liberdade: força harmônica, movimento da base, desbalanceamento rotativo, transmissibilidade e isolamento, e excitação não harmônica; modelagem e vibração livre de sistemas com N graus de liberdade: frequências naturais e modos de vibrar; vibração forçada de N graus de liberdade: decomposição modal, função de resposta em frequência, ressonância e antirressonância; absorvedores dinâmicos; sistemas contínuos e sua discretização.",
   "topicos": [
     {
