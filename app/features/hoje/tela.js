@@ -14,6 +14,7 @@ import { lerUltimo } from "../dados/tela.js";
 import { ultimaSessao, ultimaLeitura, paraHoje, lembreteBackup } from "./sugestoes.js";
 import { linhaRevisoes } from "../revisoes/tela.js";
 import { linhaArvore, medidasDe } from "../arvore/tela.js";
+import { cartaoJanela } from "../janela/tela.js";
 
 const area = (x, cod) => x.trilhas.find(t => t.codigo === cod)?.area || "eesc";
 const nome = (x, cod) => x.nomes.get(cod) || cod;
@@ -42,6 +43,7 @@ export async function montarHoje(tela) {
   const lembrete = lembreteBackup(lerUltimo(), x.sessoes.length > 0 || x.lista.some(d => d.matriculada), hoje);
   tela.innerHTML = H`
     ${titulo}
+    ${cartaoJanela()}
     <p class="nota">Hoje: ${dur(total(x.sessoes, hoje, hoje))} de estudo; a meta é ${metaDoDia(x.metas, hoje)} min.</p>
     ${continuar(x, lerAtiva(), ultimaSessao(x.sessoes), x.p)}
     ${linhaRevisoes(x.tentativas, hoje)}

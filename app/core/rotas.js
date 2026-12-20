@@ -15,6 +15,7 @@ import { montarNotas } from "../features/notas/tela.js";
 import { montarDesempenho } from "../features/desempenho/tela.js";
 import { montarResumos } from "../features/desempenho/resumos-tela.js";
 import { montarFoco } from "../features/desempenho/foco-tela.js";
+import { montarJanela } from "../features/janela/tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -26,6 +27,7 @@ export const rotas = {
   pratica: { titulo: "Prática intercalada", aba: "revisoes", montar: montarPratica },
   erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },  // #erros/<CÓDIGO> abre na disciplina
   progresso: { titulo: "Progresso", montar: montarProgresso },
+  janela: { titulo: "Sua janela", aba: "hoje", montar: montarJanela },  // a cena da janela e os sons para estudar (D46)
   cronometro: { titulo: "Cronômetro", aba: "hoje", montar: montarCronometro },  // #cronometro/<CÓDIGO> já escolhe a disciplina
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
   arvore: { titulo: "Sua árvore", aba: "progresso", montar: montarArvore },  // a árvore da constância (3.8)

@@ -3,6 +3,7 @@
 import { H, raw, ic } from "../core/util.js";
 import { svgArvore } from "./arvore.js";
 import { graficoSemana, mapaDeCalor, legendaCalor } from "./graficos.js";
+import { cenaJanela, PERIODOS, TEMPOS } from "./janela.js";
 
 // segmentos de progresso; o texto ao lado ("Unidade 3 de 5") diz o mesmo, por isso aria-hidden
 export const segmentos = (total, feitos) => H`<span class="segmentos" aria-hidden="true">${
@@ -189,6 +190,9 @@ export function vitrine(tela) {
     <h2>Caixa e nota</h2>
     <div class="caixa"><p>Backup da versão antiga (v0.5): 2 disciplinas e 2 sessões, e as metas.</p><button type="button" class="botao-2">Trazer estes dados</button></div>
     <p class="nota">Uma nota em texto secundário.</p>
+    <h2>Janela (D46)</h2>
+    <ol class="janelas">${Object.keys(TEMPOS).flatMap(tempo => Object.keys(PERIODOS).map(periodo => H`<li>${cenaJanela({ periodo, tempo, id: `jv-${tempo}-${periodo}` })}<span>${tempo === "chuva" ? "No pátio, chovendo" : "Em voo"}, ${PERIODOS[periodo]}</span></li>`))}</ol>
+    <div class="som-mini-pilula som-mini-exemplo"><a class="som-mini-nome" href="#janela"><span>Voo noturno</span></a><button type="button" class="botao-icone" aria-label="Pausar os sons">${raw(ic.pausa)}</button></div>
     <h2>Árvore da constância</h2>
     <ol class="arvores">${ARVORES.map(([nome, folhas, flores, frutos], estagio) => H`<li>${svgArvore({ estagio, nome, folhas, flores, frutos })}<span>${nome}</span></li>`)}</ol>
     <section class="card eixos-exemplo"><ul class="eixos"><li class="eixo" data-eixo="foco"><p class="eixo-titulo"><span>Foco: as folhas</span><span class="eixo-valor">8 h 40</span></p><span class="barra" aria-hidden="true"><span style="width: 73%"></span></span><p class="nota">Faltam 1 h 20 de foco para chegar a 10 horas.</p></li></ul></section>`.s;
