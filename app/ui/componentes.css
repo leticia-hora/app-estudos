@@ -296,6 +296,13 @@ summary.linha::-webkit-details-marker { display: none; }
 .eixo[data-eixo="foco"] { --area: var(--area-softwares); }
 .eixo[data-eixo="acertos"] { --area: var(--area-eesc); }
 .eixo[data-eixo="frutos"] { --area: var(--area-idiomas); }
+/* Desempenho (4.2): os eixos com o acerto; a tendência escrita, com a seta, em verde quando sobe e em âmbar quando cai */
+.desempenho h4 { margin: var(--esp-2) 0 0; color: var(--cor-texto-2); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.tendencia, .desempenho .niveis > span { white-space: nowrap; }
+.desempenho .linha { background: var(--cor-primaria-suave); box-shadow: none; }  /* o caderno de erros, dentro do card */
+.desempenho .linha:hover { background: var(--cor-superficie-2); }
+.tendencia[data-sentido="sobe"] { color: var(--cor-sucesso); }
+.tendencia[data-sentido="cai"] { color: var(--cor-atencao); }
 .barra { display: block; height: var(--esp-2); overflow: hidden; border-radius: var(--raio-pilula); background: var(--cor-superficie-2); }
 .barra > span { display: block; height: 100%; border-radius: inherit; background: var(--area, var(--cor-primaria)); }
 .historia { display: grid; margin: 0; padding: 0; list-style: none; }

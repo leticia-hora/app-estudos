@@ -17,6 +17,9 @@ export function anel(fracao, valor, meta) {
   }</svg><p class="anel-valor">${valor}<small>${meta}</small></p></div>`;
 }
 
+// barra de progresso de 0 a 1, na cor da área (--area); o número escrito ao lado diz o mesmo, por isso aria-hidden
+export const barra = f => H`<span class="barra" aria-hidden="true"><span style="width: ${Math.round(Math.min(1, Math.max(0, f)) * 100)}%"></span></span>`;
+
 // os dias da semana (seg a dom) ou do mês: [{ nome: "segunda", rotulo?, estudou, hoje, futuro }]; no mês, `vazios`
 // casas antes do dia 1. O rótulo visível é a inicial ou o número; o estado vai escrito para o leitor de tela
 const estado = d => d.futuro ? "ainda não chegou" : d.estudou ? "estudou" : d.hoje ? "em aberto" : "sem estudo";
@@ -132,6 +135,14 @@ export function vitrine(tela) {
       <li><details class="avaliacao" open><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P1</span><span class="linha-sub">peso 3</span></span><span class="nota-valor">4,0</span></summary><div class="avaliacao-corpo"><label class="campo">Nota<input inputmode="decimal" value="4"></label><button type="button" class="botao-2">Salvar P1</button></div></details></li>
       <li><details class="avaliacao"><summary class="linha"><span class="linha-texto"><span class="linha-titulo">P3</span><span class="linha-sub">peso 4</span></span><span class="linha-dir">sem nota</span></summary><div class="avaliacao-corpo"><p class="nota">A nota entra quando sair.</p></div></details></li>
     </ul>
+    <h2>Desempenho (4.2)</h2>
+    <section class="card desempenho" data-area="eesc">
+      <ul class="eixos">
+        <li class="eixo"><p class="eixo-titulo"><span>Estática dos fluidos</span><span class="eixo-valor">80%</span></p>${barra(0.8)}<p class="nota">8 certas em 10 respostas · <span class="tendencia" data-sentido="sobe"><span aria-hidden="true">↑ </span>subindo 20 pontos</span></p></li>
+        <li class="eixo"><p class="eixo-titulo"><span>Equação de Bernoulli</span><span class="eixo-valor">50%</span></p>${barra(0.5)}<p class="nota">5 certas em 10 respostas · <span class="tendencia" data-sentido="cai"><span aria-hidden="true">↓ </span>caindo 10 pontos</span></p></li>
+      </ul>
+      <a class="linha" href="#componentes"><span class="linha-texto"><span class="linha-titulo">Caderno de erros</span><span class="linha-sub">1 pendente, 2 corrigidas</span></span></a>
+    </section>
     <h2>Semana</h2>
     <section class="card semana">
       ${anel(190 / 300, "3 h 10", "de 5 h")}

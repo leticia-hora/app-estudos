@@ -1,11 +1,12 @@
-/* tela.js — Progresso: a árvore da constância (3.8), a semana e o mês de estudo, sem punição (D12, D22), a meta diária
-   e as sessões recentes */
+/* tela.js — Progresso: a árvore da constância (3.8), a semana e o mês de estudo, sem punição (D12, D22), o desempenho
+   nas questões (4.2), a meta diária e as sessões recentes */
 import { H, plural, dur, hora, dataCurta, diaKey, deDia, esperar } from "../../core/util.js";
 import { ler, gravar, listar } from "../../core/dados.js";
 import { semana, mes, metaDoDia, novaMeta } from "../../core/calc.js";
 import { anel, semana as dias } from "../../ui/componentes.js";
 import { dadosDoEstudo } from "../cronometro/tela.js";
 import { cartaoArvore, medidasDe } from "../arvore/tela.js";
+import { painel, resumoGeral } from "../desempenho/desempenho.js";
 
 const NOMES = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 const fMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
@@ -34,6 +35,8 @@ export async function montarProgresso(tela) {
       ${dias(m.dias.map(d => ({ ...d, nome: fDia.format(deDia(d.dia)), rotulo: String(Number(d.dia.slice(8))) })), m.vazios)}
       <p class="nota">${plural(m.diasDeEstudo, "dia de estudo", "dias de estudo")} no mês. Conta como dia de estudo o dia com a meta cumprida.</p>
     </section>
+    <h2>Questões</h2>
+    <a class="linha" href="#desempenho"><span class="linha-texto"><span class="linha-titulo">Desempenho nas questões</span><span class="linha-sub">${resumoGeral(painel(x.tentativas).geral)}</span></span></a>
     <h2>Meta diária</h2>
     <form novalidate>
       <label class="campo">Minutos por dia<input name="min" type="number" inputmode="numeric" min="5" max="600" step="5" value="${meta}"></label>

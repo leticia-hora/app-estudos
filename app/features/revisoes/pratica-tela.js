@@ -84,7 +84,7 @@ const erro = e => H`<li><details class="erro"${e.acertouEm ? raw(" data-corrigid
   </div>
 </details></li>`;
 
-export async function montarErros(tela) {
+export async function montarErros(tela, [pacote] = []) {
   const titulo = H`${voltar}<h1>Caderno de erros</h1>`;
   const grupos = await esperar(tela, titulo, dadosDoCaderno());
   if (!grupos) return;
@@ -111,5 +111,6 @@ export async function montarErros(tela) {
   }
   filtro.onchange = aplicar;
   aplicar();
+  if (pacote) tela.querySelector(`.grupo[data-pacote="${CSS.escape(pacote)}"]`)?.scrollIntoView();
   await Promise.all([desenharFormulas(tela), ...[...tela.querySelectorAll(".grupo[data-pacote]")].map(s => desenharFiguras(s, pastaPacote(s.dataset.pacote)))]);
 }

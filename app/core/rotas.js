@@ -12,6 +12,7 @@ import { montarRevisoes } from "../features/revisoes/tela.js";
 import { montarPratica, montarErros } from "../features/revisoes/pratica-tela.js";
 import { montarArvore } from "../features/arvore/tela.js";
 import { montarNotas } from "../features/notas/tela.js";
+import { montarDesempenho } from "../features/desempenho/tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
@@ -21,11 +22,12 @@ export const rotas = {
   estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina
   revisoes: { titulo: "Revisões", montar: montarRevisoes },
   pratica: { titulo: "Prática intercalada", aba: "revisoes", montar: montarPratica },
-  erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },
+  erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },  // #erros/<CÓDIGO> abre na disciplina
   progresso: { titulo: "Progresso", montar: montarProgresso },
   cronometro: { titulo: "Cronômetro", aba: "hoje", montar: montarCronometro },  // #cronometro/<CÓDIGO> já escolhe a disciplina
   sessao: { titulo: "Sessão", aba: "progresso", montar: montarSessao },  // #sessao/nova ou #sessao/<id>
   arvore: { titulo: "Sua árvore", aba: "progresso", montar: montarArvore },  // a árvore da constância (3.8)
+  desempenho: { titulo: "Desempenho", aba: "progresso", montar: montarDesempenho },  // o acerto nas questões (4.2)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
