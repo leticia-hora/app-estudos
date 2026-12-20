@@ -2,6 +2,42 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (regressão no ar e SEM0172: Raio-X e blocos P1 e P2)
+- Feito: o passo 1 da fila (a regressão e a varredura no site no ar) e as duas primeiras partes da #50, a SEM0172 Vibrações Mecânicas.
+  - **No site no ar**, depois do merge do #100, do #101 e do #102:
+    - a regressão passou em 184 das 186 verificações na primeira rodada. As duas falhas eram do próprio teste:
+      - a Teoria lida antes de chegar pela rede;
+      - a prática intercalada cobrada sem repetir a unidade, mesmo quando a questão sorteada da lista deixava só duas unidades e a repetição era inevitável;
+    - corrigidas no `testes/regressao.mjs` (este PR), a regressão passou nas 186;
+    - a varredura, a 360 e a 1280 px, achou só o link "Júpiter Web", que já era permitido.
+  - **SEM0172, no PR #103, em rascunho:**
+    - **Fontes (D40 e D44), todas fora do projeto:** o Rao, *Mechanical Vibrations*, 5ª ed., e a pasta de Vibrações do acervo "Ciclo final" que a Letícia trouxe.
+    - **Raio-X, edição 2:** feito sobre 21 provas das duas linhas de professor, de 2007 a 2025, mais a lista, o projeto e o formulário. O público está na #50; o completo, fora do repositório, vai para a pasta do Drive (D42). Achados novos:
+      - a linha mais recente é a do primeiro semestre, com duas ou três provas;
+      - o absorvedor dinâmico está em 4 das 6 segundas e terceiras provas dessa linha;
+      - dois arquivos do acervo estavam na pasta da outra linha.
+    - **Bloco P1 (1 grau de liberdade), tópicos 1 a 4:**
+      - 17 unidades, 69 questões (3 discursivas) e 41 figuras;
+      - o resumo e a lista da P1;
+      - o `fontes.md` e o `verificacao.py`, que confere no SymPy 172 contas escritas e as 47 respostas numéricas.
+    - **Bloco P2 (N graus de liberdade, vibração livre), tópico 5, a partir dos cap. 5 e 6 do Rao:**
+      - 7 unidades: as equações do movimento e o acoplamento, Lagrange, as frequências e os modos, o modo de corpo rígido, a resposta livre com a ortogonalidade, os autovalores complexos e o amortecimento proporcional, e o que os modos dizem (nós, excitação e medição);
+      - 31 questões (2 discursivas) e 13 figuras novas;
+      - o resumo e a lista da P2;
+      - o `verificacao.py` passou a conferir também a P2: as matrizes tiradas das energias, a equação do pêndulo sem linearizar, a ortogonalidade, o sistema solto, os autovalores complexos e o amortecimento proporcional. Agora são 222 contas escritas, 63 respostas numéricas e 5 discursivas.
+    - **App:** os títulos passam a quebrar palavras longas (`overflow-wrap` e `hyphens` no `base.css`), porque "Transmissibilidade" não cabia no título a 360 px.
+    - **Conferido:**
+      - no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 161 verificações, nas 24 unidades e nos resumos e listas dos dois blocos: as fórmulas, as figuras, as questões, nenhuma rolagem lateral, uma resposta gravada e o offline;
+      - toda fórmula destacada cabe em 360 px;
+      - a validação, o contraste e os testes passam; na branch do #103, a regressão passou nas 186 verificações, e a varredura, com 35 telas, achou só o link "Júpiter Web".
+  - Comparado com o `docs/PLANO.md`, os requisitos (R13, R16, R17 e R19) e as D40 a D44: sem divergências. Duas escolhas da SEM0172 ficam no PR #103.
+- Decisões:
+  - A correção da regressão vai num PR à parte, para entrar logo. O #103 fica só com a SEM0172.
+  - A passagem de bastão desta sessão vai neste PR, porque o #103 ainda vai ficar em rascunho por algumas sessões.
+  - O pacote da SEM0172 cresce bloco a bloco na mesma branch: a validação pede que todo bloco tenha unidades, então os tópicos 6 a 8 entram junto com as unidades deles.
+  - O isolamento fica na P1, junto da vibração forçada de 1 grau de liberdade, e o absorvedor dinâmico vai para a P3, como cobram as provas.
+- Próximo passo: a Letícia aprova este PR. O colega segue no #103 com a P3 e a Parte extra e tira o PR do rascunho no fim. O Raio-X completo vai para a pasta do Drive quando o colega confirmar.
+
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (ponto de controle do Bloco 3 concluído)
 - Feito: o fechamento do ponto de controle do Bloco 3.
   - **Teste no iPhone:** a Letícia testou com o passo a passo da #43 e contou que funcionou. A #43 foi fechada, e os critérios de aceite da #42 e da #43 foram marcados.

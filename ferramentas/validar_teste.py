@@ -113,6 +113,8 @@ casos = [
     (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(conferidaEm="19/12/2026")), "'playlist' sem 'conferidaEm'"),
     (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(nenhuma="Motivo.")), "e só um dos dois"),
     (lambda p: editar_json(p / "pacote.json", lambda d: d.update(playlist={"nenhuma": " ", "conferidaEm": "2026-12-19"})), "'playlist.nenhuma' tem de dizer o motivo"),
+    # o projeto aplicado (5.2, D31)
+    (lambda p: editar_json(p / "pacote.json", lambda d: d.update(projeto={"titulo": "Asa"})), "'projeto' precisa de 'titulo' e 'descricao'"),
 ]
 
 falhas = 0
@@ -121,6 +123,16 @@ with tempfile.TemporaryDirectory() as tmp:
     if certo:
         falhas += 1
         print("❌ o pacote certo deu erro:", certo)
+    # uma disciplina de Aeronáutica sem o projeto aplicado é barrada (D31)
+    pa = montar(Path(tmp) / "aer")
+    editar_json(pa / "pacote.json", lambda d: d.update(area="aeronautica"))
+    if not any("falta 'projeto'" in e for e in conferir_pacote(pa, "aeronautica")):
+        falhas += 1
+        print("❌ o pacote de Aeronáutica sem projeto passou")
+    editar_json(pa / "pacote.json", lambda d: d.update(projeto={"titulo": "Asa", "descricao": "Dimensionar a longarina."}))
+    if conferir_pacote(pa, "aeronautica"):
+        falhas += 1
+        print("❌ o pacote de Aeronáutica com projeto deu erro:", conferir_pacote(pa, "aeronautica"))
     p0 = montar(Path(tmp) / "sem")
     sem_blocos(p0)
     if conferir_pacote(p0, "eesc"):
@@ -138,4 +150,4 @@ with tempfile.TemporaryDirectory() as tmp:
 
 if falhas:
     sys.exit(1)
-print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, e os {len(casos)} erros são barrados.")
+print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto.")

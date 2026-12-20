@@ -12,7 +12,9 @@
 // ({ id: "<pacote>:<bloco>:<chave>", pacote, bloco, chave, unidade, marcadoEm }); desmarcar grava a lápide
 // notas: as avaliações de cada disciplina, com o peso, a data e a nota (4.1; formato em app/features/notas/notas.js);
 // a meta da média fica no registro da disciplina (notaMinima)
-export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist", "notas"];
+// projetos: o projeto aplicado de cada trilha com certificação (5.2, D31), marcado como feito:
+// { id: "<trilha>", trilha, feitoEm, link }; desmarcar grava a lápide
+export const LOJAS = ["sessoes", "disciplinas", "config", "leitura", "tentativas", "cantinho", "checklist", "notas", "projetos"];
 
 const okId = /^[A-Za-z0-9_.~:@+-]{1,60}$/;  // o mesmo padrão da v0.5
 const objeto = x => !!x && typeof x === "object" && !Array.isArray(x);
