@@ -165,6 +165,7 @@ summary.linha::-webkit-details-marker { display: none; }
 }
 .campo :is(input, select, textarea):focus { border-color: var(--cor-primaria); }
 .campo input[type="search"] { appearance: none; }
+.campo select { contain: paint; }  /* no WebKit, o texto de uma opção longa vazava do campo e fazia a página rolar de lado */
 .campo ::placeholder { color: var(--cor-texto-2); }
 .marcar { display: flex; align-items: center; gap: var(--esp-3); min-height: var(--alvo-min); cursor: pointer; }
 .marcar input { flex: none; width: var(--esp-5); height: var(--esp-5); margin: 0; accent-color: var(--cor-primaria); }

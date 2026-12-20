@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelos blocos P1 e P2, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50) começou pelos blocos P1 e P2, no PR #103, em rascunho; as cinco etapas do Bloco 4 estão nos PRs #105 a #109 (notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal), esperando revisão, e o ponto de controle do Bloco 4 está em parte no #110
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -32,6 +32,7 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 - **Resumos do dia, da semana e do mês (4.3, #46, PR #107, aguardando revisão):** em **Progresso**, a linha "Resumo do dia, da semana e do mês" abre `#resumos`, com a escolha do período e as setas para o anterior e o seguinte. Cada período traz o tempo, as sessões, os dias de estudo, as questões com os acertos, as revisões, o tempo por disciplina e os conteúdos (as unidades lidas ou respondidas, com o link). Na semana, as barras de cada dia com a meta tracejada; no mês, o mapa de calor, os dois em SVG próprio, só com tokens (`app/ui/graficos.js`). Dia sem estudo é neutro (D22). Nada novo é gravado.
 - **Estudo × nota (4.4, #47, PR #108, aguardando revisão):** na página de notas de cada disciplina, a tabela "Estudo antes de cada avaliação": para cada avaliação com data, o tempo de estudo da disciplina (com os dias), o acerto nas questões e a nota, lado a lado. O estudo de cada avaliação vai do dia seguinte à anterior até a véspera; o dia da prova não entra. O texto abaixo diz que os números não provam causa e efeito.
 - **Tempo de foco ideal (4.5, #48, PR #109, aguardando revisão):** em **Progresso**, a linha "Seu tempo de foco ideal" abre `#foco`: as sessões do cronômetro ficam em faixas de duração (até 25 min, 25 a 40, 40 a 55, 55 a 75, 75 a 100 e mais de 100), cada uma com o rendimento (a nota de foco e, com 3 respostas ou mais durante a sessão, o acerto), as sessões, o foco médio e o acerto. A partir de 15 sessões com nota de foco, a estimativa mostra a faixa que rende mais e a faixa provável (as que não dá para distinguir da melhor, com 2,58 erros-padrão). Quando nenhuma se destaca, a tela diz isso. Nada novo é gravado.
+- **Ponto de controle do Bloco 4 (#49), em parte (PR #110):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
 - Decisões em vigor: escopo C (pessoal agora, configurável depois), visual B, repositório público e D26 a D45. Detalhes em `docs/DECISOES.md`.
@@ -47,14 +48,14 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 7. Abrir **Estudar → Cantinho do Vitor** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a biblioteca, a estante, a música (com e sem a chave do silencioso) e o cronômetro do cantinho. Perguntar ao Vitor se o Nego Nei tem alguma marca própria, como uma mancha ou a ponta do rabo branca, para o desenho ficar igual a ele: a troca é só no desenho.
 8. A SEM0403 em blocos está no ar desde 18/12: abrir **Estudar → Fundamentos da Mecânica dos Fluidos** no iPhone (se não aparecer, fechar o app e abrir de novo) e conferir a Teoria em blocos, a unidade 26, um resumo (o "Sei fazer?" marca e volta marcado) e uma lista; dizer se alguma figura ficou confusa no celular. As quatro escolhas da SEM0403 (a ordem dos tópicos, a letra do rendimento, uma unidade para Couette entre cilindros e a unidade 26) estão no PR #98: o app segue a opção A de cada uma até você decidir.
 9. A SEM0172 está no PR #103, em rascunho: dá para olhar a P1 e a P2 no celular antes do resto. As duas escolhas (o bloco "Parte extra" dos sistemas contínuos e a 5ª edição do Rao) estão no PR.
-10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104: aprove na ordem, do #104 ao #109. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
+10. O Bloco 4 inteiro está nos PRs #105 a #109 (4.1 notas e média, 4.2 desempenho nas questões, 4.3 resumos, 4.4 estudo × nota e 4.5 tempo de foco ideal), empilhados sobre o #104, e os testes do ponto de controle estão no #110: aprove na ordem, do #104 ao #110. Depois dos merges, siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi. Depois dos merges, no iPhone: abra uma disciplina, toque em **Notas e média**, cadastre as avaliações com o peso e a data do programa e confira a nota necessária e, mais abaixo, o estudo antes de cada uma; em **Progresso → Desempenho nas questões**, confira o acerto por disciplina, conteúdo e nível; em **Progresso → Resumo do dia, da semana e do mês**, passe pelos três períodos; e abra **Progresso → Seu tempo de foco ideal** (a estimativa aparece a partir de 15 sessões com nota de foco). A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Pacotes EESC do semestre seguinte** (ordem da D28; muda com as datas de prova, #31)
 1. #50 SEM0172 (em andamento: a P1 e a P2 estão no PR #103, em rascunho; faltam a P3 e a Parte extra) · #51 SEM0241 · #52 SEL0404 · #53 SEM0251 · #54 SME0320. Cada pacote sai do livro do professor, anexado no seu Claude e guardado fora do projeto (D40), e se organiza em blocos de prova (D41); o livro e os blocos de cada disciplina estão na issue. Toda questão que dependa de uma geometria, de um sistema ou de um gráfico tem figura (D43). Anexe também as provas antigas e as listas da disciplina, fora do projeto (D44). Antes de escrever, ler o Raio-X: o público nos comentários da issue (D37) e o completo na pasta do Drive (D42, link no `CLAUDE.md`); disciplina sem Raio-X, você faz um.
 
 **Bloco 4 · Desempenho e notas**
-2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota (PR #108, aguardando revisão) · #48 4.5 Tempo de foco ideal (PR #109, aguardando revisão) · #49 Ponto de controle do Bloco 4.
+2. #44 4.1 Notas e média (PR #105, aguardando revisão) · #45 4.2 Desempenho (PR #106, aguardando revisão) · #46 4.3 Resumos (PR #107, aguardando revisão) · #47 4.4 Estudo × nota (PR #108, aguardando revisão) · #48 4.5 Tempo de foco ideal (PR #109, aguardando revisão) · #49 Ponto de controle do Bloco 4 (em parte no PR #110; esperam a auditoria dos pacotes #50 a #54 e o teste da Letícia no iPhone).
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos.
@@ -68,6 +69,27 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#50 a #54); o Bl
 
 ## Registro de passagem de bastão
 Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `docs/historico.md`.
+
+### 19/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 4, em parte)
+- Feito: a parte do ponto de controle do Bloco 4 (issue #49) que não depende dos pacotes do semestre seguinte.
+  - **`testes/regressao.mjs`:** a função `bloco4`, num aparelho limpo, com o relógio fixo em 19/12, às 10:00:
+    - uma cópia sintética trazida pelo "Trazer dados": 20 sessões com nota de foco, 10 respostas e as avaliações da SEM0403;
+    - as notas: a linha da disciplina, a média parcial 5,0, a nota necessária de 5,0 na P3 e, com uma lista nova pela tela, a média 5,57 e 4,0 na P3;
+    - o estudo antes de cada prova: P1 com 8 h 17 em 10 dias, P2 com 5 h 23 em 7 dias e 60% em 10 respostas, P3 com 1 h 35;
+    - o desempenho, com 60% de acerto subindo 40 pontos, os conteúdos e o caderno; a semana (6 h, 6 sessões e 5 dias de estudo) e dezembro (16 h 20, 19 sessões e 15 dias de estudo) nos resumos; o tempo de foco ideal em 40 a 55 min;
+    - a cópia levada a um aparelho limpo, com a mesma média, a mesma tabela e o mesmo tempo de foco;
+    - as 5 telas do Bloco 4 offline (no Chromium).
+  - **`testes/varredura.mjs`:** importa também a cópia do Bloco 4, para as notas, o desempenho e o tempo de foco aparecerem cheios; a tela de notas passou a ser a da SEM0403.
+  - **`testes/LEIAME.md`:** descreve os fluxos novos.
+  - **Correção achada pela varredura:** no cronômetro e na sessão nova, com uma disciplina de nome longo escolhida no seletor (a SEM0403, a da última sessão), a página rolava 43 px de lado no WebKit a 360 px, apesar do `overflow-x: clip` do `body`: o texto da opção vazava do campo. `contain: paint` no `<select>` resolve, sem cortar o contorno de foco. O defeito era antigo e só apareceu agora, com a cópia do Bloco 4.
+  - **Conferido:** a regressão passou nas 219 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (33 do Bloco 4); o offline do Bloco 4 fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline. A varredura, nas 272 combinações, achou só o link "Júpiter Web", que já era permitido, depois da correção do seletor. A validação, o contraste e os testes passam.
+  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), num comentário da #49 e no PR: com o Bloco 4, ficam feitos R02, R06, R08, R09, R10, R12 e R19; o que falta tem etapa marcada no Bloco 5 e nos pacotes.
+  - **Passo a passo do iPhone:** num comentário da #49.
+- Decisões:
+  - Os fluxos do Bloco 4 rodam num aparelho limpo, com uma cópia sintética, para as contas serem feitas à mão.
+  - A única mudança no app é a correção do seletor; o resto do PR são testes e documentação. Ele cita a #49 sem fechá-la, como o #101 fez com a #43.
+  - Esta branch saiu da `feat/foco` (#109).
+- Próximo passo: a Letícia revisa do #104 ao #110 e testa no iPhone com o passo a passo da #49. O colega segue com o Bloco 5, a começar pela 5.1 (#55); a auditoria dos pacotes entra quando a outra sessão terminar o #50 a #54.
 
 ### 19/12/2026 · Colega, com o Claude Code (4.5, tempo de foco ideal)
 - Feito: Bloco 4.5, a duração de sessão em que o foco e o acerto rendem mais (issue #48).
@@ -280,29 +302,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - Divergência nova, no PR, para a Letícia decidir: a D04 previa que as questões geradas pelo Claude entrassem no app com o selo "não verificada"; desde a D20, elas ficam na conversa do Claude.
   - Esta branch saiu da `feat/copiar-prompt` (#100), porque a regressão confere o "Levar ao Claude".
 - Próximo passo: a Letícia pediu o merge do #99, do #100 e deste PR em 19/12, antes do teste no iPhone; a #43 fica aberta até ela testar com o passo a passo e contar como foi. O colega corrige o que ela apontar, roda a regressão no site no ar e segue com a SEM0172 (#50).
-
-### 18/12/2026 · Colega, com o Claude Code (3.7 e README)
-- Feito: Bloco 3.7, o "Copiar prompt" (issue #42), e o README atualizado (PR #99).
-  - **`app/features/questoes/prompt.js`**, só lógica pura: `montarPrompt` escreve o texto para colar no Claude:
-    - a disciplina, a unidade, o nível, o enunciado e as alternativas (ou a unidade da resposta);
-    - a resposta dada: a alternativa, o número com vírgula ou, na discursiva, os critérios cumpridos e os que faltaram;
-    - a resposta certa e a resolução, só depois de conferir; antes, o texto pede para o Claude não entregar a resposta final;
-    - um dos três pedidos da issue, e o aviso de que as fórmulas estão em LaTeX.
-  - **Tela:** a seção recolhida "Levar ao Claude", no fim de cada card de questão (pelo `montarQuestoes`: Teste-se, Revisões, prática e lista do bloco) e de cada questão do caderno de erros, que agora guarda a última resposta errada.
-    - A cópia acontece no próprio toque, sem `await` antes, porque o Safari só copia assim; os nomes da disciplina e da unidade são carregados quando as questões abrem.
-    - O retorno "Copiado: …" fica num `role="status"`. Se a cópia falhar, o texto aparece num campo já selecionado.
-  - Exemplo na vitrine `#componentes`; `prompt.js` na `CASCA` do `sw.js`.
-  - **Testes:** `prompt.test.mjs` (12 casos) e um caso novo no `pratica.test.mjs`.
-  - **Conferido:** no Chromium (360 e 1280 px) e no WebKit com perfil de iPhone, claro e escuro, em 86 verificações:
-    - recolhido no início, nenhuma chamada de rede ao copiar e o retorno visível;
-    - o texto antes de conferir, sem a resposta, e depois, com a certa e a resolução, na escolha, no número e na discursiva;
-    - o caderno com a última resposta errada;
-    - a cópia recusada, com o texto selecionado;
-    - alvos de 44 px, nenhuma rolagem lateral e o caderno offline.
-
-    A regressão passou nas 119 verificações, e a varredura achou só o link "Júpiter Web", que já era permitido. A cópia de verdade no iPhone fica para a Letícia, como pede o aceite.
-  - Comparado com R04, R17, D20 e o `docs/DESIGN.md` §5: sem divergências.
-- Decisões:
-  - Três pedidos fixos, sem campo de pedido livre: o texto copiado pode ser editado no Claude antes de enviar.
-  - A seção fica recolhida, para não pesar no card.
-- Próximo passo: a Letícia aprovou o #99 e este PR em 19/12; a cópia no iPhone, no Safari e no app instalado, está nos passos 4 a 6 do roteiro da #43. O colega segue com o ponto de controle do Bloco 3 (#43).
