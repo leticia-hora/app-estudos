@@ -1,0 +1,32 @@
+{
+ "id": "SW-3",
+ "titulo": "CFD",
+ "area": "softwares",
+ "objetivo": "Estudar um perfil NACA do XFLR5 ao CFD de volumes finitos (SimScale ou OpenFOAM, e o Fluent quando houver acesso), comparar os resultados e explicar as limitações de cada método (R32, C07 e C08).",
+ "marcos": [
+  { "id": "m01", "titulo": "Escolher um perfil NACA", "requisito": "R32",
+    "checklist": ["Escolher um perfil, como o NACA 2412, e dizer por quê", "Definir o número de Reynolds e o número de Mach da análise", "Achar dados experimentais publicados do perfil para comparar depois"],
+    "validacao": "O perfil, o Reynolds e a fonte dos dados experimentais estão escolhidos e anotados.",
+    "evidencia": "Uma nota com o perfil, as condições e a referência dos dados experimentais." },
+  { "id": "m02", "titulo": "XFLR5: as polares", "requisito": "R32",
+    "checklist": ["Importar ou gerar o perfil no XFLR5", "Rodar a análise de α em vários ângulos de ataque, no Reynolds escolhido", "Exportar as polares (Cl, Cd e Cm contra α)"],
+    "validacao": "As polares cobrem desde ângulos negativos até depois do estol.",
+    "evidencia": "O arquivo do XFLR5 e as polares exportadas." },
+  { "id": "m03", "titulo": "Sustentação e arrasto", "requisito": "R32",
+    "checklist": ["Fazer os gráficos de Cl contra α, Cd contra α e Cl/Cd", "Achar a inclinação da curva de sustentação, o ângulo de sustentação nula e o estol", "Comparar a inclinação com a teoria do perfil fino (2π por radiano)"],
+    "validacao": "Os gráficos estão feitos, e os números principais estão comparados com a teoria do perfil fino.",
+    "evidencia": "Os gráficos e uma tabela com os números principais." },
+  { "id": "m04", "titulo": "CFD de volumes finitos", "requisito": "R32",
+    "checklist": ["Montar o domínio e a malha em volta do perfil (SimScale ou OpenFOAM)", "Escolher o modelo de turbulência e conferir o y+ junto à parede", "Rodar dois ou três ângulos de ataque até a convergência dos resíduos e das forças", "Extrair Cl e Cd de cada ângulo"],
+    "validacao": "As simulações convergiram (resíduos e forças estáveis), e o y+ é coerente com o modelo de turbulência.",
+    "evidencia": "Prints da malha, dos resíduos e dos campos de pressão, e a tabela de Cl e Cd." },
+  { "id": "m05", "titulo": "Comparar os resultados", "requisito": "R32",
+    "checklist": ["Pôr no mesmo gráfico o XFLR5, o CFD e os dados experimentais", "Calcular a diferença de cada método para o experimento", "Ver em que faixa de ângulo cada método funciona melhor"],
+    "validacao": "Os três resultados estão no mesmo gráfico, com as diferenças medidas.",
+    "evidencia": "O gráfico comparativo e a tabela das diferenças." },
+  { "id": "m06", "titulo": "Explicar as limitações", "requisito": "R32",
+    "checklist": ["Explicar que o XFLR5 usa o método de painéis com a camada-limite acoplada (XFOIL), e não volumes finitos (C08)", "Explicar o que o modelo de turbulência e a malha limitam no CFD", "Dizer qual método usaria em cada situação de projeto"],
+    "validacao": "As limitações de cada método estão explicadas com os seus próprios resultados como exemplo.",
+    "evidencia": "Um relatório de uma ou duas páginas com a comparação e as limitações." }
+ ]
+}

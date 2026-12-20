@@ -16,13 +16,14 @@ import { montarDesempenho } from "../features/desempenho/tela.js";
 import { montarResumos } from "../features/desempenho/resumos-tela.js";
 import { montarFoco } from "../features/desempenho/foco-tela.js";
 import { montarJanela } from "../features/janela/tela.js";
+import { montarArea, montarCertificado } from "../features/areas/tela.js";
 import { montarCantinho, INICIO } from "../features/cantinho/tela.js";
 import { vitrine } from "../ui/componentes.js";
 
 // as quatro abas do docs/DESIGN.md e as telas de dentro delas (`aba`); quem não tem `montar` ainda está em construção
 export const rotas = {
   hoje: { titulo: "Hoje", montar: montarHoje },
-  estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina
+  estudar: { titulo: "Estudar", montar: montarEstudar },  // #estudar/<CÓDIGO> abre a página da disciplina, ou a da trilha (AER-1)
   revisoes: { titulo: "Revisões", montar: montarRevisoes },
   pratica: { titulo: "Prática intercalada", aba: "revisoes", montar: montarPratica },
   erros: { titulo: "Caderno de erros", aba: "revisoes", montar: montarErros },  // #erros/<CÓDIGO> abre na disciplina
@@ -36,6 +37,8 @@ export const rotas = {
   foco: { titulo: "Tempo de foco ideal", aba: "progresso", montar: montarFoco },  // a duração que rende mais (4.5)
   dados: { titulo: "Seus dados", aba: "progresso", montar: montarDados },
   catalogo: { titulo: "Catálogo da EESC", aba: "estudar", montar: montarCatalogo },
+  area: { titulo: "Área", aba: "estudar", montar: montarArea },  // #area/aeronautica: as trilhas e a certificação (5.2)
+  certificado: { titulo: "Certificado", aba: "estudar", montar: montarCertificado },  // #certificado/aeronautica (5.2)
   unidade: { titulo: "Unidade", aba: "estudar", montar: montarUnidade },  // #unidade/<CÓDIGO>/<id da unidade>
   resumo: { titulo: "Resumo do bloco", aba: "estudar", montar: montarResumo },  // #resumo/<CÓDIGO>/<bloco> (3.9)
   lista: { titulo: "Lista do bloco", aba: "estudar", montar: montarLista },  // #lista/<CÓDIGO>/<bloco> (3.9)

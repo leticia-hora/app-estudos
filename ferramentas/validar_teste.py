@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from pacote import conferir_pacote
+from pacote import conferir_pacote, conferir_trilha
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" role="img"><title>t</title><rect fill="var(--area-eesc)" stroke="currentColor"/></svg>'
 
@@ -113,6 +113,8 @@ casos = [
     (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(conferidaEm="19/12/2026")), "'playlist' sem 'conferidaEm'"),
     (lambda p: editar_json(p / "pacote.json", lambda d: d["playlist"].update(nenhuma="Motivo.")), "e só um dos dois"),
     (lambda p: editar_json(p / "pacote.json", lambda d: d.update(playlist={"nenhuma": " ", "conferidaEm": "2026-12-19"})), "'playlist.nenhuma' tem de dizer o motivo"),
+    # o projeto aplicado (5.2, D31)
+    (lambda p: editar_json(p / "pacote.json", lambda d: d.update(projeto={"titulo": "Asa"})), "'projeto' precisa de 'titulo' e 'descricao'"),
 ]
 
 falhas = 0
@@ -121,6 +123,16 @@ with tempfile.TemporaryDirectory() as tmp:
     if certo:
         falhas += 1
         print("❌ o pacote certo deu erro:", certo)
+    # uma disciplina de Aeronáutica sem o projeto aplicado é barrada (D31)
+    pa = montar(Path(tmp) / "aer")
+    editar_json(pa / "pacote.json", lambda d: d.update(area="aeronautica"))
+    if not any("falta 'projeto'" in e for e in conferir_pacote(pa, "aeronautica")):
+        falhas += 1
+        print("❌ o pacote de Aeronáutica sem projeto passou")
+    editar_json(pa / "pacote.json", lambda d: d.update(projeto={"titulo": "Asa", "descricao": "Dimensionar a longarina."}))
+    if conferir_pacote(pa, "aeronautica"):
+        falhas += 1
+        print("❌ o pacote de Aeronáutica com projeto deu erro:", conferir_pacote(pa, "aeronautica"))
     p0 = montar(Path(tmp) / "sem")
     sem_blocos(p0)
     if conferir_pacote(p0, "eesc"):
@@ -138,4 +150,36 @@ with tempfile.TemporaryDirectory() as tmp:
 
 if falhas:
     sys.exit(1)
-print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, e os {len(casos)} erros são barrados.")
+# a trilha de projeto (5.3): a certa passa, e cada tipo de erro é barrado
+def montar_trilha(raiz):
+    p = Path(raiz) / "SW-9"
+    p.mkdir(parents=True)
+    trilha = {"id": "SW-9", "titulo": "Teste", "area": "softwares", "objetivo": "Algo.",
+              "marcos": [{"id": "m01", "titulo": "Um", "requisito": "R27", "checklist": ["Passo."], "validacao": "Pronto quando.", "evidencia": "O arquivo."}],
+              "copilot": [{"titulo": "Resumo", "prompt": "Resuma o documento {documento}."}]}
+    (p / "trilha.json").write_text(json.dumps(trilha), encoding="utf-8")
+    return p
+
+casos_trilha = [
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.update(id="SW-8")), "'id' tem de ser o nome da pasta"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.pop("objetivo")), "falta 'objetivo'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d.update(marcos=[])), "falta a lista 'marcos'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(id="1")), "com id inválido"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].pop("validacao")), "sem 'validacao'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(checklist=[])), "1 a 10 itens no 'checklist'"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["marcos"][0].update(requisito="27")), "fora do formato R00"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["copilot"][0].update(prompt="Resuma o documento.")), "sem o lugar do nome do documento"),
+    (lambda p: editar_json(p / "trilha.json", lambda d: d["copilot"][0].update(prompt="Resuma o DSM 123 de {documento}.")), "documento interno da Embraer"),
+]
+with tempfile.TemporaryDirectory() as tmp:
+    if conferir_trilha(montar_trilha(tmp), "softwares"):
+        falhas += 1
+        print("❌ a trilha certa deu erro:", conferir_trilha(montar_trilha(Path(tmp) / "b"), "softwares"))
+    for i, (mudar, esperado) in enumerate(casos_trilha):
+        p = montar_trilha(Path(tmp) / f"t{i}")
+        mudar(p)
+        if not any(esperado in e for e in conferir_trilha(p, "softwares")):
+            falhas += 1
+            print(f"❌ trilha, caso {i + 1}: esperava '{esperado}', veio {conferir_trilha(p, 'softwares')}")
+
+print(f"✅ Validador de pacotes: o certo passa, com e sem blocos, os {len(casos)} erros são barrados e o pacote de Aeronáutica precisa do projeto; a trilha de projeto certa passa, e os {len(casos_trilha)} erros dela são barrados.")

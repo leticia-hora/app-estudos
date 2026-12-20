@@ -305,6 +305,23 @@ summary.linha::-webkit-details-marker { display: none; }
 .desempenho .linha:hover { background: var(--cor-superficie-2); }
 .tendencia[data-sentido="sobe"] { color: var(--cor-sucesso); }
 .tendencia[data-sentido="cai"] { color: var(--cor-atencao); }
+/* Aeronáutica (5.2): os critérios de conclusão ("feito" em verde, "falta" neutro, nunca vermelho) e o certificado, que
+   imprime sem a navegação e sem os controles */
+.criterio .linha-dir { font-weight: var(--peso-medio); }
+.criterio[data-ok] .linha-dir { color: var(--cor-sucesso); }
+.certificado { display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-6); border: 2px solid var(--area, var(--cor-primaria)); border-radius: var(--raio-xl); background: var(--cor-superficie); }
+.certificado h1 { font-size: var(--titulo-md); }
+.certificado-lista { display: grid; gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+.certificado-lista li { display: grid; gap: var(--esp-1); padding-bottom: var(--esp-3); border-bottom: 1px solid var(--cor-linha); }
+.certificado-lista span { color: var(--cor-texto-2); font-size: var(--texto-sm); }
+@media print {
+  #abas, #faixa, .sem-impressao, #tela > .botao-icone { display: none !important; }
+  .certificado { border-color: currentColor; }
+}
+/* Softwares (5.3): o checklist de cada marco, o "feito" em verde e os prompts do Copilot em cards */
+.checklist { display: grid; gap: var(--esp-2); margin: 0; padding-inline-start: var(--esp-5); }
+.marco[data-feito] > summary .linha-dir { color: var(--cor-sucesso); font-weight: var(--peso-medio); }
+.prompts .prompt p:not(.rotulo-numero) { overflow-wrap: anywhere; }
 /* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
 .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }

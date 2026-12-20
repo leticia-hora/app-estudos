@@ -2,8 +2,11 @@
    próxima a ler. Lógica pura, sem DOM e sem rede, testada no Node. Formato em conteudo/LEIAME.md. */
 import { esc } from "../../core/util.js";
 
-// ponytail: só a área EESC tem pacotes por enquanto; as outras trilhas chegam no Bloco 5
-export const pastaPacote = codigo => `conteudo/eesc/${codigo}/`;
+// a área de cada código: as trilhas do Bloco 5 (AER-1, SW-2, ID-3) pelo prefixo; as disciplinas da EESC, o resto (5.2)
+const AREAS = { AER: "aeronautica", SW: "softwares", ID: "idiomas" };
+export const areaDoCodigo = codigo => AREAS[String(codigo).split("-")[0]] ?? "eesc";
+export const ehTrilha = codigo => areaDoCodigo(codigo) !== "eesc";
+export const pastaPacote = codigo => `conteudo/${areaDoCodigo(codigo)}/${codigo}/`;
 
 export const FIGURA = /^!\[([^\]]*)\]\(\.\.\/figuras\/([\w-]+\.svg)\)$/;
 

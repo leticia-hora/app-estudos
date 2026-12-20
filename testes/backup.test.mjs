@@ -18,6 +18,8 @@ const dados = {
   notas: [{ id: 'XYZ0001:mabc12', disciplina: 'XYZ0001', nome: 'P1', peso: 3, data: '2027-04-10', nota: 7.5, criadaEm: 16, updatedAt: 16 },
     { id: 'XYZ0001:mabc34', disciplina: 'XYZ0001', nome: 'P2', peso: 3, data: '', nota: null, criadaEm: 17, updatedAt: 17 },
     { id: 'XYZ0001:mabc56', apagado: true, updatedAt: 18 }],
+  projetos: [{ id: 'AER-1', trilha: 'AER-1', feitoEm: 19, link: 'https://github.com/exemplo/aerofolio', updatedAt: 19 }, { id: 'AER-2', apagado: true, updatedAt: 20 }],
+  marcos: [{ id: 'SW-1:m01', trilha: 'SW-1', marco: 'm01', feitoEm: 21, updatedAt: 21 }, { id: 'SW-1:m02', apagado: true, updatedAt: 22 }],
 };
 const volta = lerBackup(JSON.stringify(montarBackup(dados, 0)));
 ok(JSON.stringify(volta.dados) === JSON.stringify(dados), 'ida e volta: o arquivo traz de volta os mesmos registros, com a lápide');
@@ -27,6 +29,8 @@ ok(Array.isArray(volta.dados.tentativas) && Array.isArray(semLeitura.dados.tenta
 ok(volta.dados.cantinho.length === 3 && Array.isArray(semLeitura.dados.cantinho) && !semLeitura.dados.cantinho.length, 'a loja cantinho (D45) vai e volta, com a lápide do marco desmarcado; um arquivo de antes dela entra com o cantinho vazio');
 ok(volta.dados.checklist.length === 2 && Array.isArray(semLeitura.dados.checklist) && !semLeitura.dados.checklist.length, 'a loja checklist (3.9) vai e volta, com a lápide do item desmarcado; um arquivo de antes dela entra com a lista vazia');
 ok(volta.dados.notas.length === 3 && volta.dados.notas[1].nota === null && Array.isArray(semLeitura.dados.notas) && !semLeitura.dados.notas.length, 'a loja notas (4.1) vai e volta, com a nota que ainda não saiu e a lápide da avaliação apagada; um arquivo de antes dela entra sem notas');
+ok(volta.dados.projetos.length === 2 && Array.isArray(semLeitura.dados.projetos) && !semLeitura.dados.projetos.length, 'a loja projetos (5.2) vai e volta, com a lápide do projeto desmarcado; um arquivo de antes dela entra sem projetos');
+ok(volta.dados.marcos.length === 2 && Array.isArray(semLeitura.dados.marcos) && !semLeitura.dados.marcos.length, 'a loja marcos (5.3) vai e volta, com a lápide do marco desmarcado; um arquivo de antes dela entra sem marcos');
 ok(volta.resumo.sessoes === 1 && volta.resumo.disciplinas === 1 && volta.resumo.config, 'resumo conta só o que não está apagado');
 
 // mesclagem registro a registro (D17)

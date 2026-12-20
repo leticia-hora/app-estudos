@@ -7,6 +7,8 @@ import { teoria } from "../leitor/tela.js";
 import { cartaoPortal } from "../cantinho/tela.js";
 import { linhaNotas } from "../notas/tela.js";
 import { metaDe } from "../notas/notas.js";
+import { montarTrilha } from "../areas/tela.js";
+import { ehTrilha } from "../leitor/pacote.js";
 
 const jupiter = cod => "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=" + encodeURIComponent(cod);
 const creditos = d => `${d.creditosAula || 0} créditos aula${d.creditosTrab ? ` + ${d.creditosTrab} trabalho` : ""}`;
@@ -35,7 +37,7 @@ async function marcar(caixa, d, avisa) {
 }
 
 export async function montarEstudar(tela, [codigo] = []) {
-  if (codigo) return pagina(tela, codigo.toUpperCase());
+  if (codigo) return ehTrilha(codigo.toUpperCase()) ? montarTrilha(tela, codigo.toUpperCase()) : pagina(tela, codigo.toUpperCase());
   const x = await abrir(tela, H`<h1>Estudar</h1>`);
   if (!x) return;
   const tempo = new Map(porDisciplina(x.sessoes).map(t => [t.codigo, t.seg]));
@@ -47,7 +49,10 @@ export async function montarEstudar(tela, [codigo] = []) {
       ? H`<ul class="lista">${minhas.map(d => H`<li><a class="linha" href="#estudar/${d.codigo}"><span class="linha-texto"><span class="linha-titulo">${d.nome}</span><span class="linha-sub">${d.codigo} · ${periodo(d)}</span></span>${tempo.get(d.codigo) ? H`<span class="linha-dir">${dur(tempo.get(d.codigo))}</span>` : ""}</a></li>`)}</ul>`
       : H`<p>Nenhuma disciplina marcada ainda. No catálogo, marque as deste semestre.</p>`}
     <a class="${minhas.length ? "botao-2" : "botao"}" href="#catalogo">Catálogo da EESC</a>
-    <p class="nota">As trilhas de Aeronáutica, Softwares e Idiomas chegam no Bloco 5.</p>
+    <h2>Áreas</h2>
+    <ul class="lista"><li><a class="linha" href="#area/aeronautica" data-area="aeronautica"><span class="linha-icone">${raw(ic.aviao)}</span><span class="linha-texto"><span class="linha-titulo">Aeronáutica</span><span class="linha-sub">8 disciplinas, com a certificação autodidata</span></span></a></li>
+      <li><a class="linha" href="#area/softwares" data-area="softwares"><span class="linha-icone">${raw(ic.codigo)}</span><span class="linha-texto"><span class="linha-titulo">Softwares</span><span class="linha-sub">CATIA V5, FEA, CFD, Python e MATLAB/Simulink, com marcos de projeto</span></span></a></li></ul>
+    <p class="nota">A área de Idiomas chega na próxima etapa do Bloco 5.</p>
     <h2>Portais</h2>
     ${cartaoPortal()}`.s;
 }

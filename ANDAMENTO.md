@@ -1,6 +1,6 @@
 # Andamento
 
-Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a janela da Letícia (D46: as cores dos Raio-X, a cena com aviões e chuva e os sons para estudar) está no PR #115, para o colega revisar
+Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Bloco 5; o Bloco 3 (estudo ativo) foi concluído em 19/12, com o teste da Letícia no iPhone e a regressão no site no ar; a SEM0172 (#50, PR #103), as cinco etapas do Bloco 4 (PRs #105 a #109: notas e média, desempenho nas questões, resumos, estudo × nota e tempo de foco ideal) e a 5.1 (vídeos, PR #111) entraram no ar em 19/12; o ponto de controle do Bloco 4 (#49) está em parte no #110 e espera a auditoria dos pacotes e o teste da Letícia no iPhone; a 5.2 (Aeronáutica e certificado, PR #112) e a 5.3 (Softwares e prompts do Copilot, PR #113) também entraram no ar em 19/12; a janela da Letícia (D46: as cores dos Raio-X, a cena com aviões e chuva e os sons para estudar) está no PR #115, para o colega revisar
 
 ## Estado atual
 - Repositório criado pela Letícia; o colega aceitou o convite em 04/12. Kit inicial no primeiro commit: documentação, estrutura de pastas, design em tokens (direção B, Pastel sereno), conteúdo do Bloco 1 migrado, validação e publicação automáticas.
@@ -34,6 +34,8 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 - **Tempo de foco ideal (4.5, #48, PR #109, no ar desde 19/12):** em **Progresso**, a linha "Seu tempo de foco ideal" abre `#foco`: as sessões do cronômetro ficam em faixas de duração (até 25 min, 25 a 40, 40 a 55, 55 a 75, 75 a 100 e mais de 100), cada uma com o rendimento (a nota de foco e, com 3 respostas ou mais durante a sessão, o acerto), as sessões, o foco médio e o acerto. A partir de 15 sessões com nota de foco, a estimativa mostra a faixa que rende mais e a faixa provável (as que não dá para distinguir da melhor, com 2,58 erros-padrão). Quando nenhuma se destaca, a tela diz isso. Nada novo é gravado.
 - **Ponto de controle do Bloco 4 (#49), em parte (PR #110, no ar desde 19/12):** a regressão ganhou os fluxos do Bloco 4 (219 verificações, 33 delas do Bloco 4), e a varredura passou a abrir as notas, o desempenho e o tempo de foco cheios. A comparação do app inteiro com o texto original da Letícia e o passo a passo do iPhone estão num comentário da #49. Faltam a auditoria dos pacotes do semestre seguinte (#50 a #54) e o teste da Letícia no iPhone, por isso a #49 continua aberta.
 - **Vídeos (5.1, #55, PR #111, no ar desde 19/12):** o `pacote.json` ganhou o campo `playlist`, conferido pela validação: a playlist do YouTube em português, já conferida (só links `https://www.youtube.com/playlist?list=...`), ou `nenhuma`, com o motivo, quando não há uma boa. Na página da disciplina com pacote, a seção "Vídeos" vem antes da Teoria, com a playlist numa linha que abre fora do app. A SEM0403 tem a playlist das aulas gravadas que a Letícia indicou; a da SEM0172 é o próximo passo do colega.
+- **Aeronáutica e certificado (5.2, #56, PR #112, no ar desde 19/12):** em **Estudar**, a seção "Áreas" leva à Aeronáutica (`#area/aeronautica`): as 8 disciplinas da D31, com quantos dos três critérios cada uma cumpriu, e o card do certificado. A página de cada trilha abre pelo `#estudar/AER-1`, com os critérios (a teoria com todas as unidades lidas, o acerto de 70% na última resposta de cada questão N3 e N4, com todas respondidas, e o projeto aplicado, que a pessoa marca como feito, com um link opcional), o projeto e a teoria. O certificado (`#certificado/aeronautica`) só sai com as 7 disciplinas obrigatórias concluídas (a AER-7 é opcional), leva o nome que a pessoa escreve e imprime sem a navegação. Os pacotes das trilhas ficam na pasta da área (`conteudo/aeronautica/AER-1/`), e o `pacote.json` de Aeronáutica precisa do `projeto`. Os projetos feitos ficam na loja `projetos` (banco na versão 7). Os 70% são a proposta da D31, para a Letícia confirmar (passo 12 dela); o app segue com eles até lá.
+- **Softwares e prompts do Copilot (5.3, #57, PR #113, no ar desde 19/12):** em **Estudar → Áreas**, a linha de Softwares leva às 5 trilhas de projeto (`#area/softwares`), com o progresso de cada uma. Cada trilha fica em `conteudo/softwares/SW-n/trilha.json`, conferido pela validação: os marcos, um para cada objetivo do plano original, cada um com o checklist, o critério de validação e a evidência para guardar. A página da trilha (`#estudar/SW-1`) mostra os marcos em cartões que abrem (o próximo já vem aberto), e a pessoa marca cada um como feito, com um link opcional da evidência; os marcos feitos ficam na loja `marcos` (banco na versão 8). Na CATIA, os prompts genéricos para o Copilot da empresa (AD03): a pessoa escreve o nome do documento, que entra nos prompts na hora, nunca é guardado, e copia cada um. Nada da Embraer entra no app: a validação barra DSM, MPA e números de peça (C04).
 - **A janela da Letícia (D46, #114, PR #115, aguardando a revisão do colega):** as cores do app passam a ser as dos Raio-X da Letícia (tinta azul-marinho sobre papel claro, caixas em azul-gelo e as áreas em tons pastel; no escuro, um voo noturno). No topo da tela Hoje, a janela de um jato executivo, com a asa e o winglet, chovendo no pátio do aeroporto ou acima das nuvens, com o céu da hora do aparelho. A página `#janela` traz os sons para estudar, gerados no Web Audio: chuva, cabine do avião, ruído marrom, lo-fi e ondas binaurais, com volumes e misturas prontas; o som continua pelo app, num tocador pequeno sobre as abas, e pausa ao entrar no cantinho. As preferências de som ficam no aparelho, fora do "Levar meus dados".
 - O app antigo (Bloco 1, v0.5) continua no artifact do Claude da Letícia até a importação no iPhone. O código dele saiu do repositório no ponto de controle e continua no histórico do Git (`git show 3957a73:legado/bloco1/<arquivo>`).
 - **Issues (D29, 10/12):** cada etapa do plano, cada pacote e cada decisão da Letícia tem uma issue, com marco por bloco, rótulos por tipo e área e o detalhamento da entrega, do aceite e das dependências. As etapas feitas estão em issues fechadas (#17 a #26), ligadas aos PRs. A fila abaixo cita as issues, na ordem; issue com o rótulo "aguardando decisão" espera a issue de decisão citada nela.
@@ -52,7 +54,10 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 9. A SEM0172 está no ar desde 19/12: abrir **Estudar → Vibrações Mecânicas** no iPhone (se não aparecer, fechar o app e abrir de novo) e olhar os quatro blocos. As duas escolhas do PR #103 (o bloco "Parte extra" e a 5ª edição do Rao) ficam com você: o app segue a opção A de cada uma até você decidir. No Drive, o índice e o "texto completo para o Claude" já estão com a edição 2 da SEM0172, que ganhou também um PDF (19/12).
 10. O Bloco 4 está no ar desde 19/12 (PRs #105 a #110): siga o passo a passo do iPhone que está num comentário da #49 e conte lá como foi. A escolha do #105 (a página de notas ou abas na página da disciplina) fica com você; o app segue a opção A até lá.
 11. A 5.1 (vídeos) está no ar desde 19/12 (PR #111): abra **Estudar → Fundamentos da Mecânica dos Fluidos** e toque na playlist, na seção "Vídeos": ela abre no YouTube.
-12. A sua janela (D46) está no PR #115, que o colega revisa. Depois do merge, abra o app no iPhone (se não mudar, feche e abra de novo): olhe a tela Hoje no claro e no escuro, toque na janela, ligue e desligue a chuva, toque "Voo noturno" e as outras misturas, com e sem fone e com e sem a chave do silencioso, e passe para outra tela com o som tocando. Depois diga o que fica e o que muda: a cena, as cores, os sons ou as misturas.
+12. A 5.2 (Aeronáutica e certificado) está no ar desde 19/12 (PR #112). Decida o acerto mínimo nas questões N3 e N4 (a D31 pede que você confirme o valor): o app usa 70%, a proposta do colega, e a troca é uma linha. Abra **Estudar → Aeronáutica** e uma disciplina: os pacotes das 8 disciplinas ainda vão ser escritos (#63 a #69 e #79), por isso elas aparecem como "pacote em preparação".
+13. A 5.3 (Softwares e prompts do Copilot) está no ar desde 19/12 (PR #113). Os marcos de cada trilha saíram dos objetivos do plano: veja se eles fazem sentido para você e se os prompts do Copilot servem para os documentos que você estuda (a troca é no `trilha.json` de cada trilha). Abra **Estudar → Softwares → CATIA V5**, escreva o nome de um documento e copie um prompt para o Copilot.
+14. Os pacotes de Aeronáutica (#63 a #69 e #79) saem dos livros de base (D40): o Anderson (*Fundamentals of Aerodynamics* e *Introduction to Flight*), o Megson (*Aircraft Structures*), o Raymer (*Aircraft Design*) e os das disciplinas sem livro ainda definido (propulsão, estabilidade e compósitos). Eles precisam chegar ao colega numa pasta fora do projeto, como o Rao da SEM0172; sem eles, esses pacotes esperam.
+15. A sua janela (D46) está no PR #115, que o colega revisa. Depois do merge, abra o app no iPhone (se não mudar, feche e abra de novo): olhe a tela Hoje no claro e no escuro, toque na janela, ligue e desligue a chuva, toque "Voo noturno" e as outras misturas, com e sem fone e com e sem a chave do silencioso, e passe para outra tela com o som tocando. Depois diga o que fica e o que muda: a cena, as cores, os sons ou as misturas.
 
 ### Colega (executa tudo, nesta ordem; detalhes em cada issue)
 **Antes da fila:** revisar e aprovar o PR #115 (a janela da Letícia, D46), que é da conta dela.
@@ -65,8 +70,8 @@ Atualizado em 19/12/2026 · Fase: pacotes do semestre seguinte (#51 a #54) e Blo
 
 **Bloco 5 · Trilhas e extras, com os pacotes de cada trilha**
 3. #55 5.1 Vídeos (no ar desde 19/12): falta a playlist da SEM0172, conferida, ou `nenhuma`, com o motivo.
-4. #56 5.2 Aeronáutica e certificação, depois #63 a #69 e #79 (AER-1 a AER-8, D31).
-5. #57 5.3 Softwares e prompts do Copilot, depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32).
+4. #56 5.2 Aeronáutica e certificação (no ar desde 19/12, PR #112), depois #63 a #69 e #79 (AER-1 a AER-8, D31; esperam os livros de base, passo 13 da Letícia).
+5. #57 5.3 Softwares e prompts do Copilot (no ar desde 19/12, PR #113), depois #70 SW-1, #71 SW-2, #72 SW-3, #73 SW-4 e #74 SW-5 (D32), que completam cada trilha com os desafios detalhados e o apoio visual sobre os marcos da 5.3.
 6. #58 5.4 Idiomas, depois #75 ID-1 (Duolingo English Test, D30), #76 ID-2 e #77 ID-3 (HSK 2 em 2027, D33).
 7. #59 5.5 Mapa de competências · #60 5.6 Sincronização automática (D36) · #61 5.7 "Minhas trilhas" (D35) · #62 Ponto de controle final e versão 1.0.
 
@@ -83,10 +88,21 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - **Na tela Hoje,** a janela no topo, com a legenda "Sons para estudar". **A página `#janela`:** a janela de perto, a chave "Chuva na janela" e a caixa "Sons para estudar", no estilo das caixas dos Raio-X.
   - **Os sons** (`app/features/janela/som.js`), gerados no Web Audio: chuva, cabine do avião, ruído marrom, lo-fi e ondas binaurais (6, 10, 15 e 40 Hz), com volumes e quatro misturas prontas. A tela diz que as ondas binaurais pedem fone e que os estudos ainda não chegaram a um acordo sobre o efeito delas. O som continua pelo app, num tocador pequeno sobre as abas, e pausa ao entrar no cantinho.
   - **Testes:** `janela.test.mjs` (83 verificações) e a página na varredura.
-  - **Conferido:** a validação, o contraste, o teste do validador e os 24 testes; a regressão, nas 112 verificações do Chrome a 1280 px; a varredura, nas 48 telas a 360, 390 e 1280 px, claro e escuro, com só o "Júpiter Web", já permitido; e o fluxo dos sons no Chrome a 360 px, sem erro no console.
+  - **Conferido, com a main que já tem a 5.2 e a 5.3 (#112 e #113), que entrou na branch por um commit de merge:** a validação, o contraste, o teste do validador e os 26 testes; a regressão, nas 112 verificações do Chrome a 1280 px; a varredura, nas 53 telas a 360, 390 e 1280 px, claro e escuro, com só o "Júpiter Web", já permitido; e o fluxo dos sons no Chrome a 360 px, sem erro no console. As telas da Aeronáutica, do certificado, dos Softwares e da CATIA ficaram com as cores novas, no claro e no escuro.
   - O D46 no `docs/DECISOES.md`, as cores e a seção §9 no `docs/DESIGN.md`, o apêndice no `docs/PLANO.md`, o README e o `CLAUDE.md`.
 - Decisões: D46, da Letícia. As cores da direção B (D19) dão lugar às dos Raio-X; a tipografia, o espaço e o movimento continuam os da D19.
-- Próximo passo: o colega revisa e aprova o PR #115. Depois do merge, a Letícia testa no iPhone (passo 12 dela) e diz o que fica e o que muda.
+- Próximo passo: o colega revisa e aprova o PR #115. Depois do merge, a Letícia testa no iPhone (passo 15 dela) e diz o que fica e o que muda.
+
+### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão e merge do #112 e do #113)
+- Feito: a revisão do #112 (5.2, Aeronáutica e certificado) e do #113 (5.3, Softwares e prompts do Copilot), que o colega abriu enquanto os nove anteriores eram revistos, e o merge dos dois, a pedido da Letícia.
+  - **Conferido com os dois juntos sobre a main de agora** (com a SEM0172 e o Bloco 4): a validação (com as 5 trilhas de projeto), o contraste, o teste do validador e os 25 testes; a regressão, nas 112 verificações do Chrome a 1280 px; e a varredura, nas 52 telas a 360, 390 e 1280 px, claro e escuro, que achou só o "Júpiter Web", já permitido. As telas novas (a área de Aeronáutica, a página da trilha, o certificado, a área de Softwares e a CATIA) estão consistentes no claro e no escuro.
+  - **Guarda da Embraer (C04):** os 6 prompts do Copilot na CATIA são genéricos, com o nome do documento só na memória da tela, e a validação barra DSM, MPA e números de peça; nada interno entrou.
+  - **Merge:** a main entrou em cada branch por um commit de merge, sem reescrever nada; o app ficou igual à integração conferida, e o `ANDAMENTO.md` juntou o da main com o que cada PR trouxe. As issues #56 e #57 fecharam com os merges.
+- Achados, que não bloquearam (estão nas revisões):
+  - o comentário do `ACERTO_MINIMO` em `app/features/areas/certificacao.js` já diz que a Letícia confirmou os 70%, mas ela ainda vai decidir (passo 12 dela);
+  - a função `linkSeguro` está repetida em `areas/tela.js` e em `areas/softwares-tela.js`.
+- Decisões: nenhuma nova. Os 70% da 5.2 e os marcos e prompts da 5.3 ficam com a Letícia, valendo como estão até ela decidir.
+- Próximo passo: a Letícia decide os 70% e confere os marcos e os prompts (passos 12 e 13). O colega revisa o PR #115 (a janela da Letícia, D46) e segue com a 5.4 (#58).
 
 ### 19/12/2026 · Claude do Projeto (claude.ai), a pedido da Letícia (revisão e merge do #103 ao #111)
 - Feito: a revisão dos nove PRs do colega, procurando inconsistências, e o merge de todos, a pedido da Letícia.
@@ -108,6 +124,69 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - no mês dos resumos, um nome longo de disciplina empurra o tempo para a linha de baixo (#107).
 - Decisões: nenhuma nova. As escolhas do #98, do #103 e do #105 continuam com a Letícia, com a opção A valendo até lá.
 - Próximo passo: a Letícia testa no iPhone com o passo a passo da #49 e decide as escolhas. O colega segue com a SEM0241 (#51), a playlist da SEM0172 e a 5.2 (#56). A Letícia pediu ao Claude do Projeto um app com a cara dela (uma paleta própria, uma cena com aviões e chuva e sons para concentração): vem num PR à parte, para o colega revisar.
+
+### 19/12/2026 · Colega, com o Claude Code (5.3, Softwares e prompts do Copilot)
+- Feito: Bloco 5.3, a área de Softwares com as trilhas de projeto e os prompts do Copilot (issue #57, AD03).
+  - **Formato da trilha de projeto** (`conteudo/LEIAME.md`): `conteudo/softwares/SW-n/trilha.json`, que pode vir sem pacote, com o `objetivo` e os `marcos`. Cada marco tem o `requisito` do plano, o `checklist` (de 1 a 10 passos), a `validacao` (quando está pronto) e a `evidencia` (o que guardar). A CATIA tem também `copilot`, os prompts genéricos com `{documento}` no lugar do nome do documento.
+  - **Validação** (`ferramentas/pacote.py` e `validar.py`): confere a trilha e barra referência a documento interno da Embraer (DSM, MPA e números de peça, C04). O `validar.py` passou a contar as trilhas de projeto, e o `validar_teste.py` barra 9 erros de trilha.
+  - **As 5 trilhas**, com um marco para cada objetivo do plano original:
+    - SW-1 CATIA V5: os 6 objetivos do R27, mais as superfícies do R26, num trecho de asa com perfil NACA, com o Desafio 01 (suporte e bucha com design relacional, C10) como o primeiro marco (7 marcos);
+    - SW-2 FEA: os 6 objetivos do R30, com o diferencial do R29 (justificar a tensão, a malha e as condições de contorno);
+    - SW-3 CFD: os 6 objetivos do R32, do XFLR5 ao SimScale ou OpenFOAM (C07), com as limitações do método de painéis (C08);
+    - SW-4 Python: os objetivos do R34 e do R35;
+    - SW-5 MATLAB e Simulink: os do R36.
+  - **`app/features/areas/projeto.js`**, só lógica pura: o progresso de cada trilha (os feitos, o próximo marco e a trilha completa), o registro do marco feito e o prompt com o nome do documento.
+  - **Telas** (`app/features/areas/softwares-tela.js`):
+    - a área (`#area/softwares`), com as 5 trilhas e o progresso;
+    - a página da trilha (`#estudar/SW-1`): os segmentos, os marcos em cartões que abrem (o próximo já aberto), com o checklist, "Está pronto quando:", "Guarde:" e "Marcar como feito", com o link opcional da evidência;
+    - na CATIA, os prompts do Copilot: o campo do nome do documento, que atualiza os prompts na hora e fica só na memória da tela (não vai para o banco, para o backup nem para o armazenamento do navegador), e "Copiar prompt", que copia dentro do toque, como o "Levar ao Claude".
+  - **Dados:** a loja `marcos` (banco na versão 8), no "Levar meus dados".
+  - **Também:** a linha de Softwares em Estudar, o ícone de código em `app/core/util.js`, os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e as duas telas na varredura.
+  - **Testes:** `projeto.test.mjs` (15 verificações: um marco para cada objetivo do plano, o requisito de cada marco, nada da Embraer, os prompts só na CATIA, o progresso e o prompt com o nome) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 124 verificações:
+    - a área e as 5 trilhas; a CATIA, com 7 marcos e o m01 aberto, o link fora do formato barrado, o m01 marcado (o m02 passa a vir aberto, e a área mostra 1 de 7) e desmarcado;
+    - os 6 prompts, com o nome do documento entrando em todos na hora, a cópia com o aviso e a cópia recusada, com o texto selecionado;
+    - o nome do documento fora do banco, do backup e do armazenamento do navegador, e o campo vazio depois de recarregar;
+    - a FEA sem prompts; alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; a CATIA offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 25 arquivos de teste passam. A regressão passou nas 219 verificações. Numa rodada anterior, a do offline do Bloco 3 no Chromium acusou um recurso que falhou sem rede, sem dizer qual, e isso não se repetiu nas duas rodadas seguintes; a regressão passou a mostrar o endereço de cada recurso que falha e a tolerar offline só a falha de um arquivo de pacote ainda fora do cache (um arquivo da casca que falhe continua sendo erro). A varredura, nas 312 combinações (com as duas telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R25 a R36, AD03, C04, C07, C08, C10, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - O nome do documento do Copilot não é guardado: ele só existe na tela, para nenhum nome de documento interno sair do aparelho num backup (C04).
+  - Os marcos são a primeira versão de cada trilha, tirada dos objetivos do plano; os pacotes #70 a #74 completam cada uma com os desafios detalhados e o apoio visual.
+  - Esta branch saiu da `feat/aeronautica` (#112).
+- Próximo passo: a Letícia revisa o PR #113, depois da pilha. O colega segue com a 5.4 (#58).
+
+### 19/12/2026 · Colega, com o Claude Code (5.2, Aeronáutica e certificado)
+- Feito: Bloco 5.2, a área de Aeronáutica com a certificação autodidata (issue #56, D31).
+  - **`app/features/areas/certificacao.js`**, só lógica pura:
+    - os três critérios de cada disciplina: a teoria (todas as unidades do pacote lidas), o acerto (todas as questões N3 e N4 respondidas, com a última resposta de cada uma somando 70% ou mais) e o projeto aplicado (marcado como feito);
+    - cada critério leva o dia em que foi cumprido, e a disciplina se conclui no último deles;
+    - o certificado sai só com as disciplinas obrigatórias concluídas; a AER-7 (Compósitos) é opcional (D31).
+  - **Telas** (`app/features/areas/tela.js`):
+    - em Estudar, a seção "Áreas", com a linha da Aeronáutica;
+    - a área (`#area/aeronautica`): as 8 disciplinas, com quantos critérios cada uma cumpriu, e o card do certificado, com os segmentos;
+    - a página da trilha, pelo `#estudar/AER-1` (assim os "voltar" das unidades, dos resumos e das listas funcionam): o tempo estudado, os três critérios com "feito" ou "falta", o projeto aplicado com o link opcional (só `http` ou `https`) e a teoria;
+    - o certificado (`#certificado/aeronautica`): trancado, ele diz o que falta em cada disciplina; liberado, traz as disciplinas concluídas, as datas, o tempo de estudo e o nome que a pessoa escreve (guardado no registro `config`), imprime sem a navegação e diz que é um registro pessoal, que não substitui um certificado oficial.
+  - **Pacotes das trilhas:** o `pastaPacote` reconhece a área pelo prefixo do código (AER, SW e ID). O campo `projeto` (`titulo` e `descricao`) entrou no formato (`conteudo/LEIAME.md`) e é obrigatório nos pacotes de Aeronáutica; o `validar_teste.py` passou a barrar 46 erros e o pacote de Aeronáutica sem projeto.
+  - **Dados:** a loja `projetos` (banco na versão 7), no "Levar meus dados".
+  - **Também:** o ícone do avião em `app/core/util.js`, os módulos na `CASCA` do `sw.js`, o exemplo na vitrine e o `docs/DESIGN.md` §5.
+  - **Testes:** `certificacao.test.mjs` (19 verificações) e a loja nova no `backup.test.mjs`.
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 130 verificações. Os pacotes de Aeronáutica ainda não existem, então o roteiro entregou pacotes sintéticos pela interceptação de rede (com o service worker desligado nesses contextos):
+    - a área sem pacotes (8 disciplinas "em preparação", a AER-7 opcional e 0 de 7 no certificado);
+    - a página da trilha com os critérios em falta, a teoria pela pasta da área, o link do projeto barrado fora do formato, o projeto marcado e desmarcado;
+    - 6 de 7 concluídas, com o certificado trancado pela falta do projeto da AER-8; o projeto marcado pela tela e o certificado liberado, com as 7 disciplinas, o aviso e o nome, que continua depois de recarregar;
+    - na impressão, só o certificado; alvos de 44 px, nenhuma rolagem lateral e nenhum erro no console; a área offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 24 arquivos de teste passam. A regressão passou em 218 das 219 verificações. A que falhou é a da prática intercalada no Chromium: ela ficou sem questões porque uma busca do pacote no servidor local falhou, e, rodado sozinho, o fluxo passou inteiro nos dois navegadores. A regressão também ganhou dois ajustes: a verificação da tela Estudar conta só as linhas das disciplinas, e a espera da prática não derruba mais o resto quando as questões não vêm. A varredura, nas 296 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R20 a R24, AD02, D31, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. O acerto mínimo (70%) é a proposta que a D31 pede, para a Letícia confirmar no PR.
+- Decisões:
+  - Os 70% contam a última resposta de cada questão N3 e N4, com todas respondidas, para o critério medir o que a pessoa sabe agora.
+  - A página da trilha usa o `#estudar/<código>`, e não uma rota nova.
+  - O certificado é um registro pessoal e diz isso no texto.
+  - Esta branch saiu da `feat/videos` (#111).
+  - Os pacotes AER-1 a AER-8 esperam os livros de base (D40), que não estão com o colega (passo 13 da Letícia); a fila segue pela 5.3.
+- Próximo passo: a Letícia confirma os 70% no PR #112. O colega segue com a 5.3 (#57).
 
 ### 19/12/2026 · Colega, com o Claude Code (SEM0172 completa: P3, Parte extra e o Raio-X no Drive)
 - Feito: a #50 inteira, no PR #103, que sai do rascunho. A primeira parte desta sessão (a regressão no site no ar, o Raio-X edição 2, a P1 e a P2) está na entrada de mesmo dia do PR #104.
@@ -223,83 +302,3 @@ Mais recente no topo. Manter só as 10 últimas entradas; as antigas vão para `
   - O dia da prova não entra no estudo dela nem no da seguinte.
   - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
 - Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
-
-### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
-- Feito: Bloco 4.3, os resumos de cada período (issue #46).
-  - **`app/features/desempenho/resumos.js`**, só lógica pura:
-    - `intervalo`: o dia, a semana de segunda a domingo e o mês pedidos na rota, com o anterior e o seguinte (que some enquanto o período não começa), a data inválida ou no futuro trocada por hoje e o título ("Semana de 14 a 20 de dezembro");
-    - `resumo`: o tempo, as sessões, os dias de estudo com a meta da época (D12), o tempo por disciplina, as questões, as revisões (as tentativas com origem "revisao") e os conteúdos (as unidades lidas ou respondidas), contados no dia do aparelho.
-  - **`app/ui/graficos.js`:** as barras da semana, com a meta de cada dia tracejada, e o mapa de calor do mês, com o número do dia e cinco tons (sem estudo, até metade da meta, abaixo da meta, meta cumprida e o dobro), o hoje com contorno e os dias por vir só com o contorno. SVG próprio, só com classes; o texto para o leitor de tela fica no `aria-label`.
-  - **Tela:** em Progresso, a linha "Resumo do dia, da semana e do mês" ("Esta semana: 1 h 55, 4 sessões e 4 questões"); a página `#resumos/<dia|semana|mes>/<data>`, com a escolha do período, as setas, os números, o gráfico, o tempo por disciplina e os conteúdos, cada um com o link para a unidade ou a lista do bloco. Período vazio: "Nada registrado neste período. Pausas fazem parte." (D22).
-  - **Também:**
-    - o ícone de avançar em `app/core/util.js`;
-    - um par novo no `contraste.py` (o número do dia no tom mais forte do mapa; 128 combinações);
-    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e as três telas na varredura.
-  - **Testes:** `resumos.test.mjs` (24 verificações, com as contas à mão, a virada do ano, fevereiro bissexto e a resposta das 23:30 no dia certo).
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 106 verificações, com o relógio fixo em 19/12 e 5 sessões, 4 respostas e 1 leitura sintéticas:
-    - a linha do Progresso; a semana (1 h 55, 4 sessões, 2 dias de estudo de 7, 4 questões com 2 certas e 2 revisões com 1 certa), sem a seta da semana seguinte, com 3 barras e 7 metas, o tempo por disciplina e os 2 conteúdos com os links;
-    - a semana anterior, o dia de hoje (15 min, sem gráfico), o dia vazio com a frase sem culpa e o mês (2 h 15, 5 sessões e o mapa com 31 dias, 12 por vir e o hoje marcado);
-    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
-
-    A validação, o contraste, o teste do validador e os 20 arquivos de teste passam. A regressão passou nas 186 verificações; a da prática intercalada passou a esperar as questões, que entram depois do título (numa rodada, ela leu a lista ainda vazia). A varredura, nas 264 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com R05, R10, D22, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
-- Decisões:
-  - A semana vai de segunda a domingo, como no resto do app, e a sessão conta no dia em que começou.
-  - Os gráficos ficam em `app/ui/graficos.js`, como a árvore em `app/ui/arvore.js`, para a vitrine mostrá-los sem import circular.
-  - Esta branch saiu da `feat/desempenho` (#106). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa na ordem #104, #105, #106 e #107. O colega segue com a 4.4 (#47).
-
-### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
-- Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
-  - **`app/features/desempenho/desempenho.js`**, só lógica pura:
-    - `acerto` e `tendencia`: a tendência compara as últimas k respostas com as k anteriores (k = 10, ou a metade com menos de 20; nada com menos de 8) e sobe ou cai a partir de 10 pontos;
-    - `painel`: o geral, por nível e por disciplina (a estudada mais recentemente primeiro), com os conteúdos na ordem do pacote (os tópicos e, no fim, as listas dos blocos) e as pendentes do caderno de erros;
-    - cada resposta conta, inclusive as repetidas nas Revisões, porque é nelas que a evolução aparece.
-  - **Tela:**
-    - em Progresso, a linha "Desempenho nas questões" ("60% de acerto em 10 respostas · subindo 40 pontos");
-    - a página `#desempenho`, com os eixos (a porcentagem, a barra e as respostas) e a tendência escrita com a seta, em verde quando sobe e em âmbar quando cai; em cada disciplina, a linha do caderno de erros dela.
-  - **Caderno de erros:** `#erros/<CÓDIGO>` abre na disciplina.
-  - **Também:**
-    - o `barra` da árvore passou para `app/ui/componentes.js`, para as duas telas usarem;
-    - dois pares novos no `contraste.py` (a tendência sobre o card; 126 combinações);
-    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e a tela na varredura.
-  - **Testes:** `desempenho.test.mjs` (22 verificações, com as contas à mão).
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 98 verificações. Os dados foram 10 respostas sintéticas na SEM0403, com as contas à mão: 6 de 10, subindo 40 pontos; N2 com 25%; "Fluidos e suas propriedades" com 80%, "Estática dos fluidos" com 33% e a "Lista da P1" com 50%; 1 pendente e 2 corrigidas no caderno.
-    - o Progresso e o desempenho, vazios e cheios; as barras, a tendência e o caderno aberto pela disciplina;
-    - alvos de 44 px, foco visível pelo teclado (no Chromium: no Safari, a tecla Tab só passa pelos links com Option+Tab), nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
-
-    Com uma disciplina só, a página do caderno é curta e não chega a rolar até ela; a rolagem aparece quando houver erros em mais de uma disciplina. A validação, o contraste, o teste do validador e os 19 arquivos de teste passam. A regressão passou nas 186 verificações, e a varredura, nas 240 combinações, achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com R02, R09, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
-- Decisões:
-  - O conteúdo é o tópico do pacote; as questões só de um bloco ficam em "Lista da P1".
-  - Nada novo é gravado: o painel sai da loja `tentativas`.
-  - Esta branch saiu da `feat/notas-e-media` (#105), que saiu da `fix/regressao-no-ar` (#104). Depois de cada merge, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa na ordem #104, #105 e #106. O colega segue com a 4.3 (#46).
-
-### 19/12/2026 · Colega, com o Claude Code (4.1, notas e média)
-- Feito: Bloco 4.1, as notas e a média com a nota necessária (issue #44). A SEM0172 segue na outra sessão do colega (PR #103), e esta pegou o Bloco 4, para as duas não se cruzarem.
-  - **`app/features/notas/notas.js`**, só lógica pura:
-    - `situacao`: a média ponderada das avaliações com nota; nas que faltam, a nota necessária (igual em todas) para a média final chegar à meta e a maior média possível, com 10 em todas;
-    - `frases`: a frase do card e a linha curta da página da disciplina, sem culpa quando a meta já não dá para alcançar;
-    - a média nunca aparece maior do que é (corta na segunda casa), e a nota necessária nunca aparece menor (sobe na primeira casa);
-    - `lerAvaliacao`: lê o formulário (número com vírgula, nota em branco até sair, data opcional) e diz o que corrigir.
-  - **Tela:**
-    - na página da disciplina, a linha "Notas e média", com a situação numa frase ("Média parcial 5,0 · precisa de 5,0 na próxima");
-    - a página `#notas/<CÓDIGO>`: a média em número grande, a frase da nota necessária, as avaliações (cada uma abre para editar ou apagar), "Adicionar avaliação" e a meta, que grava ao sair do campo.
-  - **Dados:** a loja `notas` (banco na versão 6), no "Levar meus dados". A meta fica no registro da disciplina (`notaMinima`), e o `juntar` do catálogo passa a trazê-la.
-  - **Também:**
-    - o aviso da página da disciplina, que ainda dizia que as questões e as revisões chegavam no Bloco 3, agora fala só dos vídeos (Bloco 5);
-    - os dois módulos na `CASCA` do `sw.js`, o exemplo na vitrine `#componentes`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
-  - **Testes:** `notas.test.mjs` (29 verificações, com o exemplo feito à mão: P1 = 4,0 e P2 = 6,0, de peso 3, pedem 5,0 na P3, de peso 4) e a loja nova no `backup.test.mjs`.
-  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 124 verificações:
-    - três avaliações, uma sem nota; a meta 7 (precisa de 10,0), a 8 (fora de alcance) e uma inválida; a nota 11 barrada;
-    - editar, apagar e recarregar; a cópia com as notas, a lápide e a meta; a linha da disciplina;
-    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
-
-    A validação, o contraste (122 combinações), o teste do validador e os 18 arquivos de teste passam. A regressão passou em 185 das 186 verificações: a que falhou é a da prática intercalada que o #104 corrige (a unidade 01 aparecia 4 vezes em 6, e a repetição era inevitável). A varredura, a 360 e a 1280 px, achou só o link "Júpiter Web", que já era permitido.
-  - Comparado com R08, R12, o `docs/PLANO.md` e o `docs/DESIGN.md`: uma escolha para a Letícia, no PR (a página de notas no lugar de uma aba).
-- Decisões:
-  - A meta é de cada disciplina, com o padrão 5,0.
-  - A média é ponderada pelos pesos. Uma regra com condição (como a nota dos trabalhos só entrar com a média das provas acima de 5) fica de fora até uma disciplina pedir.
-  - Esta branch saiu da `fix/regressao-no-ar` (#104), por causa do `ANDAMENTO.md` e do `docs/historico.md`. Depois do merge do #104, ela é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
-- Próximo passo: a Letícia revisa o #104 e depois este PR, e decide a escolha. O colega segue com a 4.2 (#45).
