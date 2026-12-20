@@ -1,7 +1,7 @@
 /* softwares-tela.js — a área de Softwares (5.3, R25 a R36, AD03): as trilhas de projeto (#area/softwares), cada uma com os
    marcos (checklist, critério de validação e evidência) e, na trilha CATIA, os prompts genéricos do Copilot. A página de cada
    trilha abre pelo #estudar/SW-1, como as de Aeronáutica (areas/tela.js). */
-import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
+import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar, linkSeguro } from "../../core/util.js";
 import { listar, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
 import { segmentos, copiar } from "../../ui/componentes.js";
@@ -11,7 +11,6 @@ import { teoria } from "../leitor/tela.js";
 import { progresso, registroMarco, idMarco, promptCom } from "./projeto.js";
 
 const data = t => dataCurta(diaKey(t));
-const linkSeguro = u => typeof u === "string" && /^https?:\/\/\S+$/.test(u) ? u : null;
 const carregarTrilha = async cod => { const r = await fetch(pastaPacote(cod) + "trilha.json"); return r.ok ? r.json() : null; };
 let documento = "";  // o nome do documento do Copilot: só na memória desta visita, nunca no banco nem no backup (C04)
 

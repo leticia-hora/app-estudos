@@ -1,7 +1,7 @@
 /* tela.js — a área de Aeronáutica com a certificação autodidata (5.2, R20 a R24, AD02, D31): a área (#area/aeronautica), com
    as 8 disciplinas e o progresso de cada uma; a página de cada trilha (#estudar/AER-1), com os três critérios de conclusão,
    o projeto aplicado e a teoria; e o certificado (#certificado/aeronautica), que só sai com todos os critérios cumpridos. */
-import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
+import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar, linkSeguro } from "../../core/util.js";
 import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
 import { segmentos } from "../../ui/componentes.js";
@@ -19,7 +19,6 @@ import { areaDoCodigo } from "../leitor/pacote.js";
 const NOMES = { aeronautica: "Aeronáutica" };
 const minimo = pct(ACERTO_MINIMO);
 const data = t => dataCurta(diaKey(t));
-const linkSeguro = u => typeof u === "string" && /^https?:\/\/\S+$/.test(u) ? u : null;
 
 // as questões do pacote ({ id, nivel }), das unidades e dos blocos; [] sem pacote
 async function questoesDo(codigo, pacote) {

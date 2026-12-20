@@ -42,6 +42,8 @@ export const hora = t => { const d = new Date(t); return `${pad(d.getHours())}:$
 export const uid = (p = "") => p + agora().toString(36) + Math.random().toString(36).slice(2, 7);
 export const clone = x => x == null ? x : JSON.parse(JSON.stringify(x));
 export const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+// o link que a pessoa escreve (o projeto aplicado da 5.2, a evidência de um marco da 5.3): só http ou https, senão null
+export const linkSeguro = u => typeof u === "string" && /^https?:\/\/\S+$/.test(u) ? u : null;
 export const semAcento = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // tela que depende de dados: mostra "Carregando…", espera e devolve os dados; devolve null se a pessoa já foi para
 // outra tela (para não desenhar por cima dela) ou se deu erro (a mensagem fica na tela, abaixo de `topo`)
