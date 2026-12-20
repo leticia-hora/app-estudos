@@ -2,13 +2,14 @@
 import { H, raw, ic, plural, dur, dataCurta, diaKey, somaDias, hora, esperar } from "../../core/util.js";
 import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total, porDisciplina } from "../../core/calc.js";
-import { carregar, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
+import { carregar, carregarTrilhas, juntar, filtrar, porPeriodo, abreCaminho, matricula, novaManual } from "./catalogo.js";
 import { teoria } from "../leitor/tela.js";
 import { cartaoPortal } from "../cantinho/tela.js";
 import { linhaNotas } from "../notas/tela.js";
 import { metaDe } from "../notas/notas.js";
 import { montarTrilha } from "../areas/tela.js";
 import { ehTrilha } from "../leitor/pacote.js";
+import { areasEscolhidas } from "./minhas.js";
 
 const jupiter = cod => "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=" + encodeURIComponent(cod);
 const creditos = d => `${d.creditosAula || 0} créditos aula${d.creditosTrab ? ` + ${d.creditosTrab} trabalho` : ""}`;
@@ -18,8 +19,8 @@ const diaDa = s => s.dia || diaKey(s.inicio);
 
 // catálogo, registros, sessões e notas
 async function carregarTudo() {
-  const [cat, regs, sessoes, notas] = await Promise.all([carregar(), listar("disciplinas"), listar("sessoes"), listar("notas")]);
-  return { cat, lista: juntar(cat.disciplinas, regs), sessoes, notas };
+  const [cat, regs, sessoes, notas, tr, config] = await Promise.all([carregar(), listar("disciplinas"), listar("sessoes"), listar("notas"), carregarTrilhas(), ler("config", "config")]);
+  return { cat, lista: juntar(cat.disciplinas, regs), sessoes, notas, areas: areasEscolhidas(tr.trilhas, config) };
 }
 const abrir = (tela, topo) => esperar(tela, topo, carregarTudo(), "Não consegui abrir as disciplinas");
 
@@ -50,9 +51,10 @@ export async function montarEstudar(tela, [codigo] = []) {
       : H`<p>Nenhuma disciplina marcada ainda. No catálogo, marque as deste semestre.</p>`}
     <a class="${minhas.length ? "botao-2" : "botao"}" href="#catalogo">Catálogo da EESC</a>
     <h2>Áreas</h2>
-    <ul class="lista"><li><a class="linha" href="#area/aeronautica" data-area="aeronautica"><span class="linha-icone">${raw(ic.aviao)}</span><span class="linha-texto"><span class="linha-titulo">Aeronáutica</span><span class="linha-sub">8 disciplinas, com a certificação autodidata</span></span></a></li>
-      <li><a class="linha" href="#area/softwares" data-area="softwares"><span class="linha-icone">${raw(ic.codigo)}</span><span class="linha-texto"><span class="linha-titulo">Softwares</span><span class="linha-sub">CATIA V5, FEA, CFD, Python e MATLAB/Simulink, com marcos de projeto</span></span></a></li></ul>
-    <p class="nota">A área de Idiomas chega na próxima etapa do Bloco 5.</p>
+    <ul class="lista">${x.areas.has("aeronautica") && H`<li><a class="linha" href="#area/aeronautica" data-area="aeronautica"><span class="linha-icone">${raw(ic.aviao)}</span><span class="linha-texto"><span class="linha-titulo">Aeronáutica</span><span class="linha-sub">8 disciplinas, com a certificação autodidata</span></span></a></li>`}
+      ${x.areas.has("softwares") && H`<li><a class="linha" href="#area/softwares" data-area="softwares"><span class="linha-icone">${raw(ic.codigo)}</span><span class="linha-texto"><span class="linha-titulo">Softwares</span><span class="linha-sub">CATIA V5, FEA, CFD, Python e MATLAB/Simulink, com marcos de projeto</span></span></a></li>`}
+      ${x.areas.has("idiomas") && H`<li><a class="linha" href="#area/idiomas" data-area="idiomas"><span class="linha-icone">${raw(ic.fala)}</span><span class="linha-texto"><span class="linha-titulo">Idiomas</span><span class="linha-sub">Inglês e mandarim, com o teste de nivelamento e a rotina do dia</span></span></a></li>`}
+      <li><a class="linha" href="#trilhas"><span class="linha-texto"><span class="linha-titulo">Minhas trilhas</span><span class="linha-sub">Escolha as trilhas que aparecem no app</span></span></a></li></ul>
     <h2>Portais</h2>
     ${cartaoPortal()}`.s;
 }

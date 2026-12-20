@@ -2,6 +2,99 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (ponto de controle do Bloco 4, em parte)
+- Feito: a parte do ponto de controle do Bloco 4 (issue #49) que não depende dos pacotes do semestre seguinte.
+  - **`testes/regressao.mjs`:** a função `bloco4`, num aparelho limpo, com o relógio fixo em 19/12, às 10:00:
+    - uma cópia sintética trazida pelo "Trazer dados": 20 sessões com nota de foco, 10 respostas e as avaliações da SEM0403;
+    - as notas: a linha da disciplina, a média parcial 5,0, a nota necessária de 5,0 na P3 e, com uma lista nova pela tela, a média 5,57 e 4,0 na P3;
+    - o estudo antes de cada prova: P1 com 8 h 17 em 10 dias, P2 com 5 h 23 em 7 dias e 60% em 10 respostas, P3 com 1 h 35;
+    - o desempenho, com 60% de acerto subindo 40 pontos, os conteúdos e o caderno; a semana (6 h, 6 sessões e 5 dias de estudo) e dezembro (16 h 20, 19 sessões e 15 dias de estudo) nos resumos; o tempo de foco ideal em 40 a 55 min;
+    - a cópia levada a um aparelho limpo, com a mesma média, a mesma tabela e o mesmo tempo de foco;
+    - as 5 telas do Bloco 4 offline (no Chromium).
+  - **`testes/varredura.mjs`:** importa também a cópia do Bloco 4, para as notas, o desempenho e o tempo de foco aparecerem cheios; a tela de notas passou a ser a da SEM0403.
+  - **`testes/LEIAME.md`:** descreve os fluxos novos.
+  - **Correção achada pela varredura:** no cronômetro e na sessão nova, com uma disciplina de nome longo escolhida no seletor (a SEM0403, a da última sessão), a página rolava 43 px de lado no WebKit a 360 px, apesar do `overflow-x: clip` do `body`: o texto da opção vazava do campo. `contain: paint` no `<select>` resolve, sem cortar o contorno de foco. O defeito era antigo e só apareceu agora, com a cópia do Bloco 4.
+  - **Conferido:** a regressão passou nas 219 verificações, no WebKit com perfil de iPhone e no Chromium de 1280 px (33 do Bloco 4); o offline do Bloco 4 fica no Chromium, porque o WebKit do Playwright no Windows não recarrega offline. A varredura, nas 272 combinações, achou só o link "Júpiter Web", que já era permitido, depois da correção do seletor. A validação, o contraste e os testes passam.
+  - **Comparação com o texto original da Letícia** (seção A e R01 a R39), num comentário da #49 e no PR: com o Bloco 4, ficam feitos R02, R06, R08, R09, R10, R12 e R19; o que falta tem etapa marcada no Bloco 5 e nos pacotes.
+  - **Passo a passo do iPhone:** num comentário da #49.
+- Decisões:
+  - Os fluxos do Bloco 4 rodam num aparelho limpo, com uma cópia sintética, para as contas serem feitas à mão.
+  - A única mudança no app é a correção do seletor; o resto do PR são testes e documentação. Ele cita a #49 sem fechá-la, como o #101 fez com a #43.
+  - Esta branch saiu da `feat/foco` (#109).
+- Próximo passo: a Letícia revisa do #104 ao #110 e testa no iPhone com o passo a passo da #49. O colega segue com o Bloco 5, a começar pela 5.1 (#55); a auditoria dos pacotes entra quando a outra sessão terminar o #50 a #54.
+
+### 19/12/2026 · Colega, com o Claude Code (4.5, tempo de foco ideal)
+- Feito: Bloco 4.5, a duração de sessão em que o foco e o acerto rendem mais (issue #48).
+  - **`app/features/desempenho/foco.js`**, só lógica pura:
+    - o rendimento de cada sessão vai de 0 a 1: a nota de foco do fim (1 a 5) e, com 3 respostas ou mais durante a sessão, a média dela com o acerto;
+    - as sessões com nota de foco ficam em seis faixas de duração, com o rendimento médio e o erro-padrão de cada uma;
+    - a partir de 15 sessões, a estimativa aponta a faixa de maior rendimento entre as que têm 3 sessões ou mais e a faixa provável: da menor à maior faixa que não dá para distinguir da melhor (a diferença cabe em 2,58 erros-padrão combinados, os 95% corrigidos para as 5 comparações);
+    - quando todas as faixas comparáveis empatam, nenhuma se destaca; com uma só comparável, a tela diz que não há com o que comparar.
+  - **O critério foi escolhido por simulação** (30 sementes, com 40 e com 80 sessões). Com 2 erros-padrão e só as faixas vizinhas, os dados sem pico davam uma faixa estreita e enganosa. Com 2,58:
+    - com o pico montado em 47 min, a faixa provável contém os 47 min em todas as rodadas e nunca diz que nenhuma se destaca;
+    - sem pico, todas empatam em 21 de 30 rodadas com 40 sessões e em 27 de 30 com 80.
+  - **Tela:**
+    - em Progresso, a linha "Seu tempo de foco ideal", com a estimativa numa frase;
+    - a página `#foco`, com a faixa que rende mais em número grande, a faixa provável, as seis faixas nos eixos do desempenho ("a melhor" escrito no nome da faixa; "poucas para comparar" nas que têm menos de 3 sessões) e o texto que lembra que é uma estimativa das próprias sessões, e não uma regra.
+  - **Também:** as classes do número grande com o rótulo ganharam nomes genéricos (`.numero-grande` e `.rotulo-numero`), porque as notas e o tempo de foco usam; os módulos na `CASCA` do `sw.js`, o `docs/DESIGN.md` §5, o README e a tela na varredura.
+  - **Testes:** `foco.test.mjs` (20 verificações, com sessões simuladas por um gerador de semente fixa).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 64 verificações:
+    - sem sessões, faltam 15;
+    - com 40 sessões simuladas e o pico em 47 min, a estimativa "40 a 55 min" na linha do Progresso e no card, uma faixa marcada como a melhor e as faixas com as sessões, o foco e o acerto;
+    - com 80 sessões sem pico, "nenhuma duração se destaca", sem número grande;
+    - nenhuma rolagem lateral, alvos de 44 px e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 22 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 272 combinações (com a tela nova), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R06, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências. O mínimo de 15 sessões é o proposto na issue.
+- Decisões:
+  - A estimativa usa as faixas de duração, e não uma curva, para ser fácil de explicar e de conferir.
+  - O critério da faixa provável é 2,58 erros-padrão, escolhido por simulação.
+  - Esta branch saiu da `feat/estudo-nota` (#108). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #109. O colega segue com o ponto de controle do Bloco 4 (#49), na parte que não depende dos pacotes do semestre seguinte (#50 a #54, com a outra sessão do colega).
+
+### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
+- Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
+  - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
+  - **Tela:** na página de notas, a seção "Estudo antes de cada avaliação", com uma tabela de verdade (a avaliação com a data, o estudo com os dias, o acerto com as respostas e a nota), que acompanha a edição das avaliações. O texto abaixo explica a janela e diz que os números ficam lado a lado para perceber padrões, mas não provam que um causou o outro. Sem avaliação com data, um convite para dar a data.
+  - **Também:** a tabela no `componentes.css`, o módulo na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README.
+  - **Testes:** `estudo-nota.test.mjs` (8 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 46 verificações, com o relógio fixo em 19/12, 6 sessões, 6 respostas e 4 avaliações sintéticas (P1 em 10/12: 3 h em 3 dias e 50% em 2 respostas; P2 e Trabalho em 18/12: 2 h em 1 dia e 50% em 4 respostas; P3 em 20/01, ainda sem estudo):
+    - a tabela vazia e cheia, a legenda e os cabeçalhos com `scope`, o texto sem causa e efeito e a tabela que muda quando a P3 ganha nota;
+    - nenhuma rolagem lateral, a tabela dentro do card e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 21 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 264 combinações, achou só o link "Júpiter Web", que já era permitido; numa rodada, a primeira tela teve um erro de conexão com o servidor local, que não se repetiu na rodada seguinte.
+  - Comparado com R12, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A tabela fica na página de notas de cada disciplina, junto das avaliações.
+  - O dia da prova não entra no estudo dela nem no da seguinte.
+  - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
+
+### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
+- Feito: Bloco 4.3, os resumos de cada período (issue #46).
+  - **`app/features/desempenho/resumos.js`**, só lógica pura:
+    - `intervalo`: o dia, a semana de segunda a domingo e o mês pedidos na rota, com o anterior e o seguinte (que some enquanto o período não começa), a data inválida ou no futuro trocada por hoje e o título ("Semana de 14 a 20 de dezembro");
+    - `resumo`: o tempo, as sessões, os dias de estudo com a meta da época (D12), o tempo por disciplina, as questões, as revisões (as tentativas com origem "revisao") e os conteúdos (as unidades lidas ou respondidas), contados no dia do aparelho.
+  - **`app/ui/graficos.js`:** as barras da semana, com a meta de cada dia tracejada, e o mapa de calor do mês, com o número do dia e cinco tons (sem estudo, até metade da meta, abaixo da meta, meta cumprida e o dobro), o hoje com contorno e os dias por vir só com o contorno. SVG próprio, só com classes; o texto para o leitor de tela fica no `aria-label`.
+  - **Tela:** em Progresso, a linha "Resumo do dia, da semana e do mês" ("Esta semana: 1 h 55, 4 sessões e 4 questões"); a página `#resumos/<dia|semana|mes>/<data>`, com a escolha do período, as setas, os números, o gráfico, o tempo por disciplina e os conteúdos, cada um com o link para a unidade ou a lista do bloco. Período vazio: "Nada registrado neste período. Pausas fazem parte." (D22).
+  - **Também:**
+    - o ícone de avançar em `app/core/util.js`;
+    - um par novo no `contraste.py` (o número do dia no tom mais forte do mapa; 128 combinações);
+    - os módulos na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5, o README e as três telas na varredura.
+  - **Testes:** `resumos.test.mjs` (24 verificações, com as contas à mão, a virada do ano, fevereiro bissexto e a resposta das 23:30 no dia certo).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 106 verificações, com o relógio fixo em 19/12 e 5 sessões, 4 respostas e 1 leitura sintéticas:
+    - a linha do Progresso; a semana (1 h 55, 4 sessões, 2 dias de estudo de 7, 4 questões com 2 certas e 2 revisões com 1 certa), sem a seta da semana seguinte, com 3 barras e 7 metas, o tempo por disciplina e os 2 conteúdos com os links;
+    - a semana anterior, o dia de hoje (15 min, sem gráfico), o dia vazio com a frase sem culpa e o mês (2 h 15, 5 sessões e o mapa com 31 dias, 12 por vir e o hoje marcado);
+    - alvos de 44 px, foco visível pelo teclado, nenhuma rolagem lateral e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 20 arquivos de teste passam. A regressão passou nas 186 verificações; a da prática intercalada passou a esperar as questões, que entram depois do título (numa rodada, ela leu a lista ainda vazia). A varredura, nas 264 combinações (com as três telas novas), achou só o link "Júpiter Web", que já era permitido.
+  - Comparado com R05, R10, D22, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A semana vai de segunda a domingo, como no resto do app, e a sessão conta no dia em que começou.
+  - Os gráficos ficam em `app/ui/graficos.js`, como a árvore em `app/ui/arvore.js`, para a vitrine mostrá-los sem import circular.
+  - Esta branch saiu da `feat/desempenho` (#106). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104, #105, #106 e #107. O colega segue com a 4.4 (#47).
+
 ### 19/12/2026 · Colega, com o Claude Code (4.2, desempenho nas questões)
 - Feito: Bloco 4.2, o desempenho por conteúdo, matéria e nível (issue #45).
   - **`app/features/desempenho/desempenho.js`**, só lógica pura:

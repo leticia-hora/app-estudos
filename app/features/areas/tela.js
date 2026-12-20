@@ -1,7 +1,7 @@
 /* tela.js — a área de Aeronáutica com a certificação autodidata (5.2, R20 a R24, AD02, D31): a área (#area/aeronautica), com
    as 8 disciplinas e o progresso de cada uma; a página de cada trilha (#estudar/AER-1), com os três critérios de conclusão,
    o projeto aplicado e a teoria; e o certificado (#certificado/aeronautica), que só sai com todos os critérios cumpridos. */
-import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar } from "../../core/util.js";
+import { H, raw, ic, plural, dur, dataCurta, diaKey, esperar, linkSeguro } from "../../core/util.js";
 import { listar, ler, gravar, apagar } from "../../core/dados.js";
 import { total } from "../../core/calc.js";
 import { segmentos } from "../../ui/componentes.js";
@@ -13,15 +13,16 @@ import { blocosDe, unidadeDoBloco } from "../blocos/blocos.js";
 import { pct } from "../desempenho/desempenho.js";
 import { criterios, certificado, cumpridos, ACERTO_MINIMO } from "./certificacao.js";
 import { montarAreaSoftwares, montarTrilhaProjeto } from "./softwares-tela.js";
+import { montarAreaIdiomas, montarTrilhaIdioma } from "../idiomas/tela.js";
 import { areaDoCodigo } from "../leitor/pacote.js";
+import { escolhidas } from "../disciplinas/minhas.js";
 
 const NOMES = { aeronautica: "Aeronáutica" };
 const minimo = pct(ACERTO_MINIMO);
 const data = t => dataCurta(diaKey(t));
-const linkSeguro = u => typeof u === "string" && /^https?:\/\/\S+$/.test(u) ? u : null;
 
 // as questões do pacote ({ id, nivel }), das unidades e dos blocos; [] sem pacote
-async function questoesDo(codigo, pacote) {
+export async function questoesDo(codigo, pacote) {
   if (!pacote) return [];
   const pasta = pastaPacote(codigo), us = [...unidades(pacote).map(u => u.id), ...(blocosDe(pacote) ?? []).map(b => unidadeDoBloco(b.id))];
   const listas = await Promise.all(us.map(u => carregarQuestoes(pasta, u).catch(() => [])));
@@ -44,27 +45,30 @@ const linhaDisciplina = d => H`<li><a class="linha" href="#estudar/${d.codigo}">
 
 export async function montarArea(tela, [area = "aeronautica"] = []) {
   if (area === "softwares") return montarAreaSoftwares(tela);
+  if (area === "idiomas") return montarAreaIdiomas(tela);
   const voltar = H`<a class="botao-icone" href="#estudar" aria-label="Voltar para Estudar">${raw(ic.voltar)}</a>`;
   if (!Object.hasOwn(NOMES, area)) {
-    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app. Idiomas chega na próxima etapa do Bloco 5.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
+    tela.innerHTML = H`${voltar}<h1>Área</h1><p>Esta área ainda não está no app.</p><a class="botao-2" href="#estudar">Voltar para Estudar</a>`.s;
     return;
   }
   const x = await esperar(tela, H`${voltar}<h1>${NOMES[area]}</h1>`, carregarArea(area), "Não consegui abrir a área");
   if (!x) return;
   document.title = `${NOMES[area]} · App de Estudos`;
-  const { disciplinas, cert } = x, feitas = cert.obrigatorias - cert.faltam.length;
+  const { cert } = x, feitas = cert.obrigatorias - cert.faltam.length;
+  // só as escolhidas em Minhas trilhas (5.7); o certificado continua contando as obrigatórias, escolhidas ou não
+  const disciplinas = escolhidas(x.disciplinas, x.config), semEscolha = x.disciplinas.some(d => d.obrigatoria && !disciplinas.includes(d));
   tela.innerHTML = H`${voltar}
     <span class="pilula-area" data-area="${area}">${NOMES[area]}</span>
     <h1>${NOMES[area]}</h1>
     <p>A certificação autodidata em ênfase aeronáutica: cada disciplina se conclui com a teoria estudada, o acerto mínimo de ${minimo} nas questões N3 e N4 e um projeto aplicado. O certificado sai quando as ${cert.obrigatorias} disciplinas obrigatórias estiverem concluídas.</p>
-    <section class="card" data-area="${area}">
+    ${semEscolha ? H`<p class="nota">O certificado pede as ${cert.obrigatorias} disciplinas obrigatórias. Para acompanhá-lo aqui, marque todas em Minhas trilhas.</p><a class="botao-2" href="#trilhas">Minhas trilhas</a>` : H`<section class="card" data-area="${area}">
       <p class="rotulo-numero">Certificado</p>
       ${segmentos(cert.obrigatorias, feitas)}
       <p>${cert.liberado ? "Todas as disciplinas obrigatórias estão concluídas." : `${feitas} de ${plural(cert.obrigatorias, "disciplina obrigatória concluída", "disciplinas obrigatórias concluídas")}.`}</p>
       <a class="${cert.liberado ? "botao" : "botao-2"}" href="#certificado/${area}">${cert.liberado ? "Ver o certificado" : "Como o certificado sai"}</a>
-    </section>
+    </section>`}
     <h2>Disciplinas</h2>
-    <ul class="lista" data-area="${area}">${disciplinas.map(linhaDisciplina)}</ul>`.s;
+    ${disciplinas.length ? H`<ul class="lista" data-area="${area}">${disciplinas.map(linhaDisciplina)}</ul>` : H`<p>Nenhuma disciplina desta área está entre as suas trilhas.</p>`}`.s;
 }
 
 // um critério de conclusão: o nome, a situação escrita e "feito" ou "falta"
@@ -90,6 +94,7 @@ const secaoProjeto = d => {
 // (#estudar/SW-1) são trilhas de projeto, com marcos (softwares-tela.js)
 export async function montarTrilha(tela, codigo) {
   if (areaDoCodigo(codigo) === "softwares") return montarTrilhaProjeto(tela, codigo);
+  if (areaDoCodigo(codigo) === "idiomas") return montarTrilhaIdioma(tela, codigo);
   const voltar = H`<a class="botao-icone" href="#area/aeronautica" aria-label="Voltar para a área de Aeronáutica">${raw(ic.voltar)}</a>`;
   const x = await esperar(tela, voltar, carregarArea("aeronautica"), "Não consegui abrir a disciplina");
   if (!x) return;

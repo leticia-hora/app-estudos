@@ -25,6 +25,7 @@ const rotas = [
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
   ['notas', '#notas/SEM0403'], ['desempenho', '#desempenho'], ['resumos-dia', '#resumos/dia'], ['resumos-semana', '#resumos'], ['resumos-mes', '#resumos/mes'], ['foco', '#foco'],  // Bloco 4
   ['area', '#area/aeronautica'], ['trilha', '#estudar/AER-1'], ['certificado', '#certificado/aeronautica'], ['softwares', '#area/softwares'], ['trilha-catia', '#estudar/SW-1'],  // Bloco 5
+  ['idiomas', '#area/idiomas'], ['trilha-ingles', '#estudar/ID-1'], ['nivelamento', '#nivelamento/ID-1'], ['vocabulario', '#vocabulario/ID-1'], ['competencias', '#competencias'], ['minhas-trilhas', '#trilhas'],
 ];
 const alvos = [
   ['wk360', webkit, { ...devices['iPhone 13'], viewport: { width: 360, height: 740 } }],
@@ -53,13 +54,15 @@ for (const [alvo, bt, opcoes] of alvos.filter(a => !so || a[0] === so)) {
     const ctx = await b.newContext({ ...opcoes, colorScheme: tema, timezoneId: 'America/Sao_Paulo', locale: 'pt-BR' });
     const p = await ctx.newPage(), erros = [];
     p.on('pageerror', e => erros.push('pageerror: ' + e));
-    p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
+    p.on('console', x => x.type() === 'error' && !/\/(pacote|idioma)\.json$/.test(x.location().url) && erros.push(x.text()));  // o 404 do pacote.json (ou do idioma.json) é a disciplina (ou a trilha de idioma) ainda sem arquivo
     await p.clock.setFixedTime(T0);
     for (const arq of [arqV05, arqB3, arqB4]) {
       await p.goto(base + '#dados'); await p.reload(); await p.waitForSelector('#d-arquivo');
       await p.setInputFiles('#d-arquivo', arq); await p.waitForSelector('[data-previa]:not([hidden])'); await p.click('[data-trazer]');
       await p.waitForFunction(() => document.querySelector('[data-status]').textContent.startsWith('Pronto'));
     }
+    // um teste de nivelamento feito ontem, para a trilha de inglês mostrar a rotina e a fala, e o vocabulário, um cartão (5.4)
+    await p.evaluate(async () => { const { gravar } = await import('./app/core/dados.js'); await gravar('nivelamentos', { id: 'ID-1:sintetico', trilha: 'ID-1', nivel: 'B1', acertos: { A1: 5, A2: 4, B1: 3, B2: 2, C1: 1 }, total: 25, em: Date.now() - 864e5 }); });
     for (const [nome, hash, a] of rotas) {
       await p.evaluate(a => a ? localStorage.setItem('app-estudos:ativa', JSON.stringify(a)) : localStorage.removeItem('app-estudos:ativa'), a || null);
       const t0 = Date.now();

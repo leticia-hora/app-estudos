@@ -1,0 +1,14 @@
+{
+ "competencias": [
+  { "id": "fundamentos", "nome": "Fundamentos de engenharia", "area": "eesc", "fontes": ["eesc"] },
+  { "id": "aerodinamica", "nome": "Aerodinâmica", "area": "aeronautica", "fontes": ["AER-1", "AER-2", "AER-5"] },
+  { "id": "estruturas", "nome": "Estruturas", "area": "aeronautica", "fontes": ["AER-3", "AER-7"] },
+  { "id": "catia", "nome": "CATIA", "area": "softwares", "fontes": ["SW-1"] },
+  { "id": "fea", "nome": "FEA", "area": "softwares", "fontes": ["SW-2"] },
+  { "id": "cfd", "nome": "CFD", "area": "softwares", "fontes": ["SW-3"] },
+  { "id": "python", "nome": "Python", "area": "softwares", "fontes": ["SW-4"] },
+  { "id": "matlab", "nome": "MATLAB", "area": "softwares", "fontes": ["SW-5"] },
+  { "id": "ingles", "nome": "Inglês", "area": "idiomas", "fontes": ["ID-1", "ID-2"] },
+  { "id": "mandarim", "nome": "Mandarim", "area": "idiomas", "fontes": ["ID-3"] }
+ ]
+}
