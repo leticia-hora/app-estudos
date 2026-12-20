@@ -51,6 +51,13 @@ export const rotas = {
   vitor: { titulo: "Cantinho do Vitor", mundo: "vitor", montar: montarCantinho },  // #vitor/estudar e #vitor/trilha
 };
 
+// as telas que só mostram dados, sem formulário em curso: desenhadas de novo quando chegam dados de outro aparelho (5.6)
+const REMONTAVEIS = new Set(["hoje", "estudar", "progresso", "desempenho", "resumos", "foco", "arvore", "competencias", "area"]);
+let mostrarAtual = null;
+export function remontar() {
+  if (mostrarAtual && REMONTAVEIS.has(lerRota(location.hash).nome) && !document.activeElement?.matches?.("input, select, textarea")) mostrarAtual();
+}
+
 // "#nome/a/b" → { nome, params: ["a", "b"] }; vazio, desconhecido ou malformado → Hoje
 export function lerRota(hash) {
   try {
@@ -75,6 +82,7 @@ export function iniciarRotas(tela, abas) {
     }
     document.title = `${titulo} · App de Estudos`;
   };
+  mostrarAtual = mostrar;
   addEventListener("hashchange", () => { mostrar(); scrollTo(0, 0); tela.focus({ preventScroll: true }); });
   mostrar();
 }

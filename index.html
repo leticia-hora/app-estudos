@@ -37,10 +37,12 @@
   <a href="#progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5M15 8h5.5v5.5"/></svg>Progresso</a>
 </nav>
 <script type="module">
-  import { iniciarRotas } from "./app/core/rotas.js";
+  import { iniciarRotas, remontar } from "./app/core/rotas.js";
+  import { iniciarSincronia } from "./app/core/sincronia.js";
   import { vigiarFaixa } from "./app/features/cronometro/tela.js";
   iniciarRotas(document.querySelector("#tela"), document.querySelector("#abas"));
   vigiarFaixa(document.querySelector("#faixa"));
+  iniciarSincronia(remontar);  // sem repositório configurado neste aparelho, não faz nada (5.6)
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>

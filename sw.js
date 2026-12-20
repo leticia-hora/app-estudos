@@ -17,6 +17,7 @@ const CASCA = [
   "app/core/rotas.js",
   "app/core/util.js",
   "app/core/backup.js",
+  "app/core/sincronia.js",
   "app/core/dados.js",
   "app/features/dados/tela.js",
   "app/core/calc.js",

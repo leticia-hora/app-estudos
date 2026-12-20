@@ -340,6 +340,11 @@ summary.linha::-webkit-details-marker { display: none; }
 .competencia-topo .eixo-titulo { align-items: baseline; }
 .fontes { display: grid; gap: var(--esp-3); margin: 0 0 var(--esp-3); padding: 0 0 0 var(--esp-3); border-inline-start: 2px solid var(--area-suave); list-style: none; }
 .fonte-topo { display: flex; justify-content: space-between; gap: var(--esp-2); font-size: var(--texto-sm); }
+/* Sincronização (5.6): a seção de Seus dados, com o mesmo ritmo da tela (o gap e a margem do título), e o passo a passo recolhido */
+.sincronia { display: flex; flex-direction: column; gap: var(--esp-3); }
+.sincronia > h2 { margin-top: var(--esp-6); }
+.como > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: var(--peso-medio); }
+.como ol { display: grid; gap: var(--esp-2); margin: 0; padding-inline-start: var(--esp-5); }
 /* Estudo × nota (4.4): a tabela do estudo antes de cada avaliação, com os números alinhados à direita */
 .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tabela th, .tabela td { padding: var(--esp-2) var(--esp-1); border-bottom: 1px solid var(--cor-linha); text-align: end; vertical-align: top; }
