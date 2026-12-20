@@ -58,6 +58,9 @@ Uma diferença ficou: o livro escreve o rendimento como $\varepsilon$, e o pacot
 
 No Fox, McDonald e Pritchard, os tópicos estão nos caps. 2 (propriedades), 3 (estática), 4 (volume de controle), 5 (diferencial), 6 (Bernoulli), 7 (semelhança), 8 (tubos) e 9 (escoamento externo).
 
+## Vídeos (5.1, D05)
+A playlist "Mecânica dos Fluidos - Graduação EESC - USP", com as aulas gravadas da disciplina, na ordem do curso: https://www.youtube.com/playlist?list=PLT4VCIB7ApTZ2eITro7pSpCPjoUdmxDG9. Indicada pela Letícia em 18/12/2026 (comentário da #55) e conferida em 19/12/2026: a playlist está aberta e em português. O app só aponta para ela; nenhum vídeo é copiado.
+
 ## Blocos de prova (D41)
 Os blocos seguem o que cada prova cobra, pelo Raio-X: P1, tópicos 1 a 3; P2, tópicos 4 e 5; P3, tópicos 6 a 9. O resumo e a lista de cada bloco estão em `blocos/`. As questões das listas juntam assuntos como as provas, com números e enunciados nossos.
 

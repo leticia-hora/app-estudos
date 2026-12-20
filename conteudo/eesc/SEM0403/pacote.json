@@ -3,6 +3,7 @@
  "titulo": "Fundamentos da Mecânica dos Fluidos",
  "area": "eesc",
  "codigo": "SEM0403",
+ "playlist": { "titulo": "Mecânica dos Fluidos - Graduação EESC - USP", "url": "https://www.youtube.com/playlist?list=PLT4VCIB7ApTZ2eITro7pSpCPjoUdmxDG9", "conferidaEm": "2026-12-19", "nota": "As aulas gravadas da disciplina, na ordem do curso." },
  "ementa": "Fluidos e suas propriedades; estática dos fluidos; dinâmica e a equação de Bernoulli; cinemática; análise integral com volume de controle; escoamento viscoso em tubulações; análise diferencial e as equações de Navier-Stokes; semelhança dinâmica; escoamento externo, arrasto e sustentação; noções de camada limite.",
  "topicos": [
   {

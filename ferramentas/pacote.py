@@ -16,6 +16,9 @@ COR_ESCRITA = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
 ID_BLOCO = re.compile(r"^[a-z][a-z0-9]{0,7}$")
 SECOES = ["O que cai na prova", "Conceitos-chave", "Fórmulas", "Armadilhas", "Sei fazer?"]
 ITEM = re.compile(r"^- \[(\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)\]\s+\S")
+# a playlist da disciplina (5.1, D05): só playlists do YouTube, e a data em que foi conferida
+URL_PLAYLIST = re.compile(r"^https://www\.youtube\.com/playlist\?list=[A-Za-z0-9_-]{10,64}$")
+DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _texto(v):
@@ -68,6 +71,24 @@ def conferir_pacote(pasta, area):
                 err(f"pacote.json: unidade {uid} sem 'titulo'")
             if not isinstance(u.get("minutos"), int) or not 5 <= u["minutos"] <= 10:
                 err(f"pacote.json: unidade {uid} com 'minutos' fora de 5 a 10")
+
+    # playlist (5.1, D05), opcional: a playlist conferida ('url' e 'titulo') ou 'nenhuma', com o motivo, e 'conferidaEm'
+    pl = info.get("playlist")
+    if pl is not None:
+        if not isinstance(pl, dict):
+            err("pacote.json: 'playlist' tem de ser um objeto")
+        else:
+            if not (isinstance(pl.get("conferidaEm"), str) and DATA.match(pl["conferidaEm"])):
+                err("pacote.json: 'playlist' sem 'conferidaEm' (AAAA-MM-DD, o dia em que foi conferida)")
+            if ("url" in pl) == ("nenhuma" in pl):
+                err("pacote.json: 'playlist' leva 'url' (a playlist conferida) ou 'nenhuma' (o motivo de não indicar uma), e só um dos dois")
+            elif "url" in pl:
+                if not (isinstance(pl["url"], str) and URL_PLAYLIST.match(pl["url"])):
+                    err("pacote.json: 'playlist.url' tem de ser uma playlist do YouTube (https://www.youtube.com/playlist?list=...)")
+                if not _texto(pl.get("titulo")):
+                    err("pacote.json: 'playlist' sem 'titulo'")
+            elif not _texto(pl.get("nenhuma")):
+                err("pacote.json: 'playlist.nenhuma' tem de dizer o motivo")
 
     # blocos: cada tópico em um bloco só; a lista de unidades de cada bloco serve ao "Sei fazer?" do resumo
     blocos = info.get("blocos")

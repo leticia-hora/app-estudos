@@ -8,6 +8,7 @@ import { markdown, figuras, unidades, idLeitura, pastaPacote } from "./pacote.js
 import { desenharFiguras } from "./figuras.js";
 import { testeSe } from "../questoes/tela.js";
 import { blocosDe, blocoDaUnidade, figurasDasQuestoes, lerResumo, secaoDoBloco } from "../blocos/blocos.js";
+import { secaoVideos } from "../videos/videos.js";
 
 export { pastaPacote };
 const valido = codigo => /^[A-Z0-9-]{3,12}$/.test(codigo);
@@ -108,6 +109,6 @@ export async function teoria(codigo) {
   const corpo = blocos
     ? blocos.map(b => secaoDoBloco(codigo, b, b.topicos.filter(t => t.unidades.length).map(t => topico(t, "h4"))))
     : pacote.topicos.filter(t => t.unidades.length).map(t => topico(t));
-  return H`<h2>Teoria</h2>${corpo}
+  return H`${secaoVideos(pacote)}<h2>Teoria</h2>${corpo}
     ${faltam.length > 0 && H`<p class="nota">Os outros tópicos da ementa chegam aos poucos: ${faltam.map(t => t.titulo).join("; ")}.</p>`}`;
 }
