@@ -3,6 +3,10 @@
     "id": "q149",
     "nivel": "N2",
     "tipo": "numero",
+    "figura": {
+      "arquivo": "mancal-de-deslizamento.svg",
+      "descricao": "Eixo de diâmetro d dentro de uma bucha de largura b, com a folga cheia de óleo, em corte de lado e de frente"
+    },
     "enunciado": "Um mancal com $d = 120$ e $b = 100\\ \\text{mm}$ leva $15\\ \\text{kN}$ a $600\\ \\text{rpm}$, com $\\mu = 0{,}0035$. Sem óleo circulando, o calor sai para o ar, a 30 °C, com $\\alpha = 350$ W/(m²·°C) na área $b\\,d$. A que temperatura o óleo chega?",
     "resposta": {
       "valor": 77.1,

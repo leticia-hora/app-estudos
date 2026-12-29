@@ -37,6 +37,10 @@
     "id": "q131",
     "nivel": "N3",
     "tipo": "escolha",
+    "figura": {
+      "arquivo": "massa-excentrica.svg",
+      "descricao": "Eixo entre dois rolamentos com uma massa só de um lado; de frente, a força aponta para fora e gira junto com o eixo"
+    },
     "enunciado": "Uma peneira vibratória tem uma massa excêntrica no eixo, e a força dela gira junto com o eixo. Qual anel precisa de ajuste com interferência?",
     "alternativas": [
       "O interno, porque o eixo gira",

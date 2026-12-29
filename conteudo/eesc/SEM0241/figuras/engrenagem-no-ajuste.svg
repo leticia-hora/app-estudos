@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 184" role="img" aria-labelledby="t">
+ <title id="t">Eixo de 40 mm com uma engrenagem helicoidal montada nele: o momento de 150 N·m gira o eixo, e a engrenagem o empurra com 4 kN na direção axial</title>
+ <rect x="26" y="80" width="242" height="36" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="130" y="34" width="56" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="130" y="116" width="56" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="12" y1="98" x2="282" y2="98" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="194" y1="48" x2="244" y2="48" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="237,53.6 244,48 237,42.4" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="36.5,69 33.4,70.6 30.6,72.6 27.9,74.8 25.6,77.3 23.5,80.1 21.7,83 20.3,86.2 19.2,89.5 18.4,92.8 18,96.3 18,99.7 18.4,103.2 19.2,106.5 20.3,109.8 21.7,113 23.5,115.9 25.6,118.7 27.9,121.2 30.6,123.4 33.4,125.4 36.5,127" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="27.7,128.6 36.5,127 32.9,118.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="268" y1="80" x2="292" y2="80" stroke-width="1"/>
+  <line x1="268" y1="116" x2="292" y2="116" stroke-width="1"/>
+  <line x1="286" y1="98" x2="286" y2="80" stroke-width="1"/><polyline points="289.2,84 286,80 282.8,84" stroke-width="1"/><line x1="286" y1="98" x2="286" y2="116" stroke-width="1"/><polyline points="282.8,112 286,116 289.2,112" stroke-width="1"/>
+  <line x1="132" y1="34" x2="144" y2="80" stroke-width="1"/>
+  <line x1="132" y1="116" x2="144" y2="162" stroke-width="1"/>
+  <line x1="142" y1="34" x2="154" y2="80" stroke-width="1"/>
+  <line x1="142" y1="116" x2="154" y2="162" stroke-width="1"/>
+  <line x1="152" y1="34" x2="164" y2="80" stroke-width="1"/>
+  <line x1="152" y1="116" x2="164" y2="162" stroke-width="1"/>
+  <line x1="162" y1="34" x2="174" y2="80" stroke-width="1"/>
+  <line x1="162" y1="116" x2="174" y2="162" stroke-width="1"/>
+  <line x1="172" y1="34" x2="184" y2="80" stroke-width="1"/>
+  <line x1="172" y1="116" x2="184" y2="162" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="196" y="38" font-size="13" fill="var(--area-eesc)">4 kN</text>
+  <text x="24" y="56" font-size="13" fill="var(--area-eesc)">150 N·m</text>
+  <text x="293" y="103" font-size="13">40 mm</text>
+  <text x="158" y="26" font-size="12" text-anchor="middle">engrenagem</text>
+  <text x="158" y="180" font-size="12" text-anchor="middle">ajuste forçado</text>
+ </g>
+</svg>

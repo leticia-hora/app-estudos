@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-labelledby="t">
+ <title id="t">Metade de cima de um eixo comprido com dois rolamentos: em cada um, os dois anéis estão presos dos dois lados; o da esquerda é o fixo, e o da direita, o livre, sem o tipo escolhido, recebe uma força radial pesada perto dele; o eixo dilata para a direita</title>
+ <rect x="12" y="128" width="316" height="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="52" y="84" width="36" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="52" y="116" width="36" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="42" y="119" width="10" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="88" y="119" width="10" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="36,60 104,60 104,94 88,94 88,84 52,84 52,94 36,94" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="244" y="84" width="36" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="244" y="116" width="36" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="234" y="119" width="10" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="280" y="119" width="10" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="228,60 296,60 296,94 280,94 280,84 244,84 244,94 228,94" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="70" cy="106" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="46" y1="60" x2="38" y2="68" stroke-width="1"/>
+  <line x1="58" y1="60" x2="50" y2="68" stroke-width="1"/>
+  <line x1="70" y1="60" x2="62" y2="68" stroke-width="1"/>
+  <line x1="82" y1="60" x2="74" y2="68" stroke-width="1"/>
+  <line x1="94" y1="60" x2="86" y2="68" stroke-width="1"/>
+  <line x1="238" y1="60" x2="230" y2="68" stroke-width="1"/>
+  <line x1="250" y1="60" x2="242" y2="68" stroke-width="1"/>
+  <line x1="262" y1="60" x2="254" y2="68" stroke-width="1"/>
+  <line x1="274" y1="60" x2="266" y2="68" stroke-width="1"/>
+  <line x1="286" y1="60" x2="278" y2="68" stroke-width="1"/>
+  <line x1="4" y1="154" x2="336" y2="154" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="206" y1="66" x2="206" y2="125" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="200.4,118 206,125 211.6,118" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="196" y1="141" x2="236" y2="141" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="230,145.8 236,141 230,136.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="70" y="50" text-anchor="middle">fixo</text>
+  <text x="262" y="50" text-anchor="middle">livre</text>
+  <text x="262" y="112" font-size="16" text-anchor="middle" fill="var(--area-eesc)">?</text>
+  <text x="166" y="56" font-size="12" text-anchor="middle" fill="var(--area-eesc)">força radial pesada</text>
+  <text x="148" y="145" font-size="12" text-anchor="middle">o eixo dilata</text>
+ </g>
+</svg>

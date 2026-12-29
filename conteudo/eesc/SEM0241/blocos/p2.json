@@ -127,6 +127,10 @@
     "id": "q139",
     "nivel": "N3",
     "tipo": "numero",
+    "figura": {
+      "arquivo": "cubo-com-eixo-furado.svg",
+      "descricao": "Seções de um cubo com D igual a 2d: antes, com o eixo maciço, e depois, com um furo de 0,6 d no eixo"
+    },
     "enunciado": "Um cubo de aço, com $D = 2d$, é montado num eixo maciço. Para aliviar o peso, o eixo ganha um furo de $0{,}6\\,d$, com a mesma interferência. Quantos por cento do momento a união perde?",
     "resposta": {
       "valor": 29.7,

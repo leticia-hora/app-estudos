@@ -37,6 +37,10 @@
     "id": "q89",
     "nivel": "N3",
     "tipo": "numero",
+    "figura": {
+      "arquivo": "engrenagem-no-ajuste.svg",
+      "descricao": "Engrenagem helicoidal montada com ajuste forçado num eixo de 40 mm, com o momento de 150 N·m e a força axial de 4 kN"
+    },
     "enunciado": "Uma engrenagem helicoidal, montada a quente num eixo de $40\\ \\text{mm}$, transmite $150\\ {\\text{N}\\cdot\\text{m}}$ e empurra o eixo com $4\\ \\text{kN}$ na direção axial. Que força de retenção $H$ o ajuste precisa ter?",
     "resposta": {
       "valor": 18.09,
