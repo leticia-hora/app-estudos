@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 218" role="img" aria-labelledby="t">
+ <title id="t">Atrito contra viscosidade vezes rotação sobre pressão: alto e constante no regime limite, cai no misto até um mínimo e sobe devagar na película completa; à direita do mínimo, esquentar baixa o atrito; à esquerda, esquentar aumenta o atrito</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="46" y1="178" x2="318" y2="178" stroke-width="1.5"/>
+  <polyline points="312,173 318,178 312,183" stroke-width="1.5"/>
+  <line x1="46" y1="182" x2="46" y2="12" stroke-width="1.5"/>
+  <polyline points="41,18 46,12 51,18" stroke-width="1.5"/>
+ </g>
+ <polyline points="46,34 48.9,34 51.9,34 54.8,34 57.7,34 60.7,34 63.6,34 66.5,34 69.5,34 72.4,34 75.3,34.4 78.3,35.6 81.2,37.7 84.1,40.5 87.1,44 90,48.3 92.9,53.1 95.9,58.6 98.8,64.5 101.7,70.8 104.7,77.5 107.6,84.4 110.5,91.5 113.5,98.5 116.4,105.6 119.3,112.5 122.3,119.2 125.2,125.5 128.1,131.4 131.1,136.9 134,141.7 136.9,146 139.9,149.5 142.8,152.3 145.7,154.4 148.7,155.6 151.6,156 154.5,155.8 157.5,155.3 160.4,154.5 163.3,153.5 166.3,152.4 169.2,151.1 172.1,149.7 175.1,148.2 178,146.7 180.9,145.2 183.9,143.6 186.8,141.9 189.7,140.3 192.7,138.7 195.6,137 198.5,135.4 201.5,133.8 204.4,132.1 207.3,130.5 210.3,128.9 213.2,127.3 216.1,125.7 219.1,124.1 222,122.6 224.9,121 227.9,119.5 230.8,117.9 233.7,116.4 236.7,114.9 239.6,113.3 242.5,111.8 245.5,110.3 248.4,108.8 251.3,107.3 254.3,105.8 257.2,104.4 260.1,102.9 263.1,101.4 266,99.9 268.9,98.4 271.9,97 274.8,95.5 277.7,94 280.7,92.6 283.6,91.1 286.5,89.7 289.5,88.2 292.4,86.8 295.3,85.3 298.3,83.8 301.2,82.4 304.1,80.9 307.1,79.5 310,78" fill="none" stroke="currentColor" stroke-width="2.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="83" y1="30" x2="83" y2="178" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="151.6" y1="46" x2="151.6" y2="178" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="278.3" y1="80" x2="209.7" y2="106" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="213.6,99.4 209.7,106 217,108.4" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="141" y1="128" x2="112" y2="70" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="119,73.2 112,70 110.4,77.5" stroke="var(--area-eesc)" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="52" y="16" font-size="12">atrito μ</text>
+  <text x="318" y="210" font-size="13" text-anchor="end">ηω/p</text>
+  <text x="64.5" y="194" font-size="12" text-anchor="middle">limite</text>
+  <text x="117.3" y="194" font-size="12" text-anchor="middle">misto</text>
+  <text x="230.8" y="194" font-size="12" text-anchor="middle">película completa</text>
+  <text x="241.4" y="72" font-size="12" text-anchor="middle" fill="var(--area-eesc)">esquenta, o atrito cai</text>
+  <text x="100" y="38" font-size="12" fill="var(--area-eesc)">esquenta, o atrito sobe</text>
+ </g>
+</svg>

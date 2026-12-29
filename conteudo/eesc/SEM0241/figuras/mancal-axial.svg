@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 166" role="img" aria-labelledby="t">
+ <title id="t">Mancal axial: o disco do eixo desliza para a direita sobre segmentos um pouco inclinados; o óleo entra pelo lado mais aberto e a pressão sobe em cada segmento, com o pico perto do lado mais fechado</title>
+ <polygon points="22,66 25.1,64.9 28.3,63.8 31.4,62.7 34.6,61.6 37.8,60.5 40.9,59.4 44,58.3 47.2,57.2 50.4,56.1 53.5,55 56.6,53.9 59.8,52.9 63,51.8 66.1,50.8 69.2,49.8 72.4,48.8 75.5,47.9 78.7,47 81.8,46.1 85,45.3 88.2,44.6 91.3,43.9 94.5,43.3 97.6,42.8 100.8,42.4 103.9,42.1 107,42 110.2,42 113.3,42.2 116.5,42.5 119.7,43.1 122.8,44 126,45.1 129.1,46.6 132.2,48.5 135.4,50.8 138.6,53.6 141.7,57.1 144.8,61.1 148,66 148,66 22,66" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <polygon points="22,90 148,90 148,95 22,106" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <polygon points="22,106 148,95 148,124 22,124" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="172,66 175.2,64.9 178.3,63.8 181.4,62.7 184.6,61.6 187.8,60.5 190.9,59.4 194.1,58.3 197.2,57.2 200.3,56.1 203.5,55 206.7,53.9 209.8,52.9 212.9,51.8 216.1,50.8 219.2,49.8 222.4,48.8 225.6,47.9 228.7,47 231.8,46.1 235,45.3 238.2,44.6 241.3,43.9 244.4,43.3 247.6,42.8 250.8,42.4 253.9,42.1 257.1,42 260.2,42 263.4,42.2 266.5,42.5 269.6,43.1 272.8,44 275.9,45.1 279.1,46.6 282.2,48.5 285.4,50.8 288.6,53.6 291.7,57.1 294.9,61.1 298,66 298,66 172,66" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <polygon points="172,90 298,90 298,95 172,106" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <polygon points="172,106 298,95 298,124 172,124" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="10" y="66" width="300" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="10" y="124" width="300" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="22,66 25.1,64.9 28.3,63.8 31.4,62.7 34.6,61.6 37.8,60.5 40.9,59.4 44,58.3 47.2,57.2 50.4,56.1 53.5,55 56.6,53.9 59.8,52.9 63,51.8 66.1,50.8 69.2,49.8 72.4,48.8 75.5,47.9 78.7,47 81.8,46.1 85,45.3 88.2,44.6 91.3,43.9 94.5,43.3 97.6,42.8 100.8,42.4 103.9,42.1 107,42 110.2,42 113.3,42.2 116.5,42.5 119.7,43.1 122.8,44 126,45.1 129.1,46.6 132.2,48.5 135.4,50.8 138.6,53.6 141.7,57.1 144.8,61.1 148,66" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="172,66 175.2,64.9 178.3,63.8 181.4,62.7 184.6,61.6 187.8,60.5 190.9,59.4 194.1,58.3 197.2,57.2 200.3,56.1 203.5,55 206.7,53.9 209.8,52.9 212.9,51.8 216.1,50.8 219.2,49.8 222.4,48.8 225.6,47.9 228.7,47 231.8,46.1 235,45.3 238.2,44.6 241.3,43.9 244.4,43.3 247.6,42.8 250.8,42.4 253.9,42.1 257.1,42 260.2,42 263.4,42.2 266.5,42.5 269.6,43.1 272.8,44 275.9,45.1 279.1,46.6 282.2,48.5 285.4,50.8 288.6,53.6 291.7,57.1 294.9,61.1 298,66" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="200" y1="78" x2="276" y2="78" stroke-width="2.5"/><polyline points="269,83.6 276,78 269,72.4" stroke-width="2.5"/>
+  <line x1="24" y1="136" x2="16" y2="144" stroke-width="1"/>
+  <line x1="36" y1="136" x2="28" y2="144" stroke-width="1"/>
+  <line x1="48" y1="136" x2="40" y2="144" stroke-width="1"/>
+  <line x1="60" y1="136" x2="52" y2="144" stroke-width="1"/>
+  <line x1="72" y1="136" x2="64" y2="144" stroke-width="1"/>
+  <line x1="84" y1="136" x2="76" y2="144" stroke-width="1"/>
+  <line x1="96" y1="136" x2="88" y2="144" stroke-width="1"/>
+  <line x1="108" y1="136" x2="100" y2="144" stroke-width="1"/>
+  <line x1="120" y1="136" x2="112" y2="144" stroke-width="1"/>
+  <line x1="132" y1="136" x2="124" y2="144" stroke-width="1"/>
+  <line x1="144" y1="136" x2="136" y2="144" stroke-width="1"/>
+  <line x1="156" y1="136" x2="148" y2="144" stroke-width="1"/>
+  <line x1="168" y1="136" x2="160" y2="144" stroke-width="1"/>
+  <line x1="180" y1="136" x2="172" y2="144" stroke-width="1"/>
+  <line x1="192" y1="136" x2="184" y2="144" stroke-width="1"/>
+  <line x1="204" y1="136" x2="196" y2="144" stroke-width="1"/>
+  <line x1="216" y1="136" x2="208" y2="144" stroke-width="1"/>
+  <line x1="228" y1="136" x2="220" y2="144" stroke-width="1"/>
+  <line x1="240" y1="136" x2="232" y2="144" stroke-width="1"/>
+  <line x1="252" y1="136" x2="244" y2="144" stroke-width="1"/>
+  <line x1="264" y1="136" x2="256" y2="144" stroke-width="1"/>
+  <line x1="276" y1="136" x2="268" y2="144" stroke-width="1"/>
+  <line x1="288" y1="136" x2="280" y2="144" stroke-width="1"/>
+  <line x1="300" y1="136" x2="292" y2="144" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="20" y="83" font-size="12">disco do eixo</text>
+  <text x="28" y="119" font-size="12">segmento</text>
+  <text x="178" y="119" font-size="12">segmento</text>
+  <text x="12" y="16" font-size="12" fill="var(--area-eesc)">pressão</text>
+  <text x="312" y="162" font-size="12" text-anchor="end">óleo entra pelo lado aberto</text>
+ </g>
+</svg>

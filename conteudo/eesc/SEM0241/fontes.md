@@ -20,6 +20,8 @@ As aulas e as provas da disciplina seguem Hänchen na fadiga e Niemann nas uniõ
 - $\alpha_k$, o fator teórico de concentração de tensão, é o $K_t$; $\beta_k$, o de fadiga, é o $K_f$; $\eta_k$, a sensibilidade ao entalhe, é o $q$.
 - $S_{Fa}$, o limite de fadiga do corpo de prova na carga alternada simétrica, é o $S'_e$; $b_1$ e $b_2$ são o $k_a$ (acabamento) e o $k_b$ (dimensão); $S'_{Fa}$ é o $S_e$ dividido por $K_f$.
 - $k = \sigma_{\text{máx}}/\sigma_{\text{méd}}$ é o coeficiente de variação da solicitação. O Shigley usa a amplitude e a média, com $\sigma_a/\sigma_m = k - 1$.
+- $\psi = (D - d)/d$, a folga relativa, é o $c/r$ do Shigley, que usa o inverso, $r/c$; $\eta$ é a viscosidade dinâmica, lá $\mu$; $\mu$ é o atrito, lá $f$; $b$ é a largura, lá $l$.
+- O número do gráfico, $\eta\omega/(p\psi^2)$, é $2\pi$ vezes o número de Sommerfeld do Shigley.
 
 ## Capítulo e seção de cada unidade
 - 01 Projetar, dimensionar e verificar: Shigley 1–3 (as fases do projeto), 1–9 a 1–11 (tensão, incerteza e fator de projeto) e 1–14 (dimensões e tolerâncias).
@@ -60,6 +62,15 @@ As aulas e as provas da disciplina seguem Hänchen na fadiga e Niemann nas uniõ
 - 36 Lubrificação e vida ajustada: Shigley 11–4, 11–5 (confiabilidade) e 11–11 (lubrificação); os fatores $a_1$ e $a_{23}$ são os do método da SKF usado na disciplina.
 - 37 Seleção no catálogo e verificações: Shigley 11–8 a 11–10 (seleção e avaliação); Niemann 14.2 e 14.3 (atrito).
 - 38 Montagem: ajustes, fixação e vedação: Shigley 11–12 (montagem e caixa) e 7–8 (ajustes).
+- 39 Atrito, viscosidade e os regimes de lubrificação: Shigley 12–1 a 12–4 (tipos de lubrificação, viscosidade, Petroff e a lubrificação estável); Niemann 15.1 e 16.2 a 16.3.
+- 40 Mancal hidrodinâmico: a película que sustenta: Shigley 12–5 a 12–8 e 12–14 (o mancal axial); Niemann 15.2 (o método com $h_0/c$ e $b/d$) e 15.6.
+- 41 Projeto do mancal e o calor: Niemann 15.3 (o roteiro do projeto e o aquecimento), 15.5 e 15.7; Shigley 12–7, 12–9, 12–11 e 12–12.
+- 42 Mancais especiais: Shigley 12–1 (hidrostática), 12–13 e 12–15 (buchas porosas e o limite $p\,v$); Niemann 15.6 (o apoio com óleo sob pressão). Os mancais a gás e os magnéticos são do programa e vêm de conhecimento geral, sem conta de projeto.
+
+## Vídeos (5.1, D05)
+A playlist "Elementos de Máquinas I", de um curso de graduação gravado aula a aula: https://www.youtube.com/playlist?list=PL6HtcQmpdU1lT5y2YET0EcZZ_6cA77xqn. Conferida em 29/12/2026: está aberta (o oEmbed do YouTube responde) e em português. Pelos títulos, as 20 aulas cobrem a fadiga (4), os eixos (4), as molas (3), os parafusos (4), os mancais de rolamento (2) e os de deslizamento (3). As uniões por chaveta e por interferência não têm aula própria, e as molas estão fora do programa da disciplina.
+
+A outra boa opção é um curso de vídeos curtos, de 2 a 25 minutos, também chamado "Elementos de Máquinas I": https://www.youtube.com/playlist?list=PLd10Go8vsVYj--cKKBCNS9sDlnVK_PWSJ. Ele trata das chavetas, dos eixos ranhurados, da interferência, da fadiga, dos eixos e dos parafusos, mas não tem aulas de mancais. O app só aponta para a primeira; nenhum vídeo é copiado.
 
 ## Blocos de prova (D41)
 Pelo Raio-X da disciplina (edição 2, de 28/12/2026, sobre 26 provas), a P0 é a revisão de Mecânica dos Sólidos (os tópicos 1 e 2), a P1, a fadiga de um componente e o eixo à fadiga (3 e 4), e a P2, as uniões e os mancais de rolamento (5 a 7). Os mancais de deslizamento e os especiais (o tópico 8) estão no programa, mas quase não caem: ficam na "Parte extra".
@@ -72,3 +83,6 @@ Pelo Raio-X da disciplina (edição 2, de 28/12/2026, sobre 26 provas), a P0 é 
 - Fator de acabamento $b_1$: as curvas da unidade 13 seguem a fórmula $a\,\sigma_{rt}^{\,b}$ da Tabela 6–2 do Shigley.
 - Fator de dimensão: $b_2 = 1{,}189\,d^{-0{,}097}$, de 8 a 250 mm, a fórmula usada na disciplina, de uma edição anterior do Shigley.
 - Limites de fadiga $S_{Fa}$ dos exemplos: perto de $0{,}5\,\sigma_{rt}$ na flexão, $0{,}33\,\sigma_{rt}$ na força axial e $0{,}28\,\sigma_{rt}$ na torção, dentro das faixas da unidade 10.
+- **Gráfico do mancal** (unidade 40): as curvas não são cópia do livro. Foram calculadas para este pacote, pela equação de Reynolds em diferenças finitas, sem pressão negativa, e o `verificacao.py` as compara com os valores publicados por Raimondi e Boyd em 1958. O gráfico do Niemann, usado na disciplina, despreza o atrito na parte sem carga e dá um $\mu$ um pouco menor.
+- $\alpha$ de 150 a 430 W/(m²·°C) na área $b\,d$: os valores do Niemann (0,16 a 0,44 em unidades antigas) passados para o SI.
+- O limite de 80 °C é uma referência prática para o banho de óleo mineral. O Shigley aceita até 121 °C na película.

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" role="img" aria-labelledby="t">
+ <title id="t">Calor contra a temperatura do óleo: o gerado pelo atrito cai quando o óleo esquenta; o retirado pelo ar sobe em linha reta a partir da temperatura do ar, 25 graus; as duas se cruzam perto de 69 graus e 150 watts, o ponto de trabalho</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="48" y1="178" x2="318" y2="178" stroke-width="1.5"/>
+  <polyline points="312,173 318,178 312,183" stroke-width="1.5"/>
+  <line x1="48" y1="182" x2="48" y2="16" stroke-width="1.5"/>
+  <polyline points="43,22 48,16 53,22" stroke-width="1.5"/>
+  <line x1="112" y1="178" x2="112" y2="182" stroke-width="1.5"/>
+  <line x1="176" y1="178" x2="176" y2="182" stroke-width="1.5"/>
+  <line x1="240" y1="178" x2="240" y2="182" stroke-width="1.5"/>
+  <line x1="304" y1="178" x2="304" y2="182" stroke-width="1.5"/>
+  <line x1="44" y1="132" x2="48" y2="132" stroke-width="1.5"/>
+  <line x1="44" y1="86" x2="48" y2="86" stroke-width="1.5"/>
+  <line x1="44" y1="40" x2="48" y2="40" stroke-width="1.5"/>
+ </g>
+ <polyline points="118.4,42.7 128,54.8 137.6,65.1 147.2,74 156.8,81.8 166.4,88.5 176,94.5 185.6,99.9 195.2,104.5 204.8,108.8 214.4,112.6 224,116 233.6,119 243.2,121.9 252.8,124.5 262.4,126.8 272,128.9 281.6,130.9 291.2,132.7 300.8,134.4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="64" y1="178" x2="304" y2="59.3" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <circle cx="204.4" cy="108.6" r="5" fill="currentColor" stroke="none"/>
+  <line x1="204.4" y1="108.6" x2="204.4" y2="178" stroke-width="1" stroke-dasharray="4 4"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="54" y="18" font-size="12">calor, W</text>
+  <text x="318" y="212" font-size="12" text-anchor="end">temperatura do óleo, °C</text>
+  <text x="112" y="196" font-size="11" text-anchor="middle">40</text>
+  <text x="176" y="196" font-size="11" text-anchor="middle">60</text>
+  <text x="240" y="196" font-size="11" text-anchor="middle">80</text>
+  <text x="304" y="196" font-size="11" text-anchor="middle">100</text>
+  <text x="41" y="136" font-size="11" text-anchor="end">100</text>
+  <text x="41" y="90" font-size="11" text-anchor="end">200</text>
+  <text x="41" y="44" font-size="11" text-anchor="end">300</text>
+  <text x="131.2" y="40" font-size="12">gerado pelo atrito</text>
+  <text x="265.6" y="62" font-size="12" text-anchor="end" fill="var(--area-eesc)">retirado pelo ar</text>
+  <text x="210.4" y="165.1" font-size="13">69 °C</text>
+ </g>
+</svg>

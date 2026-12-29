@@ -381,7 +381,7 @@ contas += [
     ("q78", K78 / (250000 / Wf(40) + 8000 / area(40)), 3.09, r"$3{,}09$"), ("q79", I_eixo(30), 39761, r"= 39\,761\ \text{mm}^4"), ("q79", k79, 3131, r"k = 3131\ \text{N/mm}"), ("q79", n79, 4878, r"= 4878\ \text{rpm}"),
     ("q79", (Q(200, 160)**Q(3, 2) - 1) * 100, 40, "a crítica 40%", um),
     ("q80", Sf80, 132, r"= 132\ \text{MPa}"), ("q80", St80, 88.8, r"= 88{,}8\ \text{MPa}"), ("q80", Kf80, 193.5, r"$193{,}5/1{,}9"), ("q80", Kt80, 124, r"S_{Fk} = 124\ \text{MPa}"), ("q80", H80, 1.55, r"H = 1{,}55$"), ("q80", M80, 185.2, r"= 185{,}2\ \text{N}"),
-    ("q80", Kf80 / Q(19, 10), 101.8, r"= 101{,}8\ \text{MPa}"), ("q80", d80, 26.5, r"= 26{,}5\ \text{mm}"),
+    ("q80", Kf80 / Q(19, 10), 101.8, r"= 101{,}8\ \text{MPa}"), ("q80", d80**3, 18530, r"= 18\,530\ \text{mm}^3"), ("q80", d80, 26.5, r"= 26{,}5\ \text{mm}"),
     ("q83", S83, 87.4, r"= 87{,}4\ \text{MPa}"), ("q83", K83, 140.6, r"= 140{,}6\ \text{MPa}"), ("q83", m83, 5.13, r"= 5{,}13$"), ("q83", Q(13, 10)**m83, 3.85, r"= 3{,}85$"), ("q83", par(Q(25, 2)), 98.1, r"vale $98{,}1$"),
     ("q83", A83(Q(25, 2)), 221, r"= 221\ \text{MPa}"), ("q83", Q(13, 10) * A83(Q(25, 2)), 287, r"S_B = 287\ \text{MPa}"), ("q83", A83(Q(25, 2)) / Q(18, 10), 123, r"= 123\ \text{MPa}"), ("q83", area(20), 314, r"$314\ \text{mm}^2$"),
     ("q83", A83(Q(25, 2)) / Q(18, 10) * area(20) / 1000, 38.6, r"$38{,}6\ \text{kN}$, perto"), ("q83", A83(Q(25, 2)) / Q(18, 10) * area(20) / 9810, 3.9, "3,9 toneladas", um), ("q83", par(25), 146, r"= 146$"),
@@ -576,6 +576,129 @@ FORMULAS_RESUMO["p2"] = [r"U = \dfrac{2M_t}{d}", r"H = \mu\,p\,\pi\,d\,L", r"L_{
                          r"x = \left(\dfrac{L_h}{L_{h,ped}}\right)^{1/(p+1)}", r"P_0 = X_0F_r + Y_0F_a", r"\Delta L = \alpha\,L\,\Delta T"]
 
 
+# Mancal radial hidrodinâmico pela equação de Reynolds
+import math
+
+
+def reynolds(hr, bd, n=72, m=10, voltas=400):
+    """Pressão P[i][j] = p·psi²/(6·eta·omega) da película mínima relativa hr = h0/c e da largura relativa b/d; i é o ângulo a partir da
+    folga maior, no sentido do giro, e j vai do meio da largura à borda. Diferenças finitas, com pressão nunca negativa (o óleo não puxa)."""
+    ep, dt, k = 1 - hr, 2 * math.pi / n, (m / bd)**2
+    H = lambda i: 1 + ep * math.cos(i * dt)
+    a = [H(i + .5)**3 / dt**2 for i in range(n)]
+    c = [k * H(i)**3 for i in range(n)]
+    P = [[0.0] * (m + 1) for _ in range(n)]
+    for _ in range(voltas):
+        maior = 0
+        for i in range(n):
+            q, qa, qd, soma = P[i], P[i - 1], P[(i + 1) % n], a[i] + a[i - 1] + 2 * c[i]
+            for j in range(m):
+                v = (a[i] * qd[j] + a[i - 1] * qa[j] + c[i] * (q[j + 1] + q[abs(j - 1)]) + ep * math.sin(i * dt)) / soma
+                v = max(0.0, q[j] + 1.75 * (v - q[j])); maior = max(maior, abs(v - q[j])); q[j] = v
+        if maior < 1e-6 * max(map(max, P)): break
+    return P
+
+
+def mancal(hr, bd, **malha):
+    """eta·omega/(p·psi²), mu/psi, o ângulo entre a carga e a película mínima, em graus, e p_máx/p"""
+    P = reynolds(hr, bd, **malha); ep, n, m = 1 - hr, len(P), len(P[0]) - 1
+    som = [(l[0] / 2 + sum(l[1:m])) / m * 2 * math.pi / n for l in P]
+    X, Y = (sum(s * f(2 * math.pi * i / n) for i, s in enumerate(som)) for f in (math.cos, math.sin))
+    W = math.hypot(X, Y); N = 1 / (3 * W)
+    return N, N * math.pi / math.sqrt(1 - ep * ep) + ep / 2 * Y / W, math.degrees(math.atan2(Y, -X)), 2 * max(map(max, P)) / W
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# Parte extra · Mancais de deslizamento e especiais
+# ------------------------------------------------------------------------------------------------------------------
+# o cálculo do mancal bate com a tabela de Raimondi e Boyd (1958): S = N/2π, f·r/c e o ângulo da película mínima
+for bd, ec, S_, f_, fi_ in ((1, .4, .264, 5.79, 63.10), (1, .8, .0446, 1.70, 36.24), (1, .9, .0188, 1.05, 26.45), (.5, .6, .319, 8.10, 48.14), (.5, .8, .0923, 3.26, 33.31), (.5, .9, .0313, 1.60, 23.66)):
+    N_, m_, a_, _ = mancal(1 - ec, bd)
+    assert abs(N_ / (2 * math.pi) / S_ - 1) < .025 and abs(m_ / f_ - 1) < .02 and abs(a_ - fi_) < 2.5, ("mancal", bd, ec, N_, m_, a_)
+grosso, fino = mancal(.25, .8), mancal(.25, .8, n=144, m=20, voltas=2000)
+assert abs(grosso[0] / fino[0] - 1) < .01 and abs(grosso[1] / fino[1] - 1) < .01, "a malha não muda o resultado"
+assert 2.8 < grosso[3] < 3.3, "a pressão máxima, perto de três vezes a média"
+assert mancal(.25, 1.2)[0] < mancal(.25, .8)[0] < mancal(.25, .4)[0], "o mancal largo aceita óleo mais fino"
+# 39: Petroff, a partir da tensão no óleo. 41: a temperatura. 42: pv e o apoio hidrostático
+eta_, om_, psi_, Fc_, bb_, al_, Rb, rb, pb = symbols("eta omega_c psi F_c b_b alpha_c R_b r_b p_b", positive=True)
+pmed, vel, folga = Fc_ / (bb_ * d), om_ * d / 2, psi_ * d / 2
+assert simplify(eta_ * vel / folga * pi * d * bb_ / Fc_ - pi * eta_ * om_ / (pmed * psi_)) == 0, "Petroff"
+Ta_, mu_ = symbols("T_a mu_c", positive=True)
+assert simplify(mu_ * Fc_ * vel / (al_ * bb_ * d) - mu_ * pmed * vel / al_) == 0, "aquecimento"
+nn = symbols("n_c", positive=True)
+assert simplify(pmed * pi * d * nn - pi * Fc_ * nn / bb_) == 0, "pv não depende do diâmetro"
+raio = symbols("rho_c", positive=True)
+apoio = pi * rb**2 * pb + integrate(pb * log(Rb / raio) / log(Rb / rb) * 2 * pi * raio, (raio, rb, Rb))
+assert simplify(apoio - pi * pb * (Rb**2 - rb**2) / (2 * log(Rb / rb))) == 0, "apoio hidrostático"
+assert 300 < 0.009 / 1.8e-5 < 1000, "o ar é centenas de vezes menos viscoso que o óleo"
+assert diff(1 / raio**2, raio).subs(raio, 1) < 0, "a força do ímã cai com a folga: instável"
+
+W41 = lambda n: float(n) * math.pi / 30                          # rad/s
+V41 = {22: Q(43, 10), 32: Q(54, 10), 46: Q(68, 10), 68: Q(87, 10)}                 # viscosidade a 100 °C, índice perto de 95
+nu41 = lambda vg, T: visc(vg, V41[vg], T)
+
+
+def trabalho(vg, Tar, dd, bb, n, Fc, psi, alfa=430, rho=870):
+    """temperatura em que o calor gerado empata com o retirado, o calor e h0/c, com um óleo VG"""
+    tab = [(h, *mancal(h, bb / dd)[:2]) for h in (.12, .16, .2, .24, .28, .32, .36, .42, .5, .6)]
+    p, w = Fc / (dd * bb) * 1e6, W41(n)
+
+    def estado(T):
+        x = math.log(nu41(vg, T) * rho / 1e6 * w / (p * psi**2))
+        for (h0, a0, b0), (h1, a1_, b1_) in zip(tab, tab[1:]):
+            if x <= math.log(a1_) or h1 == tab[-1][0]:
+                u = (x - math.log(a0)) / (math.log(a1_) - math.log(a0))
+                return b0 * (b1_ / b0)**u * psi * Fc * w * dd / 2000, h0 + u * (h1 - h0)
+    lo, hi = Tar + 5, 120
+    for _ in range(25):
+        T = (lo + hi) / 2; lo, hi = (T, hi) if estado(T)[0] > alfa * bb * dd / 1e6 * (T - Tar) else (lo, T)
+    return lo, *estado(lo)
+
+
+p40, w40, psi40 = 10000 / (80 * 100), W41(900), .0012
+N40, m40 = mancal(.25, .8)[:2]
+eta40 = .47 * p40 * 1e6 * psi40**2 / w40
+T41 = 25 + .003 * p40 * 1e6 * (w40 * .05) / 430
+verao, inverno = trabalho(32, 40, 100, 80, 900, 10000, .0012), trabalho(32, 25, 100, 80, 900, 10000, .0012)
+vento = trabalho(46, 30, 120, 96, 600, 15000, .001)
+assert trabalho(22, 25, 100, 80, 900, 10000, .0012)[2] * 60 < 15 < inverno[2] * 60, "o VG 22 fica curto e o VG 32 serve"
+p59, w59 = 15000 / (120 * 96), W41(600)
+N59, m59 = mancal(.3, .8)[:2]
+eta59 = N59 * p59 * 1e6 * 1e-6 / w59
+T59 = 30 + .003 * p59 * 1e6 * (w59 * .06) / 430
+N01 = mancal(.1, .8)[0]
+eq59, ef59 = nu41(46, T59) * 870e-6, nu41(46, 30) * 870e-6
+v44 = math.pi * .08 * 15; t44 = .03 * v44 / 50e-6; f44 = t44 * math.pi * .08 * .1
+N48 = mancal(.3, .4)[0]; eta48 = N48 * 1.25e6 * .0015**2 / W41(1200)
+f53 = lambda P_, R_, r_: math.pi * P_ * (R_**2 - r_**2) / (2 * math.log(R_ / r_))
+b56 = math.pi * 400 * 20 / 1.76e6
+u39, u40, u41, u42 = "39-atrito-e-viscosidade", "40-mancal-hidrodinamico", "41-projeto-do-mancal", "42-mancais-especiais"
+dois = Q(2, 100)
+contas += [
+    (u39, 10 * 870e-6, .0087, "são $0{,}0087$ Pa·s"), (u39, p40, 1.25, r"p = 1{,}25\ \text{MPa}"), (u39, w40, 94.2, r"\omega = 94{,}2"), (u39, math.pi * .009 * w40 / (p40 * 1e6 * psi40), .0018, r"\mu = 0{,}0018", dois),
+    (u40, psi40 * 50000, 60, r"c = 60\ \mu"), (u40, 3 * 5, 15, r"h_0 = 15\ \mu"), (u40, 15 / 60, .25, r"h_0/c = 0{,}25"), (u40, N40, .47, "dão $0{,}47$ e", dois), (u40, m40, 2.5, "e $2{,}5$", dois), (u40, eta40, .009, "= 0{,}009$ Pa·s"), (u40, 2.5 * psi40, .003, "= 0{,}003$"),
+    (u41, w40 * .05, 4.71, r"$4{,}71\ \text{m/s}$"), (u41, T41, 66, "T = 25 + 41 = 66$ °C"), (u41, T41 - 25, 41, "25 + 41"), (u41, .009 / 870e-6, 10.3, "ou 10,3 mm²/s"), (u41, nu41(22, 66), 9.4, "VG 22 tem 9,4"), (u41, nu41(32, 66), 12.6, "VG 32 tem 12,6"), (u41, inverno[0], 69, "em 69 °C"),
+    (u42, 2 * 40000 * math.log(2) / (math.pi * 7500), 2.35, r"= 2{,}35\ \text{MPa}"),
+    ("q144", v44, 3.77, r"= 3{,}77\ \text{m/s}"), ("q144", t44, 2262, r"= 2262\ \text{Pa}"), ("q144", f44, 56.8, r"$56{,}8\ \text{N}$"),
+    ("q147", .0015 * 40000, 60, r"ou $60\ \mu"), ("q147", 60 - 42, 18, "= 60 - 42 = 18"), ("q147", .0015 * 80000, 120, r"$120\ \mu"),
+    ("q148", 3200 / (80 * 32), 1.25, r"= 1{,}25\ \text{MPa}"), ("q148", W41(1200), 125.7, r"\omega = 125{,}7"), ("q148", N48, 1.65, "perto de $1{,}65$"), ("q148", eta48, .0369, "= 0{,}0369$"), ("q148", N48 / mancal(.3, .8)[0], 2.64, "", Q(1, 100)),
+    ("q149", 15000 / 12000, 1.25, r"= 1{,}25\ \text{MPa}"), ("q149", math.pi * .12 * 10, 3.77, r"= 3{,}77\ \text{m/s}"), ("q149", .0035 * 1.25e6 * math.pi * 1.2 / 350, 47, "= 47$ °C"),
+    ("q150", 3200 - 500, 2700, r"= 2700\ \text{W}"), ("q150", 2700 / (1.7 * 15), 105.9, r"= 105{,}9\ \text{cm}"), ("q150", 3200 / (1.7 * 15) * .06, 7.5, "acha $7{,}5$"),
+    ("q151", inverno[1], 151, "de $151$"), ("q151", verao[1], 129, r"para $129\ \text{W}$"), ("q151", verao[0], 78, "perto de 78 °C", Q(1, 100)), ("q151", verao[0] - inverno[0], 9, "só 9 °C", Q(4, 100)), ("q151", inverno[2], .27, "de $0{,}27$", dois), ("q151", verao[2], .23, "para $0{,}23$", dois),
+    ("q153", 4 / 2, 2, r"$2\ \text{MPa}$"), ("q153", f53(2, 150, 90), 88560, r"= 88\,560\ \text{N}"), ("q153", math.pi * 90**2 * 2 / 1000, 50.9, r"= 50{,}9\ \text{kN}"),
+    ("q154", (.6 / .4)**2, 2.25, "= 2{,}25$ vezes"),
+    ("q155", .00125 * 40, .05, r"= 0{,}050\ \text{mm}"), ("q155", 5 / 50, .1, "h_0/c = 0{,}10"), ("q155", N01, .135, "perto de $0{,}135$"), ("q155", N01 * 1e6 * .00125**2 / .012, 17.6, r"= 17{,}6\ \text{rad/s}"),
+    ("q156", b56, .0143, r"= 0{,}0143\ \text{m}"), ("q156", 400 / (20 * 14.3), 1.40, r"p = 1{,}40\ \text{MPa}"), ("q156", math.pi * .02 * 20, 1.26, r"v = 1{,}26\ \text{m/s}"),
+    ("q158", 64 / 80, .8, "= 0{,}8$ vira duas"), ("q158", mancal(.25, .4)[0], 1.17, "vale $1{,}17$"), ("q158", N40, .47, "$0{,}47$ com $0{,}8$", dois), ("q158", mancal(.25, 1.2)[0], .33, "$0{,}33$ com $1{,}2$", dois), ("q158", 1.17 / .47, 2.5, "$2{,}5$ vezes", dois),
+    ("q159", 96 / 120, .8, "b/d = 0{,}8$"), ("q159", p59, 1.30, r"= 1{,}30\ \text{MPa}"), ("q159", .001 * 60000, 60, r"c = 60\ \mu"), ("q159", 3 * 6, 18, r"= 18\ \mu"), ("q159", 18 / 60, .30, "h_0/c = 0{,}30"), ("q159", N59, .63, "dá $0{,}63$", Q(1, 100)), ("q159", mancal(.2, .8)[1], 2.0, "$2{,}0$, $3{,}0$ e", Q(15, 1000)), ("q159", m59, 3.0, "= 3{,}0$"), ("q159", mancal(.4, .8)[1], 4.2, "$4{,}2$ para"),
+    ("q159", w59, 62.8, r"\omega = 62{,}8"), ("q159", eta59, .013, "= 0{,}013$ Pa·s"), ("q159", m59 * .001, .003, r"\mu = 0{,}003$"), ("q159", w59 * .06, 3.77, r"$3{,}77\ \text{m/s}$"), ("q159", T59, 64, "= 64$ °C"), ("q159", eta59 / 870e-6, 15, "= 15$ mm²/s", Q(1, 100)),
+    *[("q159", nu41(vg, T59), v, t) for vg, v, t in ((32, 13.3, "13,3 mm²/s"), (46, 17.9, "17,9"), (68, 24.6, "24,6"))], ("q159", nu41(46, 30), 75, "tem 75", Q(1, 100)),
+    ("q159", vento[0], 67, "em 67 °C", Q(1, 100)), ("q159", vento[2] * 60, 19, r"$19\ \mu", Q(15, 1000)), ("q159", 6 / 60, .1, "h_0/c = 0{,}10"), ("q159", N01, .135, "dá $0{,}135$"), ("q159", eq59, .0156, "= 0{,}0156$ Pa·s"),
+    ("q159", N01 * p59 * 1e6 * 1e-6 / eq59, 11.3, r"= 11{,}3\ \text{rad/s}"), ("q159", N01 * p59 / eq59 * 30 / math.pi, 108, r"$108\ \text{rpm}$"), ("q159", ef59, .065, "$0{,}065$ Pa·s", Q(1, 100)), ("q159", N01 * p59 / ef59 * 30 / math.pi, 26, r"$26\ \text{rpm}$", Q(15, 1000)),
+]
+respostas.update({"q144": f44 * v44, "q147": 18, "q148": eta48 * 1000, "q149": 30 + .0035 * 1.25e6 * math.pi * 1.2 / 350, "q150": 2700 / (1.7 * 15) * .06, "q153": f53(2, 150, 90) / 1000,
+                  "q155": N01 * 1e6 * .00125**2 / .012 * 30 / math.pi, "q156": b56 * 1000, "q158": mancal(.25, .4)[0] / N40})
+FORMULAS_RESUMO["extra"] = [r"\tau = \eta\,\dfrac{v}{h}", r"\mu = \dfrac{\pi\,\eta\,\omega}{p\,\psi}", r"c = \dfrac{\psi\,d}{2}", r"T = T_{ar} + \dfrac{\mu\,p\,v}{\alpha}", r"q = \dfrac{P_{at}}{\rho\,c_p\,\Delta T}", r"p\,v = \dfrac{\pi\,F\,n}{b}", r"F = \dfrac{\pi\,p_b\,(R^2 - r^2)}{2\ln(R/r)}"]
 
 
 # ------------------------------------------------------------------------------------------------------------------

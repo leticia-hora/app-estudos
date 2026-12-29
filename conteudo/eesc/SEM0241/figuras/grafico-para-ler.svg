@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" role="img" aria-labelledby="t">
+ <title id="t">Gráfico de eta omega sobre p psi ao quadrado contra a película mínima relativa, de 0 a 0,6, com uma curva para cada largura relativa, 0,4, 0,8 e 1,2: o número cresce com a película e é maior no mancal estreito</title>
+ <polyline points="60,190.6 68,170.7 76,156.1 84,144.3 94,131.9 104,121.5 114,112.4 124,104.3 134,97 144,90.4 154,84.2 164,78.5 174,73.1 184,68.1 194,63.3 204,58.7 214,54.3 224,50 234,45.9 244,41.8" fill="none" stroke="currentColor" stroke-width="2.2"/>
+ <polyline points="68,187.3 76,175.2 84,165.4 94,155.4 104,147 114,139.8 124,133.2 134,127.3 144,121.9 154,116.9 164,112.2 174,107.7 184,103.5 194,99.5 204,95.6 214,91.8 224,88.2 234,84.6 244,81.1 254,77.6 264,74.2 274,70.8 284,67.3" fill="none" stroke="var(--area-eesc)" stroke-width="2.2"/>
+ <polyline points="68,192.8 76,181.6 84,172.8 94,164 104,156.6 114,150.1 124,144.5 134,139.4 144,134.8 154,130.5 164,126.4 174,122.6 184,119 194,115.5 204,112.2 214,108.9 224,105.7 234,102.6 244,99.6 254,96.5 264,93.4 274,90.4 284,87.3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="44" y1="200" x2="284" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="175.9" x2="284" y2="175.9" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="151.8" x2="284" y2="151.8" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="120" x2="284" y2="120" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="95.9" x2="284" y2="95.9" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="71.8" x2="284" y2="71.8" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="44" y1="40" x2="284" y2="40" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="64" y1="40" x2="64" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="84" y1="40" x2="84" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="104" y1="40" x2="104" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="124" y1="40" x2="124" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="144" y1="40" x2="144" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="164" y1="40" x2="164" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="184" y1="40" x2="184" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="204" y1="40" x2="204" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="224" y1="40" x2="224" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="244" y1="40" x2="244" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="264" y1="40" x2="264" y2="200" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="284" y1="40" x2="284" y2="200" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="44" y1="40" x2="44" y2="200" stroke-width="1.5"/>
+  <line x1="44" y1="200" x2="284" y2="200" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="40" y="204" font-size="11" text-anchor="end">0,05</text>
+  <text x="40" y="179.9" font-size="11" text-anchor="end">0,1</text>
+  <text x="40" y="155.8" font-size="11" text-anchor="end">0,2</text>
+  <text x="40" y="124" font-size="11" text-anchor="end">0,5</text>
+  <text x="40" y="99.9" font-size="11" text-anchor="end">1</text>
+  <text x="40" y="75.8" font-size="11" text-anchor="end">2</text>
+  <text x="40" y="44" font-size="11" text-anchor="end">5</text>
+  <text x="44" y="215" font-size="11" text-anchor="middle">0,0</text>
+  <text x="84" y="215" font-size="11" text-anchor="middle">0,1</text>
+  <text x="124" y="215" font-size="11" text-anchor="middle">0,2</text>
+  <text x="164" y="215" font-size="11" text-anchor="middle">0,3</text>
+  <text x="204" y="215" font-size="11" text-anchor="middle">0,4</text>
+  <text x="244" y="215" font-size="11" text-anchor="middle">0,5</text>
+  <text x="284" y="215" font-size="11" text-anchor="middle">0,6</text>
+  <text x="248" y="54.8" font-size="13">0,4</text>
+  <text x="288" y="71.3" font-size="13" fill="var(--area-eesc)">0,8</text>
+  <text x="288" y="91.3" font-size="13">1,2</text>
+  <text x="44" y="24">ηω/(pψ²)</text>
+  <text x="334" y="24" font-size="12" text-anchor="end">largura b/d</text>
+  <text x="284" y="232" font-size="12" text-anchor="end">película mínima relativa, h<tspan font-size="9" dy="3">0</tspan><tspan dy="-3">/c</tspan></text>
+ </g>
+</svg>

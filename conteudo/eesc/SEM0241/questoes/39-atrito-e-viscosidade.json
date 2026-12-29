@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q143",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "mancal-de-deslizamento.svg",
+      "descricao": "Eixo de diâmetro d dentro de uma bucha de largura b, com a folga cheia de óleo, em corte de lado e de frente"
+    },
+    "enunciado": "Uma turbina a vapor tem um eixo de $400\\ \\text{mm}$ e gira a $3600\\ \\text{rpm}$ durante meses, sem parar. Por que ela usa mancais de deslizamento, como o da figura?",
+    "alternativas": [
+      "Porque o atrito deles na partida é menor que o dos rolamentos",
+      "Porque a película de óleo não sofre fadiga, amortece a vibração, e a bucha abre em duas metades",
+      "Porque eles dispensam o óleo",
+      "Porque a folga impede o eixo de vibrar"
+    ],
+    "resposta": 1,
+    "resolucao": "Num rolamento, as esferas e as pistas se cansam a cada volta, e nessa rotação as voltas se acumulam depressa. Um rolamento desse tamanho também é caro e não abre ao meio. Na película completa, metal não toca metal. O preço é a partida, com atrito alto, e um sistema de óleo que não pode falhar."
+  },
+  {
+    "id": "q144",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "cisalhamento-do-oleo.svg",
+      "descricao": "Película de óleo de espessura h entre o eixo, que anda com velocidade v, e a bucha, parada"
+    },
+    "enunciado": "Um eixo de $80\\ \\text{mm}$ gira a $900\\ \\text{rpm}$, bem no centro de uma bucha de $100\\ \\text{mm}$ de largura. A folga de cada lado é $h = 50\\ \\mu\\text{m}$, cheia de um óleo com $\\eta = 0{,}03$ Pa·s. Quantos watts o óleo consome?",
+    "resposta": {
+      "valor": 214.3,
+      "unidade": "W",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A velocidade é $v = \\pi \\times 0{,}08 \\times 15 = 3{,}77\\ \\text{m/s}$, e a tensão, $\\tau = 0{,}03 \\times 3{,}77/(50 \\times 10^{-6}) = 2262\\ \\text{Pa}$. Na área $\\pi \\times 0{,}08 \\times 0{,}1$, a força é $56{,}8\\ \\text{N}$. A potência é $56{,}8 \\times 3{,}77 = 214\\ \\text{W}$. A velocidade entra duas vezes: dobrar a rotação quadruplica o calor."
+  },
+  {
+    "id": "q145",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "stribeck-com-pontos.svg",
+      "descricao": "Atrito contra viscosidade vezes rotação sobre pressão: o ponto A está no regime misto, à esquerda do mínimo; o B, na película completa, à direita dele"
+    },
+    "enunciado": "Dois mancais iguais trabalham nos pontos A e B da figura. Num dia quente, o óleo dos dois afina um pouco. O que acontece?",
+    "alternativas": [
+      "Os dois esquentam cada vez mais, porque óleo fino lubrifica mal",
+      "Os dois se corrigem, porque óleo fino tem menos atrito",
+      "O B se corrige, e o A esquenta cada vez mais",
+      "O A se corrige, e o B esquenta cada vez mais"
+    ],
+    "resposta": 2,
+    "resolucao": "Com $\\eta$ menor, $\\eta\\omega/p$ cai, e o ponto anda para a esquerda. Em B, o atrito cai junto, gera menos calor, e a temperatura se acomoda. Em A, o atrito sobe, o óleo esquenta e afina mais, e o ponto continua andando até o metal encostar. Por isso o projeto fica bem à direita do mínimo."
+  }
+]

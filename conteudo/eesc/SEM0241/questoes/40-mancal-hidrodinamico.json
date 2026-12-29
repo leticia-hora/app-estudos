@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q146",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "cunha-de-oleo.svg",
+      "descricao": "O eixo parado, encostado no fundo; na partida, mais à direita; e em regime, flutuando no óleo"
+    },
+    "enunciado": "De onde vem a pressão que levanta o eixo da figura em regime?",
+    "alternativas": [
+      "Do próprio giro, que arrasta o óleo para a parte estreita da folga",
+      "De uma bomba, que injeta o óleo por baixo do eixo",
+      "Do calor, que dilata o óleo dentro da folga",
+      "Do peso do óleo, que entra por cima"
+    ],
+    "resposta": 0,
+    "resolucao": "O óleo gruda no eixo e vai com ele para onde a folga se fecha. Como não cabe todo, a pressão sobe até equilibrar a carga. Quando há uma bomba, ela só repõe o óleo que vaza pelas bordas. Com o eixo parado, a pressão some, e o metal encosta."
+  },
+  {
+    "id": "q147",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pressao-no-mancal.svg",
+      "descricao": "Eixo fora do centro da bucha, com a pressão do óleo embaixo e a película mínima h0 à esquerda do fundo; na largura, a pressão é máxima no meio e zero nas bordas"
+    },
+    "enunciado": "Um eixo de $80\\ \\text{mm}$ trabalha numa bucha com folga relativa $\\psi = 0{,}0015$. Com a carga, o centro do eixo se afasta $42\\ \\mu\\text{m}$ do centro da bucha. Qual é a película mínima $h_0$, em micrômetros?",
+    "resposta": {
+      "valor": 18,
+      "unidade": "µm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Com o eixo no centro, a folga de cada lado é $c = 0{,}0015 \\times 80/2 = 0{,}060\\ \\text{mm}$, ou $60\\ \\mu\\text{m}$. Sobram $h_0 = 60 - 42 = 18\\ \\mu\\text{m}$. Se a rugosidade for de $5\\ \\mu\\text{m}$, a película passa: ela precisa de $15$. O erro comum é usar a folga diametral, $120\\ \\mu\\text{m}$, no lugar de $c$."
+  },
+  {
+    "id": "q148",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "grafico-para-ler.svg",
+      "descricao": "Gráfico de eta omega sobre p psi ao quadrado contra a película mínima relativa, com curvas para b/d de 0,4, 0,8 e 1,2"
+    },
+    "enunciado": "Um mancal estreito, com $d = 80$ e $b = 32\\ \\text{mm}$, leva $3200\\ \\text{N}$ a $1200\\ \\text{rpm}$, com $\\psi = 0{,}0015$. A película mínima relativa é $h_0/c = 0{,}30$. Leia o gráfico: que viscosidade o óleo precisa ter na temperatura de trabalho, em mPa·s?",
+    "resposta": {
+      "valor": 36.9,
+      "unidade": "mPa·s",
+      "tolerancia": 0.1
+    },
+    "resolucao": "A pressão média é $3200/(80 \\times 32) = 1{,}25\\ \\text{MPa}$, e $\\omega = 125{,}7\\ \\text{rad/s}$. Com $b/d = 0{,}4$ e $0{,}30$, o gráfico dá perto de $1{,}65$. Então $\\eta = 1{,}65 \\times 1{,}25 \\times 10^6 \\times 0{,}0015^2/125{,}7 = 0{,}0369$ Pa·s, ou $36{,}9$ mPa·s. Uma leitura até 10% diferente vale. Com $b/d = 0{,}8$, bastaria pouco mais de um terço disso."
+  }
+]

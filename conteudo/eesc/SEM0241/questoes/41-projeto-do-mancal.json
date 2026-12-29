@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q149",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um mancal com $d = 120$ e $b = 100\\ \\text{mm}$ leva $15\\ \\text{kN}$ a $600\\ \\text{rpm}$, com $\\mu = 0{,}0035$. Sem óleo circulando, o calor sai para o ar, a 30 °C, com $\\alpha = 350$ W/(m²·°C) na área $b\\,d$. A que temperatura o óleo chega?",
+    "resposta": {
+      "valor": 77.1,
+      "unidade": "°C",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$p = 15\\,000/(120 \\times 100) = 1{,}25\\ \\text{MPa}$ e $v = \\pi \\times 0{,}12 \\times 10 = 3{,}77\\ \\text{m/s}$. O óleo fica $0{,}0035 \\times 1{,}25 \\times 10^6 \\times 3{,}77/350 = 47$ °C acima do ar: $77$ °C. Está perto do limite do banho de óleo. Na conta, a pressão entra em pascals, e não em MPa."
+  },
+  {
+    "id": "q150",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "O atrito de um mancal gera $3{,}2\\ \\text{kW}$, e a caixa só leva $0{,}5\\ \\text{kW}$ para o ar. O resto sai com o óleo, que entra a 45 °C e sai a 60 °C. Com $\\rho\\,c_p = 1{,}7$ J/(cm³·°C), de quantos litros por minuto é a vazão?",
+    "resposta": {
+      "valor": 6.35,
+      "unidade": "L/min",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O óleo leva $3200 - 500 = 2700\\ \\text{W}$. A vazão é $2700/(1{,}7 \\times 15) = 105{,}9\\ \\text{cm}^3/\\text{s}$, ou $6{,}35$ litros por minuto. Quem esquece o calor que sai pela caixa acha $7{,}5$: é um erro a favor da segurança, mas pede uma bomba maior."
+  },
+  {
+    "id": "q151",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "calor-do-mancal.svg",
+      "descricao": "Calor gerado, que cai com a temperatura do óleo, e calor retirado, que sobe; as linhas se cruzam em 69 graus"
+    },
+    "enunciado": "O mancal da figura trabalha a 69 °C, com o ar da sala a 25 °C. No verão, o ar chega a 40 °C. O que acontece com a temperatura do óleo?",
+    "alternativas": [
+      "Sobe 15 °C, igual ao ar",
+      "Sobe mais que 15 °C, porque o calor aumenta o atrito",
+      "Não muda, porque o mancal se corrige",
+      "Sobe menos que 15 °C, porque o óleo mais fino gera menos calor"
+    ],
+    "resposta": 3,
+    "resolucao": "A reta do calor retirado anda 15 °C para a direita, e a curva do gerado fica onde está. Como essa curva desce, o cruzamento cai de $151$ para $129\\ \\text{W}$, perto de 78 °C: o óleo sobe só 9 °C. O preço é a película: $h_0/c$ passa de $0{,}27$ para $0{,}23$. Confira se ela ainda dá três vezes a rugosidade."
+  }
+]
