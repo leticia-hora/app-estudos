@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q45",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "goodman.svg",
+      "descricao": "Diagrama de Goodman: a tensão média na horizontal, a maior tensão na vertical, a reta do limite e a reta de inclinação k"
+    },
+    "enunciado": "No diagrama da figura, o que têm em comum os ciclos que ficam na reta que sai da origem?",
+    "alternativas": [
+      "A mesma tensão média",
+      "A mesma amplitude",
+      "A mesma forma, com o mesmo $k$",
+      "A mesma vida"
+    ],
+    "resposta": 2,
+    "resolucao": "Na reta que sai da origem, a razão entre a maior tensão e a média é constante: é o $k$. Aumentar a carga sem mudar a forma do ciclo é andar nessa reta. Onde ela cruza a do limite está o $S_{Fk}$ daquele ciclo."
+  },
+  {
+    "id": "q46",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Uma peça dúctil tem $S'_{Fa} = 120\\ \\text{MPa}$ e $\\sigma_e = 300\\ \\text{MPa}$. Qual é o limite de fadiga dela num ciclo pulsatório?",
+    "resposta": {
+      "valor": 171.4,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No pulsatório, $k = 2$: $S_{Fk} = 120/[1 - 0{,}5(1 - 120/300)] = 120/0{,}7 = 171\\ \\text{MPa}$. É 43% maior que o do ciclo alternado simétrico, porque a peça nunca passa pela compressão e a amplitude é só metade da máxima."
+  },
+  {
+    "id": "q47",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "goodman.svg",
+      "descricao": "Diagrama de Goodman: a tensão média na horizontal, a maior tensão na vertical, a reta do limite e a reta de inclinação k"
+    },
+    "enunciado": "A tensão numa peça dúctil varia de 60 a 260 MPa. Ela tem $S'_{Fa} = 150\\ \\text{MPa}$ e $\\sigma_e = 400\\ \\text{MPa}$. Se a carga muda sem mudar a forma do ciclo, qual é a maior tensão máxima com vida infinita?",
+    "resposta": {
+      "valor": 243.75,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A média é $160\\ \\text{MPa}$, e $k = 260/160 = 1{,}625$. Então $S_{Fk} = 150/[1 - (1 - 150/400)/1{,}625] = 244\\ \\text{MPa}$. A máxima atual, de $260\\ \\text{MPa}$, passa do limite: a vida é finita. Quem olha só a amplitude, de $100\\ \\text{MPa}$, contra os $150\\ \\text{MPa}$ do limite acha que a peça passa: faltou a média."
+  }
+]

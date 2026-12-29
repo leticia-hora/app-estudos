@@ -20,7 +20,7 @@ A seção mais perigosa nem sempre é a do maior momento. Confira:
 - os rasgos, os rebaixos e as mudanças de diâmetro, que concentram tensão (unidade 12).
 
 **Exemplo.** No eixo da figura, os mancais estão a $300\ \text{mm}$ um do outro, e a engrenagem fica a $100\ \text{mm}$ de A. Ela recebe $F_t = 3000\ \text{N}$ na horizontal e $F_r = 1092\ \text{N}$ na vertical, e tem $d_p = 200\ \text{mm}$. Numa viga biapoiada, uma força $F$ a uma distância $a$ de um apoio e $b$ do outro dá, no ponto dela, $M = Fab/L$:
-- na horizontal, $M_h = 3000 \times 0{,}1 \times 0{,}2/0{,}3 = 200\ \text{N}\cdot\text{m}$;
-- na vertical, $M_v = 1092 \times 0{,}1 \times 0{,}2/0{,}3 = 72{,}8\ \text{N}\cdot\text{m}$.
+- na horizontal, $M_h = 3000 \times 0{,}1 \times 0{,}2/0{,}3 = 200\ {\text{N}\cdot\text{m}}$;
+- na vertical, $M_v = 1092 \times 0{,}1 \times 0{,}2/0{,}3 = 72{,}8\ {\text{N}\cdot\text{m}}$.
 
-Na engrenagem, $M_f = \sqrt{200^2 + 72{,}8^2} \approx 213\ \text{N}\cdot\text{m}$. O momento de torção, $M_t = 3000 \times 0{,}1 = 300\ \text{N}\cdot\text{m}$, só existe entre a engrenagem e o acoplamento. A seção crítica fica logo ao lado da engrenagem, do lado do acoplamento, onde os dois agem juntos.
+Na engrenagem, $M_f = \sqrt{200^2 + 72{,}8^2} \approx 213\ {\text{N}\cdot\text{m}}$. O momento de torção, $M_t = 3000 \times 0{,}1 = 300\ {\text{N}\cdot\text{m}}$, só existe entre a engrenagem e o acoplamento. A seção crítica fica logo ao lado da engrenagem, do lado do acoplamento, onde os dois agem juntos.

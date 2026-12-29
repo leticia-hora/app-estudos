@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q42",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "acabamento.svg",
+      "descricao": "Fator de acabamento em função da tensão de ruptura para superfícies retificada, usinada, laminada e forjada"
+    },
+    "enunciado": "Por que as curvas da figura caem quando a tensão de ruptura sobe?",
+    "alternativas": [
+      "Porque o aço mais resistente fica mais áspero na usinagem",
+      "Porque o aço mais resistente sente mais o entalhe de cada risco",
+      "Porque o limite de fadiga do corpo de prova cai",
+      "Porque as peças de aço resistente são maiores"
+    ],
+    "resposta": 1,
+    "resolucao": "Cada risco da superfície é um entalhe pequeno, e o aço mais resistente é mais sensível a entalhes. Numa peça forjada bruta, o ganho de um aço caro quase some. Por isso o aço de alta resistência só compensa com um bom acabamento."
+  },
+  {
+    "id": "q43",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um tirante redondo de $30\\ \\text{mm}$ recebe uma força axial alternada simétrica. O material tem $S_{Fa} = 200\\ \\text{MPa}$ na força axial, $b_1 = 0{,}85$ e, no entalhe, $\\beta_k = 1{,}6$. O gráfico de dimensão, feito para flexão, dá $0{,}85$ para 30 mm. Qual é o limite de fadiga do tirante?",
+    "resposta": {
+      "valor": 106.25,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na força axial, a tensão é a mesma em toda a seção, em qualquer tamanho: $b_2 = 1$. Então $S'_{Fa} = 200 \\times 0{,}85 \\times 1/1{,}6 = 106\\ \\text{MPa}$. O $0{,}85$ do gráfico é da flexão e não entra aqui."
+  },
+  {
+    "id": "q44",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "acabamento.svg",
+      "descricao": "Fator de acabamento em função da tensão de ruptura para superfícies retificada, usinada, laminada e forjada"
+    },
+    "enunciado": "Um eixo em flexão sai bruto de forja, com $b_1 = 0{,}45$. Todo torneado, ele teria $b_1 = 0{,}80$. Com o mesmo momento e o mesmo coeficiente de segurança, quantos por cento o diâmetro pode diminuir? Despreze a mudança de $b_2$.",
+    "resposta": {
+      "valor": 17.45,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O limite de fadiga sobe $0{,}80/0{,}45 = 1{,}78$ vez, e a tensão pode subir o mesmo. Como $\\sigma = 32M_f/(\\pi d^3)$, o diâmetro cai com a raiz cúbica: $\\sqrt[3]{0{,}45/0{,}80} = 0{,}826$. São 17% a menos no diâmetro e 32% a menos no peso. O torneamento custa, mas o eixo, os rolamentos e a caixa ficam menores."
+  }
+]

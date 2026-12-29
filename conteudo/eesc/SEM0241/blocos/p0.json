@@ -9,13 +9,13 @@
     },
     "enunciado": "O eixo intermediário do redutor da figura transmite $15\\ \\text{kW}$ a $500\\ \\text{rpm}$. A engrenagem 1, movida, tem $240\\ \\text{mm}$ de diâmetro primitivo, e a 2, motora, $80\\ \\text{mm}$; as duas são de dentes retos, com $\\alpha = 20°$. Os sentidos das forças estão na figura. Ache as forças, os momentos de flexão nos dois planos, a seção crítica e, com um eixo de $40\\ \\text{mm}$, a tensão de confronto por von Mises nessa seção.",
     "criterios": [
-      "O momento de torção: $M_t \\approx 286\\ \\text{N}\\cdot\\text{m}$, constante entre as duas engrenagens",
+      "O momento de torção: $M_t \\approx 286\\ {\\text{N}\\cdot\\text{m}}$, constante entre as duas engrenagens",
       "As forças: $F_{t1} \\approx 2387$, $F_{r1} \\approx 869$, $F_{t2} \\approx 7162$ e $F_{r2} \\approx 2607\\ \\text{N}$",
       "As reações e os momentos em cada plano, com os sinais das forças da figura",
-      "Os momentos resultantes na mesma seção: cerca de $300\\ \\text{N}\\cdot\\text{m}$ na 1 e $481\\ \\text{N}\\cdot\\text{m}$ na 2, que é a crítica",
+      "Os momentos resultantes na mesma seção: cerca de $300\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $481\\ {\\text{N}\\cdot\\text{m}}$ na 2, que é a crítica",
       "$\\sigma \\approx 76{,}6\\ \\text{MPa}$, $\\tau \\approx 22{,}8\\ \\text{MPa}$ e $\\sigma^* \\approx 86\\ \\text{MPa}$"
     ],
-    "resolucao": "**Forças.** $M_t = 9550 \\times 15/500 = 286{,}5\\ \\text{N}\\cdot\\text{m}$. Na engrenagem 1, $F_{t1} = 2M_t/0{,}24 = 2387\\ \\text{N}$ e $F_{r1} = F_{t1}\\operatorname{tg}20° = 869\\ \\text{N}$. Na 2, com um terço do diâmetro, as forças são o triplo: $F_{t2} = 7162\\ \\text{N}$ e $F_{r2} = 2607\\ \\text{N}$.\n\n**Plano horizontal.** $R_B = (2387 \\times 80 + 7162 \\times 200)/280 = 5798\\ \\text{N}$ e $R_A = 3752\\ \\text{N}$. Os momentos são $R_A \\times 0{,}08 = 300{,}1\\ \\text{N}\\cdot\\text{m}$ na 1 e $R_B \\times 0{,}08 = 463{,}8\\ \\text{N}\\cdot\\text{m}$ na 2.\n\n**Plano vertical.** Com $F_{r1}$ para baixo e $F_{r2}$ para cima, $R_B = (2607 \\times 200 - 869 \\times 80)/280 = 1614\\ \\text{N}$, para baixo, e $R_A = 124\\ \\text{N}$, também para baixo. Os momentos são $9{,}9\\ \\text{N}\\cdot\\text{m}$ na 1 e $129{,}1\\ \\text{N}\\cdot\\text{m}$ na 2.\n\n**Seção crítica.** Na 1, $\\sqrt{300{,}1^2 + 9{,}9^2} = 300{,}3\\ \\text{N}\\cdot\\text{m}$. Na 2, $\\sqrt{463{,}8^2 + 129{,}1^2} = 481{,}5\\ \\text{N}\\cdot\\text{m}$, com o mesmo momento de torção: é a crítica.\n\n**Tensões com 40 mm.** $\\sigma = 481\\,500/6283 = 76{,}6\\ \\text{MPa}$ e $\\tau = 286\\,500/12\\,566 = 22{,}8\\ \\text{MPa}$. Por von Mises, $\\sigma^* = \\sqrt{76{,}6^2 + 3 \\times 22{,}8^2} = 86{,}2\\ \\text{MPa}$. O pinhão fica na seção crítica, embora seja a menor roda: com o diâmetro pequeno, as forças nele são as maiores."
+    "resolucao": "**Forças.** $M_t = 9550 \\times 15/500 = 286{,}5\\ {\\text{N}\\cdot\\text{m}}$. Na engrenagem 1, $F_{t1} = 2M_t/0{,}24 = 2387\\ \\text{N}$ e $F_{r1} = F_{t1}\\operatorname{tg}20° = 869\\ \\text{N}$. Na 2, com um terço do diâmetro, as forças são o triplo: $F_{t2} = 7162\\ \\text{N}$ e $F_{r2} = 2607\\ \\text{N}$.\n\n**Plano horizontal.** $R_B = (2387 \\times 80 + 7162 \\times 200)/280 = 5798\\ \\text{N}$ e $R_A = 3752\\ \\text{N}$. Os momentos são $R_A \\times 0{,}08 = 300{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $R_B \\times 0{,}08 = 463{,}8\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Plano vertical.** Com $F_{r1}$ para baixo e $F_{r2}$ para cima, $R_B = (2607 \\times 200 - 869 \\times 80)/280 = 1614\\ \\text{N}$, para baixo, e $R_A = 124\\ \\text{N}$, também para baixo. Os momentos são $9{,}9\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $129{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Seção crítica.** Na 1, $\\sqrt{300{,}1^2 + 9{,}9^2} = 300{,}3\\ {\\text{N}\\cdot\\text{m}}$. Na 2, $\\sqrt{463{,}8^2 + 129{,}1^2} = 481{,}5\\ {\\text{N}\\cdot\\text{m}}$, com o mesmo momento de torção: é a crítica.\n\n**Tensões com 40 mm.** $\\sigma = 481\\,500/6283 = 76{,}6\\ \\text{MPa}$ e $\\tau = 286\\,500/12\\,566 = 22{,}8\\ \\text{MPa}$. Por von Mises, $\\sigma^* = \\sqrt{76{,}6^2 + 3 \\times 22{,}8^2} = 86{,}2\\ \\text{MPa}$. O pinhão fica na seção crítica, embora seja a menor roda: com o diâmetro pequeno, as forças nele são as maiores."
   },
   {
     "id": "q29",
@@ -48,13 +48,13 @@
       "unidade": "MPa",
       "tolerancia": 0.02
     },
-    "resolucao": "O cabo puxa a polia com $2000\\ \\text{N}$ para baixo e com $2000\\ \\text{N}$ na horizontal, para a parede. No centro da polia, a primeira flete a barra, e a segunda a comprime. Em A, $M_f = 2000 \\times 0{,}6 = 1200\\ \\text{N}\\cdot\\text{m}$ e $\\sigma = 1\\,200\\,000/21\\,206 = 56{,}6\\ \\text{MPa}$. A compressão soma $2000/2827 = 0{,}7\\ \\text{MPa}$ na fibra de baixo: $57{,}3\\ \\text{MPa}$. Quem esquece o ramo horizontal não vê a força normal. Aqui ela é pequena, mas numa barra esbelta pode causar flambagem."
+    "resolucao": "O cabo puxa a polia com $2000\\ \\text{N}$ para baixo e com $2000\\ \\text{N}$ na horizontal, para a parede. No centro da polia, a primeira flete a barra, e a segunda a comprime. Em A, $M_f = 2000 \\times 0{,}6 = 1200\\ {\\text{N}\\cdot\\text{m}}$ e $\\sigma = 1\\,200\\,000/21\\,206 = 56{,}6\\ \\text{MPa}$. A compressão soma $2000/2827 = 0{,}7\\ \\text{MPa}$ na fibra de baixo: $57{,}3\\ \\text{MPa}$. Quem esquece o ramo horizontal não vê a força normal. Aqui ela é pequena, mas numa barra esbelta pode causar flambagem."
   },
   {
     "id": "q31",
     "nivel": "N4",
     "tipo": "numero",
-    "enunciado": "Num ponto da superfície de um eixo maciço de $40\\ \\text{mm}$ agem um momento de flexão de $150\\ \\text{N}\\cdot\\text{m}$, um momento de torção de $250\\ \\text{N}\\cdot\\text{m}$ e uma força axial de compressão de $5\\ \\text{kN}$, de uma engrenagem helicoidal. Qual é a tensão de confronto por von Mises no ponto mais solicitado?",
+    "enunciado": "Num ponto da superfície de um eixo maciço de $40\\ \\text{mm}$ agem um momento de flexão de $150\\ {\\text{N}\\cdot\\text{m}}$, um momento de torção de $250\\ {\\text{N}\\cdot\\text{m}}$ e uma força axial de compressão de $5\\ \\text{kN}$, de uma engrenagem helicoidal. Qual é a tensão de confronto por von Mises no ponto mais solicitado?",
     "resposta": {
       "valor": 44.31,
       "unidade": "MPa",

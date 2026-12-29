@@ -41,12 +41,12 @@
       "arquivo": "eixo-biengastado.svg",
       "descricao": "Eixo redondo preso nas duas pontas, com um momento de torção M a 200 mm de A e a 400 mm de B"
     },
-    "enunciado": "O eixo da figura tem $40\\ \\text{mm}$ de diâmetro, está preso nas duas pontas e recebe $M = 600\\ \\text{N}\\cdot\\text{m}$. Qual é a tensão máxima de torção?",
+    "enunciado": "O eixo da figura tem $40\\ \\text{mm}$ de diâmetro, está preso nas duas pontas e recebe $M = 600\\ {\\text{N}\\cdot\\text{m}}$. Qual é a tensão máxima de torção?",
     "resposta": {
       "valor": 31.83,
       "unidade": "MPa",
       "tolerancia": 0.02
     },
-    "resolucao": "O ângulo de torção é o mesmo para os dois trechos: $M_A \\times 200 = M_B \\times 400$, com a mesma rigidez da seção. Com $M_A + M_B = 600$, $M_A = 400\\ \\text{N}\\cdot\\text{m}$ e $M_B = 200\\ \\text{N}\\cdot\\text{m}$. O trecho curto leva o dobro. Com $W_t = 12\\,566\\ \\text{mm}^3$, $\\tau = 400\\,000/12\\,566 = 31{,}8\\ \\text{MPa}$, no trecho de A."
+    "resolucao": "O ângulo de torção é o mesmo para os dois trechos: $M_A \\times 200 = M_B \\times 400$, com a mesma rigidez da seção. Com $M_A + M_B = 600$, $M_A = 400\\ {\\text{N}\\cdot\\text{m}}$ e $M_B = 200\\ {\\text{N}\\cdot\\text{m}}$. O trecho curto leva o dobro. Com $W_t = 12\\,566\\ \\text{mm}^3$, $\\tau = 400\\,000/12\\,566 = 31{,}8\\ \\text{MPa}$, no trecho de A."
   }
 ]

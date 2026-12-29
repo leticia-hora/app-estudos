@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q36",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "eixo-girante-ciclo.svg",
+      "descricao": "Seção de um eixo que gira, com uma força fixa para baixo e a fibra A na superfície, e a tensão em A no tempo"
+    },
+    "enunciado": "Na figura, a força não muda, e o eixo gira. Qual é o ciclo da tensão de flexão na fibra A?",
+    "alternativas": [
+      "Contínua, com $k = 1$, porque a força é constante",
+      "Pulsatória, com $k = 2$, porque a fibra só é tracionada embaixo",
+      "Pulsatória ondulada, com $k$ entre 1 e 2",
+      "Alternada simétrica, com $k \\to \\infty$, porque a fibra é tracionada e comprimida a cada volta"
+    ],
+    "resposta": 3,
+    "resolucao": "Quem decide é a fibra, e não a força. Em cima, ela é comprimida; meia volta depois, embaixo, é tracionada com o mesmo valor. A média é zero. É o ciclo mais severo, e o de quase todo eixo de transmissão."
+  },
+  {
+    "id": "q37",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um eixo de $30\\ \\text{mm}$ gira com $M_f = 60\\ {\\text{N}\\cdot\\text{m}}$ e uma força axial de tração constante de $10\\ \\text{kN}$. Qual é a maior tensão do ciclo na superfície, $S_m$?",
+    "resposta": {
+      "valor": 36.78,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A flexão dá $\\pm 60\\,000/2651 = \\pm 22{,}6\\ \\text{MPa}$, e a força axial, $10\\,000/706{,}9 = 14{,}1\\ \\text{MPa}$, constante. A máxima é $36{,}8\\ \\text{MPa}$, e a média, $14{,}1\\ \\text{MPa}$: $k = 36{,}8/14{,}1 = 2{,}6$. O ciclo é alternado, mas não simétrico."
+  },
+  {
+    "id": "q38",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "lamina-com-came.svg",
+      "descricao": "Lâmina de aço em balanço, com 120 mm, levantada na ponta por um came entre 3 e 9 mm"
+    },
+    "enunciado": "A lâmina de aço da figura tem $2\\ \\text{mm}$ de espessura, e o came varia a flecha da ponta entre 3 e 9 mm. Com $E = 210\\ \\text{GPa}$, qual é a amplitude da tensão na raiz da lâmina?",
+    "resposta": {
+      "valor": 131.25,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na viga em balanço de espessura $e$, com a flecha $y$ na ponta, a tensão na raiz é $\\sigma = 3Eey/(2L^2) = 43{,}75\\,y$, com $y$ em mm. Com 3 mm, $131\\ \\text{MPa}$; com 9 mm, $394\\ \\text{MPa}$. A amplitude é $(394 - 131)/2 = 131\\ \\text{MPa}$. O ciclo é pulsatório ondulado: a média é $262{,}5\\ \\text{MPa}$, e $k = 1{,}5$. A flecha inicial de 3 mm mantém a lâmina encostada no came, mas sobe a média."
+  }
+]

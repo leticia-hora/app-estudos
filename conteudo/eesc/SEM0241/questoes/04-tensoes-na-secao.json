@@ -21,7 +21,7 @@
     "id": "q11",
     "nivel": "N2",
     "tipo": "numero",
-    "enunciado": "Um eixo maciço de $30\\ \\text{mm}$ transmite $150\\ \\text{N}\\cdot\\text{m}$. Qual é a tensão máxima de torção?",
+    "enunciado": "Um eixo maciço de $30\\ \\text{mm}$ transmite $150\\ {\\text{N}\\cdot\\text{m}}$. Qual é a tensão máxima de torção?",
     "resposta": {
       "valor": 28.29,
       "unidade": "MPa",

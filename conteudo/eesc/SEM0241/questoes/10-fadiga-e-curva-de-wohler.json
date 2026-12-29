@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q33",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "fratura-por-fadiga.svg",
+      "descricao": "Seção quebrada de um eixo com rasgo de chaveta: marcas em arco a partir do canto do rasgo e uma zona áspera do lado oposto"
+    },
+    "enunciado": "Na seção quebrada da figura, qual parte rompeu por último?",
+    "alternativas": [
+      "O canto do rasgo de chaveta",
+      "A zona lisa, com marcas de praia",
+      "A zona áspera, do lado oposto ao rasgo",
+      "Todas ao mesmo tempo, porque a ruptura é súbita"
+    ],
+    "resposta": 2,
+    "resolucao": "A trinca começou no canto do rasgo, onde a tensão se concentra, e avançou um pouco por ciclo: daí a zona lisa, com marcas de praia. Quando a seção que sobrava não aguentou mais, ela quebrou de uma vez e ficou áspera. Aqui a zona áspera é pequena: sinal de que a tensão nominal era baixa e a trinca teve muito tempo para crescer."
+  },
+  {
+    "id": "q34",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um eixo gira a $1800\\ \\text{rpm}$, 8 horas por dia, sob uma força fixa. Em quantos dias de trabalho ele completa $10^7$ ciclos de flexão?",
+    "resposta": {
+      "valor": 11.57,
+      "unidade": "dias",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Cada volta é um ciclo: $1800 \\times 60 \\times 8 = 864\\,000$ ciclos por dia. Então $10^7/864\\,000 = 11{,}6$ dias. Em duas semanas, o eixo já passou do número crítico de ciclos: ele precisa de tensão abaixo do limite de fadiga."
+  },
+  {
+    "id": "q35",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "curva-de-wohler.svg",
+      "descricao": "Curva de Wöhler do aço, com um patamar no limite de fadiga depois de N c, e do alumínio, que continua a descer"
+    },
+    "enunciado": "Duas alavancas iguais, uma de aço e outra de alumínio, trabalham com tensão alternada um pouco abaixo do $S_F$ de cada material. A máquina chega a $10^9$ ciclos. O que as curvas da figura preveem?",
+    "alternativas": [
+      "As duas quebram, porque passaram do número crítico de ciclos",
+      "A de alumínio pode quebrar, porque o $S_F$ dela vale para $10^8$ ciclos",
+      "A de aço pode quebrar, porque o aço é mais sensível ao entalhe",
+      "Nenhuma quebra, porque as duas estão abaixo do limite"
+    ],
+    "resposta": 1,
+    "resolucao": "No aço, a curva fica horizontal depois de $N_c$: abaixo de $S_F$, a vida é infinita. A do alumínio continua a descer. O $S_F$ dele é só a resistência a $10^8$ ciclos, por convenção, e a $10^9$ ela é menor. Por isso as peças de alumínio dos aviões têm vida contada e inspeção."
+  }
+]

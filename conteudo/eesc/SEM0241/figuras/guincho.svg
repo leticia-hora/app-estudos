@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t">
+ <title id="t">Tambor de um guincho visto de frente, com o cabo saindo pela direita e a carga pendurada; a carga sobe e desce sempre do mesmo lado do tambor</title>
+ <circle cx="110" cy="70" r="46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="110" cy="70" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="132" y="146" width="48" height="34" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="156" y1="70" x2="156" y2="146"/>
+  <line x1="200" y1="109" x2="200" y2="88" stroke="var(--area-eesc)" stroke-width="2"/><polyline points="204.8,94 200,88 195.2,94" stroke="var(--area-eesc)" stroke-width="2"/><line x1="200" y1="109" x2="200" y2="130" stroke="var(--area-eesc)" stroke-width="2"/><polyline points="195.2,124 200,130 204.8,124" stroke="var(--area-eesc)" stroke-width="2"/>
+  <polyline points="87,89.3 89.3,91.7 91.7,93.8 94.4,95.6 97.3,97.2 100.4,98.4 103.5,99.3 106.7,99.8 110,100 113.3,99.8 116.5,99.3 119.6,98.4 122.7,97.2 125.6,95.6 128.3,93.8 130.7,91.7 133,89.3" stroke-width="1.5"/><polyline points="132.4,96.9 133,89.3 125.4,90.4" stroke-width="1.5"/>
+  <polyline points="87,50.7 89.3,48.3 91.7,46.2 94.4,44.4 97.3,42.8 100.4,41.6 103.5,40.7 106.7,40.2 110,40 113.3,40.2 116.5,40.7 119.6,41.6 122.7,42.8 125.6,44.4 128.3,46.2 130.7,48.3 133,50.7" stroke-width="1.5"/><polyline points="125.4,49.6 133,50.7 132.4,43.1" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="188" y="168" font-size="13">carga</text>
+  <text x="212" y="110" font-size="13">sobe e desce</text>
+  <text x="76" y="142" font-size="13" text-anchor="middle">tambor</text>
+ </g>
+</svg>

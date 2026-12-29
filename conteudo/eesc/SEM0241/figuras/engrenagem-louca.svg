@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 186" role="img" aria-labelledby="t">
+ <title id="t">Três engrenagens com os centros em linha: a motora, à esquerda, gira no sentido anti-horário; a louca, no meio, no horário; a movida, à direita, no anti-horário. Na louca, as duas forças tangenciais Ft, uma em cada contato, apontam para cima, e as duas radiais Fr apontam para o centro e se cancelam</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="104,92 103.8,87.6 103.1,83.3 101.9,79 100.4,74.9 98.4,71 96,67.3 93.2,63.9 90.1,60.8 86.7,58 83,55.6 79.1,53.6 75,52.1 70.7,50.9 66.4,50.2 62,50 57.6,50.2 53.3,50.9 49,52.1 44.9,53.6 41,55.6 37.3,58 33.9,60.8 30.8,63.9 28,67.3 25.6,71 23.6,74.9 22.1,79 20.9,83.3 20.2,87.6 20,92 20.2,96.4 20.9,100.7 22.1,105 23.6,109.1 25.6,113 28,116.7 30.8,120.1 33.9,123.2 37.3,126 41,128.4 44.9,130.4 49,131.9 53.3,133.1 57.6,133.8 62,134 66.4,133.8 70.7,133.1 75,131.9 79.1,130.4 83,128.4 86.7,126 90.1,123.2 93.2,120.1 96,116.7 98.4,113 100.4,109.1 101.9,105 103.1,100.7 103.8,96.4 104,92" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <polyline points="208,92 207.7,86.6 206.9,81.2 205.5,75.9 203.5,70.8 201,66 198.1,61.4 194.6,57.2 190.8,53.4 186.6,49.9 182,47 177.2,44.5 172.1,42.5 166.8,41.1 161.4,40.3 156,40 150.6,40.3 145.2,41.1 139.9,42.5 134.8,44.5 130,47 125.4,49.9 121.2,53.4 117.4,57.2 113.9,61.4 111,66 108.5,70.8 106.5,75.9 105.1,81.2 104.3,86.6 104,92 104.3,97.4 105.1,102.8 106.5,108.1 108.5,113.2 111,118 113.9,122.6 117.4,126.8 121.2,130.6 125.4,134.1 130,137 134.8,139.5 139.9,141.5 145.2,142.9 150.6,143.7 156,144 161.4,143.7 166.8,142.9 172.1,141.5 177.2,139.5 182,137 186.6,134.1 190.8,130.6 194.6,126.8 198.1,122.6 201,118 203.5,113.2 205.5,108.1 206.9,102.8 207.7,97.4 208,92" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <polyline points="316,92 315.7,86.4 314.8,80.8 313.4,75.3 311.3,70 308.8,65 305.7,60.3 302.1,55.9 298.1,51.9 293.7,48.3 289,45.2 284,42.7 278.7,40.6 273.2,39.2 267.6,38.3 262,38 256.4,38.3 250.8,39.2 245.3,40.6 240,42.7 235,45.2 230.3,48.3 225.9,51.9 221.9,55.9 218.3,60.3 215.2,65 212.7,70 210.6,75.3 209.2,80.8 208.3,86.4 208,92 208.3,97.6 209.2,103.2 210.6,108.7 212.7,114 215.2,119 218.3,123.7 221.9,128.1 225.9,132.1 230.3,135.7 235,138.8 240,141.3 245.3,143.4 250.8,144.8 256.4,145.7 262,146 267.6,145.7 273.2,144.8 278.7,143.4 284,141.3 289,138.8 293.7,135.7 298.1,132.1 302.1,128.1 305.7,123.7 308.8,119 311.3,114 313.4,108.7 314.8,103.2 315.7,97.6 316,92" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <polyline points="39.4,100.2 40.4,102.5 41.6,104.7 43.1,106.8 44.7,108.7 46.6,110.4 48.6,111.9 50.7,113.2 53,114.3 55.4,115.1 57.8,115.6 60.3,115.9 62.8,116 65.3,115.8 67.8,115.3 70.2,114.6 72.5,113.6 74.7,112.4 76.8,110.9 78.7,109.3 80.4,107.4" stroke-width="1.5"/><polyline points="79.8,115.1 80.4,107.4 72.8,108.5" stroke-width="1.5"/>
+  <polyline points="182.3,101.6 181.2,104.3 179.7,106.8 178.1,109.2 176.1,111.5 174,113.4 171.7,115.2 169.1,116.7 166.5,118 163.7,118.9 160.9,119.6 158,119.9 155,120 152.1,119.7 149.2,119.2 146.4,118.3 143.7,117.2 141.2,115.7 138.8,114.1 136.5,112.1 134.6,110" stroke-width="1.5"/><polyline points="142.2,111.1 134.6,110 135.1,117.7" stroke-width="1.5"/>
+  <polyline points="233.8,102.3 235,105.2 236.6,107.9 238.4,110.5 240.4,112.8 242.7,115 245.2,116.9 247.9,118.5 250.8,119.8 253.7,120.8 256.8,121.5 259.9,121.9 263,122 266.2,121.7 269.3,121.1 272.3,120.2 275.2,119 277.9,117.4 280.5,115.6 282.8,113.6 285,111.3" stroke-width="1.5"/><polyline points="284.4,118.9 285,111.3 277.4,112.4" stroke-width="1.5"/>
+ </g>
+ <circle cx="62" cy="92" r="8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="156" cy="92" r="8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="262" cy="92" r="8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="104" y1="92" x2="104" y2="36" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="109.6,43 104,36 98.4,43" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="208" y1="92" x2="208" y2="36" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="213.6,43 208,36 202.4,43" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="104" y1="92" x2="128" y2="92" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="122,96.8 128,92 122,87.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="208" y1="92" x2="184" y2="92" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="190,87.2 184,92 190,96.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="62" y="180" font-size="13" text-anchor="middle">motora</text>
+  <text x="156" y="180" font-size="13" text-anchor="middle">louca</text>
+  <text x="262" y="180" font-size="13" text-anchor="middle">movida</text>
+  <text x="98" y="44" text-anchor="end" fill="var(--area-eesc)">F<tspan font-size="10" dy="3">t</tspan></text>
+  <text x="214" y="44" fill="var(--area-eesc)">F<tspan font-size="10" dy="3">t</tspan></text>
+  <text x="112" y="84" font-size="13" fill="var(--area-eesc)">F<tspan font-size="10" dy="3">r</tspan></text>
+  <text x="182" y="84" font-size="13" fill="var(--area-eesc)">F<tspan font-size="10" dy="3">r</tspan></text>
+ </g>
+</svg>

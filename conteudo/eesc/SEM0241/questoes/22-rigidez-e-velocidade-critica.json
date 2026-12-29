@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q70",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "flecha-do-eixo.svg",
+      "descricao": "Eixo entre dois mancais, deformado, com um disco no meio"
+    },
+    "enunciado": "A flecha de um eixo de aço passou do valor admissível. Qual mudança resolve?",
+    "alternativas": [
+      "Trocar o aço 1020 pelo 4340",
+      "Aproximar os mancais da roda",
+      "Temperar e revenir o eixo",
+      "Retificar o eixo inteiro"
+    ],
+    "resposta": 1,
+    "resolucao": "A flecha depende da força, do vão ao cubo, do diâmetro à quarta e do módulo de elasticidade. Este é quase o mesmo em todos os aços, com ou sem têmpera. O vão menor resolve; um diâmetro maior também."
+  },
+  {
+    "id": "q71",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "flecha-do-eixo.svg",
+      "descricao": "Eixo entre dois mancais, deformado, com um disco no meio"
+    },
+    "enunciado": "O peso de um disco no meio de um eixo causa uma flecha de $0{,}05\\ \\text{mm}$. Qual é a rotação crítica de flexão? Use $g = 9{,}81\\ \\text{m/s}^2$ e despreze a massa do eixo.",
+    "resposta": {
+      "valor": 4230,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$n_{crit} = (30/\\pi)\\sqrt{g/f_{est}} = 9{,}55\\sqrt{9810/0{,}05} = 4230\\ \\text{rpm}$, com $g$ em $\\text{mm/s}^2$. O disco pode trabalhar abaixo de $2960$ ou acima de $5500\\ \\text{rpm}$."
+  },
+  {
+    "id": "q72",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "eixo-escalonado-disco.svg",
+      "descricao": "Eixo preso numa parede, com 200 mm de 40 mm de diâmetro, 150 mm de 30 mm e um disco na ponta"
+    },
+    "enunciado": "O disco da figura tem momento de inércia de $0{,}5\\ \\text{kg}\\cdot\\text{m}^2$. Com $G = 80\\ \\text{GPa}$, qual é a rotação crítica de torção do conjunto? Despreze a inércia do eixo.",
+    "resposta": {
+      "valor": 2332,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Cada trecho tem $k_t = GI_t/L$, com $I_t = \\pi d^4/32$: $100{,}5$ e $42{,}4\\ \\text{kN}\\cdot\\text{m/rad}$. Em série, $1/k_t = 1/100{,}5 + 1/42{,}4$ e $k_t = 29{,}8\\ \\text{kN}\\cdot\\text{m/rad}$. Então $\\omega = \\sqrt{29\\,800/0{,}5} = 244\\ \\text{rad/s}$, ou $2332\\ \\text{rpm}$. O trecho fino manda: engrossar só o de 40 mm mudaria pouco."
+  }
+]

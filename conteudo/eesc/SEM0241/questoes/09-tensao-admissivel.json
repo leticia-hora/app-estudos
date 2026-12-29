@@ -33,7 +33,7 @@
     "id": "q27",
     "nivel": "N3",
     "tipo": "numero",
-    "enunciado": "Um eixo maciço de ABNT 1030, dúctil, com $\\sigma_e = 300\\ \\text{MPa}$, gira com um momento de flexão parado de $300\\ \\text{N}\\cdot\\text{m}$, aplicado sem choque. Com $b = 2{,}5$ e $d = 1{,}5$, qual é o diâmetro mínimo no pré-dimensionamento? Dê a resposta em mm.",
+    "enunciado": "Um eixo maciço de ABNT 1030, dúctil, com $\\sigma_e = 300\\ \\text{MPa}$, gira com um momento de flexão parado de $300\\ {\\text{N}\\cdot\\text{m}}$, aplicado sem choque. Com $b = 2{,}5$ e $d = 1{,}5$, qual é o diâmetro mínimo no pré-dimensionamento? Dê a resposta em mm.",
     "resposta": {
       "valor": 33.68,
       "unidade": "mm",

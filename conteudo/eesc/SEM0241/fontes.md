@@ -17,6 +17,9 @@ O programa lista os livros sem a edição e sem indicar um principal. As ediçõ
 As aulas e as provas da disciplina seguem Hänchen na fadiga e Niemann nas uniões, com símbolos diferentes dos do Shigley. O pacote usa os da disciplina. A correspondência com o Shigley:
 - $\sigma_e$, a tensão de escoamento, é o $S_y$; $\sigma_{rt}$, a de ruptura, é o $S_{ut}$. **Cuidado:** o $S_e$ do Shigley é o limite de fadiga da peça, e não o escoamento.
 - $\sigma^*$, a tensão de confronto, é a tensão equivalente $\sigma'$; $\tau_e$ é o $S_{sy}$.
+- $\alpha_k$, o fator teórico de concentração de tensão, é o $K_t$; $\beta_k$, o de fadiga, é o $K_f$; $\eta_k$, a sensibilidade ao entalhe, é o $q$.
+- $S_{Fa}$, o limite de fadiga do corpo de prova na carga alternada simétrica, é o $S'_e$; $b_1$ e $b_2$ são o $k_a$ (acabamento) e o $k_b$ (dimensão); $S'_{Fa}$ é o $S_e$ dividido por $K_f$.
+- $k = \sigma_{\text{máx}}/\sigma_{\text{méd}}$ é o coeficiente de variação da solicitação. O Shigley usa a amplitude e a média, com $\sigma_a/\sigma_m = k - 1$.
 
 ## Capítulo e seção de cada unidade
 - 01 Projetar, dimensionar e verificar: Shigley 1–3 (as fases do projeto), 1–9 a 1–11 (tensão, incerteza e fator de projeto) e 1–14 (dimensões e tolerâncias).
@@ -28,6 +31,19 @@ As aulas e as provas da disciplina seguem Hänchen na fadiga e Niemann nas uniõ
 - 07 Materiais: dúctil, frágil e os aços dos eixos: Shigley 2–1, 2–4 (dureza), 2–7 (numeração dos aços), 2–14 e 2–15 (tratamento térmico e aços-liga) e 5–3 (dúctil e frágil).
 - 08 Critérios de resistência e a tensão de confronto: Shigley 5–3 a 5–5 e 5–8.
 - 09 Tensão admissível e os seus fatores: Shigley 1–11 (o fator de projeto como produto de estimativas); os quatro fatores são os da disciplina.
+- 10 Fadiga e a curva de Wöhler: Shigley 6–1 (a trinca e a fratura), 6–4 (o diagrama S–N) e 6–7 (o limite de fadiga).
+- 11 O ciclo de tensão e o coeficiente k: Shigley 6–11 (tensões flutuantes); o coeficiente $k$ é o de Hänchen, usado na disciplina.
+- 12 Concentração de tensão: Shigley 3–13 (concentração de tensão), 6–10 (o fator de fadiga e a sensibilidade ao entalhe) e 7–3 (o alívio nos degraus do eixo).
+- 13 Do corpo de prova à peça: Shigley 6–9 (os fatores de acabamento e de dimensão).
+- 14 Tensão média: Goodman, Smith e outros: Shigley 6–12 (os critérios com tensão média); a forma com o $k$ é a da disciplina.
+- 15 Tensão admissível à fadiga: Shigley 1–11 (o fator de projeto como produto de estimativas); os cinco coeficientes são os da disciplina.
+- 16 Vida finita: Shigley 6–8 (a reta entre mil ciclos e o limite de fadiga).
+- 17 Danos acumulados: a soma de Miner: Shigley 6–15 (dano acumulado, com a regra de Miner e a reta depois da sobrecarga); a reta paralela é a convenção da disciplina.
+- 18 A forma do eixo: Shigley 7–2 (materiais) e 7–3 (a disposição do eixo); Niemann, cap. 17.
+- 19 Pré-dimensionamento do eixo: Shigley 7–4 (projeto pela tensão); Niemann, cap. 17 (o diâmetro pelo momento equivalente).
+- 20 Verificação do eixo à fadiga: Shigley 6–14 (flexão e torção combinadas) e 7–4; a conta com o fator $H$ é a da disciplina.
+- 21 Engrenagem louca e inversão do giro: Shigley 13–14 (as forças nos dentes) e 6–14.
+- 22 Rigidez e velocidade crítica: Shigley 4–2 e 4–3 (torção e flexão), 7–5 (flecha e inclinação) e 7–6 (velocidade crítica).
 
 ## Blocos de prova (D41)
 Pelo Raio-X da disciplina (edição 2, de 28/12/2026, sobre 26 provas), a P0 é a revisão de Mecânica dos Sólidos (os tópicos 1 e 2), a P1, a fadiga de um componente e o eixo à fadiga (3 e 4), e a P2, as uniões e os mancais de rolamento (5 a 7). Os mancais de deslizamento e os especiais (o tópico 8) estão no programa, mas quase não caem: ficam na "Parte extra".
@@ -37,3 +53,6 @@ Pelo Raio-X da disciplina (edição 2, de 28/12/2026, sobre 26 provas), a P0 é 
 - Aço: $E = 210\ \text{GPa}$, $G = 80\ \text{GPa}$ e $\alpha = 12 \times 10^{-6}\ /°\text{C}$, os valores usuais das tabelas de propriedades.
 - Escoamento e ruptura dos aços ABNT: valores típicos arredondados, dados no enunciado de cada questão.
 - Os dados que na prova saem de um gráfico, de uma tabela ou do catálogo ($\alpha_k$, $b_1$, $b_2$, capacidade de carga, $a_{23}$ e outros) são **ilustrativos** e vêm no enunciado. Eles não substituem a leitura do gráfico nem do catálogo.
+- Fator de acabamento $b_1$: as curvas da unidade 13 seguem a fórmula $a\,\sigma_{rt}^{\,b}$ da Tabela 6–2 do Shigley.
+- Fator de dimensão: $b_2 = 1{,}189\,d^{-0{,}097}$, de 8 a 250 mm, a fórmula usada na disciplina, de uma edição anterior do Shigley.
+- Limites de fadiga $S_{Fa}$ dos exemplos: perto de $0{,}5\,\sigma_{rt}$ na flexão, $0{,}33\,\sigma_{rt}$ na força axial e $0{,}28\,\sigma_{rt}$ na torção, dentro das faixas da unidade 10.

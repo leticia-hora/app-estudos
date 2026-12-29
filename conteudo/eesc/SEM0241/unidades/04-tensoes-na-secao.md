@@ -26,7 +26,7 @@ O ponto crítico de um eixo fica na superfície, onde a flexão e a torção sã
 ## Pressão de contato
 Entre um pino e o furo, a pressão média usa a **área projetada**, o diâmetro vezes o comprimento de apoio: $p = F/(d\,l)$. Essa conta volta nas uniões e nos mancais.
 
-**Exemplo.** O eixo da unidade 03 tem $M_f = 213\ \text{N}\cdot\text{m}$ e $M_t = 300\ \text{N}\cdot\text{m}$ na seção crítica. Com $d = 40\ \text{mm}$, $W_f = 6283\ \text{mm}^3$ e $W_t = 12\,566\ \text{mm}^3$:
+**Exemplo.** O eixo da unidade 03 tem $M_f = 213\ {\text{N}\cdot\text{m}}$ e $M_t = 300\ {\text{N}\cdot\text{m}}$ na seção crítica. Com $d = 40\ \text{mm}$, $W_f = 6283\ \text{mm}^3$ e $W_t = 12\,566\ \text{mm}^3$:
 
 $$\sigma = \frac{213\,000}{6283} = 33{,}9\ \text{MPa}$$
 

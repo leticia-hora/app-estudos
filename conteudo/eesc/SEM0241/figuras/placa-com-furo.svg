@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" role="img" aria-labelledby="t">
+ <title id="t">Barra chata de largura b e espessura t com um furo de diâmetro d no centro, tracionada pela força F nas duas pontas</title>
+ <rect x="56" y="36" width="178" height="72" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="145" cy="72" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="286" y="36" width="14" height="72" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="54" y1="72" x2="26" y2="72" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="33,66.4 26,72 33,77.6" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="236" y1="72" x2="264" y2="72" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="257,77.6 264,72 257,66.4" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="84" y1="72" x2="84" y2="37" stroke-width="1"/><polyline points="88,42 84,37 80,42" stroke-width="1"/><line x1="84" y1="72" x2="84" y2="107" stroke-width="1"/><polyline points="80,102 84,107 88,102" stroke-width="1"/>
+  <line x1="154" y1="63" x2="163" y2="60" stroke-width="1"/>
+  <line x1="272" y1="122" x2="286" y2="122" stroke-width="1"/>
+  <line x1="300" y1="122" x2="314" y2="122" stroke-width="1"/>
+  <line x1="286" y1="116" x2="286" y2="128" stroke-width="1"/>
+  <line x1="300" y1="116" x2="300" y2="128" stroke-width="1"/>
+  <line x1="132" y1="72" x2="158" y2="72" stroke-width="1"/>
+  <line x1="145" y1="59" x2="145" y2="85" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="13" y="77" fill="var(--area-eesc)">F</text>
+  <text x="268" y="77" fill="var(--area-eesc)">F</text>
+  <text x="92" y="78">b</text>
+  <text x="166" y="68">d</text>
+  <text x="293" y="140" text-anchor="middle">t</text>
+  <text x="145" y="136" font-size="12" text-anchor="middle">de frente</text>
+ </g>
+</svg>

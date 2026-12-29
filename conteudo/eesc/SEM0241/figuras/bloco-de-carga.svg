@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" role="img" aria-labelledby="t">
+ <title id="t">Tensões de um dia de trabalho em três níveis: 320 MPa em 20 ciclos, 260 MPa em 60 ciclos e 180 MPa em 300 ciclos; uma linha tracejada marca o limite de fadiga, 200 MPa, acima do terceiro nível</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="56" y1="170" x2="328" y2="170" stroke-width="1.5"/>
+  <polyline points="322,165 328,170 322,175" stroke-width="1.5"/>
+  <line x1="56" y1="174" x2="56" y2="14" stroke-width="1.5"/>
+  <polyline points="51,20 56,14 61,20" stroke-width="1.5"/>
+ </g>
+ <rect x="56" y="42.0" width="44" height="128.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="100" y="66.0" width="74" height="104.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="174" y="98.0" width="140" height="72.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="56" y1="90" x2="318" y2="90" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="5 4"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="78" y="58" font-size="13" text-anchor="middle">320</text>
+  <text x="78" y="188" font-size="13" text-anchor="middle">20</text>
+  <text x="137" y="82" font-size="13" text-anchor="middle">260</text>
+  <text x="137" y="188" font-size="13" text-anchor="middle">60</text>
+  <text x="244" y="114" font-size="13" text-anchor="middle">180</text>
+  <text x="244" y="188" font-size="13" text-anchor="middle">300</text>
+  <text x="50" y="94" text-anchor="end">S<tspan font-size="10" dy="3">F</tspan></text>
+  <text x="190" y="208" font-size="13" text-anchor="middle">ciclos por dia</text>
+  <text x="64" y="26" font-size="13">S (MPa)</text>
+ </g>
+</svg>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q67",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "engrenagem-louca.svg",
+      "descricao": "Três engrenagens com os centros em linha: motora, louca e movida, com as forças nos dois contatos da louca"
+    },
+    "enunciado": "Que momento de torção passa pelo eixo da engrenagem louca da figura?",
+    "alternativas": [
+      "O mesmo do eixo da motora",
+      "O dobro do da motora, porque há dois contatos",
+      "O da motora vezes a relação de transmissão",
+      "Nenhum, fora o atrito dos mancais"
+    ],
+    "resposta": 3,
+    "resolucao": "O momento entra por um dente e sai pelo outro, dentro da própria roda. O eixo só recebe a soma das duas tangenciais, que o flete. Por isso ele pode ser um pino parado, com a roda sobre rolamentos."
+  },
+  {
+    "id": "q68",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "engrenagem-louca.svg",
+      "descricao": "Três engrenagens com os centros em linha: motora, louca e movida, com as forças nos dois contatos da louca"
+    },
+    "enunciado": "Na figura, a motora tem $80\\ \\text{mm}$ de diâmetro primitivo e recebe $100\\ {\\text{N}\\cdot\\text{m}}$. Qual é a força no eixo da louca?",
+    "resposta": {
+      "valor": 5000,
+      "unidade": "N",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$F_t = 2 \\times 100/0{,}08 = 2500\\ \\text{N}$ em cada contato. Com os centros em linha, as tangenciais têm o mesmo sentido e se somam, $5000\\ \\text{N}$, e as radiais se cancelam. O diâmetro da louca não importa."
+  },
+  {
+    "id": "q69",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "inversao-do-giro.svg",
+      "descricao": "Soma de momentos numa seção nos dois sentidos de giro, com uma parte que inverte e outra que não"
+    },
+    "enunciado": "Na seção crítica de um eixo, as forças radiais causam momentos de $110\\ {\\text{N}\\cdot\\text{m}}$ na horizontal e $30$ na vertical; as tangenciais, $60$ na horizontal e $160$ na vertical. Num sentido de giro, as duas partes têm o mesmo sinal nos dois planos. A máquina gira nos dois sentidos. Qual é o momento de flexão para a verificação?",
+    "resposta": {
+      "valor": 254.95,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No sentido em que se somam, $\\sqrt{170^2 + 190^2} = 255\\ {\\text{N}\\cdot\\text{m}}$. No outro, as tangenciais trocam de sinal, e $\\sqrt{(110 - 60)^2 + (30 - 160)^2} = 139\\ {\\text{N}\\cdot\\text{m}}$. A verificação usa o pior: $255\\ {\\text{N}\\cdot\\text{m}}$. Quem conferir só o segundo sentido usa pouco mais da metade do momento."
+  }
+]

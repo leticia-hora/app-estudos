@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 212" role="img" aria-labelledby="t">
+ <title id="t">Amplitude da tensão em função da média: a reta de Soderberg vai do limite de fadiga da peça até o escoamento; a de Goodman, até a ruptura; e a parábola de Gerber, por cima das duas, também até a ruptura</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="54" y1="176" x2="318" y2="176" stroke-width="1.5"/>
+  <polyline points="312,171 318,176 312,181" stroke-width="1.5"/>
+  <line x1="54" y1="180" x2="54" y2="12" stroke-width="1.5"/>
+  <polyline points="49,18 54,12 59,18" stroke-width="1.5"/>
+ </g>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="54" y1="50" x2="198" y2="176" stroke-width="2.5"/>
+  <line x1="54" y1="50" x2="294" y2="176" stroke="var(--area-eesc)" stroke-width="2"/>
+  <polyline points="54,50 62,50.1 70,50.6 78,51.3 86,52.2 94,53.5 102,55 110,56.9 118,59 126,61.3 134,64 142,66.9 150,70.2 158,73.7 166,77.4 174,81.5 182,85.8 190,90.5 198,95.4 206,100.5 214,106 222,111.7 230,117.8 238,124.1 246,130.6 254,137.5 262,144.6 270,152.1 278,159.8 286,167.7 294,176" stroke-width="1.5"/>
+  <line x1="218" y1="24" x2="240" y2="24" stroke-width="1.5"/>
+  <line x1="218" y1="42" x2="240" y2="42" stroke="var(--area-eesc)" stroke-width="2"/>
+  <line x1="218" y1="60" x2="240" y2="60" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="46" y="55" text-anchor="end">S'<tspan font-size="10" dy="3">Fa</tspan><tspan dy="-3"></tspan></text>
+  <text x="198" y="194" text-anchor="middle">S<tspan font-size="10" dy="3">e</tspan></text>
+  <text x="294" y="194" text-anchor="middle">S<tspan font-size="10" dy="3">rt</tspan></text>
+  <text x="60" y="18" font-size="13">amplitude</text>
+  <text x="246" y="28" font-size="13">Gerber</text>
+  <text x="246" y="46" font-size="13" fill="var(--area-eesc)">Goodman</text>
+  <text x="246" y="64" font-size="13">Soderberg</text>
+  <text x="326" y="210" font-size="13" text-anchor="end">média</text>
+ </g>
+</svg>

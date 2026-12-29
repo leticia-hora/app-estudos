@@ -23,9 +23,33 @@
         { "id": "08-tensao-de-confronto", "titulo": "Critérios de resistência e a tensão de confronto", "minutos": 8 },
         { "id": "09-tensao-admissivel", "titulo": "Tensão admissível e os seus fatores", "minutos": 8 }
       ]
+    },
+    {
+      "titulo": "Fadiga dos materiais",
+      "unidades": [
+        { "id": "10-fadiga-e-curva-de-wohler", "titulo": "Fadiga e a curva de Wöhler", "minutos": 9 },
+        { "id": "11-ciclo-e-coeficiente-k", "titulo": "O ciclo de tensão e o coeficiente k", "minutos": 8 },
+        { "id": "12-concentracao-de-tensao", "titulo": "Concentração de tensão", "minutos": 9 },
+        { "id": "13-limite-de-fadiga-da-peca", "titulo": "Do corpo de prova à peça", "minutos": 9 },
+        { "id": "14-goodman-e-smith", "titulo": "Tensão média: Goodman, Smith e outros", "minutos": 10 },
+        { "id": "15-tensao-admissivel-a-fadiga", "titulo": "Tensão admissível à fadiga", "minutos": 8 },
+        { "id": "16-vida-finita", "titulo": "Vida finita", "minutos": 9 },
+        { "id": "17-danos-acumulados", "titulo": "Danos acumulados: a soma de Miner", "minutos": 10 }
+      ]
+    },
+    {
+      "titulo": "Eixos",
+      "unidades": [
+        { "id": "18-forma-do-eixo", "titulo": "A forma do eixo", "minutos": 9 },
+        { "id": "19-pre-dimensionamento", "titulo": "Pré-dimensionamento do eixo", "minutos": 8 },
+        { "id": "20-verificacao-a-fadiga", "titulo": "Verificação do eixo à fadiga", "minutos": 10 },
+        { "id": "21-engrenagem-louca-e-inversao", "titulo": "Engrenagem louca e inversão do giro", "minutos": 8 },
+        { "id": "22-rigidez-e-velocidade-critica", "titulo": "Rigidez e velocidade crítica", "minutos": 9 }
+      ]
     }
   ],
   "blocos": [
-    { "id": "p0", "titulo": "P0", "nome": "Revisão de Mecânica dos Sólidos", "topicos": [1, 2] }
+    { "id": "p0", "titulo": "P0", "nome": "Revisão de Mecânica dos Sólidos", "topicos": [1, 2] },
+    { "id": "p1", "titulo": "P1", "nome": "Fadiga e eixos", "topicos": [3, 4] }
   ]
 }

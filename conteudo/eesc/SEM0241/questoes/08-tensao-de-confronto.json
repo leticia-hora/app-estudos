@@ -33,7 +33,7 @@
     "id": "q24",
     "nivel": "N3",
     "tipo": "numero",
-    "enunciado": "Uma barra de torção de aço, com $\\sigma_e = 350\\ \\text{MPa}$, transmite $500\\ \\text{N}\\cdot\\text{m}$, sem flexão. Por von Mises, com coeficiente de segurança 2, qual é o diâmetro mínimo?",
+    "enunciado": "Uma barra de torção de aço, com $\\sigma_e = 350\\ \\text{MPa}$, transmite $500\\ {\\text{N}\\cdot\\text{m}}$, sem flexão. Por von Mises, com coeficiente de segurança 2, qual é o diâmetro mínimo?",
     "resposta": {
       "valor": 29.32,
       "unidade": "mm",

@@ -2,7 +2,7 @@ O catálogo do motor dá a potência e a rotação. O projeto do eixo precisa de
 
 $$M_t = \frac{P}{\omega}, \qquad \omega = \frac{2\pi n}{60}$$
 
-Com $P$ em kW e $n$ em rpm, $M_t = 9550\,P/n$, em $\text{N}\cdot\text{m}$. As provas gostam de HP: $1\ \text{HP} = 745{,}7\ \text{W}$, e a conta vira $M_t = 7121\,P/n$.
+Com $P$ em kW e $n$ em rpm, $M_t = 9550\,P/n$, em ${\text{N}\cdot\text{m}}$. As provas gostam de HP: $1\ \text{HP} = 745{,}7\ \text{W}$, e a conta vira $M_t = 7121\,P/n$.
 
 ## Engrenagens de dentes retos
 
@@ -39,4 +39,4 @@ $$F_{eixo} \approx T_1 + T_2$$
 
 A segunda conta vale para ramos quase paralelos. Uma correia carrega o eixo bem mais do que uma engrenagem do mesmo diâmetro.
 
-**Exemplo.** Um eixo transmite $10\ \text{kW}$ a $1000\ \text{rpm}$ por uma roda de dentes retos com $d_p = 100\ \text{mm}$ e $\alpha = 20°$: $M_t = 95{,}5\ \text{N}\cdot\text{m}$, $F_t = 1910\ \text{N}$ e $F_r = 695\ \text{N}$.
+**Exemplo.** Um eixo transmite $10\ \text{kW}$ a $1000\ \text{rpm}$ por uma roda de dentes retos com $d_p = 100\ \text{mm}$ e $\alpha = 20°$: $M_t = 95{,}5\ {\text{N}\cdot\text{m}}$, $F_t = 1910\ \text{N}$ e $F_r = 695\ \text{N}$.

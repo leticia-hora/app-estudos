@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" role="img" aria-labelledby="t">
+ <title id="t">Curva de Wöhler em escalas logarítmicas: zona I até mil ciclos, quase plana; zona II, em que a tensão cai em linha reta até o número crítico de ciclos; zona III, horizontal no limite de fadiga do aço; a curva do alumínio, mais baixa, continua a descer depois de cem milhões de ciclos</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="46" y1="182" x2="332" y2="182" stroke-width="1.5"/>
+  <polyline points="326,177 332,182 326,187" stroke-width="1.5"/>
+  <line x1="46" y1="186" x2="46" y2="10" stroke-width="1.5"/>
+  <polyline points="41,16 46,10 51,16" stroke-width="1.5"/>
+  <line x1="142" y1="20" x2="142" y2="182" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="254" y1="20" x2="254" y2="182" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="46" y1="101.1" x2="254" y2="101.1" stroke-width="1.5" stroke-dasharray="5 4"/>
+ </g>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="46,30 142,39.4 254,101.1 321.2,101.1"/>
+  <polyline points="142,88.2 321.2,173.3" stroke="var(--area-eesc)" stroke-width="2"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="94" y="172" text-anchor="middle">I</text>
+  <text x="198" y="172" text-anchor="middle">II</text>
+  <text x="286" y="172" text-anchor="middle">III</text>
+  <text x="271.6" y="94.1">aço</text>
+  <text x="146.8" y="132" fill="var(--area-eesc)">alumínio</text>
+  <text x="40" y="26" text-anchor="end">S</text>
+  <text x="40" y="106.1" text-anchor="end">S<tspan font-size="10" dy="3">F</tspan></text>
+  <text x="142" y="200" text-anchor="middle">10<tspan font-size="10" dy="-5">3</tspan></text>
+  <text x="254" y="201" text-anchor="middle">N<tspan font-size="10" dy="3">c</tspan></text>
+  <text x="308.4" y="200" text-anchor="middle">N</text>
+ </g>
+</svg>

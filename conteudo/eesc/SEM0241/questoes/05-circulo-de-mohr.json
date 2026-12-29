@@ -37,12 +37,12 @@
     "id": "q15",
     "nivel": "N3",
     "tipo": "numero",
-    "enunciado": "Um eixo maciço de $30\\ \\text{mm}$ recebe um momento de flexão de $100\\ \\text{N}\\cdot\\text{m}$. Que momento de torção pode ser somado a ele para a tensão máxima de cisalhamento não passar de $40\\ \\text{MPa}$?",
+    "enunciado": "Um eixo maciço de $30\\ \\text{mm}$ recebe um momento de flexão de $100\\ {\\text{N}\\cdot\\text{m}}$. Que momento de torção pode ser somado a ele para a tensão máxima de cisalhamento não passar de $40\\ \\text{MPa}$?",
     "resposta": {
       "valor": 187,
       "unidade": "N·m",
       "tolerancia": 0.02
     },
-    "resolucao": "Com $W_f = 2651\\ \\text{mm}^3$, $\\sigma = 100\\,000/2651 = 37{,}7\\ \\text{MPa}$. No círculo de Mohr, $\\tau_{\\text{máx}} = \\sqrt{(\\sigma/2)^2 + \\tau^2}$, então $\\tau = \\sqrt{40^2 - 18{,}9^2} = 35{,}3\\ \\text{MPa}$. Com $W_t = 5301\\ \\text{mm}^3$, $M_t = 35{,}3 \\times 5301 = 187\\,000\\ \\text{N}\\cdot\\text{mm}$, ou $187\\ \\text{N}\\cdot\\text{m}$."
+    "resolucao": "Com $W_f = 2651\\ \\text{mm}^3$, $\\sigma = 100\\,000/2651 = 37{,}7\\ \\text{MPa}$. No círculo de Mohr, $\\tau_{\\text{máx}} = \\sqrt{(\\sigma/2)^2 + \\tau^2}$, então $\\tau = \\sqrt{40^2 - 18{,}9^2} = 35{,}3\\ \\text{MPa}$. Com $W_t = 5301\\ \\text{mm}^3$, $M_t = 35{,}3 \\times 5301 = 187\\,000\\ \\text{N}\\cdot\\text{mm}$, ou $187\\ {\\text{N}\\cdot\\text{m}}$."
   }
 ]

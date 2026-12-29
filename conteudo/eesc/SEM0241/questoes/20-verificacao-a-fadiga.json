@@ -1,0 +1,58 @@
+[
+  {
+    "id": "q63",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Na conta $\\sigma^* = \\sqrt{\\sigma^2 + H^2\\tau^2}$, para que serve o fator $H$?",
+    "alternativas": [
+      "Para somar as tensões de flexão e de torção",
+      "Para corrigir o acabamento da superfície",
+      "Para trocar a tensão de torção por uma de flexão que gasta a peça do mesmo jeito",
+      "Para dar o coeficiente de segurança da torção"
+    ],
+    "resposta": 2,
+    "resolucao": "A torção constante e a flexão alternada têm limites diferentes. $H$ é a razão entre os dois: multiplicada por ele, a tensão de torção vira a tensão de flexão equivalente, e a soma se compara com a admissível da flexão. No caso estático, $H = \\sqrt3$, o von Mises."
+  },
+  {
+    "id": "q64",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Numa seção de um eixo que gira com momento de torção constante, $\\sigma = 60$ e $\\tau = 25\\ \\text{MPa}$. O aço tem $S_{Faf} = 280$ e $\\sigma_e = 350\\ \\text{MPa}$; o entalhe, $\\beta_{kf} = 1{,}7$ e $\\beta_{kt} = 1{,}5$. Qual é a tensão de confronto à fadiga?",
+    "resposta": {
+      "valor": 67.35,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\tau_e = 0{,}577 \\times 350 = 202\\ \\text{MPa}$ e $H = 280 \\times 1{,}5/(202 \\times 1{,}7) = 1{,}22$. Então $\\sigma^* = \\sqrt{60^2 + (1{,}22 \\times 25)^2} = 67{,}3\\ \\text{MPa}$. Os fatores $b_1$ e $b_2$ não entram aqui: eles ficam na tensão admissível."
+  },
+  {
+    "id": "q65",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "secoes-do-eixo.svg",
+      "descricao": "Eixo com cinco seções marcadas e o diagrama do momento de flexão: a 2 é o rasgo de chaveta sob a engrenagem, e a 3, o degrau à direita dela"
+    },
+    "enunciado": "No eixo da figura, a seção 2 tem $M_f = 480\\ {\\text{N}\\cdot\\text{m}}$, $d = 50\\ \\text{mm}$ e $\\beta_{kf} = 1{,}8$; a 3 tem $M_f = 330\\ {\\text{N}\\cdot\\text{m}}$, $d = 40\\ \\text{mm}$ e $\\beta_{kf} = 1{,}9$. A torção é pequena. Qual está mais perto de falhar à fadiga?",
+    "alternativas": [
+      "A 3: com o entalhe, a tensão dela é 42% maior",
+      "A 2: ela tem o maior momento do eixo",
+      "A 2: rasgo de chaveta é sempre pior que degrau",
+      "As duas igualmente: o material é o mesmo"
+    ],
+    "resposta": 0,
+    "resolucao": "Na 2, $\\sigma = 480\\,000/12\\,272 = 39{,}1\\ \\text{MPa}$, e com o entalhe, $1{,}8 \\times 39{,}1 = 70{,}4\\ \\text{MPa}$. Na 3, $330\\,000/6283 = 52{,}5\\ \\text{MPa}$ e $1{,}9 \\times 52{,}5 = 99{,}8\\ \\text{MPa}$. O diâmetro menor pesou mais que o momento menor: ele entra ao cubo."
+  },
+  {
+    "id": "q66",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Numa seção com $d = 40\\ \\text{mm}$, a tensão de confronto deu $92\\ \\text{MPa}$, e a admissível é $70\\ \\text{MPa}$. Qual é o diâmetro mínimo para a próxima tentativa?",
+    "resposta": {
+      "valor": 43.81,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As tensões de flexão e de torção caem com o cubo do diâmetro: $d = 40\\sqrt[3]{92/70} = 43{,}8\\ \\text{mm}$. Adote 45 mm e refaça a verificação: com o diâmetro novo, o $b_2$ e o $\\beta_k$ mudam um pouco."
+  }
+]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-labelledby="t">
+ <title id="t">Pino apoiado em duas chapas, com a engrenagem louca no meio do vão de 120 mm, girando sobre um rolamento; a força de 5000 N age no meio do pino</title>
+ <rect x="60" y="34" width="14" height="96" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="236" y="34" width="14" height="96" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="48" y="71" width="214" height="22" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="140" y="24" width="30" height="47" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="140" y="93" width="30" height="47" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="38" y1="82" x2="274" y2="82" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="155" y1="2" x2="155" y2="22" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="150.2,16 155,22 159.8,16" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="155" y1="148" x2="67" y2="148" stroke-width="1"/><polyline points="72,144 67,148 72,152" stroke-width="1"/><line x1="155" y1="148" x2="243" y2="148" stroke-width="1"/><polyline points="238,152 243,148 238,144" stroke-width="1"/>
+  <line x1="67" y1="134" x2="67" y2="154" stroke-width="1"/>
+  <line x1="243" y1="134" x2="243" y2="154" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="162" y="14" font-size="13" fill="var(--area-eesc)">5000 N</text>
+  <text x="155" y="164" font-size="13" text-anchor="middle">120 mm</text>
+  <text x="180" y="54" font-size="13">roda</text>
+  <text x="8" y="60" font-size="13">chapa</text>
+ </g>
+</svg>

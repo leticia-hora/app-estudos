@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q54",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "miner.svg",
+      "descricao": "Curva S N com dois níveis de tensão e a parte da vida gasta em cada um"
+    },
+    "enunciado": "A soma de Miner dá o mesmo resultado se a carga alta vem antes ou depois da baixa. O que os ensaios costumam mostrar?",
+    "alternativas": [
+      "Que a ordem não importa mesmo",
+      "Que a carga alta antes estraga mais, porque baixa o limite de fadiga",
+      "Que a carga baixa antes estraga mais, porque abre a trinca",
+      "Que a soma é sempre 1 na hora da quebra"
+    ],
+    "resposta": 1,
+    "resolucao": "A carga alta abre trincas que as baixas, depois, fazem crescer. Com a baixa antes, a peça chega quase inteira à carga alta. A soma de Miner não vê essa ordem, e é por isso que, nos ensaios, ela varia de $0{,}7$ a $2{,}2$ na quebra."
+  },
+  {
+    "id": "q55",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "O ciclo de trabalho de uma prensa tem 500 golpes num nível que a peça aguenta 20 000 vezes, 3000 num nível que ela aguenta 150 000 vezes e 20 000 abaixo do limite de fadiga. Quantos ciclos de trabalho ela dura?",
+    "resposta": {
+      "valor": 22.2,
+      "unidade": "ciclos de trabalho",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Os danos são $500/20\\,000 = 0{,}025$, $3000/150\\,000 = 0{,}020$ e zero. Cada ciclo de trabalho gasta $0{,}045$ da vida: $1/0{,}045 = 22{,}2$. Os 20 000 golpes fracos contam zero só enquanto o limite de fadiga não desce até eles."
+  },
+  {
+    "id": "q56",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "limite-rebaixado.svg",
+      "descricao": "Curva S N original e a paralela que passa pela vida que resta depois da sobrecarga"
+    },
+    "enunciado": "Uma peça tem $\\sigma_{rt} = 700\\ \\text{MPa}$ e limite de fadiga de $200\\ \\text{MPa}$ a $10^6$ ciclos. Ela recebe 30 000 ciclos a $300\\ \\text{MPa}$, nível em que aguentaria 87 000. Qual é o novo limite de fadiga, pela reta paralela?",
+    "resposta": {
+      "valor": 186.4,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$m = 3/\\log(630/200) = 6{,}02$. A vida gasta é $30/87 = 0{,}345$, e $S'_F = 200 \\times (1 - 0{,}345)^{1/6{,}02} = 186\\ \\text{MPa}$. Gastar um terço da vida baixou o limite só 7%. Mas quem trabalhava a $190\\ \\text{MPa}$, com vida infinita, agora tem vida finita."
+  }
+]

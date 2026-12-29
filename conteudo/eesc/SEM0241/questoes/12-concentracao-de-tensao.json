@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q39",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "fluxo-no-entalhe.svg",
+      "descricao": "Placa tracionada com um furo, com as linhas de força apertadas ao lado dele e a tensão na seção do furo"
+    },
+    "enunciado": "A placa da figura é de aço dúctil e recebe uma força constante. Por que o cálculo estático pode usar só a tensão nominal?",
+    "alternativas": [
+      "Porque o pico escoa num ponto, e a tensão se redistribui na seção",
+      "Porque o furo não muda a tensão quando a carga é constante",
+      "Porque o aço dúctil não tem concentração de tensão",
+      "Porque o fator de concentração já está na tensão de ruptura"
+    ],
+    "resposta": 0,
+    "resolucao": "A concentração existe em qualquer material, porque vem da geometria. No dúctil, a borda do furo escoa, deixa de subir de tensão, e o resto da seção passa a levar mais. A peça só cede quando a seção inteira escoa. Com carga variável isso não ajuda: a trinca nasce no pico."
+  },
+  {
+    "id": "q40",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "placa-com-furo.svg",
+      "descricao": "Barra chata de largura b e espessura t com um furo de diâmetro d, tracionada pela força F"
+    },
+    "enunciado": "A barra da figura tem $b = 50$, $d = 10$ e $t = 8\\ \\text{mm}$ e recebe $F = 20\\ \\text{kN}$. O gráfico dá $\\alpha_k = 2{,}5$, com a tensão nominal na seção do furo. Qual é a tensão na borda do furo?",
+    "resposta": {
+      "valor": 156.25,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A seção que sobra é $(50 - 10) \\times 8 = 320\\ \\text{mm}^2$, e a nominal, $20\\,000/320 = 62{,}5\\ \\text{MPa}$. Na borda, $2{,}5 \\times 62{,}5 = 156\\ \\text{MPa}$. Com a seção cheia, a conta daria $125\\ \\text{MPa}$, 20% a menos. Cada gráfico diz qual seção usou na nominal: confira antes de ler o fator."
+  },
+  {
+    "id": "q41",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "alivio-de-entalhe.svg",
+      "descricao": "Três degraus de eixo: canto vivo, raio grande e canal de alívio"
+    },
+    "enunciado": "Um eixo tem um degrau com $\\alpha_k = 2{,}2$. O aço atual tem $S_{Fa} = 250\\ \\text{MPa}$ e $\\eta_k = 0{,}7$. O novo tem o dobro do limite, $500\\ \\text{MPa}$, e $\\eta_k = 0{,}9$. Com o mesmo acabamento e a mesma dimensão, quantos por cento sobe o limite de fadiga no degrau?",
+    "resposta": {
+      "valor": 76.9,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No aço atual, $\\beta_k = 1 + 0{,}7 \\times 1{,}2 = 1{,}84$, e o limite no degrau é $250/1{,}84 = 135{,}9\\ \\text{MPa}$. No novo, $\\beta_k = 1 + 0{,}9 \\times 1{,}2 = 2{,}08$, e o limite é $500/2{,}08 = 240{,}4\\ \\text{MPa}$. O ganho é de 77%, e não de 100%. Na prática é menor ainda, porque o fator de acabamento também cai. Aumentar o raio costuma render mais e custar menos."
+  }
+]

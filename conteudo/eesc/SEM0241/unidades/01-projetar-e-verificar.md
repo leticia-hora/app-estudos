@@ -30,7 +30,7 @@ O enunciado de projeto quase nunca traz todos os dados. Um dado adotado vale qua
 ## Medidas normalizadas
 A conta dá um número quebrado, e a peça se fabrica numa medida de série: barras, ferramentas, chavetas e rolamentos só existem em certos tamanhos. Arredonde para cima e **refaça a conta** com a medida adotada, porque é ela que vai para o desenho. As tolerâncias apertadas ficam só nas superfícies funcionais, como os assentos dos rolamentos; nas outras, só encarecem a peça.
 
-**Exemplo.** Uma haste redonda recebe um momento de flexão de $250\ \text{N}\cdot\text{m}$, com tensão admissível de $80\ \text{MPa}$:
+**Exemplo.** Uma haste redonda recebe um momento de flexão de $250\ {\text{N}\cdot\text{m}}$, com tensão admissível de $80\ \text{MPa}$:
 
 $$d = \sqrt[3]{\frac{32\,M_f}{\pi\,\sigma_{adm}}} \approx 31{,}7\ \text{mm}$$
 
