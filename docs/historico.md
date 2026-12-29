@@ -2,6 +2,24 @@
 
 Entradas antigas do registro do `ANDAMENTO.md`, da mais recente para a mais antiga. O ANDAMENTO.md guarda só as 10 últimas.
 
+### 19/12/2026 · Colega, com o Claude Code (4.4, estudo × nota)
+- Feito: Bloco 4.4, o estudo antes de cada prova ao lado da nota (issue #47).
+  - **`app/features/desempenho/estudo-nota.js`**, só lógica pura: `estudoPorProva` pega cada avaliação com data da disciplina e soma o estudo nos dias antes dela, do dia seguinte à avaliação anterior com outra data (ou desde o começo) até a véspera: as horas, as sessões, os dias com estudo e o acerto nas questões da disciplina. O dia da prova não entra em nenhuma, porque não dá para saber se o estudo foi antes ou depois dela; duas avaliações no mesmo dia ficam com a mesma janela.
+  - **Tela:** na página de notas, a seção "Estudo antes de cada avaliação", com uma tabela de verdade (a avaliação com a data, o estudo com os dias, o acerto com as respostas e a nota), que acompanha a edição das avaliações. O texto abaixo explica a janela e diz que os números ficam lado a lado para perceber padrões, mas não provam que um causou o outro. Sem avaliação com data, um convite para dar a data.
+  - **Também:** a tabela no `componentes.css`, o módulo na `CASCA` do `sw.js`, o exemplo na vitrine, o `docs/DESIGN.md` §5 e o README.
+  - **Testes:** `estudo-nota.test.mjs` (8 verificações, com as contas à mão).
+  - **Conferido:** no WebKit com perfil de iPhone e no Chromium a 360 px, e no Chromium a 1280 px, claro e escuro, em 46 verificações, com o relógio fixo em 19/12, 6 sessões, 6 respostas e 4 avaliações sintéticas (P1 em 10/12: 3 h em 3 dias e 50% em 2 respostas; P2 e Trabalho em 18/12: 2 h em 1 dia e 50% em 4 respostas; P3 em 20/01, ainda sem estudo):
+    - a tabela vazia e cheia, a legenda e os cabeçalhos com `scope`, o texto sem causa e efeito e a tabela que muda quando a P3 ganha nota;
+    - nenhuma rolagem lateral, a tabela dentro do card e nenhum erro no console; o offline, no Chromium.
+
+    A validação, o contraste, o teste do validador e os 21 arquivos de teste passam. A regressão passou nas 186 verificações. A varredura, nas 264 combinações, achou só o link "Júpiter Web", que já era permitido; numa rodada, a primeira tela teve um erro de conexão com o servidor local, que não se repetiu na rodada seguinte.
+  - Comparado com R12, R19, o `docs/PLANO.md` e o `docs/DESIGN.md`: sem divergências.
+- Decisões:
+  - A tabela fica na página de notas de cada disciplina, junto das avaliações.
+  - O dia da prova não entra no estudo dela nem no da seguinte.
+  - Esta branch saiu da `feat/resumos` (#107). Depois de cada merge da pilha, a seguinte é refeita sobre a `main` com `git rebase --onto`, sem mudar o conteúdo.
+- Próximo passo: a Letícia revisa na ordem #104 a #108. O colega segue com a 4.5 (#48).
+
 ### 19/12/2026 · Colega, com o Claude Code (4.3, resumos do dia, da semana e do mês)
 - Feito: Bloco 4.3, os resumos de cada período (issue #46).
   - **`app/features/desempenho/resumos.js`**, só lógica pura:
