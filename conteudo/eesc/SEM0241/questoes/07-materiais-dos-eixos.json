@@ -1,0 +1,46 @@
+[
+  {
+    "id": "q19",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um pinhão precisa de dentes duros na superfície e de um núcleo que aguente pancadas. Qual par de aço e tratamento serve?",
+    "alternativas": [
+      "ABNT 1020, sem tratamento, porque é o mais tenaz",
+      "ABNT 8620, cementado e temperado",
+      "ABNT 1045, só normalizado",
+      "Ferro fundido cinzento, porque é duro"
+    ],
+    "resposta": 1,
+    "resolucao": "O 8620 tem 0,20% de carbono: o núcleo continua tenaz. A cementação põe carbono só na superfície, e a têmpera a endurece. O 1020 sem tratamento não tem a superfície dura, e o ferro fundido cinzento quebra com pancadas."
+  },
+  {
+    "id": "q20",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "A dureza de um eixo de aço, medida na peça, é de $200\\ HB$. Qual é a tensão de ruptura estimada?",
+    "resposta": {
+      "valor": 680,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\sigma_{rt} \\approx 3{,}4\\,HB = 3{,}4 \\times 200 = 680\\ \\text{MPa}$. É uma estimativa para aços, útil quando a peça já existe e não dá para tirar um corpo de prova."
+  },
+  {
+    "id": "q21",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "curvas-de-tracao.svg",
+      "descricao": "Curvas de tensão por deformação de um material dúctil e de um frágil"
+    },
+    "enunciado": "Um eixo de ABNT 1020 resiste às cargas, mas a flecha é o dobro da admissível, e as engrenagens fazem barulho. Alguém propõe refazer o eixo, com as mesmas medidas, em ABNT 4340 temperado. O que acontece?",
+    "alternativas": [
+      "A flecha cai pela metade, porque o escoamento dobra",
+      "A flecha cai um pouco, porque o aço-liga é mais denso",
+      "A flecha quase não muda, porque o módulo de elasticidade dos aços é praticamente o mesmo",
+      "A flecha aumenta, porque o aço temperado é mais elástico"
+    ],
+    "resposta": 2,
+    "resolucao": "A flecha depende de $E$, da geometria e das cargas, e $E$ é perto de $210\\ \\text{GPa}$ em todos os aços. O 4340 aumenta a resistência, que já sobrava. Para cortar a flecha pela metade, o caminho é a geometria: aumentar o diâmetro em $19\\%$, porque ela cai com $d^4$, ou aproximar os mancais."
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "q28",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "eixo-do-redutor.svg",
+      "descricao": "Eixo com mancais em A e B, a 280 mm; engrenagem 1, de 240 mm, a 80 mm de A; engrenagem 2, de 80 mm, a 80 mm de B; no plano horizontal, Ft1 e Ft2 têm o mesmo sentido; no vertical, Fr1 aponta para baixo e Fr2, para cima"
+    },
+    "enunciado": "O eixo intermediário do redutor da figura transmite $15\\ \\text{kW}$ a $500\\ \\text{rpm}$. A engrenagem 1, movida, tem $240\\ \\text{mm}$ de diâmetro primitivo, e a 2, motora, $80\\ \\text{mm}$; as duas são de dentes retos, com $\\alpha = 20°$. Os sentidos das forças estão na figura. Ache as forças, os momentos de flexão nos dois planos, a seção crítica e, com um eixo de $40\\ \\text{mm}$, a tensão de confronto por von Mises nessa seção.",
+    "criterios": [
+      "O momento de torção: $M_t \\approx 286\\ \\text{N}\\cdot\\text{m}$, constante entre as duas engrenagens",
+      "As forças: $F_{t1} \\approx 2387$, $F_{r1} \\approx 869$, $F_{t2} \\approx 7162$ e $F_{r2} \\approx 2607\\ \\text{N}$",
+      "As reações e os momentos em cada plano, com os sinais das forças da figura",
+      "Os momentos resultantes na mesma seção: cerca de $300\\ \\text{N}\\cdot\\text{m}$ na 1 e $481\\ \\text{N}\\cdot\\text{m}$ na 2, que é a crítica",
+      "$\\sigma \\approx 76{,}6\\ \\text{MPa}$, $\\tau \\approx 22{,}8\\ \\text{MPa}$ e $\\sigma^* \\approx 86\\ \\text{MPa}$"
+    ],
+    "resolucao": "**Forças.** $M_t = 9550 \\times 15/500 = 286{,}5\\ \\text{N}\\cdot\\text{m}$. Na engrenagem 1, $F_{t1} = 2M_t/0{,}24 = 2387\\ \\text{N}$ e $F_{r1} = F_{t1}\\operatorname{tg}20° = 869\\ \\text{N}$. Na 2, com um terço do diâmetro, as forças são o triplo: $F_{t2} = 7162\\ \\text{N}$ e $F_{r2} = 2607\\ \\text{N}$.\n\n**Plano horizontal.** $R_B = (2387 \\times 80 + 7162 \\times 200)/280 = 5798\\ \\text{N}$ e $R_A = 3752\\ \\text{N}$. Os momentos são $R_A \\times 0{,}08 = 300{,}1\\ \\text{N}\\cdot\\text{m}$ na 1 e $R_B \\times 0{,}08 = 463{,}8\\ \\text{N}\\cdot\\text{m}$ na 2.\n\n**Plano vertical.** Com $F_{r1}$ para baixo e $F_{r2}$ para cima, $R_B = (2607 \\times 200 - 869 \\times 80)/280 = 1614\\ \\text{N}$, para baixo, e $R_A = 124\\ \\text{N}$, também para baixo. Os momentos são $9{,}9\\ \\text{N}\\cdot\\text{m}$ na 1 e $129{,}1\\ \\text{N}\\cdot\\text{m}$ na 2.\n\n**Seção crítica.** Na 1, $\\sqrt{300{,}1^2 + 9{,}9^2} = 300{,}3\\ \\text{N}\\cdot\\text{m}$. Na 2, $\\sqrt{463{,}8^2 + 129{,}1^2} = 481{,}5\\ \\text{N}\\cdot\\text{m}$, com o mesmo momento de torção: é a crítica.\n\n**Tensões com 40 mm.** $\\sigma = 481\\,500/6283 = 76{,}6\\ \\text{MPa}$ e $\\tau = 286\\,500/12\\,566 = 22{,}8\\ \\text{MPa}$. Por von Mises, $\\sigma^* = \\sqrt{76{,}6^2 + 3 \\times 22{,}8^2} = 86{,}2\\ \\text{MPa}$. O pinhão fica na seção crítica, embora seja a menor roda: com o diâmetro pequeno, as forças nele são as maiores."
+  },
+  {
+    "id": "q29",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "barra-forca-temperatura.svg",
+      "descricao": "Barra com dois trechos entre duas paredes, com uma força F para a direita na mudança de seção e aquecida de 30 graus"
+    },
+    "enunciado": "A barra de aço da figura está presa entre duas paredes rígidas, sem tensão. O trecho 1 tem $A_1 = 800\\ \\text{mm}^2$ e $L_1 = 300\\ \\text{mm}$; o trecho 2, $A_2 = 400\\ \\text{mm}^2$ e $L_2 = 200\\ \\text{mm}$. Age na mudança de seção uma força $F = 60\\ \\text{kN}$, para a direita, e a barra inteira é aquecida $30\\ °\\text{C}$. Com $E = 210\\ \\text{GPa}$ e $\\alpha = 12 \\times 10^{-6}\\ /°\\text{C}$, ache as tensões nos dois trechos.",
+    "criterios": [
+      "O equilíbrio da barra: $N_1 - N_2 = F$, com a tração positiva",
+      "A compatibilidade: a deformação das forças mais a térmica, somadas nos dois trechos, dá zero",
+      "As forças: $N_1 \\approx -8{,}9\\ \\text{kN}$ e $N_2 \\approx -68{,}9\\ \\text{kN}$ (compressão nos dois)",
+      "As tensões: $\\sigma_1 \\approx -11\\ \\text{MPa}$ e $\\sigma_2 \\approx -172\\ \\text{MPa}$"
+    ],
+    "resolucao": "As paredes não se movem: a soma das variações de comprimento é zero. Como tudo é linear, dá para resolver a força e a temperatura separadas e somar.\n\n**Rigidezes.** $k_1 = EA_1/L_1 = 560\\ \\text{kN/mm}$ e $k_2 = EA_2/L_2 = 420\\ \\text{kN/mm}$.\n\n**Só a força.** Ela se divide na proporção das rigidezes: $N_1 = 60 \\times 560/980 = 34{,}3\\ \\text{kN}$, de tração, e $N_2 = -25{,}7\\ \\text{kN}$, de compressão.\n\n**Só a temperatura.** Livre, a barra cresceria $12 \\times 10^{-6} \\times 30 \\times 500 = 0{,}18\\ \\text{mm}$. As paredes a comprimem de volta com a mesma força nos dois trechos: $N(1/560 + 1/420) = 0{,}18$, e $N = 43{,}2\\ \\text{kN}$.\n\n**Soma.** $N_1 = 34{,}3 - 43{,}2 = -8{,}9\\ \\text{kN}$ e $N_2 = -25{,}7 - 43{,}2 = -68{,}9\\ \\text{kN}$. Confere: $N_1 - N_2 = 60\\ \\text{kN}$.\n\n**Tensões.** $\\sigma_1 = -8900/800 = -11{,}1\\ \\text{MPa}$ e $\\sigma_2 = -68\\,900/400 = -172\\ \\text{MPa}$. O aquecimento quase apagou a tração do trecho 1 e aumentou muito a compressão do trecho 2, que é o crítico."
+  },
+  {
+    "id": "q30",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "suporte-com-polia.svg",
+      "descricao": "Barra horizontal de 600 mm presa numa parede em A, com uma polia na ponta; o cabo sustenta 2000 N, passa por cima da polia e volta na horizontal até a parede"
+    },
+    "enunciado": "A barra da figura é redonda e maciça, com $60\\ \\text{mm}$ de diâmetro, e está presa em A. O cabo sustenta $2000\\ \\text{N}$, passa pela polia, centrada no eixo da barra, e volta na horizontal até a parede. Desprezando o peso próprio, qual é a maior tensão normal na seção A, em módulo?",
+    "resposta": {
+      "valor": 57.3,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O cabo puxa a polia com $2000\\ \\text{N}$ para baixo e com $2000\\ \\text{N}$ na horizontal, para a parede. No centro da polia, a primeira flete a barra, e a segunda a comprime. Em A, $M_f = 2000 \\times 0{,}6 = 1200\\ \\text{N}\\cdot\\text{m}$ e $\\sigma = 1\\,200\\,000/21\\,206 = 56{,}6\\ \\text{MPa}$. A compressão soma $2000/2827 = 0{,}7\\ \\text{MPa}$ na fibra de baixo: $57{,}3\\ \\text{MPa}$. Quem esquece o ramo horizontal não vê a força normal. Aqui ela é pequena, mas numa barra esbelta pode causar flambagem."
+  },
+  {
+    "id": "q31",
+    "nivel": "N4",
+    "tipo": "numero",
+    "enunciado": "Num ponto da superfície de um eixo maciço de $40\\ \\text{mm}$ agem um momento de flexão de $150\\ \\text{N}\\cdot\\text{m}$, um momento de torção de $250\\ \\text{N}\\cdot\\text{m}$ e uma força axial de compressão de $5\\ \\text{kN}$, de uma engrenagem helicoidal. Qual é a tensão de confronto por von Mises no ponto mais solicitado?",
+    "resposta": {
+      "valor": 44.31,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\sigma_{\\text{flexão}} = 150\\,000/6283 = 23{,}9\\ \\text{MPa}$ e $\\sigma_{\\text{axial}} = 5000/1257 = 3{,}98\\ \\text{MPa}$. O ponto mais solicitado é o do lado comprimido, onde as duas se somam: $27{,}9\\ \\text{MPa}$. A torção dá $\\tau = 250\\,000/12\\,566 = 19{,}9\\ \\text{MPa}$. Então $\\sigma^* = \\sqrt{27{,}9^2 + 3 \\times 19{,}9^2} = 44{,}3\\ \\text{MPa}$. As normais se somam antes; o cisalhamento só entra no critério."
+  },
+  {
+    "id": "q32",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "ciclo-de-projeto.svg",
+      "descricao": "Ciclo do projeto: função e cargas, esboço, pré-dimensionamento, verificação e desenho, com uma volta da verificação ao pré-dimensionamento quando a peça não passa ou sobra demais"
+    },
+    "enunciado": "Na verificação, um eixo passou com a tensão de confronto igual a um terço da admissível. O que o projeto pede agora?",
+    "alternativas": [
+      "Nada: quanto mais folga, melhor o projeto",
+      "Trocar o material por um mais resistente, para aproveitar a folga",
+      "Aumentar os fatores até a admissível ficar igual à tensão",
+      "Diminuir o diâmetro e verificar de novo, porque o eixo está superdimensionado"
+    ],
+    "resposta": 3,
+    "resolucao": "Um eixo três vezes mais resistente que o necessário é mais pesado e mais caro, e obriga a usar rolamentos e engrenagens maiores. O ciclo volta: diâmetro menor e nova verificação. Se a rigidez ou os rolamentos pedirem o diâmetro maior, isso também é uma justificativa, e ela deve ser escrita."
+  }
+]

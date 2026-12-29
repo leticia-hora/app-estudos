@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 276" role="img" aria-labelledby="t">
+ <title id="t">Eixo com mancais em A e B, uma engrenagem a um terço do vão, perto de A, e um acoplamento depois de B. Abaixo, três diagramas: o momento de flexão no plano horizontal, triangular, com pico de 200 N·m na engrenagem; no plano vertical, com pico de 72,8 N·m; e o momento de torção, constante, de 300 N·m, da engrenagem ao acoplamento</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="20" y1="52" x2="334" y2="52" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="40" y1="92" x2="40" y2="292" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="120" y1="92" x2="120" y2="292" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="280" y1="92" x2="280" y2="292" stroke-width="1" stroke-dasharray="2 4"/>
+ </g>
+ <rect x="26" y="45" width="296" height="14" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="112" y="18" width="16" height="68" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="316" y="36" width="12" height="32" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="40,140 120,102 280,140" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2" stroke-width="1.5"/>
+ <polygon points="40,202 120,188.2 280,202" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2" stroke-width="1.5"/>
+ <polygon points="120,264 120,226 322,226 322,264" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <rect x="33" y="31" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="33" y1="31" x2="47" y2="45" stroke-width="1"/><line x1="33" y1="45" x2="47" y2="31" stroke-width="1"/><rect x="33" y="59" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="33" y1="59" x2="47" y2="73" stroke-width="1"/><line x1="33" y1="73" x2="47" y2="59" stroke-width="1"/>
+  <rect x="273" y="31" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="273" y1="31" x2="287" y2="45" stroke-width="1"/><line x1="273" y1="45" x2="287" y2="31" stroke-width="1"/><rect x="273" y="59" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="273" y1="59" x2="287" y2="73" stroke-width="1"/><line x1="273" y1="73" x2="287" y2="59" stroke-width="1"/>
+  <line x1="26" y1="140" x2="330" y2="140" stroke-width="1.5"/>
+  <line x1="26" y1="202" x2="330" y2="202" stroke-width="1.5"/>
+  <line x1="26" y1="264" x2="330" y2="264" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="40" y="28" font-size="13" text-anchor="middle">A</text>
+  <text x="280" y="28" font-size="13" text-anchor="middle">B</text>
+  <text x="6" y="132">M<tspan font-size="10" dy="3">h</tspan></text>
+  <text x="128" y="98" font-size="12">200 N·m</text>
+  <text x="6" y="194">M<tspan font-size="10" dy="3">v</tspan></text>
+  <text x="128" y="184.2" font-size="12">72,8 N·m</text>
+  <text x="6" y="256">M<tspan font-size="10" dy="3">t</tspan></text>
+  <text x="180" y="222" font-size="12">300 N·m</text>
+ </g>
+</svg>

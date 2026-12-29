@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q07",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "eixo-dois-planos.svg",
+      "descricao": "Eixo com mancais em A e B, uma engrenagem entre eles e um acoplamento depois de B, com os diagramas de momento de flexão nos dois planos e de momento de torção"
+    },
+    "enunciado": "No eixo da figura, o acoplamento recebe o momento do motor, e a engrenagem o entrega à máquina. Que esforços existem na seção do mancal A?",
+    "alternativas": [
+      "Praticamente nenhum: o momento de flexão é zero no apoio, e a torção já saiu na engrenagem",
+      "Só torção, porque ela percorre o eixo inteiro",
+      "Flexão máxima, porque é ali que está a reação",
+      "Flexão e torção, como na engrenagem"
+    ],
+    "resposta": 0,
+    "resolucao": "O momento de torção só existe entre o acoplamento, onde entra, e a engrenagem, onde sai. À esquerda dela, é zero. O momento de flexão também é zero num apoio de ponta. Em A sobra só a força cortante da reação."
+  },
+  {
+    "id": "q08",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Numa seção de um eixo, o momento de flexão é $120\\ \\text{N}\\cdot\\text{m}$ no plano horizontal e $90\\ \\text{N}\\cdot\\text{m}$ no vertical. Qual é o momento de flexão resultante nessa seção?",
+    "resposta": {
+      "valor": 150,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Os dois momentos são perpendiculares e agem na mesma seção: $M_f = \\sqrt{120^2 + 90^2} = 150\\ \\text{N}\\cdot\\text{m}$. Somar direto, $210\\ \\text{N}\\cdot\\text{m}$, é o erro comum."
+  },
+  {
+    "id": "q09",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "eixo-duas-forcas.svg",
+      "descricao": "Eixo biapoiado em A e B: em C, a 100 mm de A, uma força horizontal de 2000 N; em D, a 150 mm de C e a 100 mm de B, uma força vertical de 1500 N"
+    },
+    "enunciado": "No eixo da figura, a força em C é horizontal, e a em D, vertical. Qual é o maior momento de flexão resultante no eixo?",
+    "resposta": {
+      "valor": 149.15,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No plano horizontal, $R_A = 2000 \\times 250/350 = 1429\\ \\text{N}$, e os momentos são $142{,}9\\ \\text{N}\\cdot\\text{m}$ em C e $57{,}1$ em D. No vertical, $R_A = 1500 \\times 100/350 = 429\\ \\text{N}$, e os momentos são $42{,}9$ em C e $107{,}1$ em D. Em C, $\\sqrt{142{,}9^2 + 42{,}9^2} = 149\\ \\text{N}\\cdot\\text{m}$; em D, $\\sqrt{57{,}1^2 + 107{,}1^2} = 121\\ \\text{N}\\cdot\\text{m}$. O maior é $149\\ \\text{N}\\cdot\\text{m}$, em C. Juntar o pico de C com o pico de D daria $179\\ \\text{N}\\cdot\\text{m}$, um momento que não existe em seção nenhuma."
+  }
+]

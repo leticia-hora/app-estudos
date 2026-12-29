@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q10",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tensoes-na-secao.svg",
+      "descricao": "Distribuição da tensão ao longo do diâmetro na força normal, na flexão, na torção e na cortante"
+    },
+    "enunciado": "Num eixo longo com flexão, torção e cortante, por que a cortante fica fora da conta do ponto crítico?",
+    "alternativas": [
+      "Porque ela é sempre menor que a força normal",
+      "Porque ela só existe perto dos apoios",
+      "Porque ela é zero na superfície, onde a flexão e a torção são máximas, e pequena perto delas",
+      "Porque ela se soma à torção com sinal contrário"
+    ],
+    "resposta": 2,
+    "resolucao": "A tensão da cortante é máxima no centro da seção e zero nas fibras de fora. O ponto crítico está na superfície, onde a flexão e a torção chegam ao máximo juntas. Em eixos com $L/D > 5$, a cortante também é pequena no resto da seção. Em pinos e chavetas, curtos, ela é a tensão principal."
+  },
+  {
+    "id": "q11",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um eixo maciço de $30\\ \\text{mm}$ transmite $150\\ \\text{N}\\cdot\\text{m}$. Qual é a tensão máxima de torção?",
+    "resposta": {
+      "valor": 28.29,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$W_t = \\pi d^3/16 = \\pi \\times 30^3/16 = 5301\\ \\text{mm}^3$, e $\\tau = M_t/W_t = 150\\,000/5301 = 28{,}3\\ \\text{MPa}$, em toda a superfície. Usar $W_f$ no lugar de $W_t$ daria o dobro."
+  },
+  {
+    "id": "q12",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "macico-e-vazado.svg",
+      "descricao": "Uma seção maciça de 40 mm e uma vazada de 50 mm por fora e 30 mm por dentro, com a mesma área"
+    },
+    "enunciado": "As duas seções da figura têm a mesma área, ou seja, o mesmo peso por metro. Quantos por cento a mais de momento de flexão a vazada aguenta, com a mesma tensão máxima?",
+    "resposta": {
+      "valor": 70,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O momento cresce com $W_f$. Na maciça, $W_f = \\pi \\times 40^3/32 = 6283\\ \\text{mm}^3$. Na vazada, $W_f = \\pi(50^4 - 30^4)/(32 \\times 50) = 10\\,681\\ \\text{mm}^3$. A razão é $1{,}70$: a vazada aguenta $70\\%$ a mais, porque tira material do centro, onde a tensão é baixa, e o põe por fora. É por isso que muitos eixos aeronáuticos são vazados."
+  }
+]

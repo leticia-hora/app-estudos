@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q01",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "ciclo-de-projeto.svg",
+      "descricao": "Ciclo do projeto: função e cargas, esboço, pré-dimensionamento, verificação e desenho, com uma volta da verificação ao pré-dimensionamento quando a peça não passa ou sobra demais"
+    },
+    "enunciado": "No ciclo da figura, para que serve o pré-dimensionamento?",
+    "alternativas": [
+      "Para dar a medida final da peça, que vai direto para o desenho",
+      "Para dar uma primeira medida, com hipóteses simples, que a verificação vai conferir",
+      "Para substituir a verificação quando a peça é simples",
+      "Para escolher o material pelo custo"
+    ],
+    "resposta": 1,
+    "resolucao": "Sem uma medida, não dá para verificar nada: a concentração de tensão, o fator de dimensão e o peso dependem do diâmetro. O pré-dimensionamento dá essa primeira medida com poucas contas. A verificação confere, e o ciclo volta se a peça não passar ou se sobrar demais."
+  },
+  {
+    "id": "q02",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "O enunciado não diz o acabamento do eixo, e o fator de acabamento é necessário. Qual resposta vale como dado adotado?",
+    "alternativas": [
+      "Fator 1, porque o enunciado não falou de acabamento",
+      "Fator 0,85, porque é o que a turma usou no semestre passado",
+      "O fator fica como incógnita até o fim da conta",
+      "Fator 0,85: o eixo é torneado fino, a faixa para esse aço vai de 0,8 a 0,9, e os assentos dos rolamentos pedem um passe leve"
+    ],
+    "resposta": 3,
+    "resolucao": "Um dado adotado precisa do valor, da faixa de onde ele saiu e do motivo da escolha. A última opção tem os três. Supor fator 1 é o contrário de uma hipótese segura: dá a maior resistência possível."
+  },
+  {
+    "id": "q03",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "haste-em-flexao.svg",
+      "descricao": "Haste redonda de diâmetro d presa numa parede, com um momento de flexão M na ponta livre"
+    },
+    "enunciado": "A haste da figura recebe $M = 400\\ \\text{N}\\cdot\\text{m}$, e a tensão admissível é $90\\ \\text{MPa}$. As barras disponíveis têm 30, 35, 40 e 45 mm. Qual é a tensão na haste com a menor barra que serve?",
+    "resposta": {
+      "valor": 63.66,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O diâmetro mínimo é $d = \\sqrt[3]{32 \\times 400\\,000/(\\pi \\times 90)} = 35{,}6\\ \\text{mm}$. A barra de 35 mm não serve, e a próxima é a de 40 mm, com $W_f = \\pi \\times 40^3/32 = 6283\\ \\text{mm}^3$. A tensão fica em $\\sigma = 400\\,000/6283 = 63{,}7\\ \\text{MPa}$. É com ela, e não com os $90\\ \\text{MPa}$, que o projeto segue."
+  }
+]

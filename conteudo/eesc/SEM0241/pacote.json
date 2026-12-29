@@ -1,0 +1,31 @@
+{
+  "id": "SEM0241",
+  "titulo": "Elementos de Máquinas I",
+  "area": "eesc",
+  "codigo": "SEM0241",
+  "ementa": "Noções de projeto de máquinas; revisão de esforços, tensões, critérios de resistência e propriedades dos materiais; fadiga: curva de Wöhler, coeficiente de variação da solicitação, concentração de tensão, diagramas de Goodman, de Smith e outros, tensão admissível e danos acumulados; projeto de eixos: forma, resistência, fadiga, rigidez e velocidade crítica; uniões entre eixo e cubo, por atrito, por forma e por ajuste forçado, e entre eixos; mancais de rolamento, de deslizamento e especiais.",
+  "topicos": [
+    {
+      "titulo": "Projeto de máquinas",
+      "unidades": [
+        { "id": "01-projetar-e-verificar", "titulo": "Projetar, dimensionar e verificar", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Esforços, tensões e materiais",
+      "unidades": [
+        { "id": "02-da-potencia-as-forcas", "titulo": "Da potência às forças no eixo", "minutos": 9 },
+        { "id": "03-diagramas-em-dois-planos", "titulo": "Diagramas em dois planos e a seção crítica", "minutos": 9 },
+        { "id": "04-tensoes-na-secao", "titulo": "Tensões na seção", "minutos": 8 },
+        { "id": "05-circulo-de-mohr", "titulo": "Tensões principais e o círculo de Mohr", "minutos": 9 },
+        { "id": "06-barras-hiperestaticas", "titulo": "Barras hiperestáticas", "minutos": 8 },
+        { "id": "07-materiais-dos-eixos", "titulo": "Materiais: dúctil, frágil e os aços dos eixos", "minutos": 8 },
+        { "id": "08-tensao-de-confronto", "titulo": "Critérios de resistência e a tensão de confronto", "minutos": 8 },
+        { "id": "09-tensao-admissivel", "titulo": "Tensão admissível e os seus fatores", "minutos": 8 }
+      ]
+    }
+  ],
+  "blocos": [
+    { "id": "p0", "titulo": "P0", "nome": "Revisão de Mecânica dos Sólidos", "topicos": [1, 2] }
+  ]
+}

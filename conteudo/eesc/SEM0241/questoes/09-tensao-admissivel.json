@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q25",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "escada-da-tensao-admissivel.svg",
+      "descricao": "Barras da tensão perigosa até a admissível, com a divisão por cada fator"
+    },
+    "enunciado": "Uma prensa passa a receber a carga de repente, com choque pesado, em vez de gradualmente. Qual fator de $\\sigma_{adm} = TP/(a\\,b\\,c\\,d)$ muda?",
+    "alternativas": [
+      "O $c$, da aplicação da carga: de 1 para cerca de 3",
+      "O $a$, do regime elástico: de 1 para 2",
+      "O $b$, do tipo de carga: de 1 para 1,5",
+      "O $d$, do material: de 1,5 para 2"
+    ],
+    "resposta": 0,
+    "resolucao": "O $c$ responde pelo modo como a carga chega: 1 quando é gradual, 2 com choque normal, 3 com choque pesado e 5 com choque violento. Aumentar também o $d$ por causa do choque seria contar a mesma incerteza duas vezes."
+  },
+  {
+    "id": "q26",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um eixo fixo de aço dúctil, com $\\sigma_e = 340\\ \\text{MPa}$, recebe uma carga gradual, que varia de zero ao máximo, sem reversão. Com $a = 1$, $b = 1{,}5$, $c = 1$ e $d = 1{,}5$, qual é a tensão admissível?",
+    "resposta": {
+      "valor": 151.1,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\sigma_{adm} = 340/(1 \\times 1{,}5 \\times 1 \\times 1{,}5) = 151\\ \\text{MPa}$. O $b$ de 1,5 a 2 é o da carga variável sem reversão. Se o eixo girasse, a flexão teria reversão, e o $b$ iria para 2 a 3."
+  },
+  {
+    "id": "q27",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um eixo maciço de ABNT 1030, dúctil, com $\\sigma_e = 300\\ \\text{MPa}$, gira com um momento de flexão parado de $300\\ \\text{N}\\cdot\\text{m}$, aplicado sem choque. Com $b = 2{,}5$ e $d = 1{,}5$, qual é o diâmetro mínimo no pré-dimensionamento? Dê a resposta em mm.",
+    "resposta": {
+      "valor": 33.68,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O material é dúctil, então $TP = \\sigma_e$ e $a = 1$; sem choque, $c = 1$. $\\sigma_{adm} = 300/(1 \\times 2{,}5 \\times 1 \\times 1{,}5) = 80\\ \\text{MPa}$. O $b$ é o da carga com reversão, porque a flexão de um eixo que gira é alternada mesmo com a carga parada. Então $d = \\sqrt[3]{32 \\times 300\\,000/(\\pi \\times 80)} = 33{,}7\\ \\text{mm}$; a medida de série seria 35 mm."
+  }
+]

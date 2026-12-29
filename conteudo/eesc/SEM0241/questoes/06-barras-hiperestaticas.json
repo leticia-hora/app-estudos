@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q16",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "barra-escalonada.svg",
+      "descricao": "Barra com dois trechos entre duas paredes, com uma força F na mudança de seção"
+    },
+    "enunciado": "Na barra da figura, os dois trechos têm a mesma área, mas o da esquerda tem o dobro do comprimento do da direita. Como a força $F$ se divide entre as paredes?",
+    "alternativas": [
+      "Metade para cada uma, porque as áreas são iguais",
+      "Dois terços para a esquerda, que tem o trecho maior",
+      "Toda para a direita, que está mais perto da força",
+      "Dois terços para a direita, que tem o trecho mais curto e mais rígido"
+    ],
+    "resposta": 3,
+    "resolucao": "A força se divide na proporção das rigidezes, $k = EA/L$. Com a mesma área, o trecho curto tem o dobro da rigidez do longo: ele leva dois terços da força, e o longo, um terço. Os dois se deformam a mesma distância, um esticando e o outro encurtando."
+  },
+  {
+    "id": "q17",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "barra-aquecida.svg",
+      "descricao": "Barra de seção constante presa entre duas paredes rígidas e aquecida"
+    },
+    "enunciado": "A barra de aço da figura tem $20\\ \\text{mm}$ de diâmetro e $500\\ \\text{mm}$ de comprimento e é aquecida $40\\ °\\text{C}$ entre as paredes. Com $E = 210\\ \\text{GPa}$ e $\\alpha = 12 \\times 10^{-6}\\ /°\\text{C}$, qual é a tensão de compressão?",
+    "resposta": {
+      "valor": 100.8,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\sigma = E\\alpha\\Delta T = 210\\,000 \\times 12 \\times 10^{-6} \\times 40 = 100{,}8\\ \\text{MPa}$. O diâmetro e o comprimento não entram: uma barra mais grossa teria a mesma tensão e empurraria mais as paredes."
+  },
+  {
+    "id": "q18",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "eixo-biengastado.svg",
+      "descricao": "Eixo redondo preso nas duas pontas, com um momento de torção M a 200 mm de A e a 400 mm de B"
+    },
+    "enunciado": "O eixo da figura tem $40\\ \\text{mm}$ de diâmetro, está preso nas duas pontas e recebe $M = 600\\ \\text{N}\\cdot\\text{m}$. Qual é a tensão máxima de torção?",
+    "resposta": {
+      "valor": 31.83,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O ângulo de torção é o mesmo para os dois trechos: $M_A \\times 200 = M_B \\times 400$, com a mesma rigidez da seção. Com $M_A + M_B = 600$, $M_A = 400\\ \\text{N}\\cdot\\text{m}$ e $M_B = 200\\ \\text{N}\\cdot\\text{m}$. O trecho curto leva o dobro. Com $W_t = 12\\,566\\ \\text{mm}^3$, $\\tau = 400\\,000/12\\,566 = 31{,}8\\ \\text{MPa}$, no trecho de A."
+  }
+]
