@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 222" role="img" aria-labelledby="t">
+ <title id="t">Cinco barras de tensão, em MPa: 300 no corpo de prova; 207 com o acabamento e a dimensão; 140 com o entalhe; 176 com o ciclo de k igual a 3; e 96, a admissível, depois dos coeficientes de segurança</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="6" y1="182" x2="334" y2="182" stroke-width="1.5"/>
+ </g>
+ <rect x="12" y="32.0" width="50" height="150.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="77" y="78.5" width="50" height="103.5" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="142" y="112.0" width="50" height="70.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="207" y="94.0" width="50" height="88.0" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="272" y="134.0" width="50" height="48.0" fill="var(--area-eesc)" stroke="currentColor" stroke-width="1.5"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="37" y="26" text-anchor="middle">300</text>
+  <text x="37" y="198" font-size="12" text-anchor="middle">corpo de</text>
+  <text x="37" y="212" font-size="12" text-anchor="middle">prova</text>
+  <text x="102" y="72.5" text-anchor="middle">207</text>
+  <text x="102" y="198" font-size="12" text-anchor="middle">acabam. e</text>
+  <text x="102" y="212" font-size="12" text-anchor="middle">dimensão</text>
+  <text x="167" y="106" text-anchor="middle">140</text>
+  <text x="167" y="198" font-size="12" text-anchor="middle">entalhe</text>
+  <text x="167" y="212" font-size="12" text-anchor="middle"></text>
+  <text x="232" y="88" text-anchor="middle">176</text>
+  <text x="232" y="198" font-size="12" text-anchor="middle">ciclo</text>
+  <text x="232" y="212" font-size="12" text-anchor="middle">k = 3</text>
+  <text x="297" y="128" text-anchor="middle">96</text>
+  <text x="297" y="198" font-size="12" text-anchor="middle">segurança</text>
+  <text x="297" y="212" font-size="12" text-anchor="middle"></text>
+ </g>
+</svg>

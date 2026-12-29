@@ -332,7 +332,8 @@ async function estudo(nome, bt, opcoes) {
   await abrir('#lista/SEM0403/p1');
   const lista = await ids(p);
   ok(lista.length === 6 && lista.every(q => ['N3', 'N4'].includes(QS[q].nivel)), 'lista da P1: 6 questões N3 e N4 (' + lista.join(',') + ')');
-  const daLista = await responder(p.locator('#tela .questao').first(), false);
+  // a primeira sorteada que não é da unidade 01, a do Teste-se: a prática, adiante, só abre com duas unidades estudadas
+  const daLista = await responder(p.locator(`.questao[data-q="${lista.find(q => QS[q].unidade !== QS.q01.unidade)}"]`), false);
   await p.clock.setFixedTime(DIA(1) + 40 * MIN);
   await abrir('#cronometro'); await p.click('[data-acao=encerrar]'); await p.waitForSelector('text=Encerrar sessão');
   await p.check('input[name=foco][value="4"]', { force: true }); await p.click('form .botao');

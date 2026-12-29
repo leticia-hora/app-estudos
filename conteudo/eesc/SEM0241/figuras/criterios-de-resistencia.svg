@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" role="img" aria-labelledby="t">
+ <title id="t">Plano das tensões principais sigma 1 e sigma 2: a elipse de von Mises, em linha cheia, envolve o hexágono de Tresca, tracejado; os dois passam pelos mesmos vértices, e no cisalhamento puro o escoamento fica em 0,577 da tensão de escoamento por von Mises e em 0,5 por Tresca</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="48" y1="112" x2="280" y2="112" stroke-width="1.5"/>
+  <line x1="160" y1="216" x2="160" y2="8" stroke-width="1.5"/>
+ </g>
+ <polygon points="232,40 229.7,37.9 227.3,36 224.6,34.4 221.8,32.9 218.8,31.7 215.6,30.7 212.3,29.9 208.9,29.3 205.3,29 201.6,28.9 197.7,29 193.8,29.3 189.8,29.9 185.7,30.7 181.5,31.7 177.3,32.9 173,34.4 168.7,36 164.4,37.9 160,40 155.6,42.3 151.3,44.7 147,47.4 142.7,50.2 138.5,53.2 134.3,56.4 130.2,59.7 126.2,63.1 122.3,66.7 118.4,70.4 114.7,74.3 111.1,78.2 107.7,82.2 104.4,86.3 101.2,90.5 98.2,94.7 95.4,99 92.7,103.3 90.3,107.6 88,112 85.9,116.4 84,120.7 82.4,125 80.9,129.3 79.7,133.5 78.7,137.7 77.9,141.8 77.3,145.8 77,149.7 76.9,153.6 77,157.3 77.3,160.9 77.9,164.3 78.7,167.6 79.7,170.8 80.9,173.8 82.4,176.6 84,179.3 85.9,181.7 88,184 90.3,186.1 92.7,188 95.4,189.6 98.2,191.1 101.2,192.3 104.4,193.3 107.7,194.1 111.1,194.7 114.7,195 118.4,195.1 122.3,195 126.2,194.7 130.2,194.1 134.3,193.3 138.5,192.3 142.7,191.1 147,189.6 151.3,188 155.6,186.1 160,184 164.4,181.7 168.7,179.3 173,176.6 177.3,173.8 181.5,170.8 185.7,167.6 189.8,164.3 193.8,160.9 197.7,157.3 201.6,153.6 205.3,149.7 208.9,145.8 212.3,141.8 215.6,137.7 218.8,133.5 221.8,129.3 224.6,125 227.3,120.7 229.7,116.4 232,112 234.1,107.6 236,103.3 237.6,99 239.1,94.7 240.3,90.5 241.3,86.3 242.1,82.2 242.7,78.2 243,74.3 243.1,70.4 243,66.7 242.7,63.1 242.1,59.7 241.3,56.4 240.3,53.2 239.1,50.2 237.6,47.4 236,44.7 234.1,42.3 232,40" fill="var(--area-eesc-suave)" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <polyline points="232,112 232,40 160,40 88,112 88,184 160,184 232,112" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"/>
+ <circle cx="201.6" cy="153.6" r="4" fill="var(--area-eesc)" stroke="none"/>
+ <circle cx="196" cy="148" r="4" fill="currentColor" stroke="none"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="160" y1="112" x2="226" y2="178" stroke-width="1.5" stroke-dasharray="5 4"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="270" y="130">σ₁</text>
+  <text x="168" y="18">σ₂</text>
+  <text x="228" y="196" font-size="13" fill="var(--area-eesc)">von Mises</text>
+  <text x="228" y="212" font-size="13">- - Tresca</text>
+  <text x="209.6" y="161.6" font-size="12" fill="var(--area-eesc)">0,577</text>
+  <text x="162" y="164" font-size="12">0,5</text>
+  <text x="235" y="127" font-size="12">σ<tspan font-size="10" dy="3">e</tspan></text>
+ </g>
+</svg>

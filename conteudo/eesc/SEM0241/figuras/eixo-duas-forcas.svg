@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 160" role="img" aria-labelledby="t">
+ <title id="t">Eixo biapoiado em A e B, com 350 mm entre os apoios: em C, a 100 mm de A, uma força horizontal de 2000 N; em D, a 100 mm de B, uma força vertical de 1500 N</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="18" y1="84" x2="313" y2="84" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+ </g>
+ <rect x="26" y="76" width="279" height="16" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <rect x="29" y="62" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="29" y1="62" x2="43" y2="76" stroke-width="1"/><line x1="29" y1="76" x2="43" y2="62" stroke-width="1"/><rect x="29" y="92" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="29" y1="92" x2="43" y2="106" stroke-width="1"/><line x1="29" y1="106" x2="43" y2="92" stroke-width="1"/>
+  <rect x="288" y="62" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="288" y1="62" x2="302" y2="76" stroke-width="1"/><line x1="288" y1="76" x2="302" y2="62" stroke-width="1"/><rect x="288" y="92" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="288" y1="92" x2="302" y2="106" stroke-width="1"/><line x1="288" y1="106" x2="302" y2="92" stroke-width="1"/>
+  <line x1="136" y1="50" x2="112" y2="74" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="113,65.1 112,74 120.9,73" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="221" y1="36" x2="221" y2="74" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="215.4,67 221,74 226.6,67" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="73" y1="130" x2="36" y2="130" stroke-width="1"/><polyline points="41,126 36,130 41,134" stroke-width="1"/><line x1="73" y1="130" x2="110" y2="130" stroke-width="1"/><polyline points="105,134 110,130 105,126" stroke-width="1"/>
+  <line x1="165.5" y1="130" x2="110" y2="130" stroke-width="1"/><polyline points="115,126 110,130 115,134" stroke-width="1"/><line x1="165.5" y1="130" x2="221" y2="130" stroke-width="1"/><polyline points="216,134 221,130 216,126" stroke-width="1"/>
+  <line x1="258" y1="130" x2="221" y2="130" stroke-width="1"/><polyline points="226,126 221,130 226,134" stroke-width="1"/><line x1="258" y1="130" x2="295" y2="130" stroke-width="1"/><polyline points="290,134 295,130 290,126" stroke-width="1"/>
+  <line x1="36" y1="110" x2="36" y2="134" stroke-width="1"/>
+  <line x1="110" y1="110" x2="110" y2="134" stroke-width="1"/>
+  <line x1="221" y1="110" x2="221" y2="134" stroke-width="1"/>
+  <line x1="295" y1="110" x2="295" y2="134" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="36" y="50" font-size="13" text-anchor="middle">A</text>
+  <text x="295" y="50" font-size="13" text-anchor="middle">B</text>
+  <text x="110" y="106" font-size="13" text-anchor="middle">C</text>
+  <text x="221" y="106" font-size="13" text-anchor="middle">D</text>
+  <text x="60" y="32" font-size="12" fill="var(--area-eesc)">2000 N</text>
+  <text x="60" y="46" font-size="11" fill="var(--area-eesc)">(horizontal)</text>
+  <text x="229" y="40" font-size="12" fill="var(--area-eesc)">1500 N</text>
+  <text x="229" y="54" font-size="11" fill="var(--area-eesc)">(vertical)</text>
+  <text x="73" y="146" font-size="12" text-anchor="middle">100</text>
+  <text x="165.5" y="146" font-size="12" text-anchor="middle">150</text>
+  <text x="258" y="146" font-size="12" text-anchor="middle">100</text>
+ </g>
+</svg>

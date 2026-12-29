@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 212" role="img" aria-labelledby="t">
+ <title id="t">Três degraus de carga contra o número de rotações: o primeiro alto e curto, o segundo médio e longo, o terceiro baixo; a carga média fica um pouco acima do segundo</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="54" y1="172" x2="318" y2="172" stroke-width="1.5"/>
+  <polyline points="312,167 318,172 312,177" stroke-width="1.5"/>
+  <line x1="54" y1="176" x2="54" y2="18" stroke-width="1.5"/>
+  <polyline points="49,24 54,18 59,24" stroke-width="1.5"/>
+ </g>
+ <rect x="54" y="38" width="49.2" height="134" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="103.2" y="91.6" width="123" height="80.4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="226.2" y="131.8" width="73.8" height="40.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="54" y1="80.7" x2="306" y2="80.7" stroke="var(--area-eesc)" stroke-width="2.5" stroke-dasharray="7 4"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="78.6" y="56" font-size="13" text-anchor="middle">F<tspan font-size="10" dy="3">1</tspan></text>
+  <text x="78.6" y="189" font-size="13" text-anchor="middle">u<tspan font-size="10" dy="3">1</tspan></text>
+  <text x="164.7" y="109.6" font-size="13" text-anchor="middle">F<tspan font-size="10" dy="3">2</tspan></text>
+  <text x="164.7" y="189" font-size="13" text-anchor="middle">u<tspan font-size="10" dy="3">2</tspan></text>
+  <text x="263.1" y="149.8" font-size="13" text-anchor="middle">F<tspan font-size="10" dy="3">3</tspan></text>
+  <text x="263.1" y="189" font-size="13" text-anchor="middle">u<tspan font-size="10" dy="3">3</tspan></text>
+  <text x="48" y="85.7" text-anchor="end" fill="var(--area-eesc)">F<tspan font-size="10" dy="3">m</tspan></text>
+  <text x="62" y="20" font-size="12">carga</text>
+  <text x="318" y="206" font-size="12" text-anchor="end">rotações do ciclo</text>
+ </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" role="img" aria-labelledby="t">
+ <title id="t">Eixo entre dois mancais, com um disco no meio, em posição reta tracejada e deformado para baixo: a flecha f é o deslocamento no centro, e a inclinação teta, o ângulo do eixo no mancal</title>
+ <rect x="160" y="60" width="20" height="80" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="66" x2="300" y2="66" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="40,66 45,68 50,69.9 55,71.9 60,73.8 65,75.7 70,77.6 75,79.4 80,81.2 85,82.9 90,84.6 95,86.3 100,87.9 105,89.4 110,90.8 115,92.2 120,93.4 125,94.6 130,95.7 135,96.6 140,97.5 145,98.2 150,98.9 155,99.3 160,99.7 165,99.9 170,100 175,99.9 180,99.7 185,99.3 190,98.9 195,98.2 200,97.5 205,96.6 210,95.7 215,94.6 220,93.4 225,92.2 230,90.8 235,89.4 240,87.9 245,86.3 250,84.6 255,82.9 260,81.2 265,79.4 270,77.6 275,75.7 280,73.8 285,71.9 290,69.9 295,68 300,66" stroke-width="4"/>
+  <polygon points="40,68 31,82.4 49,82.4" fill="none" stroke="currentColor" stroke-width="2"/><line x1="35" y1="82.4" x2="27" y2="90.4" stroke-width="1"/><line x1="42" y1="82.4" x2="34" y2="90.4" stroke-width="1"/><line x1="49" y1="82.4" x2="41" y2="90.4" stroke-width="1"/>
+  <polygon points="300,68 291,82.4 309,82.4" fill="none" stroke="currentColor" stroke-width="2"/><line x1="295" y1="82.4" x2="287" y2="90.4" stroke-width="1"/><line x1="302" y1="82.4" x2="294" y2="90.4" stroke-width="1"/><line x1="309" y1="82.4" x2="301" y2="90.4" stroke-width="1"/>
+  <line x1="204" y1="82.5" x2="204" y2="66" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="208,71 204,66 200,71" stroke="var(--area-eesc)" stroke-width="1.5"/><line x1="204" y1="82.5" x2="204" y2="99" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="200,94 204,99 208,94" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <polyline points="86,66 86,68.1 85.8,70.2 85.6,72.3 85.2,74.4 84.8,76.4 84.3,78.5 83.7,80.5 82.9,82.5" stroke="var(--area-eesc)" stroke-width="2"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="212" y="90" fill="var(--area-eesc)">f</text>
+  <text x="92" y="80" fill="var(--area-eesc)">θ</text>
+  <text x="188" y="134" font-size="13">disco</text>
+ </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 160" role="img" aria-labelledby="t">
+ <title id="t">Lâmina de aço presa numa parede à esquerda, com 120 mm em balanço; a ponta apoia num came que gira e a levanta entre 3 e 9 mm, com a posição mais alta tracejada</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="44" y1="30" x2="44" y2="104"/>
+  <line x1="44" y1="30" x2="36" y2="38" stroke-width="1"/>
+  <line x1="44" y1="40" x2="36" y2="48" stroke-width="1"/>
+  <line x1="44" y1="50" x2="36" y2="58" stroke-width="1"/>
+  <line x1="44" y1="60" x2="36" y2="68" stroke-width="1"/>
+  <line x1="44" y1="70" x2="36" y2="78" stroke-width="1"/>
+  <line x1="44" y1="80" x2="36" y2="88" stroke-width="1"/>
+  <line x1="44" y1="90" x2="36" y2="98" stroke-width="1"/>
+ </g>
+ <circle cx="236" cy="98" r="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="44,66 52,66 60,65.9 68,65.8 76,65.7 84,65.6 92,65.4 100,65.1 108,64.9 116,64.6 124,64.3 132,64 140,63.7 148,63.3 156,62.9 164,62.5 172,62.1 180,61.7 188,61.3 196,60.8 204,60.4 212,59.9 220,59.4 228,59 236,58.5 244,58 244,65 236,65.5 228,66 220,66.4 212,66.9 204,67.4 196,67.8 188,68.3 180,68.7 172,69.1 164,69.5 156,69.9 148,70.3 140,70.7 132,71 124,71.3 116,71.6 108,71.9 100,72.1 92,72.4 84,72.6 76,72.7 68,72.8 60,72.9 52,73 44,73" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="44,66 52,65.9 60,65.7 68,65.4 76,65 84,64.4 92,63.8 100,63 108,62.2 116,61.2 124,60.2 132,59.1 140,57.9 148,56.6 156,55.3 164,53.9 172,52.5 180,51 188,49.5 196,47.9 204,46.3 212,44.7 220,43 228,41.4 236,39.7 244,38" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="144" y1="120" x2="44" y2="120" stroke-width="1"/><polyline points="49,116 44,120 49,124" stroke-width="1"/><line x1="144" y1="120" x2="244" y2="120" stroke-width="1"/><polyline points="239,124 244,120 239,116" stroke-width="1"/>
+  <line x1="252" y1="50" x2="252" y2="36" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="255.2,40 252,36 248.8,40" stroke="var(--area-eesc)" stroke-width="1.5"/><line x1="252" y1="50" x2="252" y2="64" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="248.8,60 252,64 255.2,60" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <polyline points="218.7,106.1 219.2,107.3 219.8,108.4 220.5,109.4 221.4,110.3 222.3,111.2 223.3,111.9 224.4,112.6 225.5,113.1 226.7,113.5 227.9,113.8 229.2,114 230.4,114 231.7,113.9 232.9,113.6 234.1,113.3 235.3,112.8 236.4,112.2 237.4,111.5 238.3,110.6 239.2,109.7" stroke-width="1.5"/><polyline points="238.7,116.1 239.2,109.7 232.9,110.6" stroke-width="1.5"/>
+  <circle cx="230" cy="102" r="3" fill="currentColor" stroke="none"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="144" y="136" font-size="13" text-anchor="middle">120 mm</text>
+  <text x="272" y="102" font-size="13">came</text>
+  <text x="258" y="40" font-size="13" fill="var(--area-eesc)">3 a 9 mm</text>
+ </g>
+</svg>

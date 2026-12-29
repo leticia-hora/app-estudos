@@ -1,0 +1,98 @@
+{
+  "id": "SEM0241",
+  "titulo": "Elementos de Máquinas I",
+  "area": "eesc",
+  "codigo": "SEM0241",
+  "ementa": "Noções de projeto de máquinas; revisão de esforços, tensões, critérios de resistência e propriedades dos materiais; fadiga: curva de Wöhler, coeficiente de variação da solicitação, concentração de tensão, diagramas de Goodman, de Smith e outros, tensão admissível e danos acumulados; projeto de eixos: forma, resistência, fadiga, rigidez e velocidade crítica; uniões entre eixo e cubo, por atrito, por forma e por ajuste forçado, e entre eixos; mancais de rolamento, de deslizamento e especiais.",
+  "playlist": {"titulo": "Elementos de Máquinas I", "url": "https://www.youtube.com/playlist?list=PL6HtcQmpdU1lT5y2YET0EcZZ_6cA77xqn", "conferidaEm": "2026-12-29", "nota": "Um curso de graduação em 20 aulas: fadiga, eixos, parafusos e os mancais de rolamento e de deslizamento. As uniões por chaveta e por interferência não têm aula própria; as molas estão fora do programa."},
+  "topicos": [
+    {
+      "titulo": "Projeto de máquinas",
+      "unidades": [
+        { "id": "01-projetar-e-verificar", "titulo": "Projetar, dimensionar e verificar", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Esforços, tensões e materiais",
+      "unidades": [
+        { "id": "02-da-potencia-as-forcas", "titulo": "Da potência às forças no eixo", "minutos": 9 },
+        { "id": "03-diagramas-em-dois-planos", "titulo": "Diagramas em dois planos e a seção crítica", "minutos": 9 },
+        { "id": "04-tensoes-na-secao", "titulo": "Tensões na seção", "minutos": 8 },
+        { "id": "05-circulo-de-mohr", "titulo": "Tensões principais e o círculo de Mohr", "minutos": 9 },
+        { "id": "06-barras-hiperestaticas", "titulo": "Barras hiperestáticas", "minutos": 8 },
+        { "id": "07-materiais-dos-eixos", "titulo": "Materiais: dúctil, frágil e os aços dos eixos", "minutos": 8 },
+        { "id": "08-tensao-de-confronto", "titulo": "Critérios de resistência e a tensão de confronto", "minutos": 8 },
+        { "id": "09-tensao-admissivel", "titulo": "Tensão admissível e os seus fatores", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Fadiga dos materiais",
+      "unidades": [
+        { "id": "10-fadiga-e-curva-de-wohler", "titulo": "Fadiga e a curva de Wöhler", "minutos": 9 },
+        { "id": "11-ciclo-e-coeficiente-k", "titulo": "O ciclo de tensão e o coeficiente k", "minutos": 8 },
+        { "id": "12-concentracao-de-tensao", "titulo": "Concentração de tensão", "minutos": 9 },
+        { "id": "13-limite-de-fadiga-da-peca", "titulo": "Do corpo de prova à peça", "minutos": 9 },
+        { "id": "14-goodman-e-smith", "titulo": "Tensão média: Goodman, Smith e outros", "minutos": 10 },
+        { "id": "15-tensao-admissivel-a-fadiga", "titulo": "Tensão admissível à fadiga", "minutos": 8 },
+        { "id": "16-vida-finita", "titulo": "Vida finita", "minutos": 9 },
+        { "id": "17-danos-acumulados", "titulo": "Danos acumulados: a soma de Miner", "minutos": 10 }
+      ]
+    },
+    {
+      "titulo": "Eixos",
+      "unidades": [
+        { "id": "18-forma-do-eixo", "titulo": "A forma do eixo", "minutos": 9 },
+        { "id": "19-pre-dimensionamento", "titulo": "Pré-dimensionamento do eixo", "minutos": 8 },
+        { "id": "20-verificacao-a-fadiga", "titulo": "Verificação do eixo à fadiga", "minutos": 10 },
+        { "id": "21-engrenagem-louca-e-inversao", "titulo": "Engrenagem louca e inversão do giro", "minutos": 8 },
+        { "id": "22-rigidez-e-velocidade-critica", "titulo": "Rigidez e velocidade crítica", "minutos": 9 }
+      ]
+    },
+    {
+      "titulo": "Uniões entre eixo e cubo",
+      "unidades": [
+        { "id": "23-tipos-de-uniao", "titulo": "Atrito, forma ou os dois: os tipos de união", "minutos": 8 },
+        { "id": "24-ajuste-forcado", "titulo": "Ajuste forçado: a força que segura", "minutos": 9 },
+        { "id": "25-interferencia-e-ajuste-iso", "titulo": "Interferência e a escolha do ajuste ISO", "minutos": 10 },
+        { "id": "26-montagem-do-ajuste", "titulo": "Montagem a quente e por prensagem", "minutos": 8 },
+        { "id": "27-assento-conico-e-cubo-partido", "titulo": "Assento cônico e cubo partido", "minutos": 9 },
+        { "id": "28-chavetas-e-estrias", "titulo": "Chavetas e eixos estriados", "minutos": 9 },
+        { "id": "29-pinos", "titulo": "Pinos", "minutos": 7 }
+      ]
+    },
+    {
+      "titulo": "Uniões entre eixos",
+      "unidades": [
+        { "id": "30-acoplamentos", "titulo": "Acoplamentos", "minutos": 9 },
+        { "id": "31-hirth-e-unioes-em-serie", "titulo": "Dentes frontais e uniões em série", "minutos": 9 }
+      ]
+    },
+    {
+      "titulo": "Mancais de rolamento",
+      "unidades": [
+        { "id": "32-tipos-de-rolamento", "titulo": "Tipos de rolamento e a escolha", "minutos": 8 },
+        { "id": "33-capacidade-e-vida", "titulo": "Capacidade de carga e vida", "minutos": 9 },
+        { "id": "34-carga-equivalente", "titulo": "Carga equivalente e força axial induzida", "minutos": 10 },
+        { "id": "35-carga-variavel", "titulo": "Carga e rotação variáveis", "minutos": 9 },
+        { "id": "36-lubrificacao-e-vida-ajustada", "titulo": "Lubrificação e vida ajustada", "minutos": 9 },
+        { "id": "37-selecao-e-verificacao", "titulo": "Seleção no catálogo e verificações", "minutos": 9 },
+        { "id": "38-montagem-do-rolamento", "titulo": "Montagem: ajustes, fixação e vedação", "minutos": 8 }
+      ]
+    },
+    {
+      "titulo": "Mancais de deslizamento e especiais",
+      "unidades": [
+        { "id": "39-atrito-e-viscosidade", "titulo": "Atrito, viscosidade e os regimes de lubrificação", "minutos": 8 },
+        { "id": "40-mancal-hidrodinamico", "titulo": "Mancal hidrodinâmico: a película que sustenta", "minutos": 10 },
+        { "id": "41-projeto-do-mancal", "titulo": "Projeto do mancal e o calor", "minutos": 9 },
+        { "id": "42-mancais-especiais", "titulo": "Mancais especiais", "minutos": 8 }
+      ]
+    }
+  ],
+  "blocos": [
+    { "id": "p0", "titulo": "P0", "nome": "Revisão de Mecânica dos Sólidos", "topicos": [1, 2] },
+    { "id": "p1", "titulo": "P1", "nome": "Fadiga e eixos", "topicos": [3, 4] },
+    { "id": "p2", "titulo": "P2", "nome": "Uniões e mancais de rolamento", "topicos": [5, 6, 7] },
+    { "id": "extra", "titulo": "Parte extra", "nome": "Mancais de deslizamento e especiais, do programa e quase nunca cobrados", "topicos": [8] }
+  ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 186" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, um elemento com tensão normal de 80 MPa e tensão de cisalhamento de 30 MPa. À direita, o círculo de Mohr com centro em 40 e raio 50: o ponto X fica em 80 e 30, o ponto Y em 0 e menos 30, e as tensões principais são 90 e menos 10 MPa</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="147.4" y1="100" x2="316.4" y2="100" stroke-width="1.5"/>
+  <line x1="176" y1="22" x2="176" y2="178" stroke-width="1.5"/>
+ </g>
+ <rect x="44" y="76" width="48" height="48" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="228" cy="100" r="65" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <circle cx="280" cy="61" r="3.5" fill="var(--area-eesc)" stroke="none"/>
+ <circle cx="176" cy="139" r="3.5" fill="var(--area-eesc)" stroke="none"/>
+ <circle cx="228" cy="100" r="2.5" fill="currentColor" stroke="none"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="96" y1="100" x2="128" y2="100" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="122,104.8 128,100 122,95.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="40" y1="100" x2="8" y2="100" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="14,95.2 8,100 14,104.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="98" y1="120" x2="98" y2="82" stroke-width="1.5"/><polyline points="102,87 98,82 94,87" stroke-width="1.5"/>
+  <line x1="38" y1="80" x2="38" y2="118" stroke-width="1.5"/><polyline points="34,113 38,118 42,113" stroke-width="1.5"/>
+  <line x1="48" y1="70" x2="88" y2="70" stroke-width="1.5"/><polyline points="83,74 88,70 83,66" stroke-width="1.5"/>
+  <line x1="88" y1="130" x2="48" y2="130" stroke-width="1.5"/><polyline points="53,126 48,130 53,134" stroke-width="1.5"/>
+  <line x1="176" y1="139" x2="280" y2="61" stroke-width="1"/>
+  <polyline points="250,100 249.9,98.2 249.7,96.5 249.4,94.7 248.9,93 248.2,91.4 247.5,89.8 246.6,88.3 245.6,86.8" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="108" y="92" font-size="12" fill="var(--area-eesc)">80</text>
+  <text x="54" y="64" font-size="12">30</text>
+  <text x="285" y="56" font-size="13">X</text>
+  <text x="162" y="151" font-size="13">Y</text>
+  <text x="297" y="116" font-size="12">90</text>
+  <text x="139" y="116" font-size="12">−10</text>
+  <text x="220" y="116" font-size="12">40</text>
+  <text x="252" y="94" font-size="12">2θ</text>
+  <text x="310.4" y="94">σ</text>
+  <text x="182" y="32">τ</text>
+  <text x="206" y="29" font-size="12" fill="var(--area-eesc)">R = 50</text>
+ </g>
+</svg>

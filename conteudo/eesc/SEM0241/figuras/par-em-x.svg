@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" role="img" aria-labelledby="t">
+ <title id="t">Par de rolos cônicos em X, com os rolamentos A, à esquerda, com 12 kN radiais, e B, à direita, com 9 kN; a força axial de 4 kN aponta para a esquerda</title>
+ <rect x="30" y="61" width="280" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="77,61 111,61 111,46.7 77,54.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="77,41.3 111,31.8 111,27 77,27" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="80.4,52.5 107.6,46.4 106.2,34.1 79,41.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="77,83 111,83 111,97.3 77,89.8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="77,102.7 111,112.2 111,117 77,117" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="80.4,91.5 107.6,97.6 106.2,109.9 79,102.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="263,61 229,61 229,46.7 263,54.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="263,41.3 229,31.8 229,27 263,27" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="259.6,52.5 232.4,46.4 233.8,34.1 261,41.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="263,83 229,83 229,97.3 263,89.8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="263,102.7 229,112.2 229,117 263,117" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="259.6,91.5 232.4,97.6 233.8,109.9 261,102.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="94" y1="37" x2="105.9" y2="72" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="94" y1="107" x2="105.9" y2="72" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="114" y1="72" x2="140" y2="72" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="134,76.8 140,72 134,67.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="246" y1="37" x2="234.1" y2="72" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="246" y1="107" x2="234.1" y2="72" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="226" y1="72" x2="200" y2="72" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="206,67.2 200,72 206,76.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="192" y1="38" x2="148" y2="38" stroke-width="2.5"/><polyline points="155,32.4 148,38 155,43.6" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="90" y="20">A</text>
+  <text x="242" y="20">B</text>
+  <text x="118" y="102" font-size="12" fill="var(--area-eesc)">S<tspan font-size="10" dy="3">A</tspan></text>
+  <text x="198" y="102" font-size="12" fill="var(--area-eesc)">S<tspan font-size="10" dy="3">B</tspan></text>
+  <text x="170" y="31" font-size="13" text-anchor="middle">4 kN</text>
+  <text x="94" y="134" font-size="13" text-anchor="middle">12 kN</text>
+  <text x="246" y="134" font-size="13" text-anchor="middle">9 kN</text>
+  <text x="6" y="32" font-size="16"></text>
+ </g>
+</svg>

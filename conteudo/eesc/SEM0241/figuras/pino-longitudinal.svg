@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, a seção com o pino redondo na linha entre o eixo e o cubo; à direita, o corte ao longo do eixo, com o pino de comprimento L</title>
+ <path d="M 18 80 a 58 58 0 1 0 116 0 a 58 58 0 1 0 -116 0 Z M 42 80 a 34 34 0 1 0 68 0 a 34 34 0 1 0 -68 0 Z" fill-rule="evenodd" fill="none" stroke="currentColor" stroke-width="2"/>
+ <circle cx="76" cy="80" r="34" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="76" cy="46" r="7" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="168" y="46" width="158" height="68" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="196" y="22" width="94" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="196" y="114" width="94" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="196" y="39" width="94" height="14" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="108" y1="24" x2="82" y2="42" stroke-width="1"/>
+  <line x1="160" y1="80" x2="334" y2="80" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="243" y1="17" x2="196" y2="17" stroke-width="1"/><polyline points="200,13.8 196,17 200,20.2" stroke-width="1"/><line x1="243" y1="17" x2="290" y2="17" stroke-width="1"/><polyline points="286,20.2 290,17 286,13.8" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="112" y="24" font-size="13">d<tspan font-size="10" dy="3">p</tspan></text>
+  <text x="76" y="85" font-size="13" text-anchor="middle">eixo</text>
+  <text x="243" y="12" font-size="13" text-anchor="middle">L</text>
+ </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, a seção de um eixo que gira, com uma força F fixa para baixo e a fibra A no topo; à direita, a tensão na fibra A em função do tempo, uma senoide de média zero: compressão quando ela passa em cima e tração quando passa embaixo</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="74" y1="8" x2="74" y2="40" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="68.4,33 74,40 79.6,33" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="20" y1="88" x2="128" y2="88" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="160" y1="88" x2="328" y2="88" stroke-width="1.5"/>
+  <line x1="168" y1="32" x2="168" y2="146" stroke-width="1.5"/>
+ </g>
+ <circle cx="74" cy="88" r="42" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="47.7,97.6 48.8,100.3 50.3,102.8 51.9,105.2 53.9,107.5 56,109.4 58.3,111.2 60.9,112.7 63.5,114 66.3,114.9 69.1,115.6 72,115.9 75,116 77.9,115.7 80.8,115.2 83.6,114.3 86.3,113.2 88.8,111.7 91.2,110.1 93.5,108.1 95.4,106" stroke-width="1.5"/><polyline points="94.9,113.7 95.4,106 87.8,107.1" stroke-width="1.5"/>
+  <polyline points="168,130 170,129.4 172,127.7 174,124.8 176,120.9 178,116.1 180,110.5 182,104.3 184,97.6 186,90.6 188,83.6 190,76.7 192,70.1 194,64 196,58.6 198,54 200,50.4 202,47.8 204,46.3 206,46 208,46.9 210,48.9 212,52.1 214,56.2 216,61.2 218,67 220,73.4 222,80.1 224,87.1 226,94.1 228,101 230,107.5 232,113.4 234,118.6 236,123 238,126.4 240,128.7 242,129.9 244,129.9 246,128.7 248,126.4 250,123 252,118.6 254,113.4 256,107.5 258,101 260,94.1 262,87.1 264,80.1 266,73.4 268,67 270,61.2 272,56.2 274,52.1 276,48.9 278,46.9 280,46 282,46.3 284,47.8 286,50.4 288,54 290,58.6 292,64 294,70.1 296,76.7 298,83.6 300,90.6 302,97.6 304,104.3 306,110.5 308,116.1 310,120.9 312,124.8 314,127.7 316,129.4 318,130" stroke="var(--area-eesc)" stroke-width="2"/>
+  <circle cx="74" cy="50" r="4" fill="var(--area-eesc)" stroke="none"/>
+  <circle cx="168" cy="130" r="4" fill="var(--area-eesc)" stroke="none"/>
+  <circle cx="205.5" cy="46" r="4" fill="var(--area-eesc)" stroke="none"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="82" y="24" fill="var(--area-eesc)">F</text>
+  <text x="56" y="64">A</text>
+  <text x="74" y="152" font-size="13" text-anchor="middle">o eixo gira,</text>
+  <text x="74" y="168" font-size="13" text-anchor="middle">a força não</text>
+  <text x="174" y="20" font-size="13">σ em A</text>
+  <text x="196" y="162" font-size="12">em cima: compressão</text>
+  <text x="228" y="34" font-size="12">embaixo: tração</text>
+  <text x="322" y="104" font-size="13">t</text>
+ </g>
+</svg>

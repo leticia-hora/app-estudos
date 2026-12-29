@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q90",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "campos-do-60-u6.svg",
+      "descricao": "Campos de tolerância do ajuste 60 H7/u6: furo de 0 a +30 micrômetros e eixo de +87 a +106"
+    },
+    "enunciado": "No ajuste da figura, qual é a menor interferência que pode aparecer entre um eixo e um cubo aprovados na inspeção?",
+    "alternativas": [
+      "30 µm",
+      "57 µm",
+      "87 µm",
+      "106 µm"
+    ],
+    "resposta": 1,
+    "resolucao": "A menor interferência junta o menor eixo com o maior furo: 87 − 30 = 57 µm. A maior junta o maior eixo com o menor furo: 106 − 0 = 106 µm. Entre uma peça e outra do mesmo lote, a força pode quase dobrar. Por isso o projeto confere os dois extremos."
+  },
+  {
+    "id": "q91",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "medidas-do-cubo.svg",
+      "descricao": "Corte de um cubo de comprimento L e espessura S num eixo de diâmetro d; o diâmetro de fora é D"
+    },
+    "enunciado": "Um eixo maciço de aço de $60\\ \\text{mm}$ entra a quente num cubo de aço com $D = 120$ e $L = 50\\ \\text{mm}$. A união precisa de $H = 30\\ \\text{kN}$. Com $q_1 = 5 \\times 10^4\\ \\text{MPa}$ e $e = 2$, qual é a menor interferência, em micrômetros?",
+    "resposta": {
+      "valor": 16.0,
+      "unidade": "µm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O colchete vale $1 - (60/120)^2 = 0{,}75$. Então $u_m = 30\\,000/(5 \\times 10^4 \\times 50 \\times 0{,}75) = 0{,}016\\ \\text{mm}$, ou $16\\ \\mu\\text{m}$. O atrito não aparece porque já está no $q_1$."
+  },
+  {
+    "id": "q92",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "enunciado": "Um eixo de aço de $60\\ \\text{mm}$ entra num cubo de ferro fundido, com furo H7, de $0$ a $+30\\ \\mu\\text{m}$. As contas deram $u_m = 30$ e $u_e = 132\\ \\mu\\text{m}$. Qual eixo escolher?",
+    "alternativas": [
+      "r6, de $+41$ a $+60\\ \\mu\\text{m}$",
+      "s6, de $+53$ a $+72\\ \\mu\\text{m}$",
+      "t6, de $+66$ a $+85\\ \\mu\\text{m}$",
+      "x6, de $+122$ a $+141\\ \\mu\\text{m}$"
+    ],
+    "resposta": 2,
+    "resolucao": "A menor interferência é a do menor eixo no maior furo. No r6, $41 - 30 = 11$; no s6, $23$: os dois ficam abaixo de $30$ e podem escorregar. No t6, $66 - 30 = 36$, e a maior é $85$, abaixo de $132$: serve. No x6, a maior, $141$, passa do limite e escoa o cubo."
+  }
+]

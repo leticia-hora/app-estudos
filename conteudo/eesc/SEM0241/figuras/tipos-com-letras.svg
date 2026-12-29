@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 288" role="img" aria-labelledby="t">
+ <title id="t">Seis tipos de rolamento em corte, com as letras de A a F e as setas das forças que cada um aceita</title>
+ <polygon points="38,92 78,92 78,79.1 38,79.1" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="38,58.9 78,58.9 78,46 38,46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="58" cy="69" r="9.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="92" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <polygon points="150,92 190,92 190,81.9 150,73.6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="150,63.5 190,56.1 190,46 150,46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="170" cy="69" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="136" y="92" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <polygon points="262,92 302,92 302,80 262,80" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="262,58 265.3,56.6 268.7,55.4 272,54.5 275.3,53.9 278.7,53.5 282,53.4 285.3,53.5 288.7,53.9 292,54.5 295.3,55.4 298.7,56.6 302,58 302,46 262,46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="272" cy="68.1" r="8.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="292" cy="68.1" r="8.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="248" y="92" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <polygon points="38,234 78,234 78,221.1 38,221.1" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="38,200.9 78,200.9 78,188 38,188" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="46,220.7 70,220.7 70,201.3 46,201.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="38,200.9 38,206.4 44,206.4 44,200.9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="78,200.9 78,206.4 72,206.4 72,200.9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="234" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <polygon points="150,234 190,234 190,214.7 150,224.8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="150,207.3 190,194.4 190,188 150,188" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="154,222.5 186,214.2 184.4,197.7 152.4,207.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="136" y="234" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <polygon points="262,234 272,234 272,188 262,188" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="292,230.3 302,230.3 302,184.3 292,184.3" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="282" cy="208.7" r="9.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="248" y="234" width="68" height="10" fill="none" stroke="currentColor" stroke-width="1"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="58" y1="128" x2="58" y2="104" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="62.8,110 58,104 53.2,110" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="21" y1="69" x2="34" y2="69" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="29,73 34,69 29,65" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="95" y1="69" x2="82" y2="69" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="87,65 82,69 87,73" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="170" y1="126" x2="170" y2="104" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="174.8,110 170,104 165.2,110" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="126" y1="69" x2="146" y2="69" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="141,73 146,69 141,65" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="282" y1="126" x2="282" y2="104" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="286.8,110 282,104 277.2,110" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="249" y1="69" x2="258" y2="69" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="253,73 258,69 253,65" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="315" y1="69" x2="306" y2="69" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="311,65 306,69 311,73" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="58" y1="278" x2="58" y2="246" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="62.8,252 58,246 53.2,252" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="170" y1="278" x2="170" y2="246" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="174.8,252 170,246 165.2,252" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="122" y1="211" x2="146" y2="211" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="141,215 146,211 141,207" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="232" y1="211" x2="258" y2="211" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="253,215 258,211 253,207" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="58" y="32" font-size="12" text-anchor="middle">A</text>
+  <text x="170" y="32" font-size="12" text-anchor="middle">B</text>
+  <text x="282" y="32" font-size="12" text-anchor="middle">C</text>
+  <text x="58" y="174" font-size="12" text-anchor="middle">D</text>
+  <text x="170" y="174" font-size="12" text-anchor="middle">E</text>
+  <text x="282" y="174" font-size="12" text-anchor="middle">F</text>
+ </g>
+</svg>

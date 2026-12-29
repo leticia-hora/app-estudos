@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 130" role="img" aria-labelledby="t">
+ <title id="t">Eixo redondo preso nas duas pontas, A e B, com um momento de torção M aplicado a 200 mm de A e a 400 mm de B</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="34" y1="20" x2="34" y2="90"/>
+  <line x1="34" y1="20" x2="26" y2="28" stroke-width="1"/>
+  <line x1="34" y1="30" x2="26" y2="38" stroke-width="1"/>
+  <line x1="34" y1="40" x2="26" y2="48" stroke-width="1"/>
+  <line x1="34" y1="50" x2="26" y2="58" stroke-width="1"/>
+  <line x1="34" y1="60" x2="26" y2="68" stroke-width="1"/>
+  <line x1="34" y1="70" x2="26" y2="78" stroke-width="1"/>
+  <line x1="34" y1="80" x2="26" y2="88" stroke-width="1"/>
+  <line x1="306" y1="20" x2="306" y2="90"/>
+  <line x1="306" y1="20" x2="314" y2="28" stroke-width="1"/>
+  <line x1="306" y1="30" x2="314" y2="38" stroke-width="1"/>
+  <line x1="306" y1="40" x2="314" y2="48" stroke-width="1"/>
+  <line x1="306" y1="50" x2="314" y2="58" stroke-width="1"/>
+  <line x1="306" y1="60" x2="314" y2="68" stroke-width="1"/>
+  <line x1="306" y1="70" x2="314" y2="78" stroke-width="1"/>
+  <line x1="306" y1="80" x2="314" y2="88" stroke-width="1"/>
+ </g>
+ <rect x="34" y="42" width="272" height="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="26" y1="55" x2="314" y2="55" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <polyline points="120.8,31.4 123.4,31.1 125.9,31 128.4,31.2 130.9,31.7 133.3,32.5 135.7,33.5 137.9,34.7 139.9,36.2 141.8,37.9 143.5,39.8 145.1,41.8 146.3,44 147.4,46.3 148.2,48.7 148.7,51.2 149,53.7 149,56.3 148.7,58.8 148.2,61.3 147.4,63.7 146.3,66 145.1,68.2 143.5,70.2 141.8,72.1 139.9,73.8 137.9,75.3 135.7,76.5 133.3,77.5 130.9,78.3 128.4,78.8 125.9,79 123.4,78.9 120.8,78.6" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="128.5,73.9 120.8,78.6 127.1,85" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="79.5" y1="104" x2="34" y2="104" stroke-width="1"/><polyline points="39,100 34,104 39,108" stroke-width="1"/><line x1="79.5" y1="104" x2="125" y2="104" stroke-width="1"/><polyline points="120,108 125,104 120,100" stroke-width="1"/>
+  <line x1="215.5" y1="104" x2="125" y2="104" stroke-width="1"/><polyline points="130,100 125,104 130,108" stroke-width="1"/><line x1="215.5" y1="104" x2="306" y2="104" stroke-width="1"/><polyline points="301,108 306,104 301,100" stroke-width="1"/>
+  <line x1="125" y1="84" x2="125" y2="108" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="40" y="34" font-size="13">A</text>
+  <text x="290" y="34" font-size="13">B</text>
+  <text x="134" y="22" fill="var(--area-eesc)">M</text>
+  <text x="79" y="120" font-size="12" text-anchor="middle">200</text>
+  <text x="216" y="120" font-size="12" text-anchor="middle">400</text>
+ </g>
+</svg>

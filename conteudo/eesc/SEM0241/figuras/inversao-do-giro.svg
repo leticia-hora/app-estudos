@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-labelledby="t">
+ <title id="t">Soma de momentos numa seção nos dois sentidos de giro: uma parte, das forças radiais, não muda; a outra, das tangenciais, inverte. No giro direto elas se somam, e o resultado é grande; no inverso, a segunda aponta para o outro lado, e o resultado é pouco mais da metade</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="128" x2="97.2" y2="112.4"/><polyline points="92.7,118.6 97.2,112.4 90.1,109.3"/>
+  <line x1="97.2" y1="112.4" x2="128.4" y2="29.2" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="130.8,36.5 128.4,29.2 121.8,33.1" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="40" y1="128" x2="128.4" y2="29.2" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="128,36.9 128.4,29.2 120.8,30.5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="206" y1="60" x2="263.2" y2="44.4"/><polyline points="258.7,50.6 263.2,44.4 256.1,41.3"/>
+  <line x1="263.2" y1="44.4" x2="232" y2="127.6" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="229.6,120.3 232,127.6 238.6,123.7" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="206" y1="60" x2="232" y2="127.6" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="225.4,123.7 232,127.6 234.3,120.3" stroke-width="1.5" stroke-dasharray="5 4"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="84" y="166" font-size="13" text-anchor="middle">giro direto</text>
+  <text x="240" y="166" font-size="13" text-anchor="middle">giro inverso</text>
+  <text x="120.8" y="74.8" font-size="12" fill="var(--area-eesc)">inverte</text>
+  <text x="71.2" y="136.4" font-size="12">não inverte</text>
+  <text x="70" y="66" font-size="12" text-anchor="end">soma</text>
+  <text x="255.6" y="90" font-size="12" fill="var(--area-eesc)">inverte</text>
+  <text x="206" y="34" font-size="12">não inverte</text>
+  <text x="206" y="104" font-size="12" text-anchor="end">soma</text>
+ </g>
+</svg>

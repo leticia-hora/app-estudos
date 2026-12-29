@@ -1,0 +1,87 @@
+[
+  {
+    "id": "q155",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "grafico-para-ler.svg",
+      "descricao": "Gráfico de eta omega sobre p psi ao quadrado contra a película mínima relativa, com curvas para b/d de 0,4, 0,8 e 1,2"
+    },
+    "enunciado": "Um mancal tem $d = 80$ e $b = 64\\ \\text{mm}$, $\\psi = 0{,}00125$ e $p = 1\\ \\text{MPa}$. O óleo quente tem $\\eta = 0{,}012$ Pa·s. Na parada, as superfícies começam a se tocar quando $h_0$ cai a $5\\ \\mu\\text{m}$, a altura da rugosidade. Leia o gráfico: em que rotação isso acontece?",
+    "resposta": {
+      "valor": 168.3,
+      "unidade": "rpm",
+      "tolerancia": 0.1
+    },
+    "resolucao": "A folga de cada lado é $c = 0{,}00125 \\times 40 = 0{,}050\\ \\text{mm}$, e $h_0/c = 0{,}10$. Com $b/d = 0{,}8$, o gráfico dá perto de $0{,}135$. Então $\\omega = 0{,}135 \\times 10^6 \\times 0{,}00125^2/0{,}012 = 17{,}6\\ \\text{rad/s}$, ou $168\\ \\text{rpm}$. Uma leitura até 10% diferente vale. Com o óleo frio, várias vezes mais viscoso, o eixo descola bem antes disso na partida."
+  },
+  {
+    "id": "q156",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "bucha-porosa.svg",
+      "descricao": "Bucha porosa em volta do eixo e o limite de uso, com o produto da pressão pela velocidade"
+    },
+    "enunciado": "Uma bucha de bronze poroso leva $400\\ \\text{N}$ num eixo de $20\\ \\text{mm}$, a $1200\\ \\text{rpm}$. O produto $p\\,v$ não pode passar de $1{,}76$ MPa·m/s. Qual é a menor largura da bucha, em milímetros?",
+    "resposta": {
+      "valor": 14.3,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$b = \\pi F n/(p\\,v) = \\pi \\times 400 \\times 20/(1{,}76 \\times 10^6) = 0{,}0143\\ \\text{m}$, ou $14{,}3\\ \\text{mm}$, com $20$ voltas por segundo. Conferindo: $p = 1{,}40\\ \\text{MPa}$ e $v = 1{,}26\\ \\text{m/s}$. Um eixo mais grosso não ajuda: a pressão cai, mas a velocidade sobe na mesma razão."
+  },
+  {
+    "id": "q157",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "onde-entra-o-oleo.svg",
+      "descricao": "Mancal com a carga para baixo e o giro no sentido horário, com quatro lugares para o furo de óleo: A em cima, B embaixo, C embaixo à esquerda e D embaixo à direita"
+    },
+    "enunciado": "O mancal da figura gira no sentido horário, com a carga para baixo. Em que ponto abrir o furo de óleo?",
+    "alternativas": [
+      "A, em cima, no lado sem carga",
+      "B, embaixo, onde o óleo faz mais falta",
+      "C, na película mínima, para engrossá-la",
+      "D, embaixo à direita, onde a folga se fecha"
+    ],
+    "resposta": 0,
+    "resolucao": "A pressão que sustenta o eixo ocupa a parte de baixo, de D até um pouco depois de C. Um furo ali deixa o óleo escapar, e a pressão cai em volta dele. Em A, a pressão é quase zero: o óleo entra sozinho, e o giro o leva para a cunha."
+  },
+  {
+    "id": "q158",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "ranhura-no-meio.svg",
+      "descricao": "Bucha de 64 mm de largura num eixo de 80 mm, com uma ranhura em toda a volta, no meio da largura"
+    },
+    "enunciado": "Para refrigerar melhor a bucha da figura, alguém abriu uma ranhura em toda a volta, bem no meio. Para a mesma película, o número $\\eta\\omega/(p\\psi^2)$ vale $1{,}17$ com $b/d = 0{,}4$, $0{,}47$ com $0{,}8$ e $0{,}33$ com $1{,}2$. Quantas vezes mais viscoso o óleo precisa ser agora?",
+    "resposta": {
+      "valor": 2.48,
+      "unidade": "vezes",
+      "tolerancia": 0.03
+    },
+    "resolucao": "A pressão cai a zero na ranhura. A bucha com $b/d = 64/80 = 0{,}8$ vira duas, com $0{,}4$ cada uma. Cada metade leva metade da carga em metade da área: $p$ não muda. O número passa de $0{,}47$ para $1{,}17$, e a viscosidade cresce $2{,}5$ vezes, com mais atrito e mais calor. A ranhura no lado sem carga refrigera sem esse preço."
+  },
+  {
+    "id": "q159",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "grafico-para-ler.svg",
+      "descricao": "Gráfico de eta omega sobre p psi ao quadrado contra a película mínima relativa, com curvas para b/d de 0,4, 0,8 e 1,2"
+    },
+    "enunciado": "Projete o mancal radial de um ventilador. O eixo tem $120\\ \\text{mm}$, gira a $600\\ \\text{rpm}$ e apoia $15\\ \\text{kN}$ numa bucha de $96\\ \\text{mm}$. As superfícies têm $6\\ \\mu\\text{m}$ de rugosidade. O óleo não circula, o ar chega a 30 °C, e a caixa é pesada, com $\\alpha = 430$ W/(m²·°C) na área $b\\,d$. Com essa largura, $\\mu/\\psi$ vale $2{,}0$, $3{,}0$ e $4{,}2$ para $h_0/c$ de $0{,}2$, $0{,}3$ e $0{,}4$; o outro número está no gráfico. Óleos, com $870\\ \\text{kg/m}^3$: a 64 °C, o VG 32 tem 13,3 mm²/s, o VG 46, 17,9, e o VG 68, 24,6; a 30 °C, o VG 46 tem 75. (a) Confira a pressão e adote a folga relativa, com o motivo. (b) Ache a película, a viscosidade, o atrito e a temperatura. (c) Escolha o óleo. (d) Abaixo de que rotação as superfícies se tocam, na parada e na partida?",
+    "criterios": [
+      "A pressão, $1{,}30\\ \\text{MPa}$, dentro da faixa, e a folga com o motivo: $\\psi = 0{,}001$",
+      "A película de $18\\ \\mu\\text{m}$, três vezes a rugosidade, e $h_0/c = 0{,}30$",
+      "A leitura do gráfico, perto de $0{,}63$, com $\\eta = 0{,}013$ Pa·s e $\\mu = 0{,}003$",
+      "A temperatura, perto de 64 °C, abaixo do limite do banho de óleo",
+      "O VG 46, comparado em mm²/s: 15 pedidos e 17,9 oferecidos",
+      "As rotações de toque, perto de $108\\ \\text{rpm}$ na parada e de $26$ na partida, com o motivo da diferença"
+    ],
+    "resolucao": "**(a)** $p = 15\\,000/(120 \\times 96) = 1{,}30\\ \\text{MPa}$, dentro da faixa de 0,8 a 1,5 MPa, com $b/d = 0{,}8$. A carga é alta, e a rotação, média: $\\psi = 0{,}001$, entre 0,0008 e 0,0014. A folga de cada lado é $c = 60\\ \\mu\\text{m}$.\n\n**(b)** $h_0 = 3 \\times 6 = 18\\ \\mu\\text{m}$ e $h_0/c = 0{,}30$. O gráfico dá $0{,}63$, e o enunciado, $\\mu/\\psi = 3{,}0$. Com $\\omega = 62{,}8\\ \\text{rad/s}$, $\\eta = 0{,}63 \\times 1{,}30 \\times 10^6 \\times 0{,}001^2/62{,}8 = 0{,}013$ Pa·s e $\\mu = 0{,}003$. A velocidade é $3{,}77\\ \\text{m/s}$, e $T = 30 + 0{,}003 \\times 1{,}30 \\times 10^6 \\times 3{,}77/430 = 64$ °C. O banho de óleo basta.\n\n**(c)** $\\nu = 0{,}013/870 = 15$ mm²/s a 64 °C. O VG 32 tem 13,3 e fica curto. O VG 46 tem 17,9 e serve. Com ele, o atrito sobe um pouco, o mancal se equilibra em 67 °C, e a película fica com $19\\ \\mu\\text{m}$.\n\n**(d)** O toque começa com $h_0 = 6\\ \\mu\\text{m}$, ou $h_0/c = 0{,}10$: o gráfico dá $0{,}135$. Na parada, o óleo quente tem $17{,}9 \\times 10^{-6} \\times 870 = 0{,}0156$ Pa·s, e $\\omega = 0{,}135 \\times 1{,}30 \\times 10^6 \\times 0{,}001^2/0{,}0156 = 11{,}3\\ \\text{rad/s}$, ou $108\\ \\text{rpm}$. Na partida, com o óleo a 30 °C, são $0{,}065$ Pa·s e $26\\ \\text{rpm}$. O óleo frio é mais viscoso e levanta o eixo em rotação mais baixa."
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q57",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "forma-do-eixo.svg",
+      "descricao": "Eixo de um redutor com oito partes numeradas: 1 e 6, rolamentos; 2, o trecho de maior diâmetro; 3, a engrenagem; 5, um anel entre a engrenagem e o rolamento 6; 7, a tampa; 8, a ponta"
+    },
+    "enunciado": "No eixo da figura, qual é a função da peça 5?",
+    "alternativas": [
+      "Levar o momento de torção da engrenagem para o eixo",
+      "Centrar o rolamento no eixo",
+      "Vedar a saída do eixo",
+      "Segurar a engrenagem contra o ressalto, apoiada no rolamento"
+    ],
+    "resposta": 3,
+    "resolucao": "A luva espaçadora passa a força axial: a tampa segura o rolamento, o rolamento empurra a luva, e a luva prende a engrenagem no ressalto. O momento de torção passa pela chaveta (4), e quem centra é o assento."
+  },
+  {
+    "id": "q58",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "eixo-sem-montagem.svg",
+      "descricao": "Eixo de uma peça só, com a engrenagem num trecho mais fino que os dois vizinhos"
+    },
+    "enunciado": "Por que o eixo da figura não pode ser montado com uma engrenagem de uma peça só?",
+    "alternativas": [
+      "O furo da engrenagem teria de passar por um trecho mais grosso que ele",
+      "Os rolamentos ficam longe demais da engrenagem",
+      "Falta um rasgo de chaveta",
+      "As duas pontas têm o mesmo diâmetro"
+    ],
+    "resposta": 0,
+    "resolucao": "A engrenagem está presa entre dois ressaltos do próprio eixo, e não há lado por onde ela entre. A saída é ter um ressalto só: do outro lado, uma luva, um anel elástico ou uma porca faz o encosto. Outra é usinar a engrenagem no próprio eixo."
+  },
+  {
+    "id": "q59",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "vazado-cotado.svg",
+      "descricao": "Seção vazada de 50 mm por fora e 30 mm por dentro ao lado de uma maciça de diâmetro d desconhecido"
+    },
+    "enunciado": "Um eixo vazado de 50 mm por fora e 30 mm por dentro substitui um maciço com o mesmo módulo de resistência à flexão. Quantos por cento ele é mais leve?",
+    "resposta": {
+      "valor": 29.8,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O maciço equivalente tem $d^3 = (50^4 - 30^4)/50 = 108\\,800$, ou $d = 47{,}7\\ \\text{mm}$. A razão entre as áreas é $(50^2 - 30^2)/47{,}7^2 = 0{,}70$: o vazado é 30% mais leve, com só 5% a mais de diâmetro. Num avião, a conta compensa a furação."
+  }
+]

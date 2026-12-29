@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q48",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "A quebra de uma peça pode ferir quem opera a máquina. Qual coeficiente cobre isso?",
+    "alternativas": [
+      "$\\eta_1$, dos dados do material",
+      "$\\eta_2$, das hipóteses do cálculo",
+      "$\\eta_3$, da importância da falha",
+      "$\\eta_5$, dos choques"
+    ],
+    "resposta": 2,
+    "resolucao": "O $\\eta_3$ vai de $1{,}0$, quando a falha só atrapalha, a $1{,}25$, quando ela pode ferir alguém ou parar a fábrica. Os outros cobrem dúvidas sobre o material, o modelo e a carga, que existem mesmo numa peça sem importância."
+  },
+  {
+    "id": "q49",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um eixo tem $S_{Fk} = 170\\ \\text{MPa}$. Os coeficientes escolhidos são $\\eta_1 = 1{,}1$, $\\eta_2 = 1{,}2$, $\\eta_3 = 1{,}2$, $\\eta_4 = 1{,}1$ e $\\eta_5 = 1{,}3$. Qual é a tensão admissível à fadiga?",
+    "resposta": {
+      "valor": 75.05,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A seção é circular: $b_3 = 1$. O produto dos coeficientes é $2{,}27$, e $S_{F,adm} = 170/2{,}27 = 75\\ \\text{MPa}$. Cinco coeficientes pequenos já cortaram a tensão a menos da metade."
+  },
+  {
+    "id": "q50",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "enunciado": "O eixo de um ventilador é de aço com certificado de ensaio. O motor elétrico parte devagar, a potência foi medida, e o $\\beta_k$ saiu do gráfico para a mesma geometria. Se o eixo quebrar, um ventilador reserva assume. Qual conjunto está mais bem justificado?",
+    "alternativas": [
+      "Todos iguais a 1,0, porque os dados são bons",
+      "$\\eta_1 = 1{,}2$, $\\eta_2 = 1{,}1$, $\\eta_3 = 1{,}25$, $\\eta_4 = 1{,}2$ e $\\eta_5 = 1{,}5$",
+      "Todos no máximo da faixa, para garantir",
+      "$\\eta_1 = 1{,}0$, $\\eta_2 = 1{,}1$, $\\eta_3 = 1{,}05$, $\\eta_4 = 1{,}05$ e $\\eta_5 = 1{,}05$"
+    ],
+    "resposta": 3,
+    "resolucao": "O certificado leva $\\eta_1$ ao mínimo. O modelo continua sendo uma viga simples, e o $\\eta_2$ começa em $1{,}1$. A falha não fere ninguém e tem reserva: $\\eta_3$ baixo. A potência medida e a partida suave pedem $\\eta_4$ e $\\eta_5$ perto de 1. O produto é $1{,}27$. O segundo conjunto dá $2{,}97$ e contraria os dados do enunciado."
+  }
+]

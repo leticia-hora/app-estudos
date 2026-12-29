@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q96",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "assento-conico.svg",
+      "descricao": "Ponta de eixo cônica com cubo, arruela e porca; a força A da porca empurra o cubo para a parte grossa do cone"
+    },
+    "enunciado": "O assento da figura tem $\\operatorname{tg}\\alpha = 0{,}1$ e $\\mu = 0{,}2$. A porca foi retirada. O que acontece com o cubo?",
+    "alternativas": [
+      "Solta na hora, porque só a porca o segurava",
+      "Solta quando o eixo inverte o giro",
+      "Escorrega aos poucos pelo cone",
+      "Continua preso, porque $\\operatorname{tg}\\alpha < \\mu$, e sai com um extrator"
+    ],
+    "resposta": 3,
+    "resolucao": "O cone tende a empurrar o cubo para fora com a parte $\\operatorname{tg}\\alpha$ da força normal, e o atrito segura até a parte $\\mu$. Como $0{,}1 < 0{,}2$, o atrito vence: o cone é autorretentor. A porca continua necessária em serviço, para manter o aperto com vibração."
+  },
+  {
+    "id": "q97",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "assento-conico.svg",
+      "descricao": "Ponta de eixo cônica com cubo, arruela e porca; a força A da porca empurra o cubo para a parte grossa do cone"
+    },
+    "enunciado": "Um assento cônico, com diâmetro médio de $40\\ \\text{mm}$, $\\operatorname{tg}\\alpha = 0{,}05$ e $\\mu = 0{,}15$, leva $200\\ {\\text{N}\\cdot\\text{m}}$. Que força a porca precisa aplicar?",
+    "resposta": {
+      "valor": 28.37,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$U = 2 \\times 200/0{,}04 = 10\\,000\\ \\text{N}$ e $H = 10\\,000/0{,}47 = 21\\,277\\ \\text{N}$. Então $A = 21\\,277 \\times (0{,}15 + 0{,}05)/0{,}15 = 28{,}4\\ \\text{kN}$. Com $\\operatorname{tg}\\alpha = 0{,}1$, a porca precisaria de $35{,}5\\ \\text{kN}$: o cone mais aberto solta mais fácil e pede mais aperto."
+  },
+  {
+    "id": "q98",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "cubo-partido.svg",
+      "descricao": "Cubo em duas metades em volta do eixo, apertadas por parafusos dos dois lados"
+    },
+    "enunciado": "Uma polia partida aperta um eixo de $50\\ \\text{mm}$ com 4 parafusos M12, de $76{,}3\\ \\text{mm}^2$ de núcleo e tensão admissível de $120\\ \\text{MPa}$. Para segurança, o projeto usa o atrito de deslizamento, $\\mu = 0{,}10$. Que momento ela transmite?",
+    "resposta": {
+      "valor": 287.6,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Os parafusos somam $P_s = 4 \\times 76{,}3 \\times 120 = 36{,}6\\ \\text{kN}$. De $P_s = U/(\\pi\\mu)$ sai $U = \\pi \\times 0{,}10 \\times 36\\,624 = 11{,}5\\ \\text{kN}$, e o momento é $11\\,506 \\times 0{,}025 = 288\\ {\\text{N}\\cdot\\text{m}}$. Com $40\\ \\text{MPa}$ no cubo, o comprimento mínimo seria $36\\,624/(50 \\times 40) = 18\\ \\text{mm}$, mas os parafusos pedem bem mais."
+  }
+]

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="t">
+ <title id="t">Dois bastões torcidos até quebrar: o de cima, com a fratura em hélice, a 45 graus do eixo; o de baixo, com a fratura num plano reto, perpendicular ao eixo</title>
+ <polygon points="56,30 142,30 168,56 56,56" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="150,30 264,30 264,56 176,56" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="56,108 156,108 156,134 56,134" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <polygon points="164,108 264,108 264,134 164,134" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="30.5,23.3 28.4,23.8 26.4,24.5 24.5,25.4 22.6,26.5 20.9,27.9 19.4,29.3 18,31 16.8,32.8 15.8,34.7 15,36.7 14.5,38.7 14.1,40.9 14,43 14.1,45.1 14.5,47.3 15,49.3 15.8,51.3 16.8,53.2 18,55 19.4,56.7 20.9,58.1 22.6,59.5 24.5,60.6 26.4,61.5 28.4,62.2 30.5,62.7" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="23.6,66 30.5,62.7 25.8,56.7" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="289.5,23.3 291.6,23.8 293.6,24.5 295.5,25.4 297.4,26.5 299.1,27.9 300.6,29.3 302,31 303.2,32.8 304.2,34.7 305,36.7 305.5,38.7 305.9,40.9 306,43 305.9,45.1 305.5,47.3 305,49.3 304.2,51.3 303.2,53.2 302,55 300.6,56.7 299.1,58.1 297.4,59.5 295.5,60.6 293.6,61.5 291.6,62.2 289.5,62.7" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="294.2,56.7 289.5,62.7 296.4,66" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="30.5,101.3 28.4,101.8 26.4,102.5 24.5,103.4 22.6,104.5 20.9,105.9 19.4,107.3 18,109 16.8,110.8 15.8,112.7 15,114.7 14.5,116.7 14.1,118.9 14,121 14.1,123.1 14.5,125.3 15,127.3 15.8,129.3 16.8,131.2 18,133 19.4,134.7 20.9,136.1 22.6,137.5 24.5,138.6 26.4,139.5 28.4,140.2 30.5,140.7" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="23.6,144 30.5,140.7 25.8,134.7" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="289.5,101.3 291.6,101.8 293.6,102.5 295.5,103.4 297.4,104.5 299.1,105.9 300.6,107.3 302,109 303.2,110.8 304.2,112.7 305,114.7 305.5,116.7 305.9,118.9 306,121 305.9,123.1 305.5,125.3 305,127.3 304.2,129.3 303.2,131.2 302,133 300.6,134.7 299.1,136.1 297.4,137.5 295.5,138.6 293.6,139.5 291.6,140.2 289.5,140.7" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="294.2,134.7 289.5,140.7 296.4,144" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="60" y="20" font-size="13">hélice, a 45° do eixo</text>
+  <text x="60" y="98" font-size="13">plano reto</text>
+ </g>
+</svg>

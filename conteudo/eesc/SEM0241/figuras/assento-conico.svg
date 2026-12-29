@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-labelledby="t">
+ <title id="t">Ponta de eixo cônica com o cubo em corte, a arruela e a porca na rosca; a força A da porca empurra o cubo para a esquerda, para a parte mais grossa do cone</title>
+ <polygon points="16,66 84,66 84,72 92,72 206,83.4 206,91 268,91 268,109 206,109 206,116.6 92,128 84,128 84,134 16,134" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="104,38 196,38 196,82.4 104,73.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="104,162 196,162 196,117.6 104,126.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="208" y="70" width="6" height="21" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="208" y="109" width="6" height="21" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="214" y="78" width="22" height="13" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="214" y="109" width="22" height="13" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="8" y1="100" x2="290" y2="100" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="262" y1="58" x2="200" y2="58" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="207,52.4 200,58 207,63.6" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="226" y1="124" x2="242" y2="136" stroke-width="1"/>
+  <line x1="148" y1="100" x2="148" y2="77.6" stroke-width="1"/><polyline points="151.2,81.6 148,77.6 144.8,81.6" stroke-width="1"/><line x1="148" y1="100" x2="148" y2="122.4" stroke-width="1"/><polyline points="144.8,118.4 148,122.4 151.2,118.4" stroke-width="1"/>
+  <line x1="120" y1="180" x2="134" y2="125.8" stroke-width="1"/>
+  <line x1="120" y1="38" x2="112" y2="46" stroke-width="1"/>
+  <line x1="132" y1="38" x2="124" y2="46" stroke-width="1"/>
+  <line x1="144" y1="38" x2="136" y2="46" stroke-width="1"/>
+  <line x1="156" y1="38" x2="148" y2="46" stroke-width="1"/>
+  <line x1="168" y1="38" x2="160" y2="46" stroke-width="1"/>
+  <line x1="180" y1="38" x2="172" y2="46" stroke-width="1"/>
+  <line x1="192" y1="38" x2="184" y2="46" stroke-width="1"/>
+  <line x1="120" y1="154" x2="112" y2="162" stroke-width="1"/>
+  <line x1="132" y1="154" x2="124" y2="162" stroke-width="1"/>
+  <line x1="144" y1="154" x2="136" y2="162" stroke-width="1"/>
+  <line x1="156" y1="154" x2="148" y2="162" stroke-width="1"/>
+  <line x1="168" y1="154" x2="160" y2="162" stroke-width="1"/>
+  <line x1="180" y1="154" x2="172" y2="162" stroke-width="1"/>
+  <line x1="192" y1="154" x2="184" y2="162" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="268" y="62" fill="var(--area-eesc)">A</text>
+  <text x="150" y="26" font-size="13" text-anchor="middle">cubo</text>
+  <text x="28" y="92" font-size="13">eixo</text>
+  <text x="244" y="142" font-size="12">porca</text>
+  <text x="122" y="92" font-size="13">d<tspan font-size="10" dy="3">m</tspan></text>
+  <text x="52" y="192" font-size="12">a inclinação do cone é α</text>
+ </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, antes de montar: o contorno do eixo, tracejado, é maior que o furo do cubo; à direita, montado, com a pressão p empurrando o cubo para fora e o eixo para dentro</title>
+ <path d="M 30 78 a 58 58 0 1 0 116 0 a 58 58 0 1 0 -116 0 Z M 61 78 a 27 27 0 1 0 54 0 a 27 27 0 1 0 -54 0 Z" fill-rule="evenodd" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <path d="M 191 78 a 59 59 0 1 0 118 0 a 59 59 0 1 0 -118 0 Z M 220 78 a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0 Z" fill-rule="evenodd" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="250" cy="78" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <circle cx="88" cy="78" r="33" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <line x1="281" y1="78" x2="297" y2="78" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="292,82 297,78 292,74" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="279" y1="78" x2="264" y2="78" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="269,74 264,78 269,82" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="271.9" y1="56.1" x2="283.2" y2="44.8" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="282.5,51.1 283.2,44.8 276.9,45.5" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="270.5" y1="57.5" x2="259.9" y2="68.1" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="260.6,61.7 259.9,68.1 266.3,67.4" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="250" y1="47" x2="250" y2="31" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="254,36 250,31 246,36" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="250" y1="49" x2="250" y2="64" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="246,59 250,64 254,59" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="228.1" y1="56.1" x2="216.8" y2="44.8" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="223.1,45.5 216.8,44.8 217.5,51.1" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="229.5" y1="57.5" x2="240.1" y2="68.1" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="233.7,67.4 240.1,68.1 239.4,61.7" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="219" y1="78" x2="203" y2="78" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="208,74 203,78 208,82" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="221" y1="78" x2="236" y2="78" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="231,82 236,78 231,74" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="228.1" y1="99.9" x2="216.8" y2="111.2" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="217.5,104.9 216.8,111.2 223.1,110.5" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="229.5" y1="98.5" x2="240.1" y2="87.9" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="239.4,94.3 240.1,87.9 233.7,88.6" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="250" y1="109" x2="250" y2="125" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="246,120 250,125 254,120" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="250" y1="107" x2="250" y2="92" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="254,97 250,92 246,97" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="271.9" y1="99.9" x2="283.2" y2="111.2" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="276.9,110.5 283.2,111.2 282.5,104.9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="270.5" y1="98.5" x2="259.9" y2="87.9" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="266.3,88.6 259.9,87.9 260.6,94.3" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="148" y1="42" x2="116" y2="60" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="88" y="154" font-size="13" text-anchor="middle">eixo maior que o furo</text>
+  <text x="250" y="154" font-size="13" text-anchor="middle">montado, com pressão p</text>
+  <text x="88" y="82" font-size="12" text-anchor="middle">furo</text>
+  <text x="150" y="40" font-size="12" fill="var(--area-eesc)">eixo</text>
+ </g>
+</svg>

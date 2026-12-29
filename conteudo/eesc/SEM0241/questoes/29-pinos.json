@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q102",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "pino-transversal.svg",
+      "descricao": "Cubo e eixo atravessados por um pino, com a pressão no eixo, que cresce do centro para fora, e no cubo, uniforme"
+    },
+    "enunciado": "O pino que prende o braço de um misturador, como o da figura, é de um aço mais fraco que o eixo e o cubo. Por quê?",
+    "alternativas": [
+      "Para quebrar primeiro, se o braço travar, e salvar as peças caras",
+      "Porque o pino não leva carga",
+      "Para se deformar e tirar a folga do furo",
+      "Porque um pino duro não entra no furo"
+    ],
+    "resposta": 0,
+    "resolucao": "É um pino de segurança: o elo fraco escolhido de propósito. Se o braço trava, o momento sobe, o pino se rompe e o motor gira solto. Trocar um pino custa minutos; trocar o eixo ou o redutor, semanas."
+  },
+  {
+    "id": "q103",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pino-transversal.svg",
+      "descricao": "Cubo e eixo atravessados por um pino, com a pressão no eixo, que cresce do centro para fora, e no cubo, uniforme"
+    },
+    "enunciado": "Um pino transversal de aço 1030, com $\\tau_{adm} = 48\\ \\text{MPa}$ na carga pulsatória, une um eixo de $32\\ \\text{mm}$ a uma alavanca, com $60\\ {\\text{N}\\cdot\\text{m}}$. Qual é o diâmetro mínimo do pino pelo corte?",
+    "resposta": {
+      "valor": 7.05,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "São duas seções cortadas: $\\tau = 4M_t/(\\pi\\,d\\,d_p^2)$. Então $d_p = \\sqrt{4 \\times 60\\,000/(\\pi \\times 32 \\times 48)} = 7{,}05\\ \\text{mm}$: um pino de $8\\ \\text{mm}$, que é $0{,}25$ do eixo e fica na faixa usual, de $0{,}2$ a $0{,}3$."
+  },
+  {
+    "id": "q104",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pino-transversal.svg",
+      "descricao": "Cubo e eixo atravessados por um pino, com a pressão no eixo, que cresce do centro para fora, e no cubo, uniforme"
+    },
+    "enunciado": "Um eixo de aço 1020 de $25\\ \\text{mm}$ é unido a um cubo de ferro fundido cinzento, com $S = 12\\ \\text{mm}$, por um pino de aço 1050 de $6\\ \\text{mm}$. Na carga pulsatória, $\\tau_{adm} = 68\\ \\text{MPa}$ no pino, e a pressão admissível é $65\\ \\text{MPa}$ no eixo e $45\\ \\text{MPa}$ no cubo. Qual é o maior momento da união?",
+    "resposta": {
+      "valor": 40.6,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Pelo corte do pino, $M_t = 68\\pi \\times 25 \\times 6^2/4 = 48{,}1\\ {\\text{N}\\cdot\\text{m}}$. Pela pressão no eixo, $65 \\times 6 \\times 25^2/6 = 40{,}6\\ {\\text{N}\\cdot\\text{m}}$. Pela pressão no cubo, $45 \\times 12 \\times 6 \\times 37 = 119{,}9\\ {\\text{N}\\cdot\\text{m}}$. Vale a menor: $40{,}6\\ {\\text{N}\\cdot\\text{m}}$. Um pino ainda mais resistente não ajudaria: quem amassa é o eixo."
+  }
+]

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t">
+ <title id="t">Três barras de tensão: a tensão perigosa, de 300 MPa; depois de dividir pelo fator b igual a 2, da carga com reversão, 150 MPa; depois de dividir pelo fator d igual a 1,5, da incerteza do material, 100 MPa, a tensão admissível</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="40" y1="180" x2="312" y2="180" stroke-width="1.5"/>
+ </g>
+ <rect x="52" y="30" width="62" height="150" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="142" y="105" width="62" height="75" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="232" y="130" width="62" height="50" fill="var(--area-eesc)" stroke="currentColor" stroke-width="2"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="83" y="24" font-size="12" text-anchor="middle">300 MPa</text>
+  <text x="83" y="197" font-size="13" text-anchor="middle">TP</text>
+  <text x="83" y="212" font-size="12" text-anchor="middle"></text>
+  <text x="173" y="99" font-size="12" text-anchor="middle">150 MPa</text>
+  <text x="173" y="197" font-size="13" text-anchor="middle">÷ b = 2</text>
+  <text x="173" y="212" font-size="12" text-anchor="middle">reversão</text>
+  <text x="263" y="124" font-size="12" text-anchor="middle">100 MPa</text>
+  <text x="263" y="197" font-size="13" text-anchor="middle">÷ d = 1,5</text>
+  <text x="263" y="212" font-size="12" text-anchor="middle">material</text>
+ </g>
+</svg>

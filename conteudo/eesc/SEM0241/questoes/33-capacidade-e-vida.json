@@ -1,0 +1,40 @@
+[
+  {
+    "id": "q114",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "O cálculo deu $10\\,000\\ \\text{h}$ de vida nominal. De 100 rolamentos iguais, com a mesma carga, quantos devem passar dessa vida?",
+    "alternativas": [
+      "Todos",
+      "Cerca de 90",
+      "Cerca de 50",
+      "Cerca de 10"
+    ],
+    "resposta": 1,
+    "resolucao": "A vida nominal é a que 90% atingem. Uns 10 falham antes, e metade passa de três vezes esse valor. O número não promete quanto um rolamento vai durar: ele diz o risco de falhar antes."
+  },
+  {
+    "id": "q115",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um rolamento de rolos, com $C = 80\\ \\text{kN}$, leva uma carga equivalente de $10\\ \\text{kN}$ a $600\\ \\text{rpm}$. Qual é a vida nominal, em horas?",
+    "resposta": {
+      "valor": 28444,
+      "unidade": "h",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Nos rolos, o expoente é $10/3$: $L = 8^{10/3} = 1024$ milhões de rotações. Em horas, $1024 \\times 10^6/(60 \\times 600) = 28\\,444\\ \\text{h}$. Com o expoente 3, das esferas, daria a metade."
+  },
+  {
+    "id": "q116",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um rolamento de esferas dura $72\\,000\\ \\text{h}$. A máquina vai girar mais depressa, e as cargas crescem na mesma razão da rotação. Em quantos por cento a rotação pode subir, para a vida não cair abaixo de $40\\,000\\ \\text{h}$?",
+    "resposta": {
+      "valor": 15.8,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Se a rotação sobe $x$ vezes, a vida em rotações cai com $x^3$, por causa da carga, e as horas caem mais uma vez com $x$: ao todo, $x^4$. De $x^4 = 72\\,000/40\\,000 = 1{,}8$ sai $x = 1{,}158$: 15,8%. Com rolos, o expoente seria $10/3 + 1 = 13/3$. Esquecer o $+1$ daria 21,6%, e a vida não chegaria."
+  }
+]

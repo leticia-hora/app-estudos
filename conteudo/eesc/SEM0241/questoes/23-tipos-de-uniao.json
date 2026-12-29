@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q84",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tipos-de-uniao.svg",
+      "descricao": "Três seções de cubo e eixo: por atrito, por forma, com uma chaveta, e por forma com aperto, com uma cunha"
+    },
+    "enunciado": "Um eixo inverte o giro muitas vezes por minuto, e a roda precisa ficar bem centrada. Qual das três uniões da figura serve melhor?",
+    "alternativas": [
+      "A por forma, porque a chaveta não deixa folga",
+      "A por atrito, que não tem folga, centra bem e não abre rasgo no eixo",
+      "A por forma com aperto, porque a cunha centra a roda",
+      "Qualquer uma, porque o momento é igual nos dois sentidos"
+    ],
+    "resposta": 1,
+    "resolucao": "A chaveta plana encosta de um lado só, e a cada inversão a folga bate. A cunha não tem folga, mas empurra o cubo para um lado e tira a roda de centro. A pressão do ajuste forçado age em toda a volta: não há folga nem rasgo, e a roda fica centrada. O preço é a montagem, com calor ou prensa."
+  },
+  {
+    "id": "q85",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "medidas-do-cubo.svg",
+      "descricao": "Corte de um cubo de comprimento L e espessura S num eixo de diâmetro d; o diâmetro de fora é D"
+    },
+    "enunciado": "Um cubo de ferro fundido, como o da figura, leva $500\\ {\\text{N}\\cdot\\text{m}}$ por uma chaveta. A tabela dá $x = 0{,}60$, com o momento em ${\\text{kgf}\\cdot\\text{cm}}$ e o comprimento em centímetros. Quantos milímetros estimar para $L$? Use $1\\ {\\text{N}\\cdot\\text{m}} = 10{,}2\\ {\\text{kgf}\\cdot\\text{cm}}$.",
+    "resposta": {
+      "valor": 103.3,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "São $500 \\times 10{,}2 = 5100\\ {\\text{kgf}\\cdot\\text{cm}}$, e $\\sqrt[3]{5100} = 17{,}2$. Então $L = 0{,}60 \\times 17{,}2 = 10{,}3\\ \\text{cm}$, ou $103\\ \\text{mm}$. Quem esquece a conversão usa $\\sqrt[3]{500} = 7{,}9$ e acha menos da metade."
+  },
+  {
+    "id": "q86",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "medidas-do-cubo.svg",
+      "descricao": "Corte de um cubo de comprimento L e espessura S num eixo de diâmetro d; o diâmetro de fora é D"
+    },
+    "enunciado": "A conta da chaveta pede um cubo com $L = 82\\ \\text{mm}$, mas a engrenagem tem só $35\\ \\text{mm}$ de largura. O que fazer?",
+    "alternativas": [
+      "Fazer o cubo com $82\\ \\text{mm}$: o comprimento dele não tem limite",
+      "Fazer com $35\\ \\text{mm}$, porque a tabela já tem folga",
+      "Trocar por uma união mais compacta, como as estrias",
+      "Diminuir o diâmetro do eixo, para a força na chaveta cair"
+    ],
+    "resposta": 2,
+    "resolucao": "O cubo deve ter entre uma e duas vezes a largura da roda: aqui, até $70\\ \\text{mm}$. Com $82$, ele passa do dobro, ocupa espaço no eixo e aumenta o vão entre os mancais. As estrias levam bem mais momento no mesmo comprimento. Um eixo mais fino pioraria tudo: a força é $2M_t/d$."
+  }
+]

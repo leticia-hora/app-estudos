@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q152",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Um telescópio de 200 toneladas gira devagar, sem trancos, e para em qualquer posição. Que apoio usar?",
+    "alternativas": [
+      "Hidrodinâmico, com um óleo bem fino",
+      "Bucha porosa, com óleo nos poros",
+      "Hidrostático, com uma bomba",
+      "Hidrodinâmico, com a folga bem pequena"
+    ],
+    "resposta": 2,
+    "resolucao": "Nessa rotação, a cunha de óleo não se forma, com óleo nenhum. A bucha porosa trabalha com o metal quase encostado: o atrito é alto na partida, e o movimento sai aos trancos. No hidrostático, a bomba mantém a película mesmo com o telescópio parado."
+  },
+  {
+    "id": "q153",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "apoio-hidrostatico.svg",
+      "descricao": "Apoio circular de raio R com uma bolsa de raio r no meio, alimentada por uma bomba com um restritor"
+    },
+    "enunciado": "O apoio da figura tem $R = 150$ e $r = 90\\ \\text{mm}$. A bomba dá $4\\ \\text{MPa}$, e o restritor consome metade. Quantos quilonewtons o apoio sustenta?",
+    "resposta": {
+      "valor": 88.6,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na bolsa sobram $2\\ \\text{MPa}$. $F = \\pi \\times 2 \\times (150^2 - 90^2)/(2\\ln(150/90)) = 88\\,560\\ \\text{N}$, ou $88{,}6\\ \\text{kN}$. A bolsa sozinha daria $\\pi \\times 90^2 \\times 2 = 50{,}9\\ \\text{kN}$. O resto vem da faixa em volta, onde a pressão cai aos poucos até a borda."
+  },
+  {
+    "id": "q154",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "mancal-magnetico.svg",
+      "descricao": "Eixo entre dois eletroímãs, um em cima e um embaixo, com um sensor e um controlador"
+    },
+    "enunciado": "O controlador do mancal da figura falha, e a corrente dos dois ímãs fica fixa. O eixo, no centro, recebe um empurrãozinho para cima. O que acontece?",
+    "alternativas": [
+      "Volta ao centro, puxado pelo ímã de baixo",
+      "Continua a subir até bater, porque o ímã de cima puxa cada vez mais",
+      "Fica parado na posição nova",
+      "Oscila em volta do centro, como numa mola"
+    ],
+    "resposta": 1,
+    "resolucao": "Com a corrente fixa, a força cai com o quadrado da folga. Se as duas eram de $0{,}5\\ \\text{mm}$ e o eixo sobe $0{,}1$, o ímã de cima passa a puxar $(0{,}6/0{,}4)^2 = 2{,}25$ vezes mais que o de baixo. Quanto mais sobe, mais é puxado. É o contrário de uma mola. Por isso existem o controlador e o rolamento de segurança."
+  }
+]

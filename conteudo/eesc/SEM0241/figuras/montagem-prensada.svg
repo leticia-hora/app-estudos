@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 186" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, o eixo de ponta chanfrada empurrado pela força A para dentro do cubo apoiado; à direita, a superfície antes, com pontas altas, e depois, com as pontas alisadas</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="168" y1="34" x2="168" y2="146"/>
+  <line x1="168" y1="34" x2="176" y2="42" stroke-width="1"/>
+  <line x1="168" y1="44" x2="176" y2="52" stroke-width="1"/>
+  <line x1="168" y1="54" x2="176" y2="62" stroke-width="1"/>
+  <line x1="168" y1="64" x2="176" y2="72" stroke-width="1"/>
+  <line x1="168" y1="74" x2="176" y2="82" stroke-width="1"/>
+  <line x1="168" y1="84" x2="176" y2="92" stroke-width="1"/>
+  <line x1="168" y1="94" x2="176" y2="102" stroke-width="1"/>
+  <line x1="168" y1="104" x2="176" y2="112" stroke-width="1"/>
+  <line x1="168" y1="114" x2="176" y2="122" stroke-width="1"/>
+  <line x1="168" y1="124" x2="176" y2="132" stroke-width="1"/>
+  <line x1="168" y1="134" x2="176" y2="142" stroke-width="1"/>
+ </g>
+ <rect x="98" y="40" width="70" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="98" y="108" width="70" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="40,71 118,71 130,76 130,104 118,109 40,109" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="8" y1="90" x2="38" y2="90" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="31,95.6 38,90 31,84.4" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="30" y1="90" x2="178" y2="90" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="124" y1="73" x2="104" y2="160" stroke-width="1"/>
+  <polyline points="212,72 219.5,56 227,72 234.5,56 242,72 249.5,56 257,72 264.5,56 272,72 279.5,56 287,72 294.5,56 302,72 309.5,56 317,72 324.5,56 332,72" stroke-width="1.8"/>
+  <polyline points="212,146 215,138 224,138 227,146 230,138 239,138 242,146 245,138 254,138 257,146 260,138 269,138 272,146 275,138 284,138 287,146 290,138 299,138 302,146 305,138 314,138 317,146 320,138 329,138 332,146" stroke-width="1.8"/>
+  <line x1="212" y1="128" x2="334" y2="128" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="292" y1="160" x2="292" y2="130" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="295.2,134 292,130 288.8,134" stroke="var(--area-eesc)" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="8" y="80" fill="var(--area-eesc)">A</text>
+  <text x="88" y="172" font-size="12" text-anchor="middle">chanfro de 10° a 15°</text>
+  <text x="212" y="34" font-size="13">antes</text>
+  <text x="212" y="112" font-size="13">depois</text>
+  <text x="268" y="172" font-size="12" fill="var(--area-eesc)">perda u<tspan font-size="10" dy="3">v</tspan></text>
+ </g>
+</svg>

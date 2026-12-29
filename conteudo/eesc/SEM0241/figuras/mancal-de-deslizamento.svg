@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" role="img" aria-labelledby="t">
+ <title id="t">Mancal de deslizamento em corte, de lado e de frente: o eixo, de diâmetro d, gira dentro da bucha, de largura b; a folga, cheia de óleo, está exagerada; o óleo entra por um furo em cima</title>
+ <rect x="50" y="72" width="90" height="52" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <rect x="12" y="78" width="166" height="40" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="50" y="46" width="40" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="100" y="46" width="40" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="50" y="124" width="90" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="90" y="46" width="10" height="26" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <circle cx="258" cy="98" r="46" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <path d="M 194 98 a 64 64 0 1 0 128 0 a 64 64 0 1 0 -128 0 Z M 212 98 a 46 46 0 1 0 92 0 a 46 46 0 1 0 -92 0 Z" fill-rule="evenodd" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="258" cy="98" r="39" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="253" y="34" width="10" height="19" fill="var(--area-eesc)" fill-opacity="0.3" stroke="none"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="60" y1="46" x2="52" y2="54" stroke-width="1"/>
+  <line x1="69" y1="46" x2="61" y2="54" stroke-width="1"/>
+  <line x1="78" y1="46" x2="70" y2="54" stroke-width="1"/>
+  <line x1="87" y1="46" x2="79" y2="54" stroke-width="1"/>
+  <line x1="110" y1="46" x2="102" y2="54" stroke-width="1"/>
+  <line x1="119" y1="46" x2="111" y2="54" stroke-width="1"/>
+  <line x1="128" y1="46" x2="120" y2="54" stroke-width="1"/>
+  <line x1="137" y1="46" x2="129" y2="54" stroke-width="1"/>
+  <line x1="60" y1="142" x2="52" y2="150" stroke-width="1"/>
+  <line x1="69" y1="142" x2="61" y2="150" stroke-width="1"/>
+  <line x1="78" y1="142" x2="70" y2="150" stroke-width="1"/>
+  <line x1="87" y1="142" x2="79" y2="150" stroke-width="1"/>
+  <line x1="96" y1="142" x2="88" y2="150" stroke-width="1"/>
+  <line x1="105" y1="142" x2="97" y2="150" stroke-width="1"/>
+  <line x1="114" y1="142" x2="106" y2="150" stroke-width="1"/>
+  <line x1="123" y1="142" x2="115" y2="150" stroke-width="1"/>
+  <line x1="132" y1="142" x2="124" y2="150" stroke-width="1"/>
+  <line x1="4" y1="98" x2="188" y2="98" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="95" y1="164" x2="50" y2="164" stroke-width="1"/><polyline points="54,160.8 50,164 54,167.2" stroke-width="1"/><line x1="95" y1="164" x2="140" y2="164" stroke-width="1"/><polyline points="136,167.2 140,164 136,160.8" stroke-width="1"/>
+  <line x1="30" y1="98" x2="30" y2="78" stroke-width="1"/><polyline points="33.2,82 30,78 26.8,82" stroke-width="1"/><line x1="30" y1="98" x2="30" y2="118" stroke-width="1"/><polyline points="26.8,114 30,118 33.2,114" stroke-width="1"/>
+  <line x1="95" y1="22" x2="95" y2="42" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="91,37 95,42 99,37" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="258" y1="10" x2="258" y2="30" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="254,25 258,30 262,25" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <polyline points="239.6,82.6 241.3,80.7 243.2,79.1 245.3,77.6 247.5,76.4 249.8,75.4 252.2,74.7 254.7,74.2 257.2,74 259.7,74.1 262.2,74.4 264.6,74.9 267,75.7 269.3,76.8 271.4,78.1 273.4,79.6 275.3,81.3 276.9,83.2 278.4,85.3 279.6,87.5 280.6,89.8" stroke-width="1.5"/><polyline points="273.8,86.1 280.6,89.8 282.6,82.4" stroke-width="1.5"/>
+  <line x1="253" y1="35" x2="253" y2="53" stroke-width="1.5"/>
+  <line x1="263" y1="35" x2="263" y2="53" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="95" y="181" text-anchor="middle">b</text>
+  <text x="36" y="94" font-size="13">d</text>
+  <text x="95" y="16" font-size="12" text-anchor="middle" fill="var(--area-eesc)">óleo</text>
+  <text x="160" y="94" font-size="12" text-anchor="middle">eixo</text>
+  <text x="258" y="122" font-size="12" text-anchor="middle">eixo</text>
+  <text x="258" y="181" font-size="12" text-anchor="middle">bucha e folga</text>
+  <text x="146" y="62" font-size="12">bucha</text>
+ </g>
+</svg>

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q60",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "envelope-do-eixo.svg",
+      "descricao": "Eixo com degraus e a linha tracejada do diâmetro mínimo calculado em cada seção"
+    },
+    "enunciado": "Por que o diâmetro adotado fica de 10 a 30% acima do calculado no pré-dimensionamento?",
+    "alternativas": [
+      "Para o eixo ficar mais pesado e vibrar menos",
+      "Porque o rasgo de chaveta, os degraus e o acabamento ainda não entraram na conta",
+      "Porque a fórmula só vale para eixos parados",
+      "Para o eixo ter um diâmetro só"
+    ],
+    "resposta": 1,
+    "resolucao": "O pré-dimensionamento usa a carga estática e uma seção lisa. Os entalhes e a fadiga só entram na verificação, que precisa de um eixo já desenhado. A folga evita que a primeira verificação reprove. Se ela for exagerada, a própria verificação mostra."
+  },
+  {
+    "id": "q61",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Na seção crítica de um eixo maciço, $M_f = 350$ e $M_t = 420\\ {\\text{N}\\cdot\\text{m}}$. Com $\\sigma_{adm} = 70\\ \\text{MPa}$, qual é o diâmetro mínimo?",
+    "resposta": {
+      "valor": 41.88,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$M_{eq} = \\sqrt{350^2 + 0{,}75 \\times 420^2} = 505\\ {\\text{N}\\cdot\\text{m}}$. Então $d = \\sqrt[3]{32 \\times 505\\,000/(\\pi \\times 70)} = 41{,}9\\ \\text{mm}$. Com 10 a 30% a mais, de 46 a 54 mm: 50 mm é uma boa medida para seguir."
+  },
+  {
+    "id": "q62",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "macico-para-vazado.svg",
+      "descricao": "Seção maciça de 41,9 mm e, ao lado, a vazada que a substitui, com o diâmetro de fora e o de dentro desconhecidos"
+    },
+    "enunciado": "Um eixo maciço, com $M_{eq} = 505\\ {\\text{N}\\cdot\\text{m}}$ e $\\sigma_{adm} = 70\\ \\text{MPa}$, precisa de $41{,}9\\ \\text{mm}$. Se ele for vazado, com $d_i/d_e = 0{,}6$, qual é o diâmetro externo mínimo?",
+    "resposta": {
+      "valor": 43.87,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O módulo da seção fica multiplicado por $1 - 0{,}6^4 = 0{,}870$, e o diâmetro cresce com a raiz cúbica do inverso: $41{,}9/\\sqrt[3]{0{,}870} = 43{,}9\\ \\text{mm}$. Com menos de 5% a mais de diâmetro, a seção perde 30% da área."
+  }
+]

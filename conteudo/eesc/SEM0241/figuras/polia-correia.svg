@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 164" role="img" aria-labelledby="t">
+ <title id="t">Polia de diâmetro D com uma correia de ramos paralelos, puxada para a esquerda pelo ramo tenso, com a força T1, em cima, e pelo ramo frouxo, com a força T2, embaixo</title>
+ <circle cx="232" cy="84" r="52" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="232" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="232" y1="32" x2="96" y2="32"/>
+  <line x1="232" y1="136" x2="96" y2="136"/>
+  <line x1="118" y1="32" x2="66" y2="32" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="73,26.4 66,32 73,37.6" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="104" y1="136" x2="80" y2="136" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="86,131.2 80,136 86,140.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="260.2,73.7 258.9,70.8 257.4,68 255.6,65.4 253.5,63 251.1,60.9 248.5,59 245.8,57.4 242.9,56.1 239.9,55.1 236.8,54.4 233.6,54 230.4,54 227.2,54.4 224.1,55.1 221.1,56.1 218.2,57.4 215.5,59 212.9,60.9 210.5,63 208.4,65.4 206.6,68 205.1,70.8 203.8,73.7" stroke-width="1.5"/><polyline points="201.7,66.3 203.8,73.7 210.6,70.1" stroke-width="1.5"/>
+  <line x1="290" y1="84" x2="290" y2="32" stroke-width="1"/><polyline points="294,37 290,32 286,37" stroke-width="1"/><line x1="290" y1="84" x2="290" y2="136" stroke-width="1"/><polyline points="286,131 290,136 294,131" stroke-width="1"/>
+  <line x1="232" y1="32" x2="294" y2="32" stroke-width="1"/>
+  <line x1="232" y1="136" x2="294" y2="136" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="66" y="23" font-size="13" fill="var(--area-eesc)">T₁ (tenso)</text>
+  <text x="66" y="156" font-size="13" fill="var(--area-eesc)">T₂ (frouxo)</text>
+  <text x="296" y="89">D</text>
+ </g>
+</svg>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q126",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "series-do-rolamento.svg",
+      "descricao": "Quatro rolamentos com o mesmo furo de 40 mm: 17, 32,5, 42 e 64 kN de capacidade, cada um maior por fora"
+    },
+    "enunciado": "Um rolamento de $40\\ \\text{mm}$ de furo deu 70% da vida pedida. O eixo já está verificado à fadiga. O que tentar primeiro?",
+    "alternativas": [
+      "Aumentar o diâmetro do eixo",
+      "Escolher uma série mais pesada, com o mesmo furo",
+      "Baixar a rotação da máquina",
+      "Usar dois rolamentos iguais lado a lado"
+    ],
+    "resposta": 1,
+    "resolucao": "A figura mostra: com o mesmo furo, a série mais pesada tem mais capacidade, e o eixo não muda. Para a vida passar de 70% para 100%, basta $C$ subir $(1/0{,}7)^{1/3} = 1{,}13$ vez. O passo para a série seguinte dá bem mais que isso."
+  },
+  {
+    "id": "q127",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um rígido de esferas recebe, no pior momento, $F_r = 9$ e $F_a = 10\\ \\text{kN}$, com choques leves. O catálogo dá $X_0 = 0{,}6$ e $Y_0 = 0{,}5$, e o projeto usa $s_0 = 1{,}5$. Que capacidade estática mínima ele precisa ter?",
+    "resposta": {
+      "valor": 15.6,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$P_0 = 0{,}6 \\times 9 + 0{,}5 \\times 10 = 10{,}4\\ \\text{kN}$, maior que $F_r$: vale. Então $C_0 \\ge 1{,}5 \\times 10{,}4 = 15{,}6\\ \\text{kN}$. Se a conta desse menos que $9\\ \\text{kN}$, o $P_0$ seria a própria $F_r$."
+  },
+  {
+    "id": "q128",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um rolamento de esferas de $50\\ \\text{mm}$ de furo leva $8\\ \\text{kN}$ a $1500\\ \\text{rpm}$. Com $\\mu = 0{,}0015$, quantos watts ele transforma em calor?",
+    "resposta": {
+      "valor": 47.1,
+      "unidade": "W",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$M = 0{,}5 \\times 0{,}0015 \\times 8000 \\times 0{,}050 = 0{,}30\\ {\\text{N}\\cdot\\text{m}}$. A potência é $M\\omega = 0{,}30 \\times 1500\\pi/30 = 47\\ \\text{W}$. Parece pouco, mas sai de uma peça pequena: sem óleo que leve o calor, a temperatura sobe e a viscosidade cai."
+  }
+]

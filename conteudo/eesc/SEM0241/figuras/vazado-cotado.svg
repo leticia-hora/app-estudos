@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="t">
+ <title id="t">Seção vazada de 50 mm por fora e 30 mm por dentro, à esquerda, e seção maciça de diâmetro d, à direita, com o mesmo módulo de resistência à flexão</title>
+ <circle cx="90" cy="66" r="50" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="90" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+ <circle cx="230" cy="66" r="47.7" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="90" y1="122" x2="40" y2="122" stroke-width="1"/><polyline points="45,118 40,122 45,126" stroke-width="1"/><line x1="90" y1="122" x2="140" y2="122" stroke-width="1"/><polyline points="135,126 140,122 135,118" stroke-width="1"/>
+  <line x1="230" y1="122" x2="182.3" y2="122" stroke-width="1"/><polyline points="187.3,118 182.3,122 187.3,126" stroke-width="1"/><line x1="230" y1="122" x2="277.7" y2="122" stroke-width="1"/><polyline points="272.7,126 277.7,122 272.7,118" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="90" y="71" font-size="13" text-anchor="middle">Ø 30</text>
+  <text x="90" y="138" font-size="13" text-anchor="middle">Ø 50</text>
+  <text x="230" y="138" text-anchor="middle">d</text>
+ </g>
+</svg>

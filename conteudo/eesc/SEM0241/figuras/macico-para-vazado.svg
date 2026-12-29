@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, a seção maciça de 41,9 mm; à direita, a seção vazada que a substitui, com o diâmetro de fora d e e o de dentro d i, os dois desconhecidos</title>
+ <circle cx="88" cy="66" r="47" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="230" cy="66" r="49.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="230" cy="66" r="29.5" fill="none" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="88" y1="122" x2="41" y2="122" stroke-width="1"/><polyline points="46,118 41,122 46,126" stroke-width="1"/><line x1="88" y1="122" x2="135" y2="122" stroke-width="1"/><polyline points="130,126 135,122 130,118" stroke-width="1"/>
+  <line x1="230" y1="122" x2="180.8" y2="122" stroke-width="1"/><polyline points="185.8,118 180.8,122 185.8,126" stroke-width="1"/><line x1="230" y1="122" x2="279.2" y2="122" stroke-width="1"/><polyline points="274.2,126 279.2,122 274.2,118" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="88" y="138" font-size="13" text-anchor="middle">Ø 41,9</text>
+  <text x="230" y="71" text-anchor="middle">d<tspan font-size="10" dy="3">i</tspan></text>
+  <text x="230" y="139" text-anchor="middle" fill="var(--area-eesc)">d<tspan font-size="10" dy="3">e</tspan><tspan dy="-3"> = ?</tspan></text>
+ </g>
+</svg>

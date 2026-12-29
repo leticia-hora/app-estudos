@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" role="img" aria-labelledby="t">
+ <title id="t">Ciclo do projeto em cinco passos: função e cargas, esboço, pré-dimensionamento, verificação e desenho; da verificação, uma seta volta ao pré-dimensionamento quando a peça não passa ou sobra demais</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="108" y1="38" x2="108" y2="53" stroke-width="1.5"/><polyline points="104,48 108,53 112,48" stroke-width="1.5"/>
+  <line x1="108" y1="84" x2="108" y2="99" stroke-width="1.5"/><polyline points="104,94 108,99 112,94" stroke-width="1.5"/>
+  <line x1="108" y1="130" x2="108" y2="145" stroke-width="1.5"/><polyline points="104,140 108,145 112,140" stroke-width="1.5"/>
+  <line x1="108" y1="176" x2="108" y2="191" stroke-width="1.5"/><polyline points="104,186 108,191 112,186" stroke-width="1.5"/>
+  <polyline points="196,161 224,161 224,115" stroke="var(--area-eesc)" stroke-width="2"/>
+  <line x1="224" y1="115" x2="198" y2="115" stroke="var(--area-eesc)" stroke-width="2"/><polyline points="204,110.2 198,115 204,119.8" stroke="var(--area-eesc)" stroke-width="2"/>
+ </g>
+ <rect x="20" y="8" width="176" height="30" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="20" y="54" width="176" height="30" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="20" y="100" width="176" height="30" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2.5"/>
+ <rect x="20" y="146" width="176" height="30" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2.5"/>
+ <rect x="20" y="192" width="176" height="30" rx="6" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="108" y="28" font-size="13" text-anchor="middle">Função e cargas</text>
+  <text x="108" y="74" font-size="13" text-anchor="middle">Esboço</text>
+  <text x="108" y="120" font-size="13" text-anchor="middle">Pré-dimensionamento</text>
+  <text x="108" y="166" font-size="13" text-anchor="middle">Verificação</text>
+  <text x="108" y="212" font-size="13" text-anchor="middle">Desenho</text>
+  <text x="232" y="129" font-size="12" fill="var(--area-eesc)">não passa,</text>
+  <text x="232" y="144" font-size="12" fill="var(--area-eesc)">ou sobra demais</text>
+  <text x="116" y="189" font-size="12">passa</text>
+ </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" role="img" aria-labelledby="t">
+ <title id="t">Dois eixos em flexão com a mesma tensão máxima na superfície, um fino e um grosso, com o diagrama linear de tensão ao lado; a camada em que a tensão passa de 80 por cento da máxima, pintada em cima e embaixo, é bem mais espessa no eixo grosso</title>
+ <circle cx="46" cy="84" r="26" fill="none" stroke="currentColor" stroke-width="2"/>
+ <polygon points="30.4,63.2 31.8,62.2 33.2,61.4 34.7,60.6 36.2,59.9 37.8,59.3 39.4,58.9 41,58.5 42.7,58.2 44.3,58.1 46,58 47.7,58.1 49.3,58.2 51,58.5 52.6,58.9 54.2,59.3 55.8,59.9 57.3,60.6 58.8,61.4 60.2,62.2 61.6,63.2" fill="var(--area-eesc)" fill-opacity="0.55" stroke="none"/>
+ <polygon points="30.4,104.8 31.8,105.8 33.2,106.6 34.7,107.4 36.2,108.1 37.8,108.7 39.4,109.1 41,109.5 42.7,109.8 44.3,109.9 46,110 47.7,109.9 49.3,109.8 51,109.5 52.6,109.1 54.2,108.7 55.8,108.1 57.3,107.4 58.8,106.6 60.2,105.8 61.6,104.8" fill="var(--area-eesc)" fill-opacity="0.55" stroke="none"/>
+ <circle cx="208" cy="84" r="62" fill="none" stroke="currentColor" stroke-width="2"/>
+ <polygon points="170.8,34.4 174.1,32.1 177.5,30 181,28.2 184.7,26.6 188.4,25.2 192.2,24 196.1,23.2 200,22.5 204,22.1 208,22 212,22.1 216,22.5 219.9,23.2 223.8,24 227.6,25.2 231.3,26.6 235,28.2 238.5,30 241.9,32.1 245.2,34.4" fill="var(--area-eesc)" fill-opacity="0.55" stroke="none"/>
+ <polygon points="170.8,133.6 174.1,135.9 177.5,138 181,139.8 184.7,141.4 188.4,142.8 192.2,144 196.1,144.8 200,145.5 204,145.9 208,146 212,145.9 216,145.5 219.9,144.8 223.8,144 227.6,142.8 231.3,141.4 235,139.8 238.5,138 241.9,135.9 245.2,133.6" fill="var(--area-eesc)" fill-opacity="0.55" stroke="none"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="105" y1="58" x2="105" y2="110" stroke-width="1.5"/>
+  <polyline points="105,58 124,58 86,110 105,110" stroke="var(--area-eesc)" stroke-width="2"/>
+  <line x1="20" y1="84" x2="72" y2="84" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="303" y1="22" x2="303" y2="146" stroke-width="1.5"/>
+  <polyline points="303,22 322,22 284,146 303,146" stroke="var(--area-eesc)" stroke-width="2"/>
+  <line x1="146" y1="84" x2="270" y2="84" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="60" y="166" font-size="13" text-anchor="middle">eixo fino</text>
+  <text x="220" y="166" font-size="13" text-anchor="middle">eixo grosso</text>
+ </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 238" role="img" aria-labelledby="t">
+ <title id="t">Tensão média no eixo horizontal e maior tensão do ciclo no vertical, na mesma escala: a reta do limite começa no limite de fadiga da peça, no eixo vertical, e termina no escoamento, sobre a reta a 45 graus, que é a de k igual a 1; a reta de inclinação k sai da origem e corta o limite em S Fk</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="62" y1="204" x2="274" y2="204" stroke-width="1.5"/>
+  <polyline points="268,199 274,204 268,209" stroke-width="1.5"/>
+  <line x1="62" y1="208" x2="62" y2="12" stroke-width="1.5"/>
+  <polyline points="57,18 62,12 67,18" stroke-width="1.5"/>
+ </g>
+ <polygon points="62,204 62,139.6 227.6,38.4" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2" stroke-opacity="0"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="62,204 227.6,38.4" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="62,139.6 227.6,38.4" stroke-width="2.5"/>
+  <polyline points="62,204 116.3,41.2" stroke="var(--area-eesc)" stroke-width="2"/>
+  <polyline points="62,123.1 89,123.1" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="157.7,147.9 117.2,128.1" stroke-width="1"/>
+  <circle cx="89" cy="123.1" r="4" fill="var(--area-eesc)" stroke="none"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="54" y="153.6" text-anchor="end">S'<tspan font-size="10" dy="3">Fa</tspan><tspan dy="-3"></tspan></text>
+  <text x="235.6" y="42.4">S<tspan font-size="10" dy="3">e</tspan></text>
+  <text x="54" y="121.1" text-anchor="end" fill="var(--area-eesc)">S<tspan font-size="10" dy="3">Fk</tspan></text>
+  <text x="102.3" y="35.2" fill="var(--area-eesc)">k</text>
+  <text x="183" y="105" font-size="13">k = 1</text>
+  <text x="70" y="20">S<tspan font-size="10" dy="3">m</tspan><tspan dy="-3"></tspan></text>
+  <text x="236" y="222">S<tspan font-size="10" dy="3">méd</tspan><tspan dy="-3"></tspan></text>
+  <text x="160.9" y="152.8" font-size="12">não quebra</text>
+ </g>
+</svg>

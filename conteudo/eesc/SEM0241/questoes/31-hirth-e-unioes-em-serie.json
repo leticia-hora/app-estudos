@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q108",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "dentes-frontais.svg",
+      "descricao": "Dentes frontais em V, a 60 graus, entre os diâmetros d e D, com a força tangencial U"
+    },
+    "enunciado": "Para que serve o parafuso no centro de um acoplamento de dentes frontais, como o da figura?",
+    "alternativas": [
+      "Para levar o momento, pelo corte do parafuso",
+      "Para manter as peças juntas, porque os flancos inclinados as afastam",
+      "Só para posicionar na montagem: depois ele pode sair",
+      "Para criar atrito entre as faces, que leva o momento"
+    ],
+    "resposta": 1,
+    "resolucao": "Quem leva o momento são os dentes. Mas o flanco é inclinado 30°, e a força tangencial empurra uma peça para longe da outra, com $\\operatorname{tg}30° = 0{,}58$ dela. Sem o parafuso, os dentes subiriam uns nos outros e desengatariam. O projeto usa o dobro dessa força."
+  },
+  {
+    "id": "q109",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "hirth.svg",
+      "descricao": "Dentes frontais em V, a 60 graus, entre os diâmetros d e D, com a força tangencial e a força que separa as peças"
+    },
+    "enunciado": "Dentes frontais com $D = 50$ e $d = 30\\ \\text{mm}$ levam $400\\ {\\text{N}\\cdot\\text{m}}$. Que força o parafuso do centro precisa ter?",
+    "resposta": {
+      "valor": 23.09,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O raio médio é $R = (50 + 30)/4 = 20\\ \\text{mm}$, e a força nos dentes, $400/0{,}020 = 20\\ \\text{kN}$. Então $P_a = 2 \\times 20 \\times \\operatorname{tg}30° = 23{,}1\\ \\text{kN}$."
+  },
+  {
+    "id": "q110",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "unioes-em-serie.svg",
+      "descricao": "Conjunto em corte: 1, a engrenagem num assento cônico; 2, os dentes frontais entre os dois eixos; 3, a polia em ajuste forçado no eixo vazado; um parafuso no centro"
+    },
+    "enunciado": "No conjunto da figura, o parafuso aperta com $50\\ \\text{kN}$ o cone (1) e os dentes frontais (2). O cone tem $d_m = 40\\ \\text{mm}$, $\\operatorname{tg}\\alpha = 0{,}1$ e $\\mu = 0{,}15$. Os dentes têm $D = 55$ e $d = 35\\ \\text{mm}$. O ajuste da polia (3) leva $500\\ {\\text{N}\\cdot\\text{m}}$. Qual é o maior momento do conjunto?",
+    "resposta": {
+      "valor": 282,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No cone, $H = 50 \\times 0{,}15/(0{,}15 + 0{,}1) = 30\\ \\text{kN}$, $H_R = 14{,}1\\ \\text{kN}$ e $M_t = 14\\,100 \\times 0{,}020 = 282\\ {\\text{N}\\cdot\\text{m}}$. Nos dentes, $R = 22{,}5\\ \\text{mm}$ e $M_t = 50\\,000 \\times 0{,}0225/(2\\operatorname{tg}30°) = 974\\ {\\text{N}\\cdot\\text{m}}$. A polia leva $500$. Vale o menor, o do cone: melhorar os dentes ou a polia não mudaria nada."
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "q73",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "placa-com-furo.svg",
+      "descricao": "Barra chata de largura b e espessura t com um furo de diâmetro d, tracionada pela força F"
+    },
+    "enunciado": "A barra chata de aço da figura liga duas peças de uma máquina. A força $F$ varia de $-5$ a $20\\ \\text{kN}$, milhões de vezes. A largura é $b = 60\\ \\text{mm}$, e o furo, $d = 12\\ \\text{mm}$. O aço, dúctil, tem $\\sigma_e = 300\\ \\text{MPa}$ e $S_{Fa} = 175\\ \\text{MPa}$ na força axial. Os gráficos dão $b_1 = 0{,}80$, $\\alpha_k = 2{,}5$, com a nominal na seção do furo, $\\eta_k = 0{,}75$ e $b_3 = 0{,}85$. Escolha e justifique os coeficientes de segurança e ache a espessura para vida infinita. Há barras de 8, 10, 12 e 16 mm.",
+    "criterios": [
+      "O ciclo: $k = 20/7{,}5 = 2{,}67$",
+      "O entalhe e a dimensão: $\\beta_k = 2{,}125$ e $b_2 = 1$, porque a força é axial",
+      "Os limites: $S'_{Fa} \\approx 66\\ \\text{MPa}$ e $S_{Fk} \\approx 93\\ \\text{MPa}$, com o escoamento no Goodman",
+      "Os cinco coeficientes, cada um com a faixa e o motivo",
+      "A espessura, com a área do furo descontada, e a barra de série logo acima"
+    ],
+    "resolucao": "**Ciclo.** A maior força em módulo é $20\\ \\text{kN}$, e a média, $(20 - 5)/2 = 7{,}5\\ \\text{kN}$: $k = 2{,}67$.\n\n**Limite da peça.** $\\beta_k = 1 + 0{,}75 \\times (2{,}5 - 1) = 2{,}125$. Na força axial, $b_2 = 1$. Então $S'_{Fa} = 175 \\times 0{,}80/2{,}125 = 65{,}9\\ \\text{MPa}$.\n\n**Limite para o ciclo.** $S_{Fk} = 65{,}9/[1 - (1 - 65{,}9/300)/2{,}67] = 93{,}1\\ \\text{MPa}$.\n\n**Coeficientes.** Uma escolha possível: $\\eta_1 = 1{,}1$, aço de catálogo; $\\eta_2 = 1{,}2$, modelo simples, com o $\\beta_k$ calculado pelo gráfico; $\\eta_3 = 1{,}1$, a falha para a máquina; $\\eta_4 = 1{,}1$, carga estimada; $\\eta_5 = 1{,}2$, a força inverte, com alguma folga nos pinos. O produto é $1{,}92$, e $S_{F,adm} = 93{,}1 \\times 0{,}85/1{,}92 = 41{,}3\\ \\text{MPa}$.\n\n**Espessura.** A área na seção do furo é $(60 - 12)\\,t = 48\\,t$. De $20\\,000/(48\\,t) \\le 41{,}3$ sai $t \\ge 10{,}1\\ \\text{mm}$: a barra de 12 mm.\n\n**Conferência.** Com 12 mm, $\\sigma_m = 34{,}7\\ \\text{MPa}$. A barra de 10 mm falta por 1%: outra pessoa, com um coeficiente um pouco menor e bem justificado, poderia adotá-la."
+  },
+  {
+    "id": "q74",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "eixo-polia-engrenagem.svg",
+      "descricao": "Eixo com mancais em A e B, a 300 mm; engrenagem em C, a 100 mm de A; polia em D, em balanço, a 80 mm de B; Fr e Fp para baixo e Ft na horizontal"
+    },
+    "enunciado": "O eixo da figura transmite $7{,}5\\ \\text{kW}$ a $600\\ \\text{rpm}$ da engrenagem C, de dentes retos, com $150\\ \\text{mm}$ de diâmetro primitivo e $\\alpha = 20°$, para a polia D, de $200\\ \\text{mm}$. O ramo tenso da correia puxa o triplo do frouxo. O aço, dúctil, tem $\\sigma_{rt} = 600$, $\\sigma_e = 360$ e $S_{Faf} = 300\\ \\text{MPa}$. Ache a seção crítica, faça o pré-dimensionamento com $\\sigma_{adm} = 90\\ \\text{MPa}$ e verifique o eixo à fadiga em B, onde há um degrau com $\\beta_{kf} = 1{,}7$ e $\\beta_{kt} = 1{,}4$. O assento é retificado, com $b_1 = 0{,}90$, e o produto dos coeficientes de segurança é $2{,}08$.",
+    "criterios": [
+      "As forças: $F_t \\approx 1592$, $F_r \\approx 579$ e $F_p \\approx 2387\\ \\text{N}$",
+      "Os momentos resultantes: cerca de $109\\ {\\text{N}\\cdot\\text{m}}$ em C e $191\\ {\\text{N}\\cdot\\text{m}}$ em B, que é a seção crítica",
+      "O pré-dimensionamento: mínimo de $29\\ \\text{mm}$, com 35 mm adotados para o rolamento",
+      "A tensão de confronto com 35 mm: $H \\approx 1{,}19$ e $\\sigma^* \\approx 48\\ \\text{MPa}$",
+      "A admissível, de cerca de $64\\ \\text{MPa}$, e a conclusão, com a conta de por que 30 mm não serve"
+    ],
+    "resolucao": "**Forças.** $M_t = 9550 \\times 7{,}5/600 = 119{,}4\\ {\\text{N}\\cdot\\text{m}}$. Na engrenagem, $F_t = 2 \\times 119{,}4/0{,}15 = 1592\\ \\text{N}$ e $F_r = 579\\ \\text{N}$. Na correia, $T_1 - T_2 = 1194\\ \\text{N}$ e $T_1 = 3T_2$: a soma é $F_p = 2387\\ \\text{N}$.\n\n**Plano vertical.** $F_r$ e $F_p$ apontam para baixo. $R_B = (579 \\times 100 + 2387 \\times 380)/300 = 3217\\ \\text{N}$, para cima, e $R_A = 251\\ \\text{N}$, para baixo. Os momentos são $25{,}1\\ {\\text{N}\\cdot\\text{m}}$ em C e $2387 \\times 0{,}08 = 191\\ {\\text{N}\\cdot\\text{m}}$ em B.\n\n**Plano horizontal.** Só age $F_t$, entre os mancais: $1592 \\times 0{,}1 \\times 0{,}2/0{,}3 = 106{,}1\\ {\\text{N}\\cdot\\text{m}}$ em C e zero em B.\n\n**Seção crítica.** Em C, $\\sqrt{106{,}1^2 + 25{,}1^2} = 109\\ {\\text{N}\\cdot\\text{m}}$; em B, $191\\ {\\text{N}\\cdot\\text{m}}$, com o mesmo momento de torção. É a B.\n\n**Pré-dimensionamento.** $M_{eq} = \\sqrt{191^2 + 0{,}75 \\times 119{,}4^2} = 217\\ {\\text{N}\\cdot\\text{m}}$ e $d = 29{,}1\\ \\text{mm}$. Com 10 a 30% a mais, de 32 a 38 mm: 35 mm, que é medida de rolamento.\n\n**Verificação com 35 mm.** $\\sigma = 45{,}4$ e $\\tau = 14{,}2\\ \\text{MPa}$. $H = 300 \\times 1{,}4/(208 \\times 1{,}7) = 1{,}19$ e $\\sigma^* = \\sqrt{45{,}4^2 + (1{,}19 \\times 14{,}2)^2} = 48{,}4\\ \\text{MPa}$. Com $b_2 = 0{,}84$, a admissível é $300 \\times 0{,}90 \\times 0{,}84/(1{,}7 \\times 2{,}08) = 64{,}1\\ \\text{MPa}$. A razão é $1{,}33$: passa.\n\n**E com 30 mm?** As tensões sobem $(35/30)^3 = 1{,}59$ vez, e $\\sigma^* = 76{,}9\\ \\text{MPa}$: não passa. Como o rolamento anda de 5 em 5, os 35 mm ficam, mesmo com a razão acima de $1{,}2$. Essa é a justificativa que a prova pede."
+  },
+  {
+    "id": "q75",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "vida-finita.svg",
+      "descricao": "Curva S N da peça: reta entre mil ciclos, em 0,9 da ruptura, e N c, no limite de fadiga"
+    },
+    "enunciado": "A haste de uma prensa recebe uma força que vai de zero ao máximo a cada golpe, e a maior tensão na seção crítica é $240\\ \\text{MPa}$. O aço, dúctil, tem $\\sigma_{rt} = 600$ e $\\sigma_e = 360\\ \\text{MPa}$, e a haste, $S'_{Fa} = 130\\ \\text{MPa}$ a $10^6$ ciclos. Quantos milhares de golpes ela dura?",
+    "resposta": {
+      "valor": 219.3,
+      "unidade": "mil golpes",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O ciclo é pulsatório, $k = 2$: $S_{Fk} = 130/[1 - 0{,}5(1 - 130/360)] = 191\\ \\text{MPa}$. A tensão passa do limite: a vida é finita. A reta desse ciclo vai de $540\\ \\text{MPa}$, a $10^3$, até $191\\ \\text{MPa}$, a $10^6$: $m = 3/\\log(540/191) = 6{,}65$ e $N = 10^3 \\times (540/240)^{6{,}65} = 219$ mil golpes. Quem usa o limite do ciclo alternado, $130\\ \\text{MPa}$, acha uma vida quatro vezes menor."
+  },
+  {
+    "id": "q76",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "bloco-de-carga.svg",
+      "descricao": "Um dia de trabalho: 20 ciclos a 320 MPa, 60 a 260 MPa e 300 a 180 MPa; o limite de fadiga é 200 MPa"
+    },
+    "enunciado": "Uma peça de um guindaste repete todo dia o bloco de tensões alternadas da figura. Ela tem $\\sigma_{rt} = 700\\ \\text{MPa}$ e limite de fadiga de $200\\ \\text{MPa}$ a $10^6$ ciclos. Com 250 dias de trabalho por ano: (a) quantos anos ela dura pela soma de Miner? (b) Quanto vale o limite de fadiga depois de um ano? (c) A partir de quando o nível de $180\\ \\text{MPa}$ passa a gastar vida, e o que isso diz da resposta do item (a)?",
+    "criterios": [
+      "As vidas nos dois níveis altos: cerca de 59 mil e 206 mil ciclos",
+      "O dano de um dia, $6{,}3 \\times 10^{-4}$, e a vida de cerca de $6{,}3$ anos",
+      "O limite depois de um ano: cerca de $194\\ \\text{MPa}$",
+      "O dano que leva o limite a $180\\ \\text{MPa}$, $0{,}47$, perto de 3 anos",
+      "A conclusão: a vida real é menor que a do item (a), e a peça pede inspeção ou troca antes"
+    ],
+    "resolucao": "**Vidas.** $m = 3/\\log(630/200) = 6{,}02$. A $320\\ \\text{MPa}$, $N_1 = 10^3 \\times (630/320)^{6{,}02} = 59\\,000$ ciclos; a $260\\ \\text{MPa}$, $N_2 = 206\\,000$. Os $180\\ \\text{MPa}$ ficam abaixo do limite.\n\n**(a)** O dano de um dia é $20/59\\,000 + 60/206\\,000 = 6{,}30 \\times 10^{-4}$. A vida é o inverso, $1587$ dias, ou $6{,}3$ anos.\n\n**(b)** Em 250 dias, o dano é $0{,}157$, e $S'_F = 200 \\times (1 - 0{,}157)^{1/6{,}02} = 194\\ \\text{MPa}$.\n\n**(c)** O limite chega a $180\\ \\text{MPa}$ quando $(1 - D)^{1/6{,}02} = 0{,}9$, ou $D = 1 - 0{,}9^{6{,}02} = 0{,}47$. São $746$ dias, quase 3 anos. Daí em diante os 300 ciclos diários de $180\\ \\text{MPa}$ também gastam a peça, e ela dura menos que os $6{,}3$ anos. A conta de (a) é otimista: marque uma inspeção para antes do terceiro ano."
+  },
+  {
+    "id": "q77",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "degrau-do-eixo.svg",
+      "descricao": "Eixo com um degrau, do diâmetro D para o d, com um raio r no canto, fletido por um momento M em cada ponta"
+    },
+    "enunciado": "Um eixo reprovou na fadiga: no degrau, a tensão de confronto está 12% acima da admissível. Qual mudança, sozinha, resolve?",
+    "alternativas": [
+      "Trocar o aço por outro com $S_{Fa}$ 20% maior: o $b_1$ vai de $0{,}82$ para $0{,}80$, e o $\\beta_k$, de $2{,}0$ para $2{,}1$",
+      "Retificar o degrau: o $b_1$ vai de $0{,}82$ para $0{,}90$",
+      "Aumentar o raio do degrau: o $\\beta_k$ vai de $2{,}0$ para $1{,}6$",
+      "Aumentar o diâmetro em 3%"
+    ],
+    "resposta": 2,
+    "resolucao": "A admissível precisa subir 12%, ou a tensão cair o mesmo. O aço novo rende $1{,}2 \\times (0{,}80/0{,}82) \\times (2{,}0/2{,}1) = 1{,}115$: quase. A retífica, $0{,}90/0{,}82 = 1{,}10$. O diâmetro, $1{,}03^3 = 1{,}09$. O raio, $2{,}0/1{,}6 = 1{,}25$: resolve com folga e quase de graça. Na fadiga, comece pelo entalhe."
+  },
+  {
+    "id": "q78",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um eixo de $40\\ \\text{mm}$ gira com $M_f = 250\\ {\\text{N}\\cdot\\text{m}}$. A engrenagem helicoidal dele acrescenta uma força axial constante de tração de $8\\ \\text{kN}$. Na seção, $S'_{Fa} = 130$ e $\\sigma_e = 360\\ \\text{MPa}$. Qual é o limite de fadiga para esse ciclo?",
+    "resposta": {
+      "valor": 142.6,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A flexão dá $\\pm 39{,}8\\ \\text{MPa}$, e a força axial, $6{,}4\\ \\text{MPa}$. A máxima é $46{,}2\\ \\text{MPa}$, e $k = 46{,}2/6{,}4 = 7{,}25$. Então $S_{Fk} = 130/[1 - (1 - 130/360)/7{,}25] = 142{,}6\\ \\text{MPa}$. O limite subiu, mas a tensão subiu mais: a razão entre os dois cai de $3{,}27$, sem a força axial, para $3{,}09$. Desprezar a axial é contra a segurança."
+  },
+  {
+    "id": "q79",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "disco-em-balanco.svg",
+      "descricao": "Eixo em balanço, com um rotor na ponta, a 200 mm do mancal"
+    },
+    "enunciado": "O rotor da figura tem $12\\ \\text{kg}$, e o eixo, de aço com $E = 210\\ \\text{GPa}$, tem $30\\ \\text{mm}$ de diâmetro. Qual é a maior rotação de trabalho abaixo da faixa proibida em torno da crítica?",
+    "resposta": {
+      "valor": 3414,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Em balanço, $k = 3EI/L^3$, com $I = \\pi \\times 30^4/64 = 39\\,761\\ \\text{mm}^4$: $k = 3131\\ \\text{N/mm}$. A crítica é $(30/\\pi)\\sqrt{3{,}131 \\times 10^6/12} = 4878\\ \\text{rpm}$, e a faixa proibida começa em $0{,}7$ dela: $3414\\ \\text{rpm}$. Reduzir o balanço de 200 para 160 mm subiria a crítica 40%."
+  },
+  {
+    "id": "q80",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "barra-com-alavanca.svg",
+      "descricao": "Barra redonda de 200 mm presa na parede, com uma alavanca perpendicular de 150 mm na ponta e a força F para baixo"
+    },
+    "enunciado": "A barra redonda da figura recebe na ponta da alavanca uma força que vai de zero a $800\\ \\text{N}$ e volta, milhões de vezes. O aço, dúctil, tem $\\sigma_e = 360$, $S_{Faf} = 300$ e $S_{Fat} = 170\\ \\text{MPa}$. Na raiz da barra, $b_1 = 0{,}83$, $b_2 = 0{,}85$, $\\beta_{kf} = 1{,}6$ e $\\beta_{kt} = 1{,}35$. Com o produto dos coeficientes de segurança igual a $1{,}9$, ache o diâmetro mínimo e escolha entre 25, 28, 30 e 32 mm.",
+    "criterios": [
+      "Os momentos na raiz: $M_f = 160$ e $M_t = 120\\ {\\text{N}\\cdot\\text{m}}$",
+      "O ciclo: flexão e torção pulsatórias, as duas com $k = 2$",
+      "Os limites para $k = 2$: cerca de $193\\ \\text{MPa}$ na flexão e $124\\ \\text{MPa}$ na torção, e $H \\approx 1{,}55$",
+      "O diâmetro mínimo, de cerca de $26{,}5\\ \\text{mm}$, e a medida de 28 mm"
+    ],
+    "resolucao": "**Momentos.** Na raiz, $M_f = 800 \\times 0{,}2 = 160\\ {\\text{N}\\cdot\\text{m}}$ e $M_t = 800 \\times 0{,}15 = 120\\ {\\text{N}\\cdot\\text{m}}$. A barra não gira, e a força pulsa: os dois têm $k = 2$.\n\n**Limites da peça.** Na flexão, $300 \\times 0{,}83 \\times 0{,}85/1{,}6 = 132\\ \\text{MPa}$. Na torção, $170 \\times 0{,}83 \\times 0{,}85/1{,}35 = 88{,}8\\ \\text{MPa}$.\n\n**Limites para k = 2.** Na flexão, com o escoamento de $360\\ \\text{MPa}$, $S_{Fk} = 193\\ \\text{MPa}$. Na torção, com $\\tau_e = 208\\ \\text{MPa}$, $S_{Fk} = 124\\ \\text{MPa}$. A razão é $H = 1{,}55$.\n\n**Diâmetro.** Como $\\tau = M_t/(2W_f)$, a tensão de confronto é $\\sigma^* = \\sqrt{M_f^2 + (H M_t/2)^2}/W_f$. A raiz vale $\\sqrt{160^2 + (1{,}555 \\times 60)^2} = 185{,}2\\ {\\text{N}\\cdot\\text{m}}$. A admissível é $193{,}5/1{,}9 = 101{,}8\\ \\text{MPa}$. Então $d^3 = 32 \\times 185\\,200/(\\pi \\times 101{,}8) = 18\\,530\\ \\text{mm}^3$ e $d = 26{,}5\\ \\text{mm}$. A medida é 28 mm.\n\n**O que muda numa prova.** Se a barra girasse, a flexão teria $k \\to \\infty$, e o limite dela cairia de $193$ para $132\\ \\text{MPa}$: o $H$ seria outro, e o diâmetro, maior."
+  },
+  {
+    "id": "q81",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "guincho.svg",
+      "descricao": "Tambor de um guincho visto de frente, com o cabo saindo pela direita e a carga pendurada, que sobe e desce"
+    },
+    "enunciado": "O guincho da figura sobe a carga, desce a carga presa no cabo e a solta. O tambor gira nos dois sentidos. Qual é o ciclo da torção no eixo do tambor?",
+    "alternativas": [
+      "Contínua, porque o peso da carga não muda",
+      "Pulsatória: a carga puxa sempre o mesmo lado do tambor, e o momento some quando ela é solta",
+      "Alternada simétrica, porque o tambor gira nos dois sentidos",
+      "Alternada, porque descer exige menos força que subir"
+    ],
+    "resposta": 1,
+    "resolucao": "O que conta é o sinal do momento, e não o do giro. Na subida e na descida, o peso puxa o mesmo lado do tambor: o momento tem o mesmo sinal. Sem carga, ele vai a zero. É pulsatória, com $k = 2$, e cada içamento é um ciclo. A flexão, num eixo que gira, continua alternada."
+  },
+  {
+    "id": "q82",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "pino-da-louca.svg",
+      "descricao": "Pino apoiado em duas chapas com a engrenagem louca no meio do vão de 120 mm e uma força de 5000 N"
+    },
+    "enunciado": "O pino da figura fica parado, e a engrenagem louca gira sobre um rolamento, com uma força constante. O aço, dúctil, tem $\\sigma_e = 360\\ \\text{MPa}$ e, no pino, $S'_{Fa} = 140\\ \\text{MPa}$. Um novo projeto faz o pino girar junto com a roda, sob a mesma força. Quantos por cento cai o coeficiente de segurança?",
+    "resposta": {
+      "valor": 61.1,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Parado e com força constante, o pino tem tensão contínua, e o limite é o escoamento, $360\\ \\text{MPa}$. Girando, a mesma tensão vira alternada simétrica, e o limite cai para $140\\ \\text{MPa}$. O coeficiente cai $1 - 140/360 = 61\\%$, sem nenhuma mudança na força nem na medida. Por isso a louca costuma ir num pino parado."
+  },
+  {
+    "id": "q83",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "haste-da-talha.svg",
+      "descricao": "Haste de aço com um degrau de 20 mm, presa em cima e com o gancho embaixo; ao lado, as cargas de um dia: 40 vezes a força F e 10 vezes 1,3 F"
+    },
+    "enunciado": "Uma talha levanta, por dia, 40 peças do modelo A e 10 do modelo B, que é 30% mais pesado. A haste do gancho, da figura, precisa durar 5 anos, com 250 dias de trabalho por ano, e é trocada depois. O aço, dúctil, tem $\\sigma_{rt} = 600$, $\\sigma_e = 360$ e $S_{Fa} = 200\\ \\text{MPa}$ na força axial, a $10^6$ ciclos. No degrau, $b_1 = 0{,}83$ e $\\beta_k = 1{,}9$. Com um coeficiente de segurança de $1{,}8$ na tensão: (a) qual é a maior carga A? (b) Se o modelo B passar de 10 para 20 peças por dia, quanto cai essa carga?",
+    "criterios": [
+      "O ciclo: a carga vai de zero ao máximo em cada içamento, $k = 2$",
+      "A curva da haste: $S'_{Fa} \\approx 87$ e $S_{Fk} \\approx 141\\ \\text{MPa}$, com $m \\approx 5{,}13$",
+      "A soma de Miner com uma incógnita só: $S_B = 1{,}3\\,S_A$",
+      "A tensão $S_A \\approx 221\\ \\text{MPa}$ e a carga A de cerca de $38{,}6\\ \\text{kN}$",
+      "No item (b), a carga cai só cerca de 7,5%"
+    ],
+    "resolucao": "**Ciclos.** Cada içamento leva a haste de zero ao máximo: $k = 2$. Em 5 anos, são $n_A = 40 \\times 1250 = 50\\,000$ e $n_B = 12\\,500$.\n\n**Curva da haste.** Na força axial, $b_2 = 1$: $S'_{Fa} = 200 \\times 0{,}83/1{,}9 = 87{,}4\\ \\text{MPa}$. Para $k = 2$, $S_{Fk} = 87{,}4/[1 - 0{,}5(1 - 87{,}4/360)] = 140{,}6\\ \\text{MPa}$. A reta vai de $540\\ \\text{MPa}$, a $10^3$, até $140{,}6\\ \\text{MPa}$, a $10^6$: $m = 3/\\log(540/140{,}6) = 5{,}13$.\n\n**Soma de danos.** Com $S_B = 1{,}3\\,S_A$, cada içamento de B gasta $1{,}3^{5{,}13} = 3{,}85$ vezes a vida de um de A. A soma vira $(S_A/540)^{5{,}13}\\,(50 + 12{,}5 \\times 3{,}85) = 1$, com os ciclos em milhares. O parêntese vale $98{,}1$.\n\n**(a)** $S_A = 540/98{,}1^{1/5{,}13} = 221\\ \\text{MPa}$ e $S_B = 287\\ \\text{MPa}$: as duas ficam entre os $140{,}6$ e os $540\\ \\text{MPa}$ da reta, e abaixo do escoamento. Com o coeficiente de segurança, $S_A = 221/1{,}8 = 123\\ \\text{MPa}$. A área é $314\\ \\text{mm}^2$, e a carga A, $38{,}6\\ \\text{kN}$, perto de 3,9 toneladas.\n\n**(b)** O parêntese passa a $50 + 25 \\times 3{,}85 = 146$, e a tensão, a $540/146^{1/5{,}13} = 204{,}5\\ \\text{MPa}$. A carga cai 7,5%.\n\n**O que a conta mostra.** As 10 peças de B gastam quase a mesma vida que as 40 de A. E o dobro de içamentos pesados custa só 7,5% da carga: a vida é muito sensível à tensão, e a tensão, pouco sensível à vida."
+  }
+]

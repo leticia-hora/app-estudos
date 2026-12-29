@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 262" role="img" aria-labelledby="t">
+ <title id="t">Diagrama de Smith: no eixo horizontal, a tensão média; no vertical, a tensão. A linha de cima, da tensão máxima, sai do limite de fadiga, e a de baixo, da mínima, sai do mesmo valor negativo; as duas se encontram na ruptura. Acima do escoamento, a faixa é cortada, e a área que sobra está pintada</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="70" y1="250" x2="70" y2="8" stroke-width="1.5"/>
+  <polyline points="65,14 70,8 75,14" stroke-width="1.5"/>
+  <line x1="70" y1="180" x2="292" y2="180" stroke-width="1.5"/>
+  <polyline points="286,175 292,180 286,185" stroke-width="1.5"/>
+ </g>
+ <polygon points="70,115.2 124,82.8 167.2,82.8 124,169.2 70,244.8" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="70,180 232,18" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="124,82.8 232,18" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="124,169.2 232,18" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="70" y1="82.8" x2="124" y2="82.8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="70,115.2 124,82.8 167.2,82.8" stroke="var(--area-eesc)" stroke-width="2"/>
+  <polyline points="70,244.8 124,169.2 167.2,82.8" stroke="var(--area-eesc)" stroke-width="2"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="62" y="120.2" text-anchor="end">S<tspan font-size="10" dy="3">Fa</tspan></text>
+  <text x="62" y="249.8" text-anchor="end">−S<tspan font-size="10" dy="3">Fa</tspan></text>
+  <text x="238" y="24">S<tspan font-size="10" dy="3">rt</tspan></text>
+  <text x="62" y="87.8" text-anchor="end">S<tspan font-size="10" dy="3">e</tspan></text>
+  <text x="74.7" y="79" font-size="12" fill="var(--area-eesc)">máxima</text>
+  <text x="109.1" y="209.6" font-size="12" fill="var(--area-eesc)">mínima</text>
+  <text x="258" y="198">S<tspan font-size="10" dy="3">méd</tspan></text>
+ </g>
+</svg>

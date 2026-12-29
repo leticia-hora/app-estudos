@@ -20,6 +20,7 @@ const rotas = [
   ['pacote', '#estudar/SEM0403'], ['unidade', '#unidade/SEM0403/04-manometros'], ['unidade-figura', '#unidade/SEM0403/01-o-que-e-um-fluido'],
   ['unidade-folgas', '#unidade/SEM0403/26-viscosidade-em-folgas-finas'], ['resumo-p1', '#resumo/SEM0403/p1'], ['resumo-p3', '#resumo/SEM0403/p3'], ['lista-p2', '#lista/SEM0403/p2'],
   ['vibracoes', '#estudar/SEM0172'], ['vibracoes-isolamento', '#unidade/SEM0172/16-transmissibilidade-e-isolamento'], ['vibracoes-resumo-p1', '#resumo/SEM0172/p1'], ['vibracoes-lista-p1', '#lista/SEM0172/p1'], ['vibracoes-resposta-livre', '#unidade/SEM0172/22-resposta-livre'], ['vibracoes-resumo-p2', '#resumo/SEM0172/p2'], ['vibracoes-lista-p2', '#lista/SEM0172/p2'], ['vibracoes-absorvedor', '#unidade/SEM0172/29-absorvedor-dinamico'], ['vibracoes-resumo-p3', '#resumo/SEM0172/p3'], ['vibracoes-lista-p3', '#lista/SEM0172/p3'], ['vibracoes-barra', '#unidade/SEM0172/32-resposta-livre-da-barra'], ['vibracoes-resumo-extra', '#resumo/SEM0172/extra'], ['vibracoes-lista-extra', '#lista/SEM0172/extra'],
+  ['elementos', '#estudar/SEM0241'], ['elementos-smith', '#unidade/SEM0241/14-goodman-e-smith'], ['elementos-rolamento', '#unidade/SEM0241/34-carga-equivalente'], ['elementos-mancal', '#unidade/SEM0241/40-mancal-hidrodinamico'], ['elementos-resumo-p0', '#resumo/SEM0241/p0'], ['elementos-resumo-p1', '#resumo/SEM0241/p1'], ['elementos-lista-p1', '#lista/SEM0241/p1'], ['elementos-resumo-p2', '#resumo/SEM0241/p2'], ['elementos-lista-p2', '#lista/SEM0241/p2'], ['elementos-resumo-extra', '#resumo/SEM0241/extra'],
   ['progresso', '#progresso'], ['arvore', '#arvore'], ['dados', '#dados'], ['revisoes', '#revisoes'], ['pratica', '#pratica'], ['erros', '#erros'], ['componentes', '#componentes'],
   ['cantinho', '#vitor'], ['cantinho-trilha', '#vitor/trilha'], ['cantinho-estudar', '#vitor/estudar'],
   ['rodando', '#cronometro', ativa], ['encerrada', '#cronometro', { ...ativa, fim: T0 }], ['hoje-sessao-aberta', '#hoje', ativa],
@@ -57,7 +58,8 @@ for (const [alvo, bt, opcoes] of alvos.filter(a => !so || a[0] === so)) {
     p.on('console', x => x.type() === 'error' && !x.location().url.endsWith('/pacote.json') && erros.push(x.text()));  // o 404 do pacote.json é a disciplina ainda sem pacote
     await p.clock.setFixedTime(T0);
     for (const arq of [arqV05, arqB3, arqB4]) {
-      await p.goto(base + '#dados'); await p.reload(); await p.waitForSelector('#d-arquivo');
+      // recarregar antes de o service worker terminar de entrar daria um "sw.js load failed" que não é do app
+      await p.goto(base + '#dados'); await p.evaluate(() => navigator.serviceWorker?.ready.then(() => 0)); await p.reload(); await p.waitForSelector('#d-arquivo');
       await p.setInputFiles('#d-arquivo', arq); await p.waitForSelector('[data-previa]:not([hidden])'); await p.click('[data-trazer]');
       await p.waitForFunction(() => document.querySelector('[data-status]').textContent.startsWith('Pronto'));
     }

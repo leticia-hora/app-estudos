@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q111",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "tipos-com-letras.svg",
+      "descricao": "Seis rolamentos em corte, de A a F, com as setas das forças que cada um aceita"
+    },
+    "enunciado": "Qual rolamento da figura leva forças radial e axial altas ao mesmo tempo, mas só segura um sentido axial?",
+    "alternativas": [
+      "O A",
+      "O C",
+      "O D",
+      "O E"
+    ],
+    "resposta": 3,
+    "resolucao": "O E é o de rolos cônicos: a pista inclinada recebe as duas forças, e o rolo, que toca numa linha, leva mais que a esfera. Ele só segura um sentido, e por isso trabalha aos pares. O A, rígido de esferas, aceita pouca axial; o C compensa desalinhamento; o D, de rolos cilíndricos, só leva radial."
+  },
+  {
+    "id": "q112",
+    "nivel": "N2",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "mancal-livre-preso.svg",
+      "descricao": "Eixo comprido com dois rolamentos de anéis presos: o da esquerda é o fixo, e o da direita, o livre, recebe a força radial pesada"
+    },
+    "enunciado": "O mancal livre de um eixo comprido recebe uma força radial pesada. Qual rolamento deixa o eixo dilatar mesmo com os dois anéis presos?",
+    "alternativas": [
+      "Rígido de esferas",
+      "Rolos cilíndricos, com um anel sem abas",
+      "Um par de rolos cônicos em O",
+      "Contato angular"
+    ],
+    "resposta": 1,
+    "resolucao": "Sem abas num dos anéis, os rolos deslizam na direção axial dentro do próprio rolamento. Os outros três seguram o eixo: para um deles ser o mancal livre, o anel externo teria de deslizar na caixa. E os rolos ainda levam mais carga radial que as esferas."
+  },
+  {
+    "id": "q113",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "ventilador-em-vigas.svg",
+      "descricao": "Eixo de ventilador com o rotor no meio e dois mancais a 2 m, cada um numa viga separada, que cede um pouco"
+    },
+    "enunciado": "Um ventilador tem 2 m entre os mancais, com as caixas aparafusadas em vigas separadas, que cedem um pouco. A força radial é média, e a axial, pequena, nos dois sentidos. Qual solução escolher?",
+    "alternativas": [
+      "Dois autocompensadores, um fixo e um livre",
+      "Dois rígidos de esferas, os dois fixos",
+      "Dois de rolos cilíndricos sem abas",
+      "Um de rolos cônicos em cada ponta, em X"
+    ],
+    "resposta": 0,
+    "resolucao": "Vigas que cedem e um vão longo dão desalinhamento: só o autocompensador o aceita. Ele também leva um pouco de axial nos dois sentidos, no mancal fixo, e o outro fica livre para a dilatação. Dois fixos travam o eixo; dois de rolos sem abas não seguram a axial; os cônicos não aceitam o eixo torto."
+  }
+]

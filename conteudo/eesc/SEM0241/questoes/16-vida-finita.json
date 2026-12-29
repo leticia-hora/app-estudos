@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q51",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "vida-finita.svg",
+      "descricao": "Curva S N da peça: reta entre mil ciclos, em 0,9 da ruptura, e N c, no limite de fadiga"
+    },
+    "enunciado": "Uma peça de aço trabalha com uma tensão alternada entre o limite de fadiga dela e $0{,}9\\,\\sigma_{rt}$. O que acontece?",
+    "alternativas": [
+      "Ela dura um número finito de ciclos, que se lê na reta",
+      "Ela quebra no primeiro ciclo",
+      "Ela tem vida infinita, porque está abaixo da ruptura",
+      "Ela se deforma, mas não quebra"
+    ],
+    "resposta": 0,
+    "resolucao": "É a zona II da curva de Wöhler: a peça aguenta um número contado de ciclos. Isso pode bastar, se ela for trocada antes."
+  },
+  {
+    "id": "q52",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "vida-finita.svg",
+      "descricao": "Curva S N da peça: reta entre mil ciclos, em 0,9 da ruptura, e N c, no limite de fadiga"
+    },
+    "enunciado": "Uma peça tem $\\sigma_{rt} = 700\\ \\text{MPa}$ e limite de fadiga de $200\\ \\text{MPa}$ a $10^6$ ciclos. Quantos milhares de ciclos ela aguenta com uma tensão alternada simétrica de $300\\ \\text{MPa}$?",
+    "resposta": {
+      "valor": 87.07,
+      "unidade": "mil ciclos",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A reta começa em $0{,}9 \\times 700 = 630\\ \\text{MPa}$, a $10^3$ ciclos. $m = 3/\\log(630/200) = 6{,}02$ e $N = 10^3 \\times (630/300)^{6{,}02} = 87$ mil ciclos. Uma tensão 50% acima do limite de fadiga cortou a vida de infinita para menos de um décimo de $N_c$."
+  },
+  {
+    "id": "q53",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "A alavanca de um disjuntor tem $\\sigma_{rt} = 700\\ \\text{MPa}$ e limite de fadiga de $200\\ \\text{MPa}$ a $10^6$ ciclos. Ela é acionada 40 vezes por dia, 250 dias por ano, e deve durar 5 anos. Qual é a maior tensão alternada que ela aguenta?",
+    "resposta": {
+      "valor": 328.9,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "São $40 \\times 250 \\times 5 = 50\\,000$ ciclos. Com $m = 6{,}02$, $S = 630 \\times (10^3/50\\,000)^{1/6{,}02} = 329\\ \\text{MPa}$, 64% acima do limite de fadiga. Projetar para vida infinita deixaria a alavanca pesada à toa. Falta ainda o coeficiente de segurança sobre essa tensão."
+  }
+]

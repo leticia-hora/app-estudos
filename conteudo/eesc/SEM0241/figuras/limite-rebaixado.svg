@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 208" role="img" aria-labelledby="t">
+ <title id="t">Curva S N original e, à esquerda dela, uma reta paralela tracejada, que passa pelo ponto da vida que resta depois da sobrecarga, N1 menos n1; no número crítico de ciclos, ela chega a um limite de fadiga mais baixo</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="52" y1="176" x2="318" y2="176" stroke-width="1.5"/>
+  <polyline points="312,171 318,176 312,181" stroke-width="1.5"/>
+  <line x1="52" y1="180" x2="52" y2="12" stroke-width="1.5"/>
+  <polyline points="47,18 52,12 57,18" stroke-width="1.5"/>
+  <line x1="256.6" y1="144" x2="256.6" y2="176" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="52" y1="81.1" x2="151.6" y2="81.1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="128" y1="81.1" x2="128" y2="176" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="151.6" y1="81.1" x2="151.6" y2="176" stroke-width="1.5" stroke-dasharray="5 4"/>
+ </g>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <polyline points="70.6,32.6 256.6,144 306.2,144"/>
+  <polyline points="57,38.6 256.6,158.1 306.2,158.1" stroke="var(--area-eesc)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="128" cy="81.1" r="4" fill="var(--area-eesc)" stroke="none"/>
+  <circle cx="151.6" cy="81.1" r="4" fill="currentColor" stroke="none"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="46" y="86.1" text-anchor="end">S<tspan font-size="10" dy="3">1</tspan></text>
+  <text x="310.2" y="145">S<tspan font-size="10" dy="3">F</tspan></text>
+  <text x="310.2" y="167.1" fill="var(--area-eesc)">S'<tspan font-size="10" dy="3">F</tspan><tspan dy="-3"></tspan></text>
+  <text x="142" y="195" font-size="13" text-anchor="end" fill="var(--area-eesc)"><tspan>N</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3">−n</tspan><tspan font-size="10" dy="3">1</tspan></text>
+  <text x="149.6" y="195">N<tspan font-size="10" dy="3">1</tspan></text>
+  <text x="256.6" y="195" text-anchor="middle">N<tspan font-size="10" dy="3">c</tspan></text>
+ </g>
+</svg>

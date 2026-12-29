@@ -1,0 +1,40 @@
+[
+  {
+    "id": "q22",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "enunciado": "Uma peça de ferro fundido cinzento tem flexão e torção ao mesmo tempo. Qual critério serve para compará-la com o ensaio de tração?",
+    "alternativas": [
+      "O da máxima energia de distorção, de von Mises",
+      "O da máxima tensão tangencial, de Tresca",
+      "Qualquer um, porque os três dão o mesmo resultado",
+      "O da máxima tensão normal, com a ruptura do material"
+    ],
+    "resposta": 3,
+    "resolucao": "O ferro fundido cinzento é frágil: quebra pela tração, quase sem escoar. O critério que descreve isso é o da máxima tensão normal, comparada com a ruptura. Tresca e von Mises descrevem o escoamento, que é dos materiais dúcteis."
+  },
+  {
+    "id": "q23",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "No ponto crítico de um eixo de aço dúctil, $\\sigma = 80\\ \\text{MPa}$ e $\\tau = 50\\ \\text{MPa}$. Qual é a tensão de confronto por von Mises?",
+    "resposta": {
+      "valor": 117.9,
+      "unidade": "MPa",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\sigma^* = \\sqrt{\\sigma^2 + 3\\tau^2} = \\sqrt{6400 + 7500} = 117{,}9\\ \\text{MPa}$. Por Tresca, seriam $\\sqrt{6400 + 10\\,000} = 128\\ \\text{MPa}$."
+  },
+  {
+    "id": "q24",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Uma barra de torção de aço, com $\\sigma_e = 350\\ \\text{MPa}$, transmite $500\\ {\\text{N}\\cdot\\text{m}}$, sem flexão. Por von Mises, com coeficiente de segurança 2, qual é o diâmetro mínimo?",
+    "resposta": {
+      "valor": 29.32,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na torção pura, $\\sigma^* = \\tau\\sqrt3$. A condição $\\tau\\sqrt3 \\le 350/2$ dá $\\tau = 101\\ \\text{MPa}$. De $\\tau = 16M_t/(\\pi d^3)$, $d = \\sqrt[3]{16 \\times 500\\,000/(\\pi \\times 101)} = 29{,}3\\ \\text{mm}$. Comparar $\\tau$ direto com $175\\ \\text{MPa}$ daria $24{,}4\\ \\text{mm}$, contra a segurança."
+  }
+]

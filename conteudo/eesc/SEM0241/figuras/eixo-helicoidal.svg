@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 192" role="img" aria-labelledby="t">
+ <title id="t">Eixo de um metro entre os mancais A e B, com uma engrenagem helicoidal no meio; a força axial da engrenagem troca de sentido com o giro</title>
+ <rect x="20" y="76" width="300" height="32" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="150" y="34" width="40" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="150" y="108" width="40" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="41" y="52" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="41" y="108" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="273" y="52" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="273" y="108" width="26" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="8" y1="92" x2="332" y2="92" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="170" y1="30" x2="130" y2="30" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="136,25.2 130,30 136,34.8" stroke="var(--area-eesc)" stroke-width="2.5"/><line x1="170" y1="30" x2="210" y2="30" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="204,34.8 210,30 204,25.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="170" y1="170" x2="54" y2="170" stroke-width="1"/><polyline points="58,166.8 54,170 58,173.2" stroke-width="1"/><line x1="170" y1="170" x2="286" y2="170" stroke-width="1"/><polyline points="282,173.2 286,170 282,166.8" stroke-width="1"/>
+  <line x1="54" y1="134" x2="54" y2="174" stroke-width="1"/>
+  <line x1="286" y1="134" x2="286" y2="174" stroke-width="1"/>
+  <line x1="150" y1="34" x2="160" y2="76" stroke-width="1"/>
+  <line x1="160" y1="34" x2="170" y2="76" stroke-width="1"/>
+  <line x1="170" y1="34" x2="180" y2="76" stroke-width="1"/>
+  <line x1="180" y1="34" x2="190" y2="76" stroke-width="1"/>
+  <line x1="150" y1="108" x2="160" y2="150" stroke-width="1"/>
+  <line x1="160" y1="108" x2="170" y2="150" stroke-width="1"/>
+  <line x1="170" y1="108" x2="180" y2="150" stroke-width="1"/>
+  <line x1="180" y1="108" x2="190" y2="150" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="54" y="69" text-anchor="middle">?</text>
+  <text x="286" y="69" text-anchor="middle">?</text>
+  <text x="54" y="125" text-anchor="middle">?</text>
+  <text x="286" y="125" text-anchor="middle">?</text>
+  <text x="54" y="46" text-anchor="middle">A</text>
+  <text x="286" y="46" text-anchor="middle">B</text>
+  <text x="170" y="24" font-size="12" text-anchor="middle" fill="var(--area-eesc)">força axial</text>
+  <text x="170" y="188" font-size="13" text-anchor="middle">1 m</text>
+ </g>
+</svg>

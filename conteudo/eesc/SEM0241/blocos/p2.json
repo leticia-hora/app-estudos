@@ -1,0 +1,188 @@
+[
+  {
+    "id": "q132",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "medidas-do-cubo.svg",
+      "descricao": "Corte de um cubo de comprimento L e espessura S num eixo de diâmetro d; o diâmetro de fora é D"
+    },
+    "enunciado": "Uma polia de ferro fundido, com o cubo da figura, é montada a quente num eixo de aço e leva $800\\ {\\text{N}\\cdot\\text{m}}$. As medidas são $d = 70$, $D = 140$ e $L = 70\\ \\text{mm}$. O banho de óleo chega a 250 °C, e a oficina está a 20 °C. Escolha e justifique o atrito e a pressão admissível, ache o ajuste, com furo H7, e confira a montagem. Dados para 70 mm, em micrômetros: furo H7, de 0 a +30; eixo s6, de +59 a +78; t6, de +75 a +94; u6, de +102 a +121. Para esse par, $q_1 = 3{,}7 \\times 10^4\\ \\text{MPa}$, $e = 1$ e $u_e = 2{,}2\\,d/1000$; no ferro fundido, $\\alpha = 10{,}5 \\times 10^{-6}\\ /°\\text{C}$.",
+    "criterios": [
+      "As forças: $U \\approx 22{,}9$ e $H \\approx 48{,}6\\ \\text{kN}$",
+      "O comprimento mínimo pela pressão, perto de $17\\ \\text{mm}$, com $\\mu$ e $p_{adm}$ justificados",
+      "Os limites da interferência: $u_m \\approx 37{,}6$ e $u_e = 154\\ \\mu\\text{m}$",
+      "O ajuste H7/t6, com o motivo de o s6 e o u6 não servirem",
+      "A temperatura, de cerca de 243 °C, com a folga de montagem, dentro do banho"
+    ],
+    "resolucao": "**Forças.** $U = 2 \\times 800/0{,}07 = 22\\,857\\ \\text{N}$. Na montagem a quente, $H = 22\\,857/0{,}47 = 48\\,632\\ \\text{N}$.\n\n**Comprimento mínimo.** Uma escolha possível: $\\mu = 0{,}15$, o valor baixo, porque o banho deixa óleo no furo, e $p_{adm} = 40\\ \\text{MPa}$, o meio da faixa do ferro fundido. $L_{\\text{mín}} = 22\\,857/(\\pi \\times 0{,}15 \\times 70 \\times 40) = 17{,}3\\ \\text{mm}$. O cubo, com 70, passa.\n\n**Interferência.** $u_m = 48\\,632/[3{,}7 \\times 10^4 \\times 70 \\times (1 - 70/140)] = 0{,}0376\\ \\text{mm}$. O limite é $u_e = 2{,}2 \\times 70 = 154\\ \\mu\\text{m}$.\n\n**Ajuste.** No s6, a menor interferência é $59 - 30 = 29\\ \\mu\\text{m}$: não chega. No t6, $75 - 30 = 45$, e a maior é $94$: serve. No u6, de $72$ a $121$: também segura.\n\n**Temperatura.** Com a folga de $70\\ \\mu\\text{m}$, o t6 pede $164\\ \\mu\\text{m}$, e $\\Delta T = 0{,}164/(10{,}5 \\times 10^{-6} \\times 70) = 223\\ °\\text{C}$: o cubo vai a 243 °C, e o banho alcança. O u6 pediria $191\\ \\mu\\text{m}$ e 280 °C. Fica o 70 H7/t6.\n\n**Quanto sobra.** Com os $45\\ \\mu\\text{m}$ do pior caso, a união segura $0{,}47 \\times 3{,}7 \\times 10^4 \\times 70 \\times 0{,}5 \\times 0{,}045 = 27\\,389\\ \\text{N}$, ou $959\\ {\\text{N}\\cdot\\text{m}}$: 20% acima do pedido."
+  },
+  {
+    "id": "q133",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "unioes-em-serie.svg",
+      "descricao": "Conjunto em corte: 1, a engrenagem num assento cônico; 2, os dentes frontais entre os dois eixos; 3, a polia em ajuste forçado no eixo vazado; um parafuso no centro"
+    },
+    "enunciado": "No conjunto da figura, um parafuso M20, com $225\\ \\text{mm}^2$ de núcleo e $\\sigma_{adm} = 280\\ \\text{MPa}$, aperta o cone e os dentes frontais. Cone (1): $d_m = 50\\ \\text{mm}$, $\\operatorname{tg}\\alpha = 0{,}1$ e $\\mu = 0{,}15$. Dentes (2): $D = 60$ e $d = 36\\ \\text{mm}$, com choques, e $\\tau_{adm} = 18{,}5\\ \\text{MPa}$. Polia de aço (3): $D = 90$ e $L = 45\\ \\text{mm}$, prensada num eixo de $45\\ \\text{mm}$ com furo de $18\\ \\text{mm}$. O ajuste dá no mínimo $45\\ \\mu\\text{m}$, a prensagem perde $8$, e $q_2 = 2{,}1 \\times 10^4\\ \\text{MPa}$. (a) Qual é o maior momento do conjunto? (b) Que mudança na polia leva o conjunto a $440\\ {\\text{N}\\cdot\\text{m}}$?",
+    "criterios": [
+      "A força do parafuso, $63\\ \\text{kN}$, a mesma no cone e nos dentes",
+      "O cone: $H_R \\approx 17{,}8\\ \\text{kN}$ e $444\\ {\\text{N}\\cdot\\text{m}}$",
+      "Os dentes: $1309\\ {\\text{N}\\cdot\\text{m}}$ pela força axial e $683\\ {\\text{N}\\cdot\\text{m}}$ pela torção, que manda",
+      "A polia: $37\\ \\mu\\text{m}$ efetivos, a correção do eixo vazado, $0{,}875$, e cerca de $341\\ {\\text{N}\\cdot\\text{m}}$",
+      "O conjunto leva $341\\ {\\text{N}\\cdot\\text{m}}$; com a polia de $60\\ \\text{mm}$, $444$, e quem manda passa a ser o cone"
+    ],
+    "resolucao": "**Parafuso.** $225 \\times 280 = 63\\ \\text{kN}$. Cone e dentes estão em série na mesma força.\n\n**Cone.** $H = 63 \\times 0{,}15/0{,}25 = 37{,}8\\ \\text{kN}$ e $H_R = 0{,}47H = 17{,}8\\ \\text{kN}$. $M_t = 17\\,766 \\times 0{,}025 = 444\\ {\\text{N}\\cdot\\text{m}}$.\n\n**Dentes.** $R = 24\\ \\text{mm}$. Pela força axial, $M_t = 63\\,000 \\times 0{,}024/(2\\operatorname{tg}30°) = 1309\\ {\\text{N}\\cdot\\text{m}}$. Pela torção, $W_t = \\pi \\times 60^3/16 \\times (1 - 0{,}6^4) = 36\\,915\\ \\text{mm}^3$ e $M_t = 18{,}5 \\times 36\\,915 = 683\\ {\\text{N}\\cdot\\text{m}}$. Vale o menor.\n\n**Polia.** Sobram $45 - 8 = 37\\ \\mu\\text{m}$. Num eixo maciço, $H = 0{,}037 \\times 2{,}1 \\times 10^4 \\times 45 \\times 0{,}75 = 26\\,224\\ \\text{N}$. O furo do eixo reduz a pressão: $[1 - (18/45)^2]/[1 - (18/90)^2] = 0{,}875$. Então $H = 22\\,946\\ \\text{N}$, $H_R = 0{,}66H = 15\\,144\\ \\text{N}$ e $M_t = 341\\ {\\text{N}\\cdot\\text{m}}$.\n\n**(a)** O conjunto leva o menor: $341\\ {\\text{N}\\cdot\\text{m}}$, na polia.\n\n**(b)** A força cresce com o comprimento. Com $L = 60\\ \\text{mm}$, a polia leva $341 \\times 60/45 = 454\\ {\\text{N}\\cdot\\text{m}}$. O conjunto passa a $444$, o do cone. Alongar mais não adianta: o próximo passo seria um parafuso mais forte."
+  },
+  {
+    "id": "q134",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "ciclo-dois-sentidos.svg",
+      "descricao": "Ciclo: 9 kN radiais e 3,6 axiais a 400 rpm em 25 por cento do tempo; 5 e 2 kN a 900 rpm em 45 por cento; 2 e 0,8 kN a 1200 rpm em 30 por cento"
+    },
+    "enunciado": "Um eixo de $50\\ \\text{mm}$ gira nos dois sentidos, e o mancal fixo dele segue o ciclo da figura. A força axial troca de sentido com o giro. A máquina pede $10\\,000\\ \\text{h}$ com 95% de confiabilidade, em que $a_1 = 0{,}62$, e as cargas levam o fator $f = 1{,}1$. Escolha um rígido de esferas entre três, todos com furo de $50\\ \\text{mm}$ (valores ilustrativos): I, com $C = 35$ e $C_0 = 23\\ \\text{kN}$; II, $62$ e $38$; III, $87$ e $52$. Use $X = 0{,}56$, $Y = 1{,}65$ no II e $1{,}8$ no III, com $e < 0{,}3$ nos dois, e $a_{23} = 1{,}2$. Confira também a carga estática, com $s_0 = 1{,}5$.",
+    "criterios": [
+      "As rotações por minuto de cada trecho, $100$, $405$ e $360$, e a rotação média, $865\\ \\text{rpm}$",
+      "As cargas médias, com o fator: $F_r \\approx 5{,}79$ e $F_a \\approx 2{,}32\\ \\text{kN}$",
+      "A vida pedida, $519$ milhões de rotações, e $C_{\\text{mín}} \\approx 55\\ \\text{kN}$, com $a_1$ e $P = F_r$",
+      "O II reprovado na verificação, com $P \\approx 7{,}07\\ \\text{kN}$ e $9670\\ \\text{h}$",
+      "O III aprovado, com cerca de $23\\,000\\ \\text{h}$ e folga na carga estática",
+      "O motivo de o rígido de esferas servir com a inversão"
+    ],
+    "resolucao": "**Rotações.** Em um minuto: $400 \\times 0{,}25 = 100$, $900 \\times 0{,}45 = 405$ e $1200 \\times 0{,}30 = 360$. A média é $865\\ \\text{rpm}$.\n\n**Cargas.** $F_m^3 = (9^3 \\times 100 + 5^3 \\times 405 + 2^3 \\times 360)/865 = 146$ e $F_m = 5{,}27\\ \\text{kN}$. Com $f = 1{,}1$, $F_r = 5{,}79\\ \\text{kN}$. A axial é sempre $0{,}4$ da radial: $F_a = 2{,}32\\ \\text{kN}$.\n\n**Primeiro chute.** $L = 10\\,000 \\times 60 \\times 865 = 519$ milhões de rotações, e $519/0{,}62 = 837$. $C/P = \\sqrt[3]{837} = 9{,}42$. Com $P = F_r$, $C_{\\text{mín}} = 54{,}6\\ \\text{kN}$, e, com 10% a mais, $60{,}1$: o II, com 62.\n\n**Verificação do II.** $F_a/F_r = 0{,}4 > e$: $P = 0{,}56 \\times 5{,}79 + 1{,}65 \\times 2{,}32 = 7{,}07\\ \\text{kN}$. A vida é $0{,}62 \\times 1{,}2 \\times (62/7{,}07)^3 = 502$ milhões, ou $9670\\ \\text{h}$: faltam 3%. O chute esqueceu a axial.\n\n**Verificação do III.** $P = 7{,}42\\ \\text{kN}$, e a vida é de $1200$ milhões, ou $23\\,100\\ \\text{h}$: serve. Outra saída seria o II com um óleo melhor, com $a_{23} \\ge 1{,}24$. É uma folga curta, que a prova aceita se você justificar.\n\n**Estática.** No pior trecho, $F_r = 9{,}9$ e $F_a = 3{,}96\\ \\text{kN}$. $P_0 = 0{,}6 \\times 9{,}9 + 0{,}5 \\times 3{,}96 = 7{,}9$, menor que $F_r$: vale $9{,}9\\ \\text{kN}$. $1{,}5 \\times 9{,}9 = 14{,}9\\ \\text{kN}$, bem abaixo de $C_0$.\n\n**Inversão.** O rígido de esferas segura a axial nos dois sentidos. Um de contato angular ou de rolos cônicos, sozinho, soltaria o eixo num deles."
+  },
+  {
+    "id": "q135",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "par-em-x.svg",
+      "descricao": "Par de rolos cônicos em X: 12 kN radiais em A, 9 kN em B e uma força axial de 4 kN para a esquerda"
+    },
+    "enunciado": "Os dois rolamentos de rolos cônicos da figura, em X, são iguais, com $C = 180\\ \\text{kN}$, $e = 0{,}40$, $X = 0{,}4$ e $Y = 1{,}5$. O eixo gira a $500\\ \\text{rpm}$. As cargas levam o fator $f = 1{,}2$. A confiabilidade é de 96%, com $a_1 = 0{,}53$, e o óleo dá $a_{23} = 1{,}3$. (a) Qual é a vida do par, em horas? (b) Em quantos por cento a rotação pode subir para uma vida de $30\\,000\\ \\text{h}$, se as cargas crescem na mesma razão? (c) O que mais conferir na rotação nova?",
+    "criterios": [
+      "As cargas com o fator e as induzidas: $S_A = 4{,}8$ e $S_B = 3{,}6\\ \\text{kN}$",
+      "As axiais: $8{,}4\\ \\text{kN}$ em A, que segura a força externa, e $3{,}6\\ \\text{kN}$ em B",
+      "As cargas equivalentes: $18{,}4\\ \\text{kN}$ em A e $10{,}8\\ \\text{kN}$ em B",
+      "A vida do par, a de A: cerca de $46\\,300\\ \\text{h}$",
+      "A subida de cerca de 10,5%, com o expoente $p + 1 = 13/3$",
+      "As conferências: rotação limite, óleo e carga estática"
+    ],
+    "resolucao": "**Cargas.** Com $f = 1{,}2$: $F_{rA} = 14{,}4$, $F_{rB} = 10{,}8$ e $K_a = 4{,}8\\ \\text{kN}$.\n\n**Axiais.** $S_A = 0{,}5 \\times 14{,}4/1{,}5 = 4{,}8$ e $S_B = 3{,}6\\ \\text{kN}$. Em X, a força para a esquerda é segurada pelo da esquerda, o A. $S_B + K_a = 8{,}4 > 4{,}8$: $F_{aA} = 8{,}4$ e $F_{aB} = 3{,}6\\ \\text{kN}$.\n\n**Equivalentes.** Em A, $8{,}4/14{,}4 = 0{,}58 > e$: $P_A = 0{,}4 \\times 14{,}4 + 1{,}5 \\times 8{,}4 = 18{,}36\\ \\text{kN}$. Em B, $3{,}6/10{,}8 = 0{,}33 < e$: $P_B = 10{,}8\\ \\text{kN}$. Manda o A.\n\n**(a)** $L = 0{,}53 \\times 1{,}3 \\times (180/18{,}36)^{10/3} = 1390$ milhões de rotações, ou $1390 \\times 10^6/(60 \\times 500) = 46\\,300\\ \\text{h}$.\n\n**(b)** Com a rotação e as cargas $x$ vezes maiores, as horas caem $x^{10/3} \\times x = x^{13/3}$. De $x^{13/3} = 46\\,320/30\\,000 = 1{,}544$ sai $x = 1{,}105$: 10,5%, ou $553\\ \\text{rpm}$.\n\n**(c)** A rotação limite do catálogo; o óleo, porque a viscosidade necessária cai com a rotação, mas a temperatura sobe; e a carga estática, com as cargas 10,5% maiores. O $a_{23}$ muda um pouco: numa prova, diga que ele foi mantido e por quê."
+  },
+  {
+    "id": "q136",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "chaveta-plana.svg",
+      "descricao": "Seção de uma chaveta de largura b e altura h, com t1 no eixo e h menos t1 no cubo, e a força U nos dois lados"
+    },
+    "enunciado": "Um eixo de $45\\ \\text{mm}$ recebe um cubo de ferro fundido cinzento de $60\\ \\text{mm}$ de comprimento, com duas chavetas de $14 \\times 9\\ \\text{mm}$ e $t_1 = 5{,}5\\ \\text{mm}$. O momento é constante, e a pressão admissível do cubo, na carga pulsatória, é $45\\ \\text{MPa}$. Qual é o maior momento, pelo esmagamento do cubo?",
+    "resposta": {
+      "valor": 478.4,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Na carga constante, $p_{adm} = 1{,}5 \\times 45 = 67{,}5\\ \\text{MPa}$. Uma chaveta leva $U = (9 - 5{,}5) \\times 60 \\times 67{,}5 = 14\\,175\\ \\text{N}$, ou $319\\ {\\text{N}\\cdot\\text{m}}$. As duas, com 0,75 cada uma, valem $1{,}5$ chaveta: $478\\ {\\text{N}\\cdot\\text{m}}$, e não o dobro."
+  },
+  {
+    "id": "q137",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "montagem-prensada.svg",
+      "descricao": "Eixo de ponta chanfrada empurrado para dentro do cubo, e a rugosidade antes e depois, alisada"
+    },
+    "enunciado": "Um eixo de $30\\ \\text{mm}$ é prensado num cubo de aço com $D = 60$ e $L = 30\\ \\text{mm}$. No ajuste 30 H7/x6, o furo vai de $0$ a $+21\\ \\mu\\text{m}$, e o eixo, de $+64$ a $+77$. A prensagem perde $6\\ \\mu\\text{m}$, e $q_2 = 2{,}1 \\times 10^4\\ \\text{MPa}$. Que momento a união garante?",
+    "resposta": {
+      "valor": 173.1,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A garantia é a do pior par: $64 - 21 = 43\\ \\mu\\text{m}$, menos a perda de $6$: $37\\ \\mu\\text{m}$. $H = 0{,}037 \\times 2{,}1 \\times 10^4 \\times 30 \\times 0{,}75 = 17\\,482\\ \\text{N}$, $H_R = 0{,}66H = 11\\,538\\ \\text{N}$ e $M_t = 173\\ {\\text{N}\\cdot\\text{m}}$. Já a prensa tem de vencer o par mais apertado, com $71\\ \\mu\\text{m}$: até $33{,}5\\ \\text{kN}$."
+  },
+  {
+    "id": "q138",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "eixo-helicoidal.svg",
+      "descricao": "Eixo com 1 m entre os mancais A e B e uma engrenagem helicoidal no meio, com força axial nos dois sentidos"
+    },
+    "enunciado": "O eixo da figura leva uma engrenagem helicoidal, esquenta em serviço e gira nos dois sentidos. A força radial é alta. Qual par de mancais escolher?",
+    "alternativas": [
+      "A e B rígidos de esferas, presos dos dois lados",
+      "A e B de rolos cilíndricos, com um anel sem abas",
+      "A: dois de contato angular em O, presos; B: rolos cilíndricos, com um anel sem abas",
+      "A: um de rolos cônicos, preso; B: rígido de esferas, livre"
+    ],
+    "resposta": 2,
+    "resolucao": "Um mancal precisa segurar a axial nos dois sentidos, e o outro, deixar o eixo crescer. O par em O faz a primeira parte, e os rolos sem abas, a segunda, com boa capacidade radial. Presos dos dois lados, a dilatação de 1 m de eixo espreme os rolamentos. Dois de rolos sem abas não seguram a axial. Um cônico sozinho só segura um sentido."
+  },
+  {
+    "id": "q139",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "cubo-com-eixo-furado.svg",
+      "descricao": "Seções de um cubo com D igual a 2d: antes, com o eixo maciço, e depois, com um furo de 0,6 d no eixo"
+    },
+    "enunciado": "Um cubo de aço, com $D = 2d$, é montado num eixo maciço. Para aliviar o peso, o eixo ganha um furo de $0{,}6\\,d$, com a mesma interferência. Quantos por cento do momento a união perde?",
+    "resposta": {
+      "valor": 29.7,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A força do ajuste cai com a pressão: $[1 - (d_i/d)^2]/[1 - (d_i/D)^2] = (1 - 0{,}36)/(1 - 0{,}09) = 0{,}703$. A união perde 29,7%. O eixo vazado cede mais para dentro, e a mesma interferência aperta menos. A torção do eixo, em troca, só perde $0{,}6^4 = 13\\%$."
+  },
+  {
+    "id": "q140",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "acoplamento-de-flange.svg",
+      "descricao": "Dois flanges apertados face com face por parafusos num círculo de diâmetro D k"
+    },
+    "enunciado": "Dois flanges, como os da figura, precisam levar $1500\\ {\\text{N}\\cdot\\text{m}}$, com $D_k = 140\\ \\text{mm}$ e $\\mu = 0{,}2$. Os parafusos são M12, com $76{,}3\\ \\text{mm}^2$ de núcleo e $\\sigma_{adm} = 180\\ \\text{MPa}$. Quantos parafusos usar?",
+    "resposta": {
+      "valor": 8,
+      "unidade": "parafusos",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Cada parafuso aperta com $76{,}3 \\times 180 = 13{,}7\\ \\text{kN}$. De $P = 2M_t/(D_k\\,n\\,\\mu)$ sai $n = 2 \\times 1500/(0{,}14 \\times 0{,}2 \\times 13\\,734) = 7{,}8$: 8 parafusos. O número par ajuda a apertar em cruz, sem entortar o flange."
+  },
+  {
+    "id": "q141",
+    "nivel": "N4",
+    "tipo": "discursiva",
+    "figura": {
+      "arquivo": "montagem-com-erros.svg",
+      "descricao": "Metade de cima de um eixo com dois rolamentos: os anéis externos presos dos dois lados, o encosto da esquerda alto até o anel externo, assentos g6 e o lado esquerdo aberto; 900 mm entre os mancais e o eixo 40 graus mais quente"
+    },
+    "enunciado": "A figura mostra a metade de cima de um eixo de aço, com uma engrenagem helicoidal que gira num só sentido. Ache quatro erros na montagem dos rolamentos, diga o que cada um causa e corrija.",
+    "criterios": [
+      "Os dois rolamentos presos: o eixo cresce cerca de $0{,}43\\ \\text{mm}$ e não tem para onde ir",
+      "O encosto da esquerda alto demais: chega ao anel externo, que fica parado, e raspa nele",
+      "Os assentos g6, com folga, para anéis internos que recebem carga girante",
+      "O lado esquerdo aberto, sem tampa nem vedação",
+      "As correções, com um mancal fixo e um livre e o ajuste k6 ou m6"
+    ],
+    "resolucao": "**1. Os dois mancais presos.** Entre mancais, o eixo cresce $12 \\times 10^{-6} \\times 900 \\times 40 = 0{,}43\\ \\text{mm}$. Com os dois anéis externos encostados dos dois lados, essa dilatação vira força nas esferas. Correção: deixe a direita livre, com espaço dos dois lados do anel externo.\n\n**2. O encosto alto.** O ressalto da esquerda passa do anel interno e chega ao externo. O eixo gira, e o anel externo não: os dois se raspam. Além disso, não há onde apoiar o extrator. Correção: um encosto mais baixo que o anel interno, com raio menor que o do rolamento.\n\n**3. O assento g6.** A força fica parada, e o anel interno gira: a carga passa por toda a volta dele. Com folga, o anel anda no assento e o gasta. Correção: k6 ou m6 no eixo e H7 na caixa.\n\n**4. Sem vedação.** Do lado esquerdo, a graxa sai e a poeira entra. Correção: uma tampa, com retentor se o eixo passar por ela.\n\n**E o fixo?** O da esquerda fica com os dois anéis presos nos dois sentidos e leva a força axial da engrenagem."
+  },
+  {
+    "id": "q142",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um redutor tem 4 rolamentos, e a falha de qualquer um para a máquina. O conjunto precisa de 90% de confiabilidade. Quanto cada rolamento precisa ter?",
+    "resposta": {
+      "valor": 97.4,
+      "unidade": "%",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As confiabilidades se multiplicam: $R^4 = 0{,}90$ e $R = 0{,}90^{1/4} = 0{,}974$. Cada rolamento é calculado para 97%, com $a_1 = 0{,}44$, ou para 98%, com $0{,}33$. Se cada um tivesse 90%, o conjunto teria só 66%."
+  }
+]
