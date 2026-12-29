@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q117",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "forca-axial-induzida.svg",
+      "descricao": "Rolamento de rolos cônicos: a força radial do eixo e a reação N da pista inclinada, com a parte axial S"
+    },
+    "enunciado": "O eixo da figura só recebe força radial, e mesmo assim é empurrado para o lado. Por quê?",
+    "alternativas": [
+      "Porque o rolamento está mal montado",
+      "Porque o rolo cônico gira torto",
+      "Porque a pista é inclinada, e a reação dela tem uma parte axial",
+      "Porque o eixo dilata com o calor"
+    ],
+    "resposta": 2,
+    "resolucao": "A força da pista no rolo é perpendicular a ela. Como a pista é inclinada, essa força tem uma parte radial, que equilibra a carga, e uma axial, que empurra o eixo. É a força induzida, $0{,}5F_r/Y$. O segundo rolamento do par existe para segurá-la."
+  },
+  {
+    "id": "q118",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Um rígido de esferas recebe $F_r = 5$ e $F_a = 2\\ \\text{kN}$. Para esse rolamento, o catálogo dá $e = 0{,}27$, $X = 0{,}56$ e $Y = 1{,}6$. Qual é a carga equivalente?",
+    "resposta": {
+      "valor": 6.0,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$F_a/F_r = 0{,}4$, maior que $e = 0{,}27$: a axial conta. $P = 0{,}56 \\times 5 + 1{,}6 \\times 2 = 6{,}0\\ \\text{kN}$. A força axial de $2\\ \\text{kN}$ encurta a vida em $(6/5)^3 = 1{,}73$ vez."
+  },
+  {
+    "id": "q119",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "par-em-o.svg",
+      "descricao": "Par de rolos cônicos em O: 8 kN radiais no rolamento 1 e 5 kN no 2, com uma força axial de 3 kN nos dois sentidos"
+    },
+    "enunciado": "Os dois rolamentos de rolos cônicos da figura, em O, são iguais, com $e = 0{,}40$, $X = 0{,}4$ e $Y = 1{,}5$. A força axial de $3\\ \\text{kN}$ troca de sentido com o giro. Qual é a maior carga equivalente que aparece no par, olhando os dois sentidos?",
+    "resposta": {
+      "valor": 10.5,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "As induzidas são $S_1 = 0{,}5 \\times 8/1{,}5 = 2{,}67$ e $S_2 = 1{,}67\\ \\text{kN}$. **Força para a direita:** em O, quem segura é o 1. $1{,}67 + 3 = 4{,}67 > 2{,}67$, e $P_1 = 0{,}4 \\times 8 + 1{,}5 \\times 4{,}67 = 10{,}2\\ \\text{kN}$. **Para a esquerda:** quem segura é o 2. $2{,}67 + 3 = 5{,}67 > 1{,}67$, e $P_2 = 0{,}4 \\times 5 + 1{,}5 \\times 5{,}67 = 10{,}5\\ \\text{kN}$. O rolamento com menos carga radial é o mais solicitado: quem faz a conta num sentido só não vê."
+  }
+]

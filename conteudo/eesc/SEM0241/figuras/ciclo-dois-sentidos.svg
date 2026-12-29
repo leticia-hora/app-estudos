@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 226" role="img" aria-labelledby="t">
+ <title id="t">Ciclo com três trechos: 9 kN radiais e 3,6 axiais a 400 rpm em 25 por cento do tempo; 5 e 2 kN a 900 rpm em 45 por cento; 2 e 0,8 kN a 1200 rpm em 30 por cento</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="46" y1="166" x2="318" y2="166" stroke-width="1.5"/>
+  <polyline points="312,161 318,166 312,171" stroke-width="1.5"/>
+  <line x1="46" y1="170" x2="46" y2="18" stroke-width="1.5"/>
+  <polyline points="41,24 46,18 51,24" stroke-width="1.5"/>
+ </g>
+ <rect x="46" y="49" width="65" height="117" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="46" y="119.2" width="65" height="46.8" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="111" y="101" width="117" height="65" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="111" y="140" width="117" height="26" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="228" y="140" width="78" height="26" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="228" y="155.6" width="78" height="10.4" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="78.5" y="42" font-size="13" text-anchor="middle">9 kN</text>
+  <text x="78.5" y="183" font-size="12" text-anchor="middle">400 rpm</text>
+  <text x="78.5" y="199" font-size="12" text-anchor="middle">25%</text>
+  <text x="78.5" y="134.2" font-size="12" text-anchor="middle">3,6</text>
+  <text x="169.5" y="94" font-size="13" text-anchor="middle">5 kN</text>
+  <text x="169.5" y="183" font-size="12" text-anchor="middle">900 rpm</text>
+  <text x="169.5" y="199" font-size="12" text-anchor="middle">45%</text>
+  <text x="169.5" y="155" font-size="12" text-anchor="middle">2</text>
+  <text x="267" y="133" font-size="13" text-anchor="middle">2 kN</text>
+  <text x="267" y="183" font-size="12" text-anchor="middle">1200 rpm</text>
+  <text x="267" y="199" font-size="12" text-anchor="middle">30%</text>
+  <text x="267" y="150.6" font-size="12" text-anchor="middle">0,8</text>
+  <text x="54" y="20" font-size="12">carga</text>
+  <text x="166" y="220" font-size="12" text-anchor="middle">claro: radial · escuro: axial, em kN</text>
+ </g>
+</svg>

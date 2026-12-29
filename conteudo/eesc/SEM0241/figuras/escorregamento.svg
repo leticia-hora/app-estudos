@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 210" role="img" aria-labelledby="t">
+ <title id="t">Gráfico da força contra o escorregamento: sobe até H com o cubo parado, cai e fica em H R com o cubo escorregando; a força U fica abaixo de H R</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="50" y1="168" x2="306" y2="168" stroke-width="1.5"/>
+  <polyline points="300,163 306,168 300,173" stroke-width="1.5"/>
+  <line x1="50" y1="172" x2="50" y2="16" stroke-width="1.5"/>
+  <polyline points="45,22 50,16 55,22" stroke-width="1.5"/>
+  <line x1="50" y1="40" x2="92" y2="40" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="50" y1="107.8" x2="130" y2="107.8" stroke-width="1" stroke-dasharray="4 4"/>
+ </g>
+ <polyline points="50,168 72,40 78,42.6 86,78.4 98,101.4 118,107.8 290,107.8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="50" y1="125.8" x2="290" y2="125.8" stroke="var(--area-eesc)" stroke-width="1.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="44" y="45" text-anchor="end">H</text>
+  <text x="44" y="112.8" text-anchor="end">H<tspan font-size="10" dy="3">R</tspan></text>
+  <text x="44" y="131.8" text-anchor="end" fill="var(--area-eesc)">U</text>
+  <text x="56" y="18" font-size="12">força</text>
+  <text x="306" y="186" font-size="12" text-anchor="end">escorregamento</text>
+  <text x="100" y="40" font-size="12">pico, com o cubo parado</text>
+  <text x="150" y="99.8" font-size="12">escorregando</text>
+ </g>
+</svg>

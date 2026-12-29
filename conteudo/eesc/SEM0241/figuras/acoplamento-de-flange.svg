@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-labelledby="t">
+ <title id="t">Dois flanges, um em cada ponta de eixo, encostados face com face; dois parafusos em corte, no círculo de diâmetro D k, com a força P de cada um</title>
+ <rect x="16" y="86" width="120" height="36" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="172" y="86" width="120" height="36" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="136" y="30" width="18" height="148" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="154" y="30" width="18" height="148" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="124" y="47" width="60" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="116" y="42" width="8" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="184" y="43" width="8" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="124" y="151" width="60" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="116" y="146" width="8" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="184" y="147" width="8" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="6" y1="104" x2="304" y2="104" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="196" y1="52" x2="316" y2="52" stroke-width="1"/>
+  <line x1="196" y1="156" x2="316" y2="156" stroke-width="1"/>
+  <line x1="312" y1="104" x2="312" y2="52" stroke-width="1"/><polyline points="315.2,56 312,52 308.8,56" stroke-width="1"/><line x1="312" y1="104" x2="312" y2="156" stroke-width="1"/><polyline points="308.8,152 312,156 315.2,152" stroke-width="1"/>
+  <line x1="226" y1="52" x2="196" y2="52" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="202,47.2 196,52 202,56.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="82" y1="52" x2="112" y2="52" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="106,56.8 112,52 106,47.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="318" y="109">D<tspan font-size="10" dy="3">k</tspan></text>
+  <text x="202" y="42" fill="var(--area-eesc)">P</text>
+  <text x="106" y="42" text-anchor="end" fill="var(--area-eesc)">P</text>
+  <text x="76" y="78" font-size="13" text-anchor="middle">eixo 1</text>
+  <text x="234" y="78" font-size="13" text-anchor="middle">eixo 2</text>
+  <text x="154" y="200" font-size="12" text-anchor="middle">o atrito entre as faces leva o momento</text>
+ </g>
+</svg>

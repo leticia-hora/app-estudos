@@ -35,7 +35,7 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "eixo-duas-forcas.svg",
-      "descricao": "Eixo biapoiado em A e B: em C, a 100 mm de A, uma força horizontal de 2000 N; em D, a 150 mm de C e a 100 mm de B, uma força vertical de 1500 N"
+      "descricao": "Eixo biapoiado em A e B: em C, a 100 mm de A, uma força horizontal de 2000 N; em D, a 150 mm de C e a 100 mm de B, uma força vertical de 1500 N"
     },
     "enunciado": "No eixo da figura, a força em C é horizontal, e a em D, vertical. Qual é o maior momento de flexão resultante no eixo?",
     "resposta": {

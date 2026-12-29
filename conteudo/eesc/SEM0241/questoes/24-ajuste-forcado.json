@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q87",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "escorregamento.svg",
+      "descricao": "Força contra o escorregamento: pico H com o cubo parado, H R com ele escorregando, e a força U do momento abaixo de H R"
+    },
+    "enunciado": "Uma sobrecarga rápida passou de $H$ e fez o cubo escorregar. Depois, o momento voltou ao normal, com a força $U$ da figura. O que acontece com o cubo?",
+    "alternativas": [
+      "Para de escorregar, porque $U$ é menor que $H_R$",
+      "Continua escorregando, porque $H$ já foi vencida",
+      "Nada: um ajuste forçado não escorrega",
+      "Só para se a pressão aumentar"
+    ],
+    "resposta": 0,
+    "resolucao": "Escorregando, a união ainda segura $H_R$. Como $U$ fica abaixo dela, o atrito freia o cubo, e ele para. Se $U$ estivesse entre $H_R$ e $H$, a união seguraria parada, mas, depois da primeira sobrecarga, não pararia mais. É por isso que se exige $H_R \\ge U$, e não só $H \\ge U$."
+  },
+  {
+    "id": "q88",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "ajuste-forcado.svg",
+      "descricao": "Eixo um pouco maior que o furo do cubo e, depois de montados, a pressão p no contato"
+    },
+    "enunciado": "Um cubo de $45\\ \\text{mm}$ de comprimento, montado a quente, aperta um eixo de $60\\ \\text{mm}$ com $40\\ \\text{MPa}$. Com $\\mu = 0{,}15$, qual é o maior momento que o projeto pode usar?",
+    "resposta": {
+      "valor": 717.6,
+      "unidade": "N·m",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$H = \\mu\\,p\\,\\pi\\,d\\,L = 0{,}15 \\times 40 \\times \\pi \\times 60 \\times 45 = 50\\,894\\ \\text{N}$. A quente, $H_R = 0{,}47 \\times 50\\,894 = 23\\,920\\ \\text{N}$. O momento é $23\\,920 \\times 0{,}030 = 718\\ {\\text{N}\\cdot\\text{m}}$. Usar $H$ no lugar de $H_R$ daria mais que o dobro, contra a segurança."
+  },
+  {
+    "id": "q89",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Uma engrenagem helicoidal, montada a quente num eixo de $40\\ \\text{mm}$, transmite $150\\ {\\text{N}\\cdot\\text{m}}$ e empurra o eixo com $4\\ \\text{kN}$ na direção axial. Que força de retenção $H$ o ajuste precisa ter?",
+    "resposta": {
+      "valor": 18.09,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A força do momento é $U = 2 \\times 150/0{,}04 = 7500\\ \\text{N}$. O atrito precisa segurar as duas juntas, que são perpendiculares: $\\sqrt{7500^2 + 4000^2} = 8500\\ \\text{N}$. Então $H = 8500/0{,}47 = 18\\,085\\ \\text{N}$. Sem a força axial, seriam $16\\,\\text{kN}$: ela custa 13%."
+  }
+]

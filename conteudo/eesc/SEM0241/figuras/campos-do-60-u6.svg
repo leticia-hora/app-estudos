@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 188" role="img" aria-labelledby="t">
+ <title id="t">Campos de tolerância do ajuste 60 H7/u6: o furo vai de 0 a mais 30 micrômetros e o eixo, de mais 87 a mais 106</title>
+ <rect x="66" y="121.5" width="60" height="34.5" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="148" y="34.1" width="60" height="21.8" fill="var(--area-eesc)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="22" y1="156" x2="332" y2="156" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="8" y="161" font-size="12">0</text>
+  <text x="96" y="176" font-size="13" text-anchor="middle">furo H7</text>
+  <text x="178" y="74" font-size="13" text-anchor="middle">eixo u6</text>
+  <text x="56" y="125.5" font-size="12" text-anchor="end">+30</text>
+  <text x="212" y="61" font-size="12">+87</text>
+  <text x="212" y="39.1" font-size="12">+106</text>
+  <text x="332" y="176" font-size="12" text-anchor="end">Ø 60, em µm</text>
+ </g>
+</svg>

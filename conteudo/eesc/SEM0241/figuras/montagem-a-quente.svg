@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 178" role="img" aria-labelledby="t">
+ <title id="t">Três etapas: o cubo quente, com o furo aberto e o eixo do lado de fora; o eixo dentro do cubo quente, com uma folga; e o cubo frio, que aperta o eixo</title>
+ <rect x="46" y="32" width="40" height="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="46" y="100" width="40" height="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="12" y="65" width="28" height="30" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="158" y="32" width="40" height="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="158" y="100" width="40" height="28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="124" y="65" width="76" height="30" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="270" y="32" width="40" height="33" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="270" y="95" width="40" height="33" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="236" y="65" width="76" height="30" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="8" y1="80" x2="96" y2="80" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <path d="M 56 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <path d="M 66 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <path d="M 76 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="120" y1="80" x2="208" y2="80" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <path d="M 168 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <path d="M 178 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <path d="M 188 27 q -4 -5 0 -9 q 4 -4 0 -9" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="232" y1="80" x2="320" y2="80" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="16" y1="50" x2="40" y2="50" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="34,54.8 40,50 34,45.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="128" y1="50" x2="152" y2="50" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="146,54.8 152,50 146,45.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="276" y1="48" x2="276" y2="63" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="272,58 276,63 280,58" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="276" y1="112" x2="276" y2="97" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="280,102 276,97 272,102" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="290" y1="48" x2="290" y2="63" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="286,58 290,63 294,58" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="290" y1="112" x2="290" y2="97" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="294,102 290,97 286,102" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="304" y1="48" x2="304" y2="63" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="300,58 304,63 308,58" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="304" y1="112" x2="304" y2="97" stroke="var(--area-eesc)" stroke-width="1.5"/><polyline points="308,102 304,97 300,102" stroke="var(--area-eesc)" stroke-width="1.5"/>
+  <line x1="180" y1="60" x2="206" y2="60" stroke-width="1"/>
+  <line x1="180" y1="65" x2="206" y2="65" stroke-width="1"/>
+  <line x1="206" y1="62" x2="216" y2="142" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="56" y="172" font-size="13" text-anchor="middle">cubo quente</text>
+  <text x="168" y="172" font-size="13" text-anchor="middle">o eixo entra</text>
+  <text x="284" y="172" font-size="13" text-anchor="middle">frio, aperta</text>
+  <text x="222" y="154" font-size="11" text-anchor="middle">folga d/1000</text>
+ </g>
+</svg>

@@ -41,9 +41,9 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "vazado-cotado.svg",
-      "descricao": "Seção vazada de 50 mm por fora e 30 mm por dentro ao lado de uma maciça de diâmetro d desconhecido"
+      "descricao": "Seção vazada de 50 mm por fora e 30 mm por dentro ao lado de uma maciça de diâmetro d desconhecido"
     },
-    "enunciado": "Um eixo vazado de 50 mm por fora e 30 mm por dentro substitui um maciço com o mesmo módulo de resistência à flexão. Quantos por cento ele é mais leve?",
+    "enunciado": "Um eixo vazado de 50 mm por fora e 30 mm por dentro substitui um maciço com o mesmo módulo de resistência à flexão. Quantos por cento ele é mais leve?",
     "resposta": {
       "valor": 29.8,
       "unidade": "%",

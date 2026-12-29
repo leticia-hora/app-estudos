@@ -16,7 +16,7 @@ O eixo centra as rodas, leva o momento de torção e passa as forças para os ma
 - Os rasgos de chaveta ficam na mesma linha, para serem fresados numa fixação só.
 
 ## Material e fabricação
-Quase sempre basta um aço de $0{,}2$ a $0{,}5\%$ de carbono; os aços-liga entram quando falta resistência. Até uns 150 mm de diâmetro, o eixo sai de barra laminada ou trefilada; acima, de forjado. Ele é torneado inteiro e retificado só nos assentos dos mancais e das vedações.
+Quase sempre basta um aço de $0{,}2$ a $0{,}5\%$ de carbono; os aços-liga entram quando falta resistência. Até uns 150 mm de diâmetro, o eixo sai de barra laminada ou trefilada; acima, de forjado. Ele é torneado inteiro e retificado só nos assentos dos mancais e das vedações.
 
 ## Eixo vazado
 O miolo pesa muito e resiste pouco. Com um furo de metade do diâmetro externo:

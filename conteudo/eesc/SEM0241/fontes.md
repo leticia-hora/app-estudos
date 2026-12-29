@@ -44,6 +44,22 @@ As aulas e as provas da disciplina seguem Hänchen na fadiga e Niemann nas uniõ
 - 20 Verificação do eixo à fadiga: Shigley 6–14 (flexão e torção combinadas) e 7–4; a conta com o fator $H$ é a da disciplina.
 - 21 Engrenagem louca e inversão do giro: Shigley 13–14 (as forças nos dentes) e 6–14.
 - 22 Rigidez e velocidade crítica: Shigley 4–2 e 4–3 (torção e flexão), 7–5 (flecha e inclinação) e 7–6 (velocidade crítica).
+- 23 Atrito, forma ou os dois: os tipos de união: Niemann 18.1 (os três grupos de uniões e a estimativa do cubo); Shigley 7–7 (componentes do eixo).
+- 24 Ajuste forçado: a força que segura: Niemann 18.2 (uniões por atrito); Shigley 3–16 (a pressão do ajuste).
+- 25 Interferência e a escolha do ajuste ISO: Niemann 18.2 (a interferência mínima e a máxima); Shigley 3–14 e 3–16 (cilindros sob pressão e ajuste por interferência) e 7–8 (limites e ajustes ISO).
+- 26 Montagem a quente e por prensagem: Niemann 18.2 (montagem transversal e longitudinal); Shigley 3–17 (efeitos da temperatura).
+- 27 Assento cônico e cubo partido: Niemann 18.2 (assento cônico e cubo partido).
+- 28 Chavetas e eixos estriados: Niemann 18.3 (uniões por forma); Shigley 7–7 (chavetas).
+- 29 Pinos: Niemann, cap. 11 (pinos); Shigley 7–7.
+- 30 Acoplamentos: Niemann 19.2 a 19.4 (acoplamentos rígidos, de compensação e embreagens); Shigley 16–11.
+- 31 Dentes frontais e uniões em série: Niemann 19.2 (dentes frontais); Shigley 3–12 (torção) e 3–16 (o eixo vazado).
+- 32 Tipos de rolamento e a escolha: Shigley 11–1; Niemann 14.1.
+- 33 Capacidade de carga e vida: Shigley 11–2 e 11–3; Niemann 14.2.
+- 34 Carga equivalente e força axial induzida: Shigley 11–6 (radial com axial) e 11–9 (o par de rolos cônicos); a força induzida é a do catálogo da SKF.
+- 35 Carga e rotação variáveis: Shigley 11–7 (carga variável); Niemann 14.2.
+- 36 Lubrificação e vida ajustada: Shigley 11–4, 11–5 (confiabilidade) e 11–11 (lubrificação); os fatores $a_1$ e $a_{23}$ são os do método da SKF usado na disciplina.
+- 37 Seleção no catálogo e verificações: Shigley 11–8 a 11–10 (seleção e avaliação); Niemann 14.2 e 14.3 (atrito).
+- 38 Montagem: ajustes, fixação e vedação: Shigley 11–12 (montagem e caixa) e 7–8 (ajustes).
 
 ## Blocos de prova (D41)
 Pelo Raio-X da disciplina (edição 2, de 28/12/2026, sobre 26 provas), a P0 é a revisão de Mecânica dos Sólidos (os tópicos 1 e 2), a P1, a fadiga de um componente e o eixo à fadiga (3 e 4), e a P2, as uniões e os mancais de rolamento (5 a 7). Os mancais de deslizamento e os especiais (o tópico 8) estão no programa, mas quase não caem: ficam na "Parte extra".

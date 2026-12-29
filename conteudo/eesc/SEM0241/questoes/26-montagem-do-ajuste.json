@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q93",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "montagem-a-quente.svg",
+      "descricao": "Três etapas: cubo quente com o furo aberto, o eixo entrando com folga e o cubo frio, que aperta"
+    },
+    "enunciado": "Um cubo de ferro fundido tem $u_e = 132\\ \\mu\\text{m}$. O ajuste dá no máximo $85\\ \\mu\\text{m}$, mas, para montar como na figura, o calor abre o furo $145\\ \\mu\\text{m}$. O cubo escoa?",
+    "alternativas": [
+      "Escoa, porque $145$ passa de $132$",
+      "Escoa só a camada de dentro",
+      "Não escoa: a dilatação livre não cria tensão, e a frio ficam no máximo $85\\ \\mu\\text{m}$",
+      "Não escoa, porque o ferro fundido quente fica mole"
+    ],
+    "resposta": 2,
+    "resolucao": "O cubo quente cresce livre, sem nada que o impeça, e por isso sem tensão. A tensão só aparece quando ele esfria e encontra o eixo. A frio, a interferência é a do ajuste, no máximo $85\\ \\mu\\text{m}$, abaixo de $u_e$. A folga de montagem entra na temperatura, e não na verificação."
+  },
+  {
+    "id": "q94",
+    "nivel": "N2",
+    "tipo": "numero",
+    "enunciado": "Uma polia de ferro fundido, com $\\alpha = 10{,}5 \\times 10^{-6}\\ /°\\text{C}$, é montada a quente num eixo de $80\\ \\text{mm}$. O ajuste dá no máximo $94\\ \\mu\\text{m}$, e a folga de montagem é $d/1000$. Com a oficina a 20 °C, a que temperatura levar o cubo?",
+    "resposta": {
+      "valor": 227.1,
+      "unidade": "°C",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$u_{total} = 94 + 80 = 174\\ \\mu\\text{m}$. O aumento é $\\Delta T = 0{,}174/(10{,}5 \\times 10^{-6} \\times 80) = 207\\ °\\text{C}$, e o cubo vai a $227\\ °\\text{C}$: um banho de óleo serve. Sem a folga, a conta daria $132\\ °\\text{C}$, e o eixo raspava na entrada."
+  },
+  {
+    "id": "q95",
+    "nivel": "N3",
+    "tipo": "numero",
+    "enunciado": "Um cubo de aço temperado não pode passar de 180 °C. O eixo tem $60\\ \\text{mm}$, a oficina está a 20 °C, e $\\alpha = 12 \\times 10^{-6}\\ /°\\text{C}$. Com a folga de montagem de $d/1000$, qual é a maior interferência que o ajuste pode ter?",
+    "resposta": {
+      "valor": 55.2,
+      "unidade": "µm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "O calor abre o furo $\\alpha\\,d\\,\\Delta T = 12 \\times 10^{-6} \\times 60 \\times 160 = 0{,}1152\\ \\text{mm}$. Tirando os $60\\ \\mu\\text{m}$ de folga, sobram $55\\ \\mu\\text{m}$ para a interferência máxima do ajuste. Um ajuste mais apertado pede esfriar também o eixo, com gelo seco."
+  }
+]

@@ -15,7 +15,7 @@ A mesma conta, feita em cada seção, dá a linha tracejada: o diâmetro mínimo
 
 ## Adotar o diâmetro
 - Some de 10 a 30%: o rasgo de chaveta e os degraus ainda não entraram na conta.
-- Vá para uma medida de série. Os furos dos rolamentos, a partir de 20 mm, andam de 5 em 5.
+- Vá para uma medida de série. Os furos dos rolamentos, a partir de 20 mm, andam de 5 em 5.
 - Dê aos outros trechos os degraus que a montagem pede.
 
 ## Quando só se conhece a torção
@@ -28,4 +28,4 @@ Com $x = d_i/d_e$, o módulo da seção fica multiplicado por $1 - x^4$, e o di�
 
 $$d_e = 2{,}17\sqrt[3]{\frac{M_{eq}}{\sigma_{adm}(1 - x^4)}}$$
 
-**Exemplo.** Na seção crítica, $M_f = 480$ e $M_t = 290\ {\text{N}\cdot\text{m}}$. O aço tem $\sigma_e = 350\ \text{MPa}$. Com $a = 1$, $b = 2$, $c = 1$ e $d = 2$, $\sigma_{adm} = 87{,}5\ \text{MPa}$. Então $M_{eq} = 542\ {\text{N}\cdot\text{m}}$ e o diâmetro mínimo é $39{,}8\ \text{mm}$. Com 10 a 30% a mais, ele fica entre 44 e 52 mm: adote 45 mm e verifique à fadiga.
+**Exemplo.** Na seção crítica, $M_f = 480$ e $M_t = 290\ {\text{N}\cdot\text{m}}$. O aço tem $\sigma_e = 350\ \text{MPa}$. Com $a = 1$, $b = 2$, $c = 1$ e $d = 2$, $\sigma_{adm} = 87{,}5\ \text{MPa}$. Então $M_{eq} = 542\ {\text{N}\cdot\text{m}}$ e o diâmetro mínimo é $39{,}8\ \text{mm}$. Com 10 a 30% a mais, ele fica entre 44 e 52 mm: adote 45 mm e verifique à fadiga.

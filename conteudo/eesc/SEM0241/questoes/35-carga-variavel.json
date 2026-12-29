@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q120",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "ciclo-de-carga.svg",
+      "descricao": "Três degraus de carga contra o número de rotações e a linha da carga média"
+    },
+    "enunciado": "Num ciclo, a máquina gira devagar com carga alta e depressa com carga baixa. Na conta da carga média, qual é o peso de cada trecho?",
+    "alternativas": [
+      "O tempo do trecho",
+      "A rotação do trecho, em rpm",
+      "A própria carga",
+      "O número de rotações do trecho"
+    ],
+    "resposta": 3,
+    "resolucao": "Cada passada de um rolo gasta a pista, e as passadas se contam por volta. O peso é $u_i = n_i\\,t_i$, a rotação vezes o tempo. Usar só o tempo daria importância demais ao trecho lento e pesado."
+  },
+  {
+    "id": "q121",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "rampa-de-carga.svg",
+      "descricao": "Carga que sobe em linha reta de um mínimo a um máximo e cai de uma vez"
+    },
+    "enunciado": "Na figura, a carga de um rolamento sobe em linha reta de $2$ a $8\\ \\text{kN}$ e cai de uma vez, sempre na mesma rotação. Qual é a carga média, pela fórmula da rampa?",
+    "resposta": {
+      "valor": 6.0,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$F_m = (2 + 2 \\times 8)/3 = 6{,}0\\ \\text{kN}$, e não $5\\ \\text{kN}$, que é a média simples. A média exata do cubo dá $5{,}5\\ \\text{kN}$: a fórmula erra 8%, a favor da segurança."
+  },
+  {
+    "id": "q122",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "ciclo-de-tres.svg",
+      "descricao": "Ciclo: 9 kN a 600 rpm em 30 por cento do tempo, 5 kN a 1200 rpm em 50 por cento e 2 kN a 1500 rpm em 20 por cento"
+    },
+    "enunciado": "Um rolamento de esferas, com $C = 55\\ \\text{kN}$, segue o ciclo da figura, só com carga radial. Qual é a vida nominal, em horas?",
+    "resposta": {
+      "valor": 13292,
+      "unidade": "h",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Em um minuto, os trechos dão $600 \\times 0{,}3 = 180$, $1200 \\times 0{,}5 = 600$ e $1500 \\times 0{,}2 = 300$ rotações: $1080$ ao todo. $F_m^3 = (9^3 \\times 180 + 5^3 \\times 600 + 2^3 \\times 300)/1080 = 193$, e $F_m = 5{,}78\\ \\text{kN}$. $L = (55/5{,}78)^3 = 861$ milhões de rotações, ou $861 \\times 10^6/(60 \\times 1080) = 13\\,300\\ \\text{h}$. O trecho de $9\\ \\text{kN}$ tem 17% das voltas e faz 63% do dano."
+  }
+]

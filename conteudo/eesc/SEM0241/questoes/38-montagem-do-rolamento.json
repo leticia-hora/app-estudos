@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q129",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "fixo-e-livre.svg",
+      "descricao": "Metade de cima de um eixo com uma engrenagem entre dois rolamentos: o da esquerda preso, o da direita com o anel externo livre"
+    },
+    "enunciado": "No eixo da figura, que gira, a força da engrenagem aponta sempre para o mesmo lado. Que ajustes usar nos rolamentos?",
+    "alternativas": [
+      "Anel interno com interferência, em eixo k6, e externo com pequena folga, em caixa H7",
+      "Anel interno com folga, em eixo g6, e externo com interferência",
+      "Os dois com bastante interferência",
+      "Os dois com folga, para montar fácil"
+    ],
+    "resposta": 0,
+    "resolucao": "O anel interno gira, e a força não: cada ponto dele passa pela carga a cada volta. Com folga, ele andaria no assento e o gastaria. Por isso vai apertado. O externo fica parado em relação à força e pode ter uma pequena folga, que ainda deixa o mancal livre deslizar. Aperto nos dois tiraria a folga interna do rolamento."
+  },
+  {
+    "id": "q130",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "fixo-e-livre.svg",
+      "descricao": "Metade de cima de um eixo com uma engrenagem entre dois rolamentos: o da esquerda preso, o da direita com o anel externo livre"
+    },
+    "enunciado": "Um eixo de aço tem $1{,}2\\ \\text{m}$ entre os mancais e trabalha 40 °C mais quente que a caixa, com $\\alpha = 12 \\times 10^{-6}\\ /°\\text{C}$. Quanto espaço axial, no mínimo, o mancal livre precisa ter?",
+    "resposta": {
+      "valor": 0.576,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$\\Delta L = \\alpha\\,L\\,\\Delta T = 12 \\times 10^{-6} \\times 1200 \\times 40 = 0{,}58\\ \\text{mm}$. Parece pouco, mas a folga interna de um rolamento é de poucos centésimos: sem esse espaço, as esferas ficariam espremidas entre as pistas."
+  },
+  {
+    "id": "q131",
+    "nivel": "N3",
+    "tipo": "escolha",
+    "enunciado": "Uma peneira vibratória tem uma massa excêntrica no eixo, e a força dela gira junto com o eixo. Qual anel precisa de ajuste com interferência?",
+    "alternativas": [
+      "O interno, porque o eixo gira",
+      "Nenhum, porque a força é de inércia",
+      "Os dois, porque há vibração",
+      "O externo, porque a força passa por toda a volta dele"
+    ],
+    "resposta": 3,
+    "resolucao": "O que conta é a força em relação ao anel. Ela gira com o eixo: em relação ao anel interno, está parada, sempre no mesmo ponto. No externo, passa por toda a volta. É ele que tende a andar na caixa e precisa do aperto. O interno pode ter um ajuste mais solto, o contrário do caso comum."
+  }
+]

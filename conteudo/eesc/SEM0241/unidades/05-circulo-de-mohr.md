@@ -1,6 +1,6 @@
 Na superfície de um eixo há uma tensão normal $\sigma$, da flexão, e uma de cisalhamento $\tau$, da torção. Esses valores dependem da direção em que se olha: girando o elemento, as duas mudam. O **círculo de Mohr** mostra todas as direções de uma vez.
 
-![À esquerda, um elemento com tensão normal de 80 MPa e cisalhamento de 30 MPa. À direita, o círculo de Mohr com centro em 40 MPa e raio de 50 MPa, que corta o eixo das tensões normais em 90 e em 10 negativo.](../figuras/circulo-de-mohr.svg)
+![À esquerda, um elemento com tensão normal de 80 MPa e cisalhamento de 30 MPa. À direita, o círculo de Mohr com centro em 40 MPa e raio de 50 MPa, que corta o eixo das tensões normais em 90 e em 10 negativo.](../figuras/circulo-de-mohr.svg)
 
 ## Como desenhar
 - Marque o ponto X, com $(\sigma, \tau)$ da face transversal, e o ponto Y, com $(0, -\tau)$ da face longitudinal.

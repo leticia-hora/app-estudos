@@ -39,7 +39,7 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "eixo-biengastado.svg",
-      "descricao": "Eixo redondo preso nas duas pontas, com um momento de torção M a 200 mm de A e a 400 mm de B"
+      "descricao": "Eixo redondo preso nas duas pontas, com um momento de torção M a 200 mm de A e a 400 mm de B"
     },
     "enunciado": "O eixo da figura tem $40\\ \\text{mm}$ de diâmetro, está preso nas duas pontas e recebe $M = 600\\ {\\text{N}\\cdot\\text{m}}$. Qual é a tensão máxima de torção?",
     "resposta": {

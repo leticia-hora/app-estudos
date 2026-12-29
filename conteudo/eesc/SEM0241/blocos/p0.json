@@ -5,7 +5,7 @@
     "tipo": "discursiva",
     "figura": {
       "arquivo": "eixo-do-redutor.svg",
-      "descricao": "Eixo com mancais em A e B, a 280 mm; engrenagem 1, de 240 mm, a 80 mm de A; engrenagem 2, de 80 mm, a 80 mm de B; no plano horizontal, Ft1 e Ft2 têm o mesmo sentido; no vertical, Fr1 aponta para baixo e Fr2, para cima"
+      "descricao": "Eixo com mancais em A e B, a 280 mm; engrenagem 1, de 240 mm, a 80 mm de A; engrenagem 2, de 80 mm, a 80 mm de B; no plano horizontal, Ft1 e Ft2 têm o mesmo sentido; no vertical, Fr1 aponta para baixo e Fr2, para cima"
     },
     "enunciado": "O eixo intermediário do redutor da figura transmite $15\\ \\text{kW}$ a $500\\ \\text{rpm}$. A engrenagem 1, movida, tem $240\\ \\text{mm}$ de diâmetro primitivo, e a 2, motora, $80\\ \\text{mm}$; as duas são de dentes retos, com $\\alpha = 20°$. Os sentidos das forças estão na figura. Ache as forças, os momentos de flexão nos dois planos, a seção crítica e, com um eixo de $40\\ \\text{mm}$, a tensão de confronto por von Mises nessa seção.",
     "criterios": [
@@ -15,7 +15,7 @@
       "Os momentos resultantes na mesma seção: cerca de $300\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $481\\ {\\text{N}\\cdot\\text{m}}$ na 2, que é a crítica",
       "$\\sigma \\approx 76{,}6\\ \\text{MPa}$, $\\tau \\approx 22{,}8\\ \\text{MPa}$ e $\\sigma^* \\approx 86\\ \\text{MPa}$"
     ],
-    "resolucao": "**Forças.** $M_t = 9550 \\times 15/500 = 286{,}5\\ {\\text{N}\\cdot\\text{m}}$. Na engrenagem 1, $F_{t1} = 2M_t/0{,}24 = 2387\\ \\text{N}$ e $F_{r1} = F_{t1}\\operatorname{tg}20° = 869\\ \\text{N}$. Na 2, com um terço do diâmetro, as forças são o triplo: $F_{t2} = 7162\\ \\text{N}$ e $F_{r2} = 2607\\ \\text{N}$.\n\n**Plano horizontal.** $R_B = (2387 \\times 80 + 7162 \\times 200)/280 = 5798\\ \\text{N}$ e $R_A = 3752\\ \\text{N}$. Os momentos são $R_A \\times 0{,}08 = 300{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $R_B \\times 0{,}08 = 463{,}8\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Plano vertical.** Com $F_{r1}$ para baixo e $F_{r2}$ para cima, $R_B = (2607 \\times 200 - 869 \\times 80)/280 = 1614\\ \\text{N}$, para baixo, e $R_A = 124\\ \\text{N}$, também para baixo. Os momentos são $9{,}9\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $129{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Seção crítica.** Na 1, $\\sqrt{300{,}1^2 + 9{,}9^2} = 300{,}3\\ {\\text{N}\\cdot\\text{m}}$. Na 2, $\\sqrt{463{,}8^2 + 129{,}1^2} = 481{,}5\\ {\\text{N}\\cdot\\text{m}}$, com o mesmo momento de torção: é a crítica.\n\n**Tensões com 40 mm.** $\\sigma = 481\\,500/6283 = 76{,}6\\ \\text{MPa}$ e $\\tau = 286\\,500/12\\,566 = 22{,}8\\ \\text{MPa}$. Por von Mises, $\\sigma^* = \\sqrt{76{,}6^2 + 3 \\times 22{,}8^2} = 86{,}2\\ \\text{MPa}$. O pinhão fica na seção crítica, embora seja a menor roda: com o diâmetro pequeno, as forças nele são as maiores."
+    "resolucao": "**Forças.** $M_t = 9550 \\times 15/500 = 286{,}5\\ {\\text{N}\\cdot\\text{m}}$. Na engrenagem 1, $F_{t1} = 2M_t/0{,}24 = 2387\\ \\text{N}$ e $F_{r1} = F_{t1}\\operatorname{tg}20° = 869\\ \\text{N}$. Na 2, com um terço do diâmetro, as forças são o triplo: $F_{t2} = 7162\\ \\text{N}$ e $F_{r2} = 2607\\ \\text{N}$.\n\n**Plano horizontal.** $R_B = (2387 \\times 80 + 7162 \\times 200)/280 = 5798\\ \\text{N}$ e $R_A = 3752\\ \\text{N}$. Os momentos são $R_A \\times 0{,}08 = 300{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $R_B \\times 0{,}08 = 463{,}8\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Plano vertical.** Com $F_{r1}$ para baixo e $F_{r2}$ para cima, $R_B = (2607 \\times 200 - 869 \\times 80)/280 = 1614\\ \\text{N}$, para baixo, e $R_A = 124\\ \\text{N}$, também para baixo. Os momentos são $9{,}9\\ {\\text{N}\\cdot\\text{m}}$ na 1 e $129{,}1\\ {\\text{N}\\cdot\\text{m}}$ na 2.\n\n**Seção crítica.** Na 1, $\\sqrt{300{,}1^2 + 9{,}9^2} = 300{,}3\\ {\\text{N}\\cdot\\text{m}}$. Na 2, $\\sqrt{463{,}8^2 + 129{,}1^2} = 481{,}5\\ {\\text{N}\\cdot\\text{m}}$, com o mesmo momento de torção: é a crítica.\n\n**Tensões com 40 mm.** $\\sigma = 481\\,500/6283 = 76{,}6\\ \\text{MPa}$ e $\\tau = 286\\,500/12\\,566 = 22{,}8\\ \\text{MPa}$. Por von Mises, $\\sigma^* = \\sqrt{76{,}6^2 + 3 \\times 22{,}8^2} = 86{,}2\\ \\text{MPa}$. O pinhão fica na seção crítica, embora seja a menor roda: com o diâmetro pequeno, as forças nele são as maiores."
   },
   {
     "id": "q29",
@@ -40,7 +40,7 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "suporte-com-polia.svg",
-      "descricao": "Barra horizontal de 600 mm presa numa parede em A, com uma polia na ponta; o cabo sustenta 2000 N, passa por cima da polia e volta na horizontal até a parede"
+      "descricao": "Barra horizontal de 600 mm presa numa parede em A, com uma polia na ponta; o cabo sustenta 2000 N, passa por cima da polia e volta na horizontal até a parede"
     },
     "enunciado": "A barra da figura é redonda e maciça, com $60\\ \\text{mm}$ de diâmetro, e está presa em A. O cabo sustenta $2000\\ \\text{N}$, passa pela polia, centrada no eixo da barra, e volta na horizontal até a parede. Desprezando o peso próprio, qual é a maior tensão normal na seção A, em módulo?",
     "resposta": {

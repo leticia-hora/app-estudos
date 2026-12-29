@@ -1,6 +1,6 @@
 As forças num eixo quase nunca ficam no mesmo plano: a tangencial de uma roda é perpendicular à radial. O caminho é resolver **dois problemas planos** e juntar os resultados no fim.
 
-![Eixo com uma engrenagem entre os mancais A e B e um acoplamento na ponta; abaixo, os momentos de flexão nos planos horizontal e vertical, com picos de 200 e 72,8 N·m na engrenagem, e o momento de torção de 300 N·m entre a engrenagem e o acoplamento.](../figuras/eixo-dois-planos.svg)
+![Eixo com uma engrenagem entre os mancais A e B e um acoplamento na ponta; abaixo, os momentos de flexão nos planos horizontal e vertical, com picos de 200 e 72,8 N·m na engrenagem, e o momento de torção de 300 N·m entre a engrenagem e o acoplamento.](../figuras/eixo-dois-planos.svg)
 
 ## Passo a passo
 - Leve cada força para o eixo (unidade 02) e separe as do plano horizontal das do vertical.

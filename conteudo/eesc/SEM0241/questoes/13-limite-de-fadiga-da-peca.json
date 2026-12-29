@@ -21,7 +21,7 @@
     "id": "q43",
     "nivel": "N2",
     "tipo": "numero",
-    "enunciado": "Um tirante redondo de $30\\ \\text{mm}$ recebe uma força axial alternada simétrica. O material tem $S_{Fa} = 200\\ \\text{MPa}$ na força axial, $b_1 = 0{,}85$ e, no entalhe, $\\beta_k = 1{,}6$. O gráfico de dimensão, feito para flexão, dá $0{,}85$ para 30 mm. Qual é o limite de fadiga do tirante?",
+    "enunciado": "Um tirante redondo de $30\\ \\text{mm}$ recebe uma força axial alternada simétrica. O material tem $S_{Fa} = 200\\ \\text{MPa}$ na força axial, $b_1 = 0{,}85$ e, no entalhe, $\\beta_k = 1{,}6$. O gráfico de dimensão, feito para flexão, dá $0{,}85$ para 30 mm. Qual é o limite de fadiga do tirante?",
     "resposta": {
       "valor": 106.25,
       "unidade": "MPa",

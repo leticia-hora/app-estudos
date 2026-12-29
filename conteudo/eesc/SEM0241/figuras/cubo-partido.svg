@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 214" role="img" aria-labelledby="t">
+ <title id="t">Cubo em duas metades em volta do eixo, com abas dos dois lados e parafusos verticais que puxam uma metade contra a outra; a força total é P s</title>
+ <rect x="66" y="82" width="52" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="202" y="82" width="52" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="66" y="105" width="52" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="202" y="105" width="52" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="216,99 215.3,90.2 213.3,81.7 209.9,73.6 205.3,66.1 199.6,59.4 192.9,53.7 185.4,49.1 177.3,45.7 168.8,43.7 160,43 151.2,43.7 142.7,45.7 134.6,49.1 127.1,53.7 120.4,59.4 114.7,66.1 110.1,73.6 106.7,81.7 104.7,90.2 104,99 133,99 133.3,94.8 134.3,90.7 135.9,86.7 138.2,83.1 140.9,79.9 144.1,77.2 147.7,74.9 151.7,73.3 155.8,72.3 160,72 164.2,72.3 168.3,73.3 172.3,74.9 175.9,77.2 179.1,79.9 181.8,83.1 184.1,86.7 185.7,90.7 186.7,94.8 187,99" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="216,105 215.3,113.8 213.3,122.3 209.9,130.4 205.3,137.9 199.6,144.6 192.9,150.3 185.4,154.9 177.3,158.3 168.8,160.3 160,161 151.2,160.3 142.7,158.3 134.6,154.9 127.1,150.3 120.4,144.6 114.7,137.9 110.1,130.4 106.7,122.3 104.7,113.8 104,105 133,105 133.3,109.2 134.3,113.3 135.9,117.3 138.2,120.9 140.9,124.1 144.1,126.8 147.7,129.1 151.7,130.7 155.8,131.7 160,132 164.2,131.7 168.3,130.7 172.3,129.1 175.9,126.8 179.1,124.1 181.8,120.9 184.1,117.3 185.7,113.3 186.7,109.2 187,105" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="160" cy="102" r="27" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <rect x="83" y="70" width="10" height="64" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="227" y="70" width="10" height="64" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="78" y="72" width="20" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="78" y="123" width="20" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="222" y="72" width="20" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="222" y="123" width="20" height="9" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="160" y1="8" x2="160" y2="40" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="154.4,33 160,40 165.6,33" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="160" y1="196" x2="160" y2="164" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="165.6,171 160,164 154.4,171" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="242" y1="76" x2="260" y2="70" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="160" y="107" font-size="13" text-anchor="middle">eixo</text>
+  <text x="170" y="20" fill="var(--area-eesc)">P<tspan font-size="10" dy="3">s</tspan></text>
+  <text x="170" y="200" fill="var(--area-eesc)">P<tspan font-size="10" dy="3">s</tspan></text>
+  <text x="262" y="72" font-size="12">parafuso</text>
+ </g>
+</svg>

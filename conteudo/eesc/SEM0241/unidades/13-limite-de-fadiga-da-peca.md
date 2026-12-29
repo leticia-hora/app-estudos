@@ -28,7 +28,7 @@ O fator sai de um gráfico ou da fórmula, com $d$ em mm:
 
 $$b_2 = 1{,}189\,d^{-0{,}097}$$
 
-Ela vale de 8 a 250 mm; abaixo de 8 mm, $b_2 = 1$. Na **força axial**, $b_2 = 1$: a tensão é a mesma na seção inteira, em qualquer tamanho.
+Ela vale de 8 a 250 mm; abaixo de 8 mm, $b_2 = 1$. Na **força axial**, $b_2 = 1$: a tensão é a mesma na seção inteira, em qualquer tamanho.
 
 **Exemplo.** Um eixo usinado de $40\ \text{mm}$, de aço com $\sigma_{rt} = 600\ \text{MPa}$, tem $S_{Fa} = 300\ \text{MPa}$ na flexão, $b_1 = 0{,}83$ e $b_2 = 0{,}83$. No degrau da unidade 12:
 

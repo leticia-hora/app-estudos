@@ -39,7 +39,7 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "eixo-escalonado-disco.svg",
-      "descricao": "Eixo preso numa parede, com 200 mm de 40 mm de diâmetro, 150 mm de 30 mm e um disco na ponta"
+      "descricao": "Eixo preso numa parede, com 200 mm de 40 mm de diâmetro, 150 mm de 30 mm e um disco na ponta"
     },
     "enunciado": "O disco da figura tem momento de inércia de $0{,}5\\ \\text{kg}\\cdot\\text{m}^2$. Com $G = 80\\ \\text{GPa}$, qual é a rotação crítica de torção do conjunto? Despreze a inércia do eixo.",
     "resposta": {
@@ -47,6 +47,6 @@
       "unidade": "rpm",
       "tolerancia": 0.02
     },
-    "resolucao": "Cada trecho tem $k_t = GI_t/L$, com $I_t = \\pi d^4/32$: $100{,}5$ e $42{,}4\\ \\text{kN}\\cdot\\text{m/rad}$. Em série, $1/k_t = 1/100{,}5 + 1/42{,}4$ e $k_t = 29{,}8\\ \\text{kN}\\cdot\\text{m/rad}$. Então $\\omega = \\sqrt{29\\,800/0{,}5} = 244\\ \\text{rad/s}$, ou $2332\\ \\text{rpm}$. O trecho fino manda: engrossar só o de 40 mm mudaria pouco."
+    "resolucao": "Cada trecho tem $k_t = GI_t/L$, com $I_t = \\pi d^4/32$: $100{,}5$ e $42{,}4\\ \\text{kN}\\cdot\\text{m/rad}$. Em série, $1/k_t = 1/100{,}5 + 1/42{,}4$ e $k_t = 29{,}8\\ \\text{kN}\\cdot\\text{m/rad}$. Então $\\omega = \\sqrt{29\\,800/0{,}5} = 244\\ \\text{rad/s}$, ou $2332\\ \\text{rpm}$. O trecho fino manda: engrossar só o de 40 mm mudaria pouco."
   }
 ]

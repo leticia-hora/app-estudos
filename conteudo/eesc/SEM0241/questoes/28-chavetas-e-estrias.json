@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q99",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "chaveta-plana.svg",
+      "descricao": "Seção de uma chaveta de largura b e altura h, com t1 no eixo e h menos t1 no cubo, e a força U nos dois lados"
+    },
+    "enunciado": "Na chaveta da figura, por que o esmagamento no cubo costuma decidir o comprimento?",
+    "alternativas": [
+      "Porque a força no cubo é maior que a do eixo",
+      "Porque a altura em contato, $h - t_1$, é a menor, e o cubo pode ser de ferro fundido",
+      "Porque a chaveta é sempre mais dura que o eixo",
+      "Porque o corte só acontece com duas chavetas"
+    ],
+    "resposta": 1,
+    "resolucao": "A força é a mesma dos dois lados. No cubo, ela se espalha numa altura menor, $h - t_1$, e a pressão é maior. Se o cubo é de ferro fundido, a admissível também é menor. Os dois efeitos apontam para o mesmo lado."
+  },
+  {
+    "id": "q100",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "chaveta-plana.svg",
+      "descricao": "Seção de uma chaveta de largura b e altura h, com t1 no eixo e h menos t1 no cubo, e a força U nos dois lados"
+    },
+    "enunciado": "Um eixo de $60\\ \\text{mm}$ leva $500\\ {\\text{N}\\cdot\\text{m}}$ pulsatórios a um cubo de aço 1030, com uma chaveta de aço 1020 de $18 \\times 11\\ \\text{mm}$ e $t_1 = 7\\ \\text{mm}$. As pressões admissíveis são $88\\ \\text{MPa}$ no 1030 e $65\\ \\text{MPa}$ no 1020. Qual é o comprimento mínimo pelo lado do cubo?",
+    "resposta": {
+      "valor": 64.1,
+      "unidade": "mm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "No contato entre a chaveta e o cubo, vale o mais fraco: a chaveta, com $65\\ \\text{MPa}$. $U = 2 \\times 500/0{,}06 = 16\\,667\\ \\text{N}$ e $L = 16\\,667/[(11 - 7) \\times 65] = 64{,}1\\ \\text{mm}$. Com os $88\\ \\text{MPa}$ do cubo, daria $47\\ \\text{mm}$, e a chaveta amassaria."
+  },
+  {
+    "id": "q101",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "eixo-estriado.svg",
+      "descricao": "Seção de um eixo com oito estrias, com os diâmetros d1, no fundo, e d2, na ponta"
+    },
+    "enunciado": "Compare, no mesmo cubo de $50\\ \\text{mm}$ de comprimento e com a mesma pressão admissível, um eixo de 8 estrias, com $d_1 = 36$ e $d_2 = 40\\ \\text{mm}$, e um eixo de $40\\ \\text{mm}$ com uma chaveta em que $h - t_1 = 3\\ \\text{mm}$. Quantas vezes mais momento o estriado leva?",
+    "resposta": {
+      "valor": 3.8,
+      "unidade": "vezes",
+      "tolerancia": 0.02
+    },
+    "resolucao": "Por milímetro de cubo e por MPa, a chaveta leva $3 \\times 20 = 60$. No estriado, $h = 2$, $r_m = 19\\ \\text{mm}$ e 75% dos 8 dentes ativos: $0{,}75 \\times 8 \\times 2 \\times 19 = 228$. A razão é $228/60 = 3{,}8$. O dente é mais baixo que a chaveta, mas são muitos."
+  }
+]

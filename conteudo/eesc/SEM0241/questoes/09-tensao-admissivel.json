@@ -39,6 +39,6 @@
       "unidade": "mm",
       "tolerancia": 0.02
     },
-    "resolucao": "O material é dúctil, então $TP = \\sigma_e$ e $a = 1$; sem choque, $c = 1$. $\\sigma_{adm} = 300/(1 \\times 2{,}5 \\times 1 \\times 1{,}5) = 80\\ \\text{MPa}$. O $b$ é o da carga com reversão, porque a flexão de um eixo que gira é alternada mesmo com a carga parada. Então $d = \\sqrt[3]{32 \\times 300\\,000/(\\pi \\times 80)} = 33{,}7\\ \\text{mm}$; a medida de série seria 35 mm."
+    "resolucao": "O material é dúctil, então $TP = \\sigma_e$ e $a = 1$; sem choque, $c = 1$. $\\sigma_{adm} = 300/(1 \\times 2{,}5 \\times 1 \\times 1{,}5) = 80\\ \\text{MPa}$. O $b$ é o da carga com reversão, porque a flexão de um eixo que gira é alternada mesmo com a carga parada. Então $d = \\sqrt[3]{32 \\times 300\\,000/(\\pi \\times 80)} = 33{,}7\\ \\text{mm}$; a medida de série seria 35 mm."
   }
 ]

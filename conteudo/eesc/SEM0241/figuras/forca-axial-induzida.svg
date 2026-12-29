@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 212" role="img" aria-labelledby="t">
+ <title id="t">Rolamento de rolos cônicos em corte; a força radial do eixo sobe, o anel externo inclinado responde com uma força N, perpendicular à pista, e a parte horizontal dela, S, empurra o eixo para o lado</title>
+ <rect x="40" y="150" width="222" height="22" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="102,150 198,150 198,106.3 102,129.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="102,89.7 198,60.6 198,46 102,46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="111.6,124 188.4,105.3 184.6,67.8 107.8,90.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="150" y1="208" x2="150" y2="176" stroke-width="2.5"/><polyline points="155.6,183 150,176 144.4,183" stroke-width="2.5"/>
+  <line x1="148" y1="75.1" x2="166" y2="134.5" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="158.6,129.4 166,134.5 169.3,126.1" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="262" y1="146" x2="300" y2="146" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="293,151.6 300,146 293,140.4" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="94" y1="54" x2="116" y2="50" stroke-width="1"/>
+  <line x1="208" y1="72" x2="172" y2="84" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="164" y="204">F<tspan font-size="10" dy="3">r</tspan></text>
+  <text x="156" y="135.1" text-anchor="end" fill="var(--area-eesc)">N</text>
+  <text x="276" y="140" fill="var(--area-eesc)">S</text>
+  <text x="92" y="58" font-size="12" text-anchor="end">anel externo</text>
+  <text x="92" y="142" font-size="12" text-anchor="end">anel interno</text>
+  <text x="212" y="76" font-size="12">rolo</text>
+  <text x="48" y="166" font-size="12">eixo</text>
+ </g>
+</svg>

@@ -35,7 +35,7 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "macico-e-vazado.svg",
-      "descricao": "Uma seção maciça de 40 mm e uma vazada de 50 mm por fora e 30 mm por dentro, com a mesma área"
+      "descricao": "Uma seção maciça de 40 mm e uma vazada de 50 mm por fora e 30 mm por dentro, com a mesma área"
     },
     "enunciado": "As duas seções da figura têm a mesma área, ou seja, o mesmo peso por metro. Quantos por cento a mais de momento de flexão a vazada aguenta, com a mesma tensão máxima?",
     "resposta": {

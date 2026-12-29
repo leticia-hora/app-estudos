@@ -2,7 +2,7 @@ A tensão admissível é a do material dividida por tudo o que não se sabe com 
 
 $$\sigma_{adm} = \frac{TP}{a\,b\,c\,d}$$
 
-![Barras que diminuem: a tensão perigosa de 300 MPa vira 150 depois do fator da carga com reversão e 100 depois do fator de incerteza do material dúctil.](../figuras/escada-da-tensao-admissivel.svg)
+![Barras que diminuem: a tensão perigosa de 300 MPa vira 150 depois do fator da carga com reversão e 100 depois do fator de incerteza do material dúctil.](../figuras/escada-da-tensao-admissivel.svg)
 
 ## A tensão perigosa
 $TP$ é a **tensão perigosa**: $\sigma_e$ no material dúctil e $\sigma_{rt}$ no frágil (unidade 07).

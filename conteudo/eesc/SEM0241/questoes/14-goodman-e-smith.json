@@ -37,7 +37,7 @@
       "arquivo": "goodman.svg",
       "descricao": "Diagrama de Goodman: a tensão média na horizontal, a maior tensão na vertical, a reta do limite e a reta de inclinação k"
     },
-    "enunciado": "A tensão numa peça dúctil varia de 60 a 260 MPa. Ela tem $S'_{Fa} = 150\\ \\text{MPa}$ e $\\sigma_e = 400\\ \\text{MPa}$. Se a carga muda sem mudar a forma do ciclo, qual é a maior tensão máxima com vida infinita?",
+    "enunciado": "A tensão numa peça dúctil varia de 60 a 260 MPa. Ela tem $S'_{Fa} = 150\\ \\text{MPa}$ e $\\sigma_e = 400\\ \\text{MPa}$. Se a carga muda sem mudar a forma do ciclo, qual é a maior tensão máxima com vida infinita?",
     "resposta": {
       "valor": 243.75,
       "unidade": "MPa",

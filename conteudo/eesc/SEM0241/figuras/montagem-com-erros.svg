@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 218" role="img" aria-labelledby="t">
+ <title id="t">Metade de cima de um eixo com dois rolamentos, para achar os erros: os dois anéis externos estão presos dos dois lados; o encosto do eixo à esquerda é tão alto que chega ao anel externo; os assentos do eixo são g6; e o lado esquerdo não tem vedação</title>
+ <polygon points="12,184 12,146 52,146 52,138 96,138 96,100 112,100 112,122 228,122 228,127 240,127 240,138 292,138 292,146 328,146 328,184" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="64,138 96,138 96,125.7 64,125.7" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="64,106.3 96,106.3 96,94 64,94" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="80" cy="116" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="240,138 272,138 272,125.7 240,125.7" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="240,106.3 272,106.3 272,94 240,94" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="256" cy="116" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="54" y="129" width="10" height="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+ <rect x="272" y="129" width="8" height="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+ <polygon points="38,40 112,40 112,104 96,104 96,94 38,94" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <polygon points="226,40 314,40 314,94 240,94 240,104 226,104" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="38" y="94" width="26" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="272" y="94" width="42" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="302" y="105" width="12" height="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="146" y="62" width="48" height="60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="146" y="62" width="48" height="10" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="4" y1="184" x2="336" y2="184" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="56" y1="40" x2="48" y2="48" stroke-width="1"/>
+  <line x1="70" y1="40" x2="62" y2="48" stroke-width="1"/>
+  <line x1="84" y1="40" x2="76" y2="48" stroke-width="1"/>
+  <line x1="98" y1="40" x2="90" y2="48" stroke-width="1"/>
+  <line x1="112" y1="40" x2="104" y2="48" stroke-width="1"/>
+  <line x1="248" y1="40" x2="240" y2="48" stroke-width="1"/>
+  <line x1="262" y1="40" x2="254" y2="48" stroke-width="1"/>
+  <line x1="276" y1="40" x2="268" y2="48" stroke-width="1"/>
+  <line x1="290" y1="40" x2="282" y2="48" stroke-width="1"/>
+  <line x1="304" y1="40" x2="296" y2="48" stroke-width="1"/>
+  <line x1="150" y1="38" x2="164" y2="62" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="118" y="34" font-size="12">engrenagem</text>
+  <text x="80" y="176" font-size="12" text-anchor="middle">assento g6</text>
+  <text x="256" y="176" font-size="12" text-anchor="middle">assento g6</text>
+  <text x="170" y="210" font-size="12" text-anchor="middle">900 mm entre os mancais; o eixo fica 40 °C mais quente</text>
+ </g>
+</svg>

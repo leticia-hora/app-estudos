@@ -39,12 +39,12 @@
       "arquivo": "haste-em-flexao.svg",
       "descricao": "Haste redonda de diâmetro d presa numa parede, com um momento de flexão M na ponta livre"
     },
-    "enunciado": "A haste da figura recebe $M = 400\\ {\\text{N}\\cdot\\text{m}}$, e a tensão admissível é $90\\ \\text{MPa}$. As barras disponíveis têm 30, 35, 40 e 45 mm. Qual é a tensão na haste com a menor barra que serve?",
+    "enunciado": "A haste da figura recebe $M = 400\\ {\\text{N}\\cdot\\text{m}}$, e a tensão admissível é $90\\ \\text{MPa}$. As barras disponíveis têm 30, 35, 40 e 45 mm. Qual é a tensão na haste com a menor barra que serve?",
     "resposta": {
       "valor": 63.66,
       "unidade": "MPa",
       "tolerancia": 0.02
     },
-    "resolucao": "O diâmetro mínimo é $d = \\sqrt[3]{32 \\times 400\\,000/(\\pi \\times 90)} = 35{,}6\\ \\text{mm}$. A barra de 35 mm não serve, e a próxima é a de 40 mm, com $W_f = \\pi \\times 40^3/32 = 6283\\ \\text{mm}^3$. A tensão fica em $\\sigma = 400\\,000/6283 = 63{,}7\\ \\text{MPa}$. É com ela, e não com os $90\\ \\text{MPa}$, que o projeto segue."
+    "resolucao": "O diâmetro mínimo é $d = \\sqrt[3]{32 \\times 400\\,000/(\\pi \\times 90)} = 35{,}6\\ \\text{mm}$. A barra de 35 mm não serve, e a próxima é a de 40 mm, com $W_f = \\pi \\times 40^3/32 = 6283\\ \\text{mm}^3$. A tensão fica em $\\sigma = 400\\,000/6283 = 63{,}7\\ \\text{MPa}$. É com ela, e não com os $90\\ \\text{MPa}$, que o projeto segue."
   }
 ]

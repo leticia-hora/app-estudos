@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q105",
+    "nivel": "N1",
+    "tipo": "escolha",
+    "figura": {
+      "arquivo": "desalinhamentos.svg",
+      "descricao": "Dois eixos com desalinhamento axial, transversal e angular"
+    },
+    "enunciado": "Um motor e uma bomba ficam em bases separadas, que se movem um pouco com o calor, e a partida dá trancos. Qual acoplamento usar?",
+    "alternativas": [
+      "Flange rígido, com mais parafusos",
+      "Luva partida, porque desmonta fácil",
+      "De compensação, com elemento de borracha",
+      "Embreagem, para desligar quando os eixos saem de linha"
+    ],
+    "resposta": 2,
+    "resolucao": "As bases que se movem criam desalinhamento, e um acoplamento rígido o transforma em flexão no eixo e força nos mancais. O elemento de borracha aceita o desvio e ainda amortece os trancos da partida. A embreagem liga e desliga, mas não compensa desalinhamento."
+  },
+  {
+    "id": "q106",
+    "nivel": "N2",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "acoplamento-de-flange.svg",
+      "descricao": "Dois flanges apertados face com face por parafusos num círculo de diâmetro D k"
+    },
+    "enunciado": "Um acoplamento de flanges, como o da figura, leva $800\\ {\\text{N}\\cdot\\text{m}}$ com 4 parafusos num círculo de $D_k = 100\\ \\text{mm}$. O atrito entre as faces é $0{,}15$. Com que força apertar cada parafuso?",
+    "resposta": {
+      "valor": 26.67,
+      "unidade": "kN",
+      "tolerancia": 0.02
+    },
+    "resolucao": "$P = 2M_t/(D_k\\,n\\,\\mu) = 2 \\times 800/(0{,}1 \\times 4 \\times 0{,}15) = 26\\,667\\ \\text{N}$. Com 8 parafusos, seria a metade para cada um. Um círculo maior também ajuda, porque o atrito age mais longe do centro."
+  },
+  {
+    "id": "q107",
+    "nivel": "N3",
+    "tipo": "numero",
+    "figura": {
+      "arquivo": "junta-cardan.svg",
+      "descricao": "Junta cardan entre dois eixos com ângulo beta, e a rotação do movido, que oscila em cada volta"
+    },
+    "enunciado": "Uma junta cardan liga dois eixos que formam 15°. O motor gira a $1000\\ \\text{rpm}$ constantes. Qual é a diferença entre a maior e a menor rotação do eixo movido, em cada volta?",
+    "resposta": {
+      "valor": 69.35,
+      "unidade": "rpm",
+      "tolerancia": 0.02
+    },
+    "resolucao": "A maior é $1000/\\cos 15° = 1035\\ \\text{rpm}$, e a menor, $1000\\cos 15° = 966\\ \\text{rpm}$: a diferença é $69\\ \\text{rpm}$, perto de 7%. A 30°, ela passaria de 28%. Uma segunda junta, com o mesmo ângulo, cancela a oscilação."
+  }
+]

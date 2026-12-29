@@ -53,6 +53,6 @@
       "unidade": "mm",
       "tolerancia": 0.02
     },
-    "resolucao": "As tensões de flexão e de torção caem com o cubo do diâmetro: $d = 40\\sqrt[3]{92/70} = 43{,}8\\ \\text{mm}$. Adote 45 mm e refaça a verificação: com o diâmetro novo, o $b_2$ e o $\\beta_k$ mudam um pouco."
+    "resolucao": "As tensões de flexão e de torção caem com o cubo do diâmetro: $d = 40\\sqrt[3]{92/70} = 43{,}8\\ \\text{mm}$. Adote 45 mm e refaça a verificação: com o diâmetro novo, o $b_2$ e o $\\beta_k$ mudam um pouco."
   }
 ]

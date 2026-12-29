@@ -35,14 +35,14 @@
     "tipo": "numero",
     "figura": {
       "arquivo": "lamina-com-came.svg",
-      "descricao": "Lâmina de aço em balanço, com 120 mm, levantada na ponta por um came entre 3 e 9 mm"
+      "descricao": "Lâmina de aço em balanço, com 120 mm, levantada na ponta por um came entre 3 e 9 mm"
     },
-    "enunciado": "A lâmina de aço da figura tem $2\\ \\text{mm}$ de espessura, e o came varia a flecha da ponta entre 3 e 9 mm. Com $E = 210\\ \\text{GPa}$, qual é a amplitude da tensão na raiz da lâmina?",
+    "enunciado": "A lâmina de aço da figura tem $2\\ \\text{mm}$ de espessura, e o came varia a flecha da ponta entre 3 e 9 mm. Com $E = 210\\ \\text{GPa}$, qual é a amplitude da tensão na raiz da lâmina?",
     "resposta": {
       "valor": 131.25,
       "unidade": "MPa",
       "tolerancia": 0.02
     },
-    "resolucao": "Na viga em balanço de espessura $e$, com a flecha $y$ na ponta, a tensão na raiz é $\\sigma = 3Eey/(2L^2) = 43{,}75\\,y$, com $y$ em mm. Com 3 mm, $131\\ \\text{MPa}$; com 9 mm, $394\\ \\text{MPa}$. A amplitude é $(394 - 131)/2 = 131\\ \\text{MPa}$. O ciclo é pulsatório ondulado: a média é $262{,}5\\ \\text{MPa}$, e $k = 1{,}5$. A flecha inicial de 3 mm mantém a lâmina encostada no came, mas sobe a média."
+    "resolucao": "Na viga em balanço de espessura $e$, com a flecha $y$ na ponta, a tensão na raiz é $\\sigma = 3Eey/(2L^2) = 43{,}75\\,y$, com $y$ em mm. Com 3 mm, $131\\ \\text{MPa}$; com 9 mm, $394\\ \\text{MPa}$. A amplitude é $(394 - 131)/2 = 131\\ \\text{MPa}$. O ciclo é pulsatório ondulado: a média é $262{,}5\\ \\text{MPa}$, e $k = 1{,}5$. A flecha inicial de 3 mm mantém a lâmina encostada no came, mas sobe a média."
   }
 ]
