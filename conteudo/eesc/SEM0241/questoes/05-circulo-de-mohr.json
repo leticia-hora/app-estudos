@@ -4,7 +4,7 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "fratura-na-torcao.svg",
+      "arquivo": "dois-bastoes.svg",
       "descricao": "Dois bastões torcidos: um quebrou numa hélice a 45 graus do eixo, e o outro, num plano perpendicular ao eixo"
     },
     "enunciado": "Os dois bastões da figura foram torcidos até quebrar. O que a fratura de cada um diz?",
@@ -22,10 +22,10 @@
     "nivel": "N2",
     "tipo": "numero",
     "figura": {
-      "arquivo": "circulo-de-mohr.svg",
-      "descricao": "Elemento com tensão normal e de cisalhamento e o círculo de Mohr correspondente, com o centro na metade da tensão normal"
+      "arquivo": "tensoes-no-ponto.svg",
+      "descricao": "Elemento com 60 MPa de tensão normal e 40 MPa de cisalhamento e o círculo de Mohr dele, sem os valores, com a maior tensão principal marcada na ponta direita"
     },
-    "enunciado": "Num ponto da superfície de um eixo, $\\sigma = 60\\ \\text{MPa}$ e $\\tau = 40\\ \\text{MPa}$. Pelo círculo de Mohr, como o da figura, qual é a maior tensão principal?",
+    "enunciado": "Num ponto da superfície de um eixo, $\\sigma = 60\\ \\text{MPa}$ e $\\tau = 40\\ \\text{MPa}$. Pelo círculo de Mohr da figura, qual é a maior tensão principal?",
     "resposta": {
       "valor": 80,
       "unidade": "MPa",

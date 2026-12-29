@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 212" role="img" aria-labelledby="t">
- <title id="t">Rolamento de rolos cônicos em corte; a força radial do eixo sobe, o anel externo inclinado responde com uma força N, perpendicular à pista, e a parte horizontal dela, S, empurra o eixo para o lado</title>
+ <title id="t">Rolamento de rolos cônicos em corte; com a força radial F r do eixo, para cima, a força N da pista de fora no rolo e a força S, que empurra o eixo para o lado</title>
  <rect x="40" y="150" width="222" height="22" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
  <polygon points="102,150 198,150 198,106.3 102,129.2" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>
  <polygon points="102,89.7 198,60.6 198,46 102,46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="1.5"/>

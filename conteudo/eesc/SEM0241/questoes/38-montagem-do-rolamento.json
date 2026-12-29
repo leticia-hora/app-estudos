@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "fixo-e-livre.svg",
-      "descricao": "Metade de cima de um eixo com uma engrenagem entre dois rolamentos: o da esquerda preso, o da direita com o anel externo livre"
+      "arquivo": "eixo-com-dois-rolamentos.svg",
+      "descricao": "Metade de cima de um eixo que gira, com uma engrenagem entre dois rolamentos e a força F da engrenagem, sempre para baixo"
     },
     "enunciado": "No eixo da figura, que gira, a força da engrenagem aponta sempre para o mesmo lado. Que ajustes usar nos rolamentos?",
     "alternativas": [

@@ -5,7 +5,7 @@
     "tipo": "escolha",
     "figura": {
       "arquivo": "forca-axial-induzida.svg",
-      "descricao": "Rolamento de rolos cônicos: a força radial do eixo e a reação N da pista inclinada, com a parte axial S"
+      "descricao": "Rolamento de rolos cônicos com a força radial F r do eixo, a força N da pista de fora no rolo e a força S, que empurra o eixo para o lado"
     },
     "enunciado": "O eixo da figura só recebe força radial, e mesmo assim é empurrado para o lado. Por quê?",
     "alternativas": [

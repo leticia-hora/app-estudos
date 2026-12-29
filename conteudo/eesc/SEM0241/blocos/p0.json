@@ -66,10 +66,6 @@
     "id": "q32",
     "nivel": "N3",
     "tipo": "escolha",
-    "figura": {
-      "arquivo": "ciclo-de-projeto.svg",
-      "descricao": "Ciclo do projeto: função e cargas, esboço, pré-dimensionamento, verificação e desenho, com uma volta da verificação ao pré-dimensionamento quando a peça não passa ou sobra demais"
-    },
     "enunciado": "Na verificação, um eixo passou com a tensão de confronto igual a um terço da admissível. O que o projeto pede agora?",
     "alternativas": [
       "Nada: quanto mais folga, melhor o projeto",

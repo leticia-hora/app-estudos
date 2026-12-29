@@ -74,8 +74,8 @@
     "nivel": "N3",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "alivio-de-entalhe.svg",
-      "descricao": "Três degraus de eixo: canto vivo, raio grande e canal de alívio"
+      "arquivo": "degrau-do-eixo.svg",
+      "descricao": "Eixo com um degrau, do diâmetro D para o d, com um raio r no canto, fletido por um momento M em cada ponta"
     },
     "enunciado": "Um eixo reprovou na fadiga: no degrau, a tensão de confronto está 12% acima da admissível. Qual mudança, sozinha, resolve?",
     "alternativas": [
@@ -138,7 +138,7 @@
     "tipo": "escolha",
     "figura": {
       "arquivo": "guincho.svg",
-      "descricao": "Tambor de um guincho com a carga pendurada sempre do mesmo lado"
+      "descricao": "Tambor de um guincho visto de frente, com o cabo saindo pela direita e a carga pendurada, que sobe e desce"
     },
     "enunciado": "O guincho da figura sobe a carga, desce a carga presa no cabo e a solta. O tambor gira nos dois sentidos. Qual é o ciclo da torção no eixo do tambor?",
     "alternativas": [

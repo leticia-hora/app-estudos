@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "ciclo-de-carga.svg",
-      "descricao": "Três degraus de carga contra o número de rotações e a linha da carga média"
+      "arquivo": "ciclo-de-dois-trechos.svg",
+      "descricao": "Carga no tempo em dois trechos: carga alta com a máquina devagar e carga baixa com ela depressa"
     },
     "enunciado": "Num ciclo, a máquina gira devagar com carga alta e depressa com carga baixa. Na conta da carga média, qual é o peso de cada trecho?",
     "alternativas": [

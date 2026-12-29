@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 186" role="img" aria-labelledby="t">
+ <title id="t">À esquerda, um elemento com tensão normal de 60 MPa e tensão de cisalhamento de 40 MPa. À direita, o círculo de Mohr desse ponto, sem os valores: X é a face com as duas tensões, Y é a face só com o cisalhamento, e a maior tensão principal fica na ponta direita do círculo</title>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="137" y1="100" x2="313.8" y2="100" stroke-width="1.5"/>
+  <line x1="176" y1="22" x2="176" y2="178" stroke-width="1.5"/>
+ </g>
+ <rect x="44" y="76" width="48" height="48" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <circle cx="215" cy="100" r="65" fill="none" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ <circle cx="254" cy="48" r="3.5" fill="var(--area-eesc)" stroke="none"/>
+ <circle cx="176" cy="152" r="3.5" fill="var(--area-eesc)" stroke="none"/>
+ <circle cx="215" cy="100" r="2.5" fill="currentColor" stroke="none"/>
+ <circle cx="280" cy="100" r="4" fill="var(--area-eesc)" stroke="none"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="96" y1="100" x2="128" y2="100" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="122,104.8 128,100 122,95.2" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="40" y1="100" x2="8" y2="100" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="14,95.2 8,100 14,104.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <line x1="98" y1="120" x2="98" y2="82" stroke-width="1.5"/><polyline points="102,87 98,82 94,87" stroke-width="1.5"/>
+  <line x1="38" y1="80" x2="38" y2="118" stroke-width="1.5"/><polyline points="34,113 38,118 42,113" stroke-width="1.5"/>
+  <line x1="48" y1="70" x2="88" y2="70" stroke-width="1.5"/><polyline points="83,74 88,70 83,66" stroke-width="1.5"/>
+  <line x1="88" y1="130" x2="48" y2="130" stroke-width="1.5"/><polyline points="53,126 48,130 53,134" stroke-width="1.5"/>
+  <line x1="176" y1="152" x2="254" y2="48" stroke-width="1"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="106" y="92" font-size="12" fill="var(--area-eesc)">60</text>
+  <text x="54" y="64" font-size="12">40</text>
+  <text x="259" y="43" font-size="13">X</text>
+  <text x="162" y="164" font-size="13">Y</text>
+  <text x="286" y="118" font-size="13" fill="var(--area-eesc)">σ<tspan font-size="10" dy="3">I</tspan><tspan dy="-3"> = ?</tspan></text>
+  <text x="307.8" y="93">σ</text>
+  <text x="182" y="32">τ</text>
+ </g>
+</svg>

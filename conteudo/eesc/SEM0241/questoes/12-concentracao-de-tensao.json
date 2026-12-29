@@ -38,8 +38,8 @@
     "nivel": "N3",
     "tipo": "numero",
     "figura": {
-      "arquivo": "alivio-de-entalhe.svg",
-      "descricao": "Três degraus de eixo: canto vivo, raio grande e canal de alívio"
+      "arquivo": "degrau-do-eixo.svg",
+      "descricao": "Eixo com um degrau, do diâmetro D para o d, com um raio r no canto, fletido por um momento M em cada ponta"
     },
     "enunciado": "Um eixo tem um degrau com $\\alpha_k = 2{,}2$. O aço atual tem $S_{Fa} = 250\\ \\text{MPa}$ e $\\eta_k = 0{,}7$. O novo tem o dobro do limite, $500\\ \\text{MPa}$, e $\\eta_k = 0{,}9$. Com o mesmo acabamento e a mesma dimensão, quantos por cento sobe o limite de fadiga no degrau?",
     "resposta": {

@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "viscosidade-temperatura.svg",
-      "descricao": "Viscosidade contra a temperatura para os óleos ISO VG 32, 46, 100 e 220, em escala logarítmica"
+      "arquivo": "viscosidade-para-ler.svg",
+      "descricao": "Viscosidade contra a temperatura para os óleos ISO VG 32, 46, 100 e 220, em escala logarítmica, com os 70 graus marcados"
     },
     "enunciado": "Um rolamento trabalha a 70 °C e precisa de pelo menos $20\\ \\text{mm}^2/\\text{s}$ nessa temperatura. Pela figura, qual é o óleo menos viscoso que serve?",
     "alternativas": [

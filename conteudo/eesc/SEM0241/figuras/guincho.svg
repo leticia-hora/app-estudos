@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="t">
- <title id="t">Tambor de um guincho visto de frente, com o cabo saindo pela direita e a carga pendurada; a carga sobe e desce sempre do mesmo lado do tambor</title>
+ <title id="t">Tambor de um guincho visto de frente, com o cabo saindo pela direita e a carga pendurada, que sobe e desce</title>
  <circle cx="110" cy="70" r="46" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
  <circle cx="110" cy="70" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
  <rect x="132" y="146" width="48" height="34" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>

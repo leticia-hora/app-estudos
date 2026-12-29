@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "eixo-girante-ciclo.svg",
-      "descricao": "Seção de um eixo que gira, com uma força fixa para baixo e a fibra A na superfície, e a tensão em A no tempo"
+      "arquivo": "eixo-girante.svg",
+      "descricao": "Seção de um eixo que gira, com uma força F fixa para baixo e a fibra A no topo"
     },
     "enunciado": "Na figura, a força não muda, e o eixo gira. Qual é o ciclo da tensão de flexão na fibra A?",
     "alternativas": [

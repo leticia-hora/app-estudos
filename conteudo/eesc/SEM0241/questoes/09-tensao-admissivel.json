@@ -3,10 +3,6 @@
     "id": "q25",
     "nivel": "N1",
     "tipo": "escolha",
-    "figura": {
-      "arquivo": "escada-da-tensao-admissivel.svg",
-      "descricao": "Barras da tensão perigosa até a admissível, com a divisão por cada fator"
-    },
     "enunciado": "Uma prensa passa a receber a carga de repente, com choque pesado, em vez de gradualmente. Qual fator de $\\sigma_{adm} = TP/(a\\,b\\,c\\,d)$ muda?",
     "alternativas": [
       "O $c$, da aplicação da carga: de 1 para cerca de 3",

@@ -3,10 +3,6 @@
     "id": "q114",
     "nivel": "N1",
     "tipo": "escolha",
-    "figura": {
-      "arquivo": "confiabilidade.svg",
-      "descricao": "Porcentagem de rolamentos que ainda funcionam em função da vida: 90 por cento na vida nominal, metade em três vezes e meia ela"
-    },
     "enunciado": "O cálculo deu $10\\,000\\ \\text{h}$ de vida nominal. De 100 rolamentos iguais, com a mesma carga, quantos devem passar dessa vida?",
     "alternativas": [
       "Todos",

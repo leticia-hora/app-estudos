@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "barra-escalonada.svg",
-      "descricao": "Barra com dois trechos entre duas paredes, com uma força F na mudança de seção"
+      "arquivo": "barra-dois-comprimentos.svg",
+      "descricao": "Barra de uma área só entre duas paredes, com uma força F para a direita que a divide num trecho de comprimento 2L, à esquerda, e noutro de comprimento L, à direita"
     },
     "enunciado": "Na barra da figura, os dois trechos têm a mesma área, mas o da esquerda tem o dobro do comprimento do da direita. Como a força $F$ se divide entre as paredes?",
     "alternativas": [

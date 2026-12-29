@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "hirth.svg",
-      "descricao": "Dentes frontais em V, a 60 graus, entre os diâmetros d e D, com a força tangencial e a força que separa as peças"
+      "arquivo": "dentes-frontais.svg",
+      "descricao": "Dentes frontais em V, a 60 graus, entre os diâmetros d e D, com a força tangencial U"
     },
     "enunciado": "Para que serve o parafuso no centro de um acoplamento de dentes frontais, como o da figura?",
     "alternativas": [

@@ -34,8 +34,8 @@
     "nivel": "N3",
     "tipo": "numero",
     "figura": {
-      "arquivo": "vazado-cotado.svg",
-      "descricao": "Seção vazada de 50 mm por fora e 30 mm por dentro ao lado de uma maciça de diâmetro d desconhecido"
+      "arquivo": "macico-para-vazado.svg",
+      "descricao": "Seção maciça de 41,9 mm e, ao lado, a vazada que a substitui, com o diâmetro de fora e o de dentro desconhecidos"
     },
     "enunciado": "Um eixo maciço, com $M_{eq} = 505\\ {\\text{N}\\cdot\\text{m}}$ e $\\sigma_{adm} = 70\\ \\text{MPa}$, precisa de $41{,}9\\ \\text{mm}$. Se ele for vazado, com $d_i/d_e = 0{,}6$, qual é o diâmetro externo mínimo?",
     "resposta": {

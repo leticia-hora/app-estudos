@@ -4,8 +4,8 @@
     "nivel": "N1",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "fratura-por-fadiga.svg",
-      "descricao": "Seção quebrada de um eixo com rasgo de chaveta: marcas em arco a partir do canto do rasgo e uma zona áspera do lado oposto"
+      "arquivo": "secao-quebrada.svg",
+      "descricao": "Seção quebrada de um eixo com rasgo de chaveta: uma zona lisa, com marcas em arco em volta do canto do rasgo, e uma zona áspera do lado oposto"
     },
     "enunciado": "Na seção quebrada da figura, qual parte rompeu por último?",
     "alternativas": [

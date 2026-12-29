@@ -3,10 +3,6 @@
     "id": "q22",
     "nivel": "N1",
     "tipo": "escolha",
-    "figura": {
-      "arquivo": "criterios-de-resistencia.svg",
-      "descricao": "Elipse de von Mises e hexágono de Tresca no plano das tensões principais"
-    },
     "enunciado": "Uma peça de ferro fundido cinzento tem flexão e torção ao mesmo tempo. Qual critério serve para compará-la com o ensaio de tração?",
     "alternativas": [
       "O da máxima energia de distorção, de von Mises",

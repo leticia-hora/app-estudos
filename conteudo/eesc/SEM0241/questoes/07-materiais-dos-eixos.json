@@ -30,8 +30,8 @@
     "nivel": "N3",
     "tipo": "escolha",
     "figura": {
-      "arquivo": "curvas-de-tracao.svg",
-      "descricao": "Curvas de tensão por deformação de um material dúctil e de um frágil"
+      "arquivo": "flecha-do-eixo.svg",
+      "descricao": "Eixo entre dois mancais, deformado, com um disco no meio e a flecha f"
     },
     "enunciado": "Um eixo de ABNT 1020 resiste às cargas, mas a flecha é o dobro da admissível, e as engrenagens fazem barulho. Alguém propõe refazer o eixo, com as mesmas medidas, em ABNT 4340 temperado. O que acontece?",
     "alternativas": [

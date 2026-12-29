@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-labelledby="t">
+ <title id="t">Eixo com um degrau, do diâmetro maior D, à esquerda, para o menor d, à direita, com um raio r no canto, fletido por um momento M em cada ponta</title>
+ <polygon points="52,32 150,32 150,39 150.1,40.4 150.4,41.8 151,43.1 151.7,44.3 152.6,45.4 153.7,46.3 154.9,47 156.2,47.6 157.6,47.9 159,48 268,48 268,100 159,100 157.6,100.1 156.2,100.4 154.9,101 153.7,101.7 152.6,102.6 151.7,103.7 151,104.9 150.4,106.2 150.1,107.6 150,109 150,116 52,116" fill="var(--area-eesc-suave)" stroke="currentColor" stroke-width="2"/>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <line x1="42" y1="74" x2="278" y2="74" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+  <line x1="70" y1="74" x2="70" y2="32" stroke-width="1"/><polyline points="74,37 70,32 66,37" stroke-width="1"/><line x1="70" y1="74" x2="70" y2="116" stroke-width="1"/><polyline points="66,111 70,116 74,111" stroke-width="1"/>
+  <line x1="236" y1="74" x2="236" y2="48" stroke-width="1"/><polyline points="240,53 236,48 232,53" stroke-width="1"/><line x1="236" y1="74" x2="236" y2="100" stroke-width="1"/><polyline points="232,95 236,100 240,95" stroke-width="1"/>
+  <line x1="184" y1="30" x2="154" y2="43" stroke-width="1"/>
+  <polyline points="29.8,50.8 27.4,51.6 25.1,52.6 22.9,53.9 20.9,55.3 19,57 17.3,58.9 15.9,60.9 14.6,63.1 13.6,65.4 12.8,67.8 12.3,70.2 12,72.7 12,75.3 12.3,77.8 12.8,80.2 13.6,82.6 14.6,84.9 15.9,87.1 17.3,89.1 19,91 20.9,92.7 22.9,94.1 25.1,95.4 27.4,96.4 29.8,97.2" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="22.6,99.9 29.8,97.2 25.6,90.8" stroke="var(--area-eesc)" stroke-width="2.5"/>
+  <polyline points="290.2,50.8 292.6,51.6 294.9,52.6 297.1,53.9 299.1,55.3 301,57 302.7,58.9 304.1,60.9 305.4,63.1 306.4,65.4 307.2,67.8 307.7,70.2 308,72.7 308,75.3 307.7,77.8 307.2,80.2 306.4,82.6 305.4,84.9 304.1,87.1 302.7,89.1 301,91 299.1,92.7 297.1,94.1 294.9,95.4 292.6,96.4 290.2,97.2" stroke="var(--area-eesc)" stroke-width="2.5"/><polyline points="294.4,90.8 290.2,97.2 297.4,99.9" stroke="var(--area-eesc)" stroke-width="2.5"/>
+ </g>
+ <g fill="currentColor" font-size="14" font-family="inherit">
+  <text x="76" y="66">D</text>
+  <text x="242" y="66">d</text>
+  <text x="188" y="30" font-size="13">raio r</text>
+  <text x="8" y="28" fill="var(--area-eesc)">M</text>
+  <text x="312" y="28" text-anchor="end" fill="var(--area-eesc)">M</text>
+ </g>
+</svg>
